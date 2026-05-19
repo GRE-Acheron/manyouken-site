@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>万葉軒 - 一葉の間に</title>
+  <meta name="description" content="人形町の香港飲茶ダイニング。伝統の技法で作る手作り点心と中国料理。">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+
+  <!-- 字体 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;600;700&family=Noto+Sans+JP:wght@300;400;500&family=Noto+Sans+SC:wght@300;400;500&family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+TC:wght@300;400;500&family=Noto+Serif+TC:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <!-- 样式 -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animation.css">
+</head>
+<body>
+
+  <!-- ========== 开场动画 v4：叶片飘落·万葉軒显现 ========== -->
+  <div id="leaf-overlay" class="leaf-overlay">
+    <!-- 叶片由 JS 动态生成 -->
+    <div class="leaf-brand" data-i18n="nav.brand">万葉軒</div>
+    <button class="leaf-skip" id="leaf-skip">SKIP</button>
+  </div>
+
+  <!-- ========== 导航栏 ========== -->
+  <nav class="navbar navbar--transparent" id="navbar">
+    <div class="navbar-inner">
+      <a href="index.html" class="navbar-brand">
+        <img src="assets/logo-horizontal.svg" alt="万葉軒">
+      </a>
+      <div class="lang-selector" id="lang-selector">
+        <button class="lang-toggle" id="lang-toggle" aria-label="Language">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/>
+            <ellipse cx="12" cy="12" rx="4" ry="10"/>
+            <path d="M2 12h20"/>
+            <path d="M4 18c3-2.5 6-2.5 8 0s5 2.5 8 0" opacity="0.5"/>
+            <path d="M4 6c3 2.5 6 2.5 8 0s5-2.5 8 0" opacity="0.5"/>
+          </svg>
+          <span class="lang-current" id="lang-current">日本語</span>
+          <svg viewBox="0 0 12 12" width="10" height="10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M3 5l3 3 3-3"/></svg>
+        </button>
+        <div class="lang-dropdown" id="lang-dropdown">
+          <button class="lang-btn active" data-lang="ja">日本語</button>
+          <button class="lang-btn" data-lang="en">English</button>
+          <button class="lang-btn" data-lang="zh-CN">中文(简体)</button>
+          <button class="lang-btn" data-lang="zh-TW">中文(繁體)</button>
+          <button class="lang-btn" data-lang="ru">русский</button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ========== 侧栏 ========== -->
+  <aside class="sidebar" id="sidebar">
+    <nav class="sidebar-nav">
+      <a class="sidebar-nav-item active" href="index.html">
+        <span data-i18n="nav.brand">万葉軒</span>
+      </a>
+      <a class="sidebar-nav-item" href="menu.html">
+        <span data-i18n="nav.menu">お品書き</span>
+      </a>
+      <a class="sidebar-nav-item" href="index.html#philosophy">
+        <span data-i18n="nav.about">私たちの想い</span>
+      </a>
+      <a class="sidebar-nav-item" href="index.html#store-info">
+        <span data-i18n="nav.business">店舗情報</span>
+      </a>
+    </nav>
+  </aside>
+  <button class="sidebar-toggle" id="sidebar-toggle">&#9776;</button>
+
+  <!-- ========== 主内容区 ========== -->
+  <main class="main-content">
+
+    <!-- Hero 全屏区 -->
+    <section class="hero" id="hero">
+      <div class="hero__bg hero__bg--placeholder" id="hero-bg">
+        <!-- 真实照片时替换为: style="background-image: url('path/to/photo.jpg');" -->
+      </div>
+      <div class="hero__content">
+        <h1 class="hero__title" data-i18n="hero.title">一葉の間に</h1>
+        <div class="hero__divider"></div>
+        <h2 class="hero__subtitle" data-i18n="hero.subtitle">伝統の技法で紡ぐ、港式点心と中国料理</h2>
+        <p class="hero__desc" data-i18n="hero.desc">伝統的な技法で一つひとつ丁寧に作り上げる点心と中国料理。人形町駅から徒歩1分、温かい雰囲気の中で、本物の味と心地よいひとときをお届けします。</p>
+        <a href="menu.html" class="hero__cta" data-i18n="common.view_menu">
+          お品書きを見る
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+      <div class="hero__scroll-hint">
+        <span>SCROLL</span>
+        <div class="hero__scroll-line"></div>
+      </div>
+    </section>
+
+    <!-- 叶片分割 -->
+    <div class="leaf-divider reveal">
+      <svg viewBox="0 0 120 160" xmlns="http://www.w3.org/2000/svg">
+        <path d="M60 10 C20 30, 5 80, 30 130 C40 145, 55 155, 60 155 C65 155, 80 145, 90 130 C115 80, 100 30, 60 10Z" fill="currentColor"/>
+        <path d="M60 30 L60 145" stroke="rgba(255,255,255,0.3)" stroke-width="1" fill="none"/>
+      </svg>
+    </div>
+
+    <!-- 签名菜品 -->
+    <section class="featured" id="featured">
+      <div class="container">
+        <div class="featured__header reveal">
+          <h2 class="featured__title" data-i18n="featured.title">看板の一品</h2>
+          <div class="divider divider-gold divider--wide"></div>
+        </div>
+        <div id="featured-dishes" class="featured__grid">
+          <!-- 由 JS 动态渲染 -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 叶片分割 → 进入理念深色区 -->
+    <div class="philosophy__transition">
+      <div class="leaf-divider">
+        <svg viewBox="0 0 120 160" xmlns="http://www.w3.org/2000/svg">
+          <path d="M60 10 C20 30, 5 80, 30 130 C40 145, 55 155, 60 155 C65 155, 80 145, 90 130 C115 80, 100 30, 60 10Z" fill="currentColor"/>
+          <path d="M60 30 L60 145" stroke="rgba(255,255,255,0.2)" stroke-width="1" fill="none"/>
+        </svg>
+      </div>
+    </div>
+
+    <!-- 理念区 - 深色三段场景 -->
+    <section class="philosophy" id="philosophy">
+
+      <!-- Scene 1: 伝統 — 图左文右 -->
+      <div class="philosophy__scene">
+        <div class="philosophy__scene-inner">
+          <div class="philosophy__scene-image reveal">
+            <div class="placeholder-img" data-ratio="4/3">
+              <!-- 店铺外观 / 人形町路地占位 -->
+            </div>
+          </div>
+          <div class="philosophy__scene-text">
+            <h2 class="philosophy__scene-title reveal" data-i18n="about.scene1_title">伝統</h2>
+            <div class="philosophy__scene-divider reveal reveal--delay-1"></div>
+            <p class="philosophy__scene-body reveal reveal--delay-2" data-i18n="about.scene1_body">万葉軒は、人形町の路地裏にひっそりと佇む香港飲茶ダイニングです。伝統的な技法で一つひとつ丁寧に作り上げる点心と中国料理を、温かい空間でお届けします。</p>
+            <p class="philosophy__scene-subtitle reveal reveal--delay-3" data-i18n="about.scene1_sub">Traditional</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Scene 2: 匠心 — 文左图右 -->
+      <div class="philosophy__scene">
+        <div class="philosophy__scene-inner">
+          <div class="philosophy__scene-image reveal">
+            <div class="placeholder-img" data-ratio="4/3">
+              <!-- 料理 / 手作占位 -->
+            </div>
+          </div>
+          <div class="philosophy__scene-text">
+            <h2 class="philosophy__scene-title reveal" data-i18n="about.scene2_title">匠心</h2>
+            <div class="philosophy__scene-divider reveal reveal--delay-1"></div>
+            <p class="philosophy__scene-body reveal reveal--delay-2" data-i18n="about.scene2_body">一つひとつ、手作りで。雲呑の皮の薄さ、焼売の肉汁、春巻のパリッとした食感——細部にこだわるからこそ生まれる、本物の味わいです。</p>
+            <p class="philosophy__scene-subtitle reveal reveal--delay-3" data-i18n="about.scene2_sub">Craftsmanship</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Scene 3: 夢 — 全幅星空 + 叠加文字 -->
+      <div class="philosophy__scene philosophy__scene--stars">
+        <div class="philosophy__stars" id="philosophy-stars">
+          <!-- JS 动态生成星点 + 月光 -->
+        </div>
+        <div class="philosophy__canopy">
+          <svg viewBox="0 0 1440 400" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+            <path d="M0 400 L0 280 Q60 240 120 270 Q180 230 240 260 Q300 200 360 240 Q420 180 480 220 Q540 170 600 200 Q660 150 720 190 Q780 140 840 180 Q900 130 960 170 Q1020 120 1080 160 Q1140 110 1200 150 Q1260 100 1320 140 Q1380 110 1440 130 L1440 400Z" fill="#0a1205" opacity="0.6"/>
+            <path d="M0 400 L0 320 Q80 280 160 310 Q240 260 320 290 Q400 240 480 270 Q560 220 640 260 Q720 210 800 250 Q880 200 960 240 Q1040 190 1120 230 Q1200 180 1280 220 Q1360 190 1440 210 L1440 400Z" fill="#060d03" opacity="0.75"/>
+            <path d="M0 400 L0 350 Q100 320 200 340 Q300 300 400 330 Q500 290 600 320 Q700 280 800 310 Q900 270 1000 300 Q1100 260 1200 290 Q1300 270 1440 280 L1440 400Z" fill="#030802" opacity="0.9"/>
+          </svg>
+        </div>
+        <div class="philosophy__stars-text reveal">
+          <h2 class="philosophy__stars-title" data-i18n="about.scene3_title">一葉の間に</h2>
+          <p class="philosophy__stars-subtitle" data-i18n="about.scene3_sub">Through a single leaf — the infinite sky</p>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- 深色区出口渐变 → 回到浅色 -->
+    <div class="philosophy__exit">
+      <div class="leaf-divider">
+        <svg viewBox="0 0 120 160" xmlns="http://www.w3.org/2000/svg">
+          <path d="M60 10 C20 30, 5 80, 30 130 C40 145, 55 155, 60 155 C65 155, 80 145, 90 130 C115 80, 100 30, 60 10Z" fill="currentColor"/>
+          <path d="M60 30 L60 145" stroke="rgba(255,255,255,0.2)" stroke-width="1" fill="none"/>
+        </svg>
+      </div>
+    </div>
+
+    <!-- 店铺信息 -->
+    <section class="store-info" id="store-info">
+      <div class="container">
+        <div class="menu-header reveal">
+          <h2 class="menu-header__title" data-i18n="nav.business">店舗情報</h2>
+          <div class="divider divider-gold divider--wide"></div>
+        </div>
+        <div class="store-info__inner">
+          <div class="store-info__card reveal">
+            <div class="store-info__item">
+              <h4 class="store-info__label" data-i18n="info.address_label">住所</h4>
+              <p class="store-info__value" data-i18n="info.address">東京都中央区日本橋人形町3-7-10 日本橋DOLL-3 1F</p>
+            </div>
+            <div class="store-info__item">
+              <h4 class="store-info__label" data-i18n="info.hours_label">営業時間</h4>
+              <p class="store-info__value" data-i18n="info.hours">月・水〜日 11:00〜23:00（L.O. 22:30）<br>火曜定休</p>
+            </div>
+            <div class="store-info__item">
+              <h4 class="store-info__label" data-i18n="info.tel_label">電話番号</h4>
+              <p class="store-info__value" data-i18n="info.tel">03-6661-2268</p>
+            </div>
+            <div class="store-info__item">
+              <h4 class="store-info__label" data-i18n="info.takeout_label">テイクアウト</h4>
+              <p class="store-info__value" data-i18n="info.takeout">お電話でご注文ください。ご注文後に来店してお受け取りいただけます。</p>
+            </div>
+            <div class="store-info__item">
+              <h4 class="store-info__label" data-i18n="info.access_label">アクセス</h4>
+              <p class="store-info__value" data-i18n="info.access">都営浅草線 / 東京メトロ日比谷線「人形町駅」A5出口 徒歩1分<br>東京メトロ半蔵門線「水天宮前駅」8出口 徒歩5分</p>
+            </div>
+            <div class="store-info__item">
+              <h4 class="store-info__label" data-i18n="info.seats_label">施設</h4>
+              <p class="store-info__value" data-i18n="info.seats">総席数40席（カウンター6席 / テーブル席34席）<br>半個室あり / 店内禁煙（裏口付近に喫煙スペースあり）<br>お手洗いあり</p>
+            </div>
+          </div>
+          <div class="store-info__map reveal reveal--delay-1">
+            <iframe
+              src="https://maps.google.com/maps?q=%E4%B8%87%E8%91%89%E8%BB%92+%E4%BA%BA%E5%BD%A2%E7%94%BA&t=&z=16&ie=UTF8&iwloc=&output=embed"
+              allowfullscreen=""
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              title="万葉軒 マップ">
+            </iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+      <div class="footer__leaf">
+        <svg viewBox="0 0 120 160" xmlns="http://www.w3.org/2000/svg" width="24" height="24">
+          <path d="M60 10 C20 30, 5 80, 30 130 C40 145, 55 155, 60 155 C65 155, 80 145, 90 130 C115 80, 100 30, 60 10Z" fill="currentColor"/>
+        </svg>
+      </div>
+      <p class="footer__brand" data-i18n="nav.brand">万葉軒</p>
+      <p class="footer__copy"><span id="footer-year"></span> 万葉軒 All Rights Reserved.</p>
+    </footer>
+
+  </main>
+
+  <!-- 脚本 -->
+  <script src="js/i18n.js"></script>
+  <script src="js/dish-data.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/sidebar.js"></script>
+  <script src="js/animation.js"></script>
+  <script>
+    // 首页推荐菜品 ID
+    const FEATURED_IDS = ['wantan-men-shoyu', 'ebi-mushi', 'wa-course'];
+
+    // 星空场景生成
+    function initStarrySky() {
+      const container = document.getElementById('philosophy-stars');
+      if (!container) return;
+
+      // 生成星点 (克制：7颗)
+      const stars = [
+        { x: 12, y: 20, size: 1.2, opacity: 0.3, delay: 0 },
+        { x: 35, y: 35, size: 0.8, opacity: 0.2, delay: 1.2 },
+        { x: 62, y: 15, size: 1.4, opacity: 0.35, delay: 0.6 },
+        { x: 78, y: 40, size: 0.7, opacity: 0.18, delay: 2 },
+        { x: 45, y: 55, size: 0.9, opacity: 0.22, delay: 1.8 },
+        { x: 88, y: 22, size: 1.0, opacity: 0.25, delay: 0.3 },
+        { x: 25, y: 60, size: 0.6, opacity: 0.15, delay: 2.5 }
+      ];
+
+      stars.forEach(star => {
+        const el = document.createElement('div');
+        el.className = 'philosophy__star';
+        el.style.cssText = `left:${star.x}%;top:${star.y}%;width:${star.size}px;height:${star.size}px;--star-opacity:${star.opacity};animation-delay:${star.delay}s;`;
+        container.appendChild(el);
+      });
+
+      // 月光
+      const moon = document.createElement('div');
+      moon.className = 'philosophy__moon';
+      moon.style.cssText = 'right:12%;top:18%;width:200px;height:200px;';
+      container.appendChild(moon);
+    }
+
+    function renderFeaturedDishes() {
+      const container = document.getElementById('featured-dishes');
+      if (!container) return;
+      const lang = getCurrentLang();
+      container.innerHTML = FEATURED_IDS.map((id, idx) => {
+        const dish = getDishById(id);
+        if (!dish) return '';
+        const name = getDishName(dish, lang);
+        const desc = getDishDesc(dish, lang);
+        const imgHTML = renderDishImage(dish, 'dish-card-img');
+        return `<div class="dish-card reveal reveal--delay-${idx + 1}" onclick="window.location.href='dish.html?id=${dish.id}'">
+          ${imgHTML}
+          <div class="dish-card-body">
+            <div class="dish-card-name">${name}</div>
+            <div class="dish-card-desc">${desc}</div>
+            <div class="dish-card-price">${dish.price}${dish.priceNote ? ' <span class="dish-card-price-note">' + dish.priceNote + '</span>' : ''}</div>
+          </div>
+        </div>`;
+      }).join('');
+      // 触发 reveal
+      requestAnimationFrame(() => initRevealObserver());
+    }
+
+    // 导航栏滚动透明→实色切换
+    function initNavbarScroll() {
+      const navbar = document.getElementById('navbar');
+      if (!navbar) return;
+      const onScroll = () => {
+        if (window.scrollY > 80) {
+          navbar.classList.add('navbar--scrolled');
+          navbar.classList.remove('navbar--transparent');
+        } else {
+          navbar.classList.add('navbar--transparent');
+          navbar.classList.remove('navbar--scrolled');
+        }
+      };
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+    }
+
+    // 初始化
+    document.addEventListener('DOMContentLoaded', () => {
+      initLang();
+      initSidebar();
+      initNavbarScroll();
+      initRevealObserver();
+      initStarrySky();
+
+      const hasLeaf = initLeafAnimation();
+      if (!hasLeaf) {
+        renderFeaturedDishes();
+      }
+    });
+
+    // 叶片动画结束后再渲染菜品
+    const _origShowPage = showPageContent;
+    showPageContent = function() {
+      _origShowPage();
+      renderFeaturedDishes();
+    };
+
+    // 语言切换时重新渲染
+    const originalSetLangHome = setLang;
+    setLang = function(lang) {
+      originalSetLangHome(lang);
+      renderFeaturedDishes();
+    };
+  </script>
+</body>
+</html>

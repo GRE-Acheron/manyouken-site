@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>万葉軒 - 料理詳細</title>
+  <meta name="description" content="万葉軒の料理の詳細情報。">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+
+  <!-- 字体 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;600;700&family=Noto+Sans+JP:wght@300;400;500&family=Noto+Sans+SC:wght@300;400;500&family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+TC:wght@300;400;500&family=Noto+Serif+TC:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <!-- 样式 -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animation.css">
+</head>
+<body>
+
+  <!-- ========== 导航栏 ========== -->
+  <nav class="navbar" id="navbar">
+    <div class="navbar-inner">
+      <a href="index.html" class="navbar-brand">
+        <img src="assets/logo-horizontal.svg" alt="万葉軒">
+      </a>
+      <div class="lang-selector" id="lang-selector">
+        <button class="lang-toggle" id="lang-toggle" aria-label="Language">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/>
+            <ellipse cx="12" cy="12" rx="4" ry="10"/>
+            <path d="M2 12h20"/>
+            <path d="M4 18c3-2.5 6-2.5 8 0s5 2.5 8 0" opacity="0.5"/>
+            <path d="M4 6c3 2.5 6 2.5 8 0s5-2.5 8 0" opacity="0.5"/>
+          </svg>
+          <span class="lang-current" id="lang-current">日本語</span>
+          <svg viewBox="0 0 12 12" width="10" height="10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M3 5l3 3 3-3"/></svg>
+        </button>
+        <div class="lang-dropdown" id="lang-dropdown">
+          <button class="lang-btn active" data-lang="ja">日本語</button>
+          <button class="lang-btn" data-lang="en">English</button>
+          <button class="lang-btn" data-lang="zh-CN">中文(简体)</button>
+          <button class="lang-btn" data-lang="zh-TW">中文(繁體)</button>
+          <button class="lang-btn" data-lang="ru">русский</button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ========== 侧栏 ========== -->
+  <aside class="sidebar" id="sidebar">
+    <nav class="sidebar-nav">
+      <a class="sidebar-nav-item" href="index.html">
+        <span data-i18n="nav.brand">万葉軒</span>
+      </a>
+      <a class="sidebar-nav-item" href="menu.html">
+        <span data-i18n="nav.menu">お品書き</span>
+      </a>
+      <a class="sidebar-nav-item" href="index.html#philosophy">
+        <span data-i18n="nav.about">私たちの想い</span>
+      </a>
+      <a class="sidebar-nav-item" href="index.html#store-info">
+        <span data-i18n="nav.business">店舗情報</span>
+      </a>
+    </nav>
+  </aside>
+  <button class="sidebar-toggle" id="sidebar-toggle">&#9776;</button>
+
+  <!-- ========== 主内容区 ========== -->
+  <main class="main-content main-content--padded">
+    <div class="container">
+
+      <!-- 返回按钮 -->
+      <div class="page-enter">
+        <a href="menu.html" class="back-btn" id="back-btn">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+          <span id="back-label">お品書きに戻る</span>
+        </a>
+      </div>
+
+      <!-- 菜品详情（由 JS 渲染） -->
+      <div class="dish-detail" id="dish-detail">
+      </div>
+
+    </div>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+      <div class="footer__leaf">
+        <svg viewBox="0 0 120 160" xmlns="http://www.w3.org/2000/svg" width="24" height="24">
+          <path d="M60 10 C20 30, 5 80, 30 130 C40 145, 55 155, 60 155 C65 155, 80 145, 90 130 C115 80, 100 30, 60 10Z" fill="currentColor"/>
+        </svg>
+      </div>
+      <p class="footer__brand" data-i18n="nav.brand">万葉軒</p>
+      <p class="footer__copy"><span id="footer-year"></span> 万葉軒 All Rights Reserved.</p>
+    </footer>
+  </main>
+
+  <script src="js/i18n.js"></script>
+  <script src="js/dish-data.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/animation.js"></script>
+  <script src="js/sidebar.js"></script>
+  <script>
+    let currentDish = null;
+
+    document.addEventListener('DOMContentLoaded', () => {
+      initLang();
+      initSidebar();
+      const params = new URLSearchParams(window.location.search);
+      const id = params.get('id');
+      if (id) {
+        currentDish = getDishById(id);
+      }
+      if (currentDish) {
+        renderDishDetail();
+        showPageContent();
+      } else {
+        document.getElementById('dish-detail').innerHTML = '<p class="dish-detail__not-found">料理が見つかりませんでした。</p>';
+      }
+    });
+
+    function renderDishDetail() {
+      const lang = getCurrentLang();
+      const dish = currentDish;
+      const name = getDishName(dish, lang);
+      const desc = getDishDesc(dish, lang);
+      const ingredients = getDishIngredients(dish, lang);
+      const catMeta = getCatMeta(dish.cat);
+      const catName = catMeta ? (catMeta.name[lang] || catMeta.name.ja) : '';
+
+      // 次级分类名
+      let subCatName = '';
+      if (dish.subcat && catMeta) {
+        const sub = catMeta.subs.find(s => s.id === dish.subcat);
+        if (sub) subCatName = sub.name[lang] || sub.name.ja;
+      }
+
+      // 标签
+      const tagsHTML = dish.tags ? `<div class="dish-tags">${dish.tags.map(t => `<span class="dish-tag">${t}</span>`).join('')}</div>` : '';
+
+      // 图片
+      const imgHTML = renderDishImage(dish, 'dish-detail__image');
+
+      // 信息段落
+      const infoSections = [];
+      if (ingredients) {
+        const ingredientLabel = { ja: '使用食材', en: 'Ingredients', 'zh-CN': '使用食材', 'zh-TW': '使用食材', ru: 'Ингредиенты' };
+        infoSections.push({
+          label: ingredientLabel[lang] || ingredientLabel.en,
+          content: ingredients
+        });
+      }
+      const noteLabel = { ja: '料理の想い', en: "Chef's Note", 'zh-CN': '菜品理念', 'zh-TW': '菜品理念', ru: 'Примечание шефа' };
+      infoSections.push({
+        label: noteLabel[lang] || noteLabel.en,
+        content: desc
+      });
+
+      const infoHTML = infoSections.map(sec => `
+        <div class="dish-detail__section">
+          <h4 class="dish-detail__section-title">${sec.label}</h4>
+          <p class="dish-detail__section-text">${sec.content}</p>
+        </div>
+      `).join('');
+
+      // 同分类推荐
+      const sameDishes = DISH_DATA.filter(d => d.cat === dish.cat && d.id !== dish.id).slice(0, 3);
+      let recommendHTML = '';
+      if (sameDishes.length > 0) {
+        const recTitle = { ja: '同じカテゴリのおすすめ', en: 'More from this category', 'zh-CN': '同类推荐', 'zh-TW': '同類推薦', ru: 'Похожие блюда' };
+        recommendHTML = `
+          <div class="dish-recommend">
+            <h3 class="dish-recommend__title">${recTitle[lang] || recTitle.en}</h3>
+            <div class="divider divider-gold"></div>
+            <div class="dish-recommend__grid">
+              ${sameDishes.map(d => {
+                const rName = getDishName(d, lang);
+                const rDesc = getDishDesc(d, lang);
+                const rImgHTML = renderDishImage(d, 'dish-card-img');
+                return `<div class="dish-card page-enter" onclick="navigateDish('${d.id}')">
+                  ${rImgHTML}
+                  <div class="dish-card-body">
+                    <div class="dish-card-name">${rName}</div>
+                    <div class="dish-card-desc">${rDesc}</div>
+                    <div class="dish-card-price">${d.price}${d.priceNote ? ' <span class="dish-card-price-note">' + d.priceNote + '</span>' : ''}</div>
+                  </div>
+                </div>`;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      }
+
+      // 面包屑
+      const breadcrumbHTML = subCatName
+        ? `<a href="menu.html">${catName}</a> &rsaquo; ${subCatName}`
+        : `<a href="menu.html">${catName}</a>`;
+
+      document.getElementById('dish-detail').innerHTML = `
+        <div class="dish-detail__breadcrumb page-enter">${breadcrumbHTML}</div>
+        <div class="page-enter">
+          <h1 class="dish-detail__title">${name}</h1>
+          <div class="dish-detail__price">${dish.price}${dish.priceNote ? ' <span class="dish-detail__price-note">' + dish.priceNote + '</span>' : ''}</div>
+          ${tagsHTML}
+        </div>
+        <div class="dish-detail__layout page-enter">
+          ${imgHTML}
+          <div class="dish-detail__info">
+            ${infoHTML}
+          </div>
+        </div>
+        ${recommendHTML}
+      `;
+
+      // 更新返回按钮
+      const backLabel = { ja: 'お品書きに戻る', en: 'Back to Menu', 'zh-CN': '返回菜单', 'zh-TW': '返回菜單', ru: 'Назад в меню' };
+      document.getElementById('back-label').textContent = backLabel[lang] || backLabel.en;
+
+      // 更新页面标题
+      document.title = `${name} - 万葉軒`;
+    }
+
+    function navigateDish(id) {
+      window.location.href = `dish.html?id=${id}`;
+    }
+
+    // 语言切换时重新渲染
+    const originalSetLang = setLang;
+    setLang = function(lang) {
+      originalSetLang(lang);
+      if (currentDish) renderDishDetail();
+    };
+  </script>
+</body>
+</html>
