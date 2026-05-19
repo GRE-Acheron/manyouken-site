@@ -24,7 +24,7 @@ const MENU_CATEGORIES = [
   },
   {
     id: 'tea-party',
-    name: { ja: '茶宴', en: 'Tea Party', 'zh-CN': '茶宴', 'zh-TW': '茶宴', ru: 'Чайная вечеринка' },
+    name: { ja: '茶宴', en: 'Tea Cuisine', 'zh-CN': '茶宴', 'zh-TW': '茶宴', ru: 'Чайная вечеринка' },
     note: { ja: '※要予約', en: '* Reservation required', 'zh-CN': '* 需预约', 'zh-TW': '* 需預約', ru: '* По бронированию' },
     subs: []
   },
@@ -94,7 +94,7 @@ const DISH_DATA = [
     id: 'lunch-set-1',
     cat: 'set',
     price: '¥1,500',
-    img: '[Placeholder: 午间定食1]',
+    img: 'assets-source\course\shioset.jpg',
     tags: ['ランチセット', '麺セット'],
     name: { ja: '名物醤油海老入りワンタン麺セット', en: 'Lunch Set ① - Specialty Soy Wonton Noodles with Shrimp', 'zh-CN': '招牌酱油虾仁云吞面套餐', 'zh-TW': '招牌醬油蝦仁雲吞麵套餐', ru: 'Ланч-сет ① - Фирменная лапша вонтон с креветками' },
     desc: { ja: '名物の醤油ベースワンタン麺に新鮮な海老を加えた一品。あっさりながら奥深い味わい。', en: 'Signature soy-based wonton noodles with fresh shrimp. Light yet deeply flavored.', 'zh-CN': '招牌酱油云吞面加新鲜虾仁，清淡而层次感十足。', 'zh-TW': '招牌醬油雲吞麵加新鮮蝦仁，清淡而層次感十足。', ru: 'Фирменная лапша с вонтоном и свежими креветками. Легкий, но глубокий вкус.' },
@@ -499,86 +499,238 @@ const DISH_DATA = [
   },
 
   // ===== 菜品 (dish) =====
+   {
+    id: 'zensai',
+    cat: 'dish',
+    price: '¥1650',
+    img: '[Placeholder: 前菜]',
+    tags: ['逸品料理', '冷菜'],
+    name: { ja: '前菜の盛り合わせ', en: 'Assorted Cold Dishes', 'zh-CN': '冷盘拼盘', 'zh-TW': '冷盤拼盤', ru: 'Разнообразные холодные блюда' },
+    desc: { ja: '塩気の香ばしさと甘みが溶け合い、万葉軒ならではの味わい', en: 'The perfect balance of saltiness and sweetness, a unique flavor of Manyoken', 'zh-CN': '盐香与甘甜完美融合，体验万叶轩的独特风味', 'zh-TW': '鹽香與甘甜完美融合，體驗萬葉軒的獨特風味', ru: 'Идеальный баланс солености и сладости, уникальный вкус Manyoken' },
+    ingredients: { ja: '鶏むね肉、長ネギ、生姜、ごま油', en: 'Chicken breast, scallion, ginger, sesame oil', 'zh-CN': '鸡胸肉、大葱、姜、芝麻油', 'zh-TW': '雞胸肉、大蔥、薑、芝麻油', ru: 'Куриная грудка, лук, имбирь, кунжутное масло' }
+  },
   {
     id: 'mushi-tori',
     cat: 'dish',
     price: '¥900',
     img: '[Placeholder: 蒸し鶏]',
-    tags: ['一品料理', '冷菜'],
+    tags: ['逸品料理', '冷菜'],
     name: { ja: '蒸し鶏の冷菜', en: 'Poached Chicken', 'zh-CN': '葱油白切鸡', 'zh-TW': '蔥油白切雞', ru: 'Паровая курица с луковым соусом' },
     desc: { ja: '柔らかく脂っこくなく、葱油が染み込み、広東料理の定番を味わう', en: 'Tender and non-greasy, infused with scallion oil, taste the classic Cantonese cuisine.', 'zh-CN': '嫩滑不腻，葱油浸润，品尝粤菜经典。', 'zh-TW': '嫩滑不膩，蔥油浸潤，品嚐粵菜經典。', ru: 'Нежное и нежирное, пропитано луковым маслом, вкусите классику кантонской кухни' },
     ingredients: { ja: '鶏むね肉、長ネギ、生姜、ごま油', en: 'Chicken breast, scallion, ginger, sesame oil', 'zh-CN': '鸡胸肉、大葱、姜、芝麻油', 'zh-TW': '雞胸肉、大蔥、薑、芝麻油', ru: 'Куриная грудка, лук, имбирь, кунжутное масло' }
+  },
+  {
+    id: 'shisentori',
+    cat: 'dish',
+    price: '¥1300',
+    img: '[Placeholder: 前菜]',
+    tags: ['逸品料理', '四川料理'],
+    name: { ja: '鶏肉と彩野菜の四川仕立て', en: 'chicken and colourful vegetables in Sichuan style', 'zh-CN': '辣子鸡', 'zh-TW': '四川辣子雞', ru: 'Курица и овощи в сичуанском стиле' },
+    desc: { ja: 'ピリッと辛い四川風鶏肉料理。香ばしくてご飯がすすむ一品', en: 'Spicy Sichuan-style chicken dish. Aromatic and delicious, perfect for rice.', 'zh-CN': '麻辣鲜香的四川风味鸡肉料理，香气扑鼻，是搭配米饭的绝佳选择。', 'zh-TW': '麻辣鮮香的四川風味雞肉料理，香氣撲鼻，是搭配米飯的絕佳選擇。', ru: 'Острое блюдо в сичуанском стиле. Ароматное и вкусное, идеально подходит для риса.' },
+    ingredients: { ja: '鶏むね肉、長ネギ、生姜、ごま油', en: 'Chicken breast, scallion, ginger, sesame oil', 'zh-CN': '鸡胸肉、大葱、姜、芝麻油', 'zh-TW': '雞胸肉、大蔥、薑、芝麻油', ru: 'Куриная грудка, лук, имбирь, кунжутное масло' }
+  },
+   {
+    id: 'piitan',
+    cat: 'dish',
+    price: '¥850',
+    img: '[Placeholder: ピータン]',
+    tags: ['逸品料理', '冷菜'],
+    name: { ja: 'ピータン', en: 'p’i-tan', 'zh-CN': '皮蛋', 'zh-TW': '皮蛋', ru: 'Пидан' },
+    desc: { ja: '独特な製法によって生まれる特有の色と風味が魅力のピータン。味わい深く、貴重な美味体験。', en: 'Unique color and flavor created by a special manufacturing process. A deep and precious culinary experience.', 'zh-CN': '独特的制作工艺造就了其特有的色泽和风味，带来深邃而珍贵的美食体验。', 'zh-TW': '獨特的製作工藝造就了其特有的色泽和風味，帶來深邃而珍貴的美食體驗。', ru: 'Уникальный цвет и вкус, созданные специальным способом производства. Глубокий и ценный кулинарный опыт.' },
+    ingredients: { ja: 'ピータン、ごま油', en: 'Preserved egg, sesame oil', 'zh-CN': '皮蛋、香油', 'zh-TW': '皮蛋、香油', ru: 'Консервированное яйцо, кунжутное масло' }
   },
   {
     id: 'chashu',
     cat: 'dish',
     price: '¥1,100',
     img: '[Placeholder: チャーシュー]',
-    tags: ['一品料理', '自家製'],
+    tags: ['逸品料理', '自家製'],
     name: { ja: '自家製チャーシュー', en: 'Homemade Char Siu', 'zh-CN': '自制叉烧', 'zh-TW': '自製叉燒', ru: 'Домашний ча сиу' },
     desc: { ja: '店主が丹精込めて作る自家製チャーシュー。', en: 'Homemade char siu by our chef.', 'zh-CN': '店主精心制作的自制叉烧。', 'zh-TW': '店主精心製作的自製叉燒。', ru: 'Домашний ча сиу от шефа.' },
     ingredients: { ja: '国産豚肩ロース、醤油、オイスターソース、蜂蜜', en: 'Domestic pork shoulder, soy sauce, oyster sauce, honey', 'zh-CN': '国产猪肩肉、酱油、蚝油、蜂蜜', 'zh-TW': '國產豬肩肉、醬油、蠔油、蜂蜜', ru: 'Свиная лопатка, соевый соус, устричный соус, мёд' }
   },
   {
-    id: 'buta-kakuni',
+    id: 'zasai',
     cat: 'dish',
-    price: '¥1,300',
-    img: '[Placeholder: 豚角煮]',
-    tags: ['一品料理', '国産豚'],
-    name: { ja: '国産豚角煮', en: 'Domestic Pork Kakuni', 'zh-CN': '日式红烧肉', 'zh-TW': '日式紅燒肉', ru: 'Томлёная свинина' },
-    desc: { ja: 'とろとろに煮込んだ国産豚の角煮。', en: 'Melt-in-your-mouth domestic pork belly.', 'zh-CN': '入口即化的日式红烧肉。', 'zh-TW': '入口即化的日式紅燒肉。', ru: 'Тающая во рту томлёная свинина.' },
-    ingredients: { ja: '国産豚バラ、醤油、味醂、日本酒、砂糖', en: 'Domestic pork belly, soy sauce, mirin, sake, sugar', 'zh-CN': '国产五花肉、酱油、味醂、清酒、糖', 'zh-TW': '國產五花肉、醬油、味醂、清酒、糖', ru: 'Свиная грудинка, соевый соус, мирин, саке, сахар' }
+    price: '¥550',
+    img: '[Placeholder: 搾菜]',
+    tags: ['逸品料理'],
+    name: { ja: 'ザーサイ', en: 'Sichuan Zhacai', 'zh-CN': '榨菜', 'zh-TW': '榨菜', ru: 'Сычуаньская закуска' },
+    desc: { ja: 'シャキシャキとした食感がクセになる定番の料理です。', en: 'A classic dish with addictive crispy texture.', 'zh-CN': '口感爽脆、让人回味无穷的经典小菜。', 'zh-TW': '口感爽脆、讓人回味無窮的經典小菜。', ru: 'Классическая закуска с хрустящей текстурой.' },
+    ingredients: { ja: '搾菜、調味料', en: 'Mustard tuber, seasonings', 'zh-CN': '榨菜、调味料', 'zh-TW': '榨菜、調味料', ru: 'Клубни горчицы, приправы' }
   },
   {
-    id: 'gyu-bara',
+    id: 'kurage',
     cat: 'dish',
-    price: '¥1,300',
-    img: '[Placeholder: 牛バラ]',
-    tags: ['一品料理', '香港伝統'],
-    name: { ja: '香港伝統牛バラ', en: 'HK-style Beef Brisket', 'zh-CN': '港式牛腩', 'zh-TW': '港式牛腩', ru: 'Традиционная гонконгская говядина' },
-    desc: { ja: '香港伝統の煮込み牛バラ肉。', en: 'Traditional Hong Kong braised beef belly.', 'zh-CN': '香港传统做法的鲜香牛腩。', 'zh-TW': '香港傳統做法的鮮香牛腩。', ru: 'Традиционная томлёная говядина.' },
-    ingredients: { ja: '牛バラ、大根、八角、醤油', en: 'Beef brisket, daikon, star anise, soy sauce', 'zh-CN': '牛腩、白萝卜、八角、酱油', 'zh-TW': '牛腩、白蘿蔔、八角、醬油', ru: 'Говяжья грудинка, дайкон, бадьян, соевый соус' }
+    price: '¥1000',
+    img: '[Placeholder: 僠儍乕僔儏乕]',
+    tags: ['逸品料理', '冷菜'],
+    name: { ja: 'クラゲのコリコリ冷菜', en: 'Crispy Jellyfish Salad', 'zh-CN': '凉拌海蜇', 'zh-TW': '涼拌海蜇', ru: 'Хрустящий салат из медуз' },
+    desc: { ja: 'シャキシャキとした食感とさっぱりとした味わいが人気の冷菜', en: 'Crispy jellyfish salad with a refreshing taste.', 'zh-CN': '口感爽脆、风味清淡的凉菜', 'zh-TW': '口感爽脆、風味清淡的涼菜', ru: 'Хрустящий салат из медуз с освежающим вкусом' },
+    ingredients: { ja: 'クラゲ、ごま油', en: 'Jellyfish, sesame oil', 'zh-CN': '海蜇、香油', 'zh-TW': '海蜇、香油', ru: 'Медуза, кунжутное масло' }
   },
   {
-    id: 'ebi-tamago',
+    id: 'buroxtukori',
     cat: 'dish',
-    price: '¥1,500',
-    img: '[Placeholder: 海老玉子]',
-    tags: ['一品料理', '海老'],
-    name: { ja: '海老と玉子の炒め', en: 'Shrimp & Egg Stir-fry', 'zh-CN': '虾仁滑蛋', 'zh-TW': '滑蛋蝦仁', ru: 'Яичница с креветками' },
-    desc: { ja: 'プリプリのエビとふわふわ卵、香り豊かな広東風定番料理。', en: 'Tender shrimp with silky scrambled eggs, rich in flavor, classic Cantonese home dish.', 'zh-CN': '嫩滑虾仁配丝绸蛋花，风味浓郁，经典粤菜家常菜。', 'zh-TW': '嫩滑蝦仁配絲滑蛋花，風味濃郁，經典粵菜家常菜。', ru: 'Нежные креветки с нежной яичницей, богатый вкус, классическое блюдо кантонской кухни.' },
-    ingredients: { ja: '海老、卵、ネギ、塩、胡椒', en: 'Shrimp, egg, scallion, salt, pepper', 'zh-CN': '虾仁、鸡蛋、葱、盐、胡椒', 'zh-TW': '蝦仁、雞蛋、蔥、鹽、胡椒', ru: 'Креветки, яйцо, лук, соль, перец' }
+    price: '¥1600',
+    img: '[Placeholder: 僠儍乕僔儏乕]',
+    tags: ['逸品料理'],
+    name: { ja: 'ブロッコリーの蟹肉あんあけ', en: 'Broccoli with Crab Meat', 'zh-CN': '西兰花蟹肉', 'zh-TW': '西蘭花蟹肉', ru: 'Брокколи с крабовыми яйцами' },
+    desc: { ja: '濃厚な蟹肉のあんがブロッコリーによく合う、絶品の煮込み料理', en: 'A delicious stir-fried dish with a rich crab meat sauce.', 'zh-CN': '浓郁的蟹肉酱与西兰花完美搭配，是一道绝品煮制料理。', 'zh-TW': '濃郁的蟹肉醬與西蘭花完美搭配，是一道絕品煮制料理。', ru: 'Богатый крабовый соус, хорошо сочетающийся с брокколи, - это изысканное тушёное блюдо.' },
+    ingredients: { ja: 'ブロッコリー、蟹肉、醤油', en: 'Broccoli, crab meat, soy sauce', 'zh-CN': '西兰花、蟹肉、酱油', 'zh-TW': '西蘭花、蟹肉、醬油', ru: 'Брокколи, крабовые яйца, соевый соус' }
   },
   {
-    id: 'gyu-kosho',
+    id: 'yasai',
     cat: 'dish',
-    price: '¥1,800',
-    img: '[Placeholder: 牛肉胡椒]',
-    tags: ['一品料理', '牛肉'],
-    name: { ja: '牛肉の黒胡椒炒め', en: 'Black Pepper Beef', 'zh-CN': '黑椒牛柳', 'zh-TW': '黑椒牛柳', ru: 'Говядина с чёрным перцем' },
-    desc: { ja: '黒胡椒の香りが食欲をそそる一品。', en: 'Beef stir-fried with black pepper.', 'zh-CN': '黑椒牛柳。', 'zh-TW': '黑椒牛柳。', ru: 'Говядина с чёрным перцем.' },
-    ingredients: { ja: '牛肉、黒胡椒、玉ねぎ、ピーマン、オイスターソース', en: 'Beef, black pepper, onion, bell pepper, oyster sauce', 'zh-CN': '牛肉、黑胡椒、洋葱、青椒、蚝油', 'zh-TW': '牛肉、黑胡椒、洋蔥、青椒、蠔油', ru: 'Говядина, чёрный перец, лук, перец, устричный соус' }
+    price: '¥1200',
+    img: '[Placeholder: 僠儍乕僔儏乕]',
+    tags: ['逸品料理'],
+    name: { ja: '中国季節野菜の炒め物', en: 'Stir-fried Seasonal Vegetables', 'zh-CN': '时蔬小炒', 'zh-TW': '時蔬小炒', ru: 'Жареные сезонные овощи' },
+    desc: { ja: 'コリコリのイカと野菜を炒めた風味豊かな一品', en: 'A flavorful stir-fried dish with crispy squid and seasonal vegetables.', 'zh-CN': '爽嫩劲道的鱿鱼搭配时蔬翻炒，风味独特。', 'zh-TW': '爽嫩勁道的鯊魚搭配時蔬翻炒，風味獨特。', ru: 'Вкусное жареное блюдо с хрустящим кальмаром и сезонными овощами.' },
+    ingredients: { ja: '季節の野菜、油、塩', en: 'Seasonal vegetables, oil, salt', 'zh-CN': '时令蔬菜、油、盐', 'zh-TW': '時令蔬菜、油、鹽', ru: 'Сезонные овощи, масло, соль' }
   },
   {
-    id: 'wagyu',
+    id: 'ikaitame',
     cat: 'dish',
-    price: '¥3,200',
-    img: '[Placeholder: 和牛]',
-    tags: ['一品料理', '和牛', '高級'],
-    name: { ja: '和牛と彩り野菜のオイスターソース炒め', en: 'Wagyu & Vegetable Oyster Sauce', 'zh-CN': '和牛彩蔬蚝油炒', 'zh-TW': '和牛彩蔬蠔油炒', ru: 'Вагю с овощами в устричном соусе' },
-    desc: { ja: '厳選和牛と彩り野菜の贅沢炒め。', en: 'Stir-fried wagyu with mixed vegetables in oyster sauce', 'zh-CN': '鲜嫩和牛搭配缤纷时蔬，蚝油鲜醇入味，鲜香爽口超下饭', 'zh-TW': '鮮嫩和牛搭配繽紛時蔬，蠔油鮮醇入味，鮮香爽口超下飯', ru: 'Говядина вагю с овощами в устричном соусе' },
-    ingredients: { ja: '厳選和牛、アスパラ、しいたけ、オイスターソース', en: 'Premium wagyu, asparagus, shiitake, oyster sauce', 'zh-CN': '精选和牛、芦笋、香菇、蚝油', 'zh-TW': '精選和牛、蘆筍、香菇、蠔油', ru: 'Премиальный вагю, спаржа, шиитаке, устричный соус' }
+    price: '¥1500',
+    img: '[Placeholder: 僠儍乕僔儏乕]',
+    tags: ['逸品料理'],
+    name: { ja: 'イカと彩野菜のピリ辛炒め', en: 'Spicy Stir-fried Squid with Seasonal Vegetables', 'zh-CN': '辣炒鱿鱼配时蔬', 'zh-TW': '辣炒鯊魚配時蔬', ru: 'Острый жареный кальмар с сезонными овощами' },
+    desc: { ja: '季節の野菜を使ったさっぱりとした炒め物', en: 'A refreshing stir-fried dish made with seasonal vegetables.', 'zh-CN': '用时令蔬菜制作的清爽小炒。', 'zh-TW': '用時令蔬菜製作的清爽小炒。', ru: 'Освежающее жареное блюдо из сезонных овощей.' },
+    ingredients: { ja: '季節の野菜、油、塩', en: 'Seasonal vegetables, oil, salt', 'zh-CN': '时令蔬菜、油、盐', 'zh-TW': '時令蔬菜、油、鹽', ru: 'Сезонные овощи, масло, соль' }
   },
   {
     id: 'xo-sauce',
     cat: 'dish',
     price: '¥2,200',
     img: '[Placeholder: XO醤]',
-    tags: ['一品料理', '海鮮', 'XO醤'],
+    tags: ['逸品料理', '海鮮', 'XO醤'],
     name: { ja: '海の幸XO醤仕上げ', en: 'XO Sauce Seafood', 'zh-CN': 'XO酱炒海鲜', 'zh-TW': 'XO醬炒海鮮', ru: 'Морепродукты с соусом XO' },
     desc: { ja: 'XO醤で仕上げた海鮮炒め。', en: 'Seafood stir-fry with XO sauce.', 'zh-CN': 'XO酱海鲜炒。', 'zh-TW': 'XO醬海鮮炒。', ru: 'Морепродукты с соусом XO.' },
     ingredients: { ja: '海老、イカ、干し貝柱、XO醤', en: 'Shrimp, squid, dried scallop, XO sauce', 'zh-CN': '虾仁、鱿鱼、干贝、XO酱', 'zh-TW': '蝦仁、魷魚、乾貝、XO醬', ru: 'Креветки, кальмар, сушёный гребешок, соус XO' }
   },
+  {
+    id: 'mayunezu',
+    cat: 'dish',
+    price: '¥1500',
+    img: '[Placeholder: XO醤]',
+    tags: ['逸品料理', '玉子', 'マヨネーズ'],
+    name: { ja: 'エビレモン風味マヨネーズ', en: 'Shrimp Lemon Mayonnaise', 'zh-CN': '虾仁柠檬蛋黄酱', 'zh-TW': '蝦仁檸檬蛋黃醬', ru: 'Креветки с лимонным майонезом' },
+    desc: { ja: 'エビと玉子の絶品炒め。', en: 'A delicious stir-fry of shrimp and eggs.', 'zh-CN': '虾仁和鸡蛋的绝妙炒制。', 'zh-TW': '蝦仁和雞蛋的絕妙炒製。', ru: 'Вкусное жареное блюдо из креветок и яиц.' },
+    ingredients: { ja: '海老、玉子、レモン、マヨネーズ', en: 'Shrimp, egg, lemon, mayonnaise', 'zh-CN': '虾仁、鸡蛋、柠檬、蛋黄酱', 'zh-TW': '蝦仁、雞蛋、檸檬、蛋黃醬', ru: 'Креветки, яйцо, лимон, майонез' }
+  },
+  {
+    id: 'ebichiri',
+    cat: 'dish',
+    price: '¥1500',
+    img: '[Placeholder: XO醤]',
+    tags: ['逸品料理', '玉子', 'チリソース'],
+    name: { ja: 'エビのチリソース煮', en: 'Shrimp Chili Sauce', 'zh-CN': '虾仁辣酱', 'zh-TW': '蝦仁辣醬', ru: 'Креветки с чили соусом' },
+    desc: { ja: 'チリソースで仕上げたエビの煮物。', en: 'Shrimp braised in chili sauce.', 'zh-CN': '用辣酱炖煮的虾仁。', 'zh-TW': '用辣醬燉煮的蝦仁。', ru: 'Креветки тушёные в чили соусе.' },
+    ingredients: { ja: 'エビ、チリソース、玉子', en: 'Shrimp, chili sauce, egg', 'zh-CN': '虾仁、辣酱、鸡蛋', 'zh-TW': '蝦仁、辣醬、雞蛋', ru: 'Креветки, чили соус, яйцо' }
+  },
+  {
+    id: 'ebi-tamago',
+    cat: 'dish',
+    price: '¥1,500',
+    img: '[Placeholder: 海老玉子]',
+    tags: ['逸品料理', '海老'],
+    name: { ja: '海老と玉子の炒め', en: 'Shrimp & Egg Stir-fry', 'zh-CN': '虾仁滑蛋', 'zh-TW': '滑蛋蝦仁', ru: 'Яичница с креветками' },
+    desc: { ja: 'プリプリのエビとふわふわ卵、香り豊かな広東風定番料理。', en: 'Tender shrimp with silky scrambled eggs, rich in flavor, classic Cantonese home dish.', 'zh-CN': '嫩滑虾仁配丝绸蛋花，风味浓郁，经典粤菜家常菜。', 'zh-TW': '嫩滑蝦仁配絲滑蛋花，風味濃郁，經典粵菜家常菜。', ru: 'Нежные креветки с нежной яичницей, богатый вкус, классическое блюдо кантонской кухни.' },
+    ingredients: { ja: '海老、卵、ネギ、塩、胡椒', en: 'Shrimp, egg, scallion, salt, pepper', 'zh-CN': '虾仁、鸡蛋、葱、盐、胡椒', 'zh-TW': '蝦仁、雞蛋、蔥、鹽、胡椒', ru: 'Креветки, яйцо, лук, соль, перец' }
+  },
+  {
+    id: 'gyu-bara',
+    cat: 'dish',
+    price: '¥1,300',
+    img: '[Placeholder: 牛バラ]',
+    tags: ['逸品料理', '香港伝統'],
+    name: { ja: '香港伝統牛バラ', en: 'HK-style Beef Brisket', 'zh-CN': '港式牛腩', 'zh-TW': '港式牛腩', ru: 'Традиционная гонконгская говядина' },
+    desc: { ja: '香港伝統の煮込み牛バラ肉。', en: 'Traditional Hong Kong braised beef belly.', 'zh-CN': '香港传统做法的鲜香牛腩。', 'zh-TW': '香港傳統做法的鮮香牛腩。', ru: 'Традиционная томлёная говядина.' },
+    ingredients: { ja: '牛バラ、大根、八角、醤油', en: 'Beef brisket, daikon, star anise, soy sauce', 'zh-CN': '牛腩、白萝卜、八角、酱油', 'zh-TW': '牛腩、白蘿蔔、八角、醬油', ru: 'Говяжья грудинка, дайкон, бадьян, соевый соус' }
+  },
+  {
+    id: 'wagyu',
+    cat: 'dish',
+    price: '¥3,200',
+    img: '[Placeholder: 和牛]',
+    tags: ['逸品料理', '和牛', '高級'],
+    name: { ja: '和牛と彩り野菜のオイスターソース炒め', en: 'Wagyu & Vegetable Oyster Sauce', 'zh-CN': '和牛彩蔬蚝油炒', 'zh-TW': '和牛彩蔬蠔油炒', ru: 'Вагю с овощами в устричном соусе' },
+    desc: { ja: '厳選和牛と彩り野菜の贅沢炒め。', en: 'Stir-fried wagyu with mixed vegetables in oyster sauce', 'zh-CN': '鲜嫩和牛搭配缤纷时蔬，蚝油鲜醇入味，鲜香爽口超下饭', 'zh-TW': '鮮嫩和牛搭配繽紛時蔬，蠔油鮮醇入味，鮮香爽口超下飯', ru: 'Говядина вагю с овощами в устричном соусе' },
+    ingredients: { ja: '厳選和牛、アスパラ、しいたけ、オイスターソース', en: 'Premium wagyu, asparagus, shiitake, oyster sauce', 'zh-CN': '精选和牛、芦笋、香菇、蚝油', 'zh-TW': '精選和牛、蘆筍、香菇、蠔油', ru: 'Премиальный вагю, спаржа, шиитаке, устричный соус' }
+  },
+  {
+    id: 'gyu-kosho',
+    cat: 'dish',
+    price: '¥1,800',
+    img: '[Placeholder: 牛肉胡椒]',
+    tags: ['逸品料理', '牛肉'],
+    name: { ja: '牛肉の黒胡椒炒め', en: 'Black Pepper Beef', 'zh-CN': '黑椒牛柳', 'zh-TW': '黑椒牛柳', ru: 'Говядина с чёрным перцем' },
+    desc: { ja: '黒胡椒の香りが食欲をそそる一品。', en: 'Beef stir-fried with black pepper.', 'zh-CN': '黑椒牛柳。', 'zh-TW': '黑椒牛柳。', ru: 'Говядина с чёрным перцем.' },
+    ingredients: { ja: '牛肉、黒胡椒、玉ねぎ、ピーマン、オイスターソース', en: 'Beef, black pepper, onion, bell pepper, oyster sauce', 'zh-CN': '牛肉、黑胡椒、洋葱、青椒、蚝油', 'zh-TW': '牛肉、黑胡椒、洋蔥、青椒、蠔油', ru: 'Говядина, чёрный перец, лук, перец, устричный соус' }
+  },
+  {
+    id: 'buta-kakuni',
+    cat: 'dish',
+    price: '¥1,300',
+    img: '[Placeholder: 豚角煮]',
+    tags: ['逸品料理', '国産豚'],
+    name: { ja: '国産豚角煮', en: 'Domestic Pork Kakuni', 'zh-CN': '日式红烧肉', 'zh-TW': '日式紅燒肉', ru: 'Томлёная свинина' },
+    desc: { ja: 'とろとろに煮込んだ国産豚の角煮。', en: 'Melt-in-your-mouth domestic pork belly.', 'zh-CN': '入口即化的日式红烧肉。', 'zh-TW': '入口即化的日式紅燒肉。', ru: 'Тающая во рту томлёная свинина.' },
+    ingredients: { ja: '国産豚バラ、醤油、味醂、日本酒、砂糖', en: 'Domestic pork belly, soy sauce, mirin, sake, sugar', 'zh-CN': '日产五花肉、酱油、味醂、清酒、糖', 'zh-TW': '日產五花肉、醬油、味醂、清酒、糖', ru: 'Свиная грудинка, соевый соус, мирин, саке, сахар' }
+  },
+  {
+    id: 'zubuta',
+    cat: 'dish',
+    price: '¥1,750',
+    img: '[Placeholder: 豚角煮]',
+    tags: ['逸品料理', '国産豚'],
+    name: { ja: '国産銘柄酢豚', en: 'Domestic Pork Zubuta', 'zh-CN': '日式咕嚕肉', 'zh-TW': '日式咕嚕肉', ru: 'Томлёная свинина' },
+    desc: { ja: '甘酸っぱいタレがクセになる、人気の酢豚', en: 'Popular vinegar pork with a sweet and sour sauce that gets addictive.', 'zh-CN': '入口即化的日式醋烧肉。', 'zh-TW': '入口即化的日式醋燒肉。', ru: 'Тающая во рту томлёная свинина.' },
+    ingredients: { ja: '国産豚バラ、醤油、黒酢/白酢、日本酒、砂糖', en: 'Domestic pork belly, soy sauce, black vinegar/white vinegar, sake, sugar', 'zh-CN': '日产五花肉、酱油、黑醋/白醋、清酒、糖', 'zh-TW': '日產五花肉、醬油、黑醋/白醋、清酒、糖', ru: 'Свиная грудинка, соевый соус, черный уксус/белый уксус, саке, сахар' }
+  },
+  {
+    id: 'fukahire',
+    cat: 'dish',
+    price: '¥8800',
+    img: '[Placeholder: フカヒレ]',
+    tags: ['逸品料理', 'ふかひれ'],
+      name: { ja: '特大ふかひれ姿煮込み', en: 'Extra-large braised shark fin', 'zh-CN': '豪华鱼翅汤', 'zh-TW': '豪華魚翅湯', ru: 'Богатый суп из рыбьих плавников' },
+    desc: { ja: '濃厚な旨みが広がる高級ふかひれスープ', en: 'Luxurious shark fin soup with rich umami flavor.', 'zh-CN': '醇厚鲜美、口感浓郁的高级鱼翅汤。', 'zh-TW': '醇厚鮮美、口感濃郁的高級魚翅湯。', ru: 'Роскошный суп из акульих плавников с богатым вкусом' },
+    ingredients: { ja: '海老、卵、ネギ、塩、胡椒', en: 'Shrimp, egg, scallion, salt, pepper', 'zh-CN': '虾仁、鸡蛋、葱、盐、胡椒', 'zh-TW': '蝦仁、雞蛋、蔥、鹽、胡椒', ru: 'Креветки, яйцо, лук, соль, перец' }
+  },
+  {
+    id: 'awabi',
+    cat: 'dish',
+    price: '¥5800',
+    img: '[Placeholder: アワビ]',
+    tags: ['逸品料理', 'アワビ'],
+      name: { ja: 'アワビとキノコうま煮', en: 'Braised Abalone with Mushrooms', 'zh-CN': '鲍鱼蘑菇煲', 'zh-TW': '鮑魚蘑菇煲', ru: 'Богатый суп из устриц' },
+    desc: { ja: 'アワビとキノコの旨い煮物。', en: 'A delicious braised abalone and mushroom dish.', 'zh-CN': '鲍鱼与蘑菇的美味炖菜。', 'zh-TW': '鮑魚與蘑菇的美味燉菜。', ru: 'Вкусное тушёное блюдо из устриц и грибов.' },
+    ingredients: { ja: 'アワビ、キノコ、塩', en: 'Abalone, mushrooms, salt', 'zh-CN': '鲍鱼、蘑菇、盐', 'zh-TW': '鮑魚、蘑菇、鹽', ru: 'Устрицы, грибы, соль' }
+  },
+  {
+    id: 'fukahiresuupu',
+    cat: 'dish',
+    price: '¥1300',
+    img: '[Placeholder: フカヒレ]',
+    tags: ['逸品料理', 'ふかひれ'],
+      name: { ja: 'ふかひれスープ（一人前）', en: 'Shark Fin Soup (Single Serving)', 'zh-CN': '鱼翅汤（一份）', 'zh-TW': '魚翅湯（一份）', ru: 'Суп из рыбьих плавников (одна порция)' },
+    desc: { ja: '素材の旨みが活きた定番の魚翅スープ', en: 'A classic shark fin soup with rich umami flavor.', 'zh-CN': '素材的鲜美充分展现的经典鱼翅汤', 'zh-TW': '素材的鮮美充分展現的经典魚翅湯', ru: 'Классический суп из рыбьих плавников с богатым вкусом' },
+    ingredients: { ja: 'ふかひれ', en: 'Shark fin', 'zh-CN': '鱼翅', 'zh-TW': '魚翅', ru: 'Рыбьи плавники' }
+  },
+  {
+    id: 'umisuupu',
+    cat: 'dish',
+    price: '¥980',
+    img: '[Placeholder: フカヒレ]',
+    tags: ['逸品料理', 'ふかひれ'],
+      name: { ja: '海の幸スープ', en: 'Seafood Soup', 'zh-CN': '海鲜荟萃汤', 'zh-TW': '海鲜荟萃汤', ru: 'Суп из морепродуктов' },
+    desc: { ja: '素材の旨みが活きた定番の海鲜スープ', en: 'A classic seafood soup with rich umami flavor.', 'zh-CN': '素材的鲜美充分展现的经典海鲜汤', 'zh-TW': '素材的鮮美充分展現的经典海鲜湯', ru: 'Классический суп из морепродуктов с богатым вкусом' },
+    ingredients: { ja: '海の幸', en: 'Seafood', 'zh-CN': '海鲜', 'zh-TW': '海鲜', ru: 'Морепродукты' }
+  },
+ 
+  
 
   // ===== コース (course) =====
   {
@@ -844,8 +996,8 @@ const DISH_DATA = [
     price: '¥550',
     img: '[Placeholder: シークワーサーサワー]',
     tags: ['お酒', 'サワー'],
-    name: { ja: 'シークワーサーサワー', en: 'Shekwasha Sour', 'zh-CN': '冲绳柠檬酸酒', 'zh-TW': '沖繩檸檬酸酒', ru: 'Сауэр с шикуаса' },
-    desc: { ja: '沖縄産シークワーサーのサワー。', en: 'Okinawan shekwasha sour.', 'zh-CN': '冲绳产西克瓦夏酸酒。', 'zh-TW': '沖繩產西克瓦夏酸酒。', ru: 'Сауэр с окинавским шикуаса.' },
+    name: { ja: 'シークワーサーサワー', en: 'Shekwasha Sour', 'zh-CN': '青柠气泡酒', 'zh-TW': '青柠气泡酒', ru: 'Сауэр с шикуаса' },
+    desc: { ja: '沖縄産シークワーサーのサワー。', en: 'Okinawan shekwasha sour.', 'zh-CN': '冲绳产西克瓦夏气泡酒，绝无仅有的奇妙体验。', 'zh-TW': '沖繩產西克瓦夏气泡酒，絕無僅有的奇妙體驗。', ru: 'Сауэр с окинавским шикуаса.' },
     ingredients: null
   },
   {
@@ -855,8 +1007,8 @@ const DISH_DATA = [
     price: '¥600',
     img: '[Placeholder: ジャスミンソーダ]',
     tags: ['お酒', 'サワー'],
-    name: { ja: 'ジャスミンソーダ', en: 'Jasmine Soda', 'zh-CN': '茉莉汽水', 'zh-TW': '茉莉汽水', ru: 'Жасминовый совер' },
-    desc: { ja: 'ジャスミンの香るソーダ割り。', en: 'Fragrant jasmine soda mix.', 'zh-CN': '茉莉香汽水。', 'zh-TW': '茉莉香汽水。', ru: 'Жасминовый совер.' },
+    name: { ja: 'ジャスミンソーダ', en: 'Jasmine Soda', 'zh-CN': '茉莉气泡酒', 'zh-TW': '茉莉氣泡酒', ru: 'Жасминовый совер' },
+    desc: { ja: 'ジャスミンの香るソーダ割り。', en: 'Fragrant jasmine soda mix.', 'zh-CN': '茉莉香气的烧酒随着气泡的上升充斥口腔，带来独特的味觉体验。', 'zh-TW': '茉莉香氣的燒酒隨著氣泡的上升充斥口腔，帶來獨特的味覺體驗。', ru: 'Жасминовый совер.' },
     ingredients: null
   },
   {
@@ -867,7 +1019,7 @@ const DISH_DATA = [
     img: '[Placeholder: ジャスミン茶割り]',
     tags: ['お酒', 'サワー', '自家製'],
     name: { ja: '自家製ジャスミン茶割り', en: 'House Jasmine Tea High', 'zh-CN': '自制茉莉茶割', 'zh-TW': '自製茉莉茶割', ru: 'Домашний жасминовый хайболл' },
-    desc: { ja: '自家製ジャスミン茶で割ったハイボール。', en: 'Shochu with house-made jasmine tea.', 'zh-CN': '用自制茉莉花茶调制的嗨棒。', 'zh-TW': '用自製茉莉花茶調製的嗨棒。', ru: 'Сётю с домашним жасминовым чаем.' },
+    desc: { ja: '自家製ジャスミンティーとジャスミン焼酎をブレンドした逸品、まるでジャスミン畑にいるような幻想的な味わい', en: 'A exquisite blend of house-made jasmine tea and jasmine shochu, offering a fantasy-like taste as if you were in a jasmine field.', 'zh-CN': '自制茉莉花茶与茉莉花烧酒调制的精品，仿佛置身茉莉花田的梦幻之中。', 'zh-TW': '用自製茉莉花茶調製的嗨棒。', ru: 'Изысканное сочетание домашнего жасминового чая и жасминового сётю, предлагающее фантазийный вкус, как будто вы находитесь в жасминовом поле.' },
     ingredients: null
   },
   {
@@ -891,7 +1043,7 @@ const DISH_DATA = [
     img: '[Placeholder: 角ハイボール]',
     tags: ['お酒', 'ハイボール'],
     name: { ja: '角ハイボール', en: 'Kaku Highball', 'zh-CN': '角酎嗨棒', 'zh-TW': '角酎嗨棒', ru: 'Хайболл Каку' },
-    desc: { ja: '爽やかな角ハイボール。', en: 'Refreshing Kaku highball.', 'zh-CN': '清爽的角酎嗨棒。', 'zh-TW': '清爽的角酎嗨棒。', ru: 'Освежающий хайболл Каку.' },
+    desc: { ja: '爽やかな角ハイボール。', en: 'Refreshing Kaku highball.', 'zh-CN': '清爽的角酎嗨棒，体会威士忌的醇厚。', 'zh-TW': '清爽的角酎嗨棒。', ru: 'Освежающий хайболл Каку.' },
     ingredients: null
   },
   {
@@ -1034,8 +1186,8 @@ const DISH_DATA = [
     priceNote: '(一合)',
     img: '[Placeholder: 吉乃川]',
     tags: ['お酒', '日本酒'],
-    name: { ja: '吉乃川 厳選辛口', en: 'Yoshinogawa Dry Sake', 'zh-CN': '吉乃川严选辛口', 'zh-TW': '吉乃川嚴選辛口', ru: 'Саке Ёсиногава сухое' },
-    desc: { ja: '厳選された辛口日本酒。（一合）', en: 'Selected dry sake. (1 go)', 'zh-CN': '严选辛口日本酒。', 'zh-TW': '嚴選辛口日本酒。', ru: 'Отборное сухое саке. (1 го)' },
+    name: { ja: '吉乃川 厳選辛口', en: 'Yoshinogawa Dry Sake', 'zh-CN': '严选吉乃川清酒', 'zh-TW': '嚴選吉乃川清酒', ru: 'Саке Ёсиногава сухое' },
+    desc: { ja: '厳選された辛口日本酒。（一合）', en: 'Selected dry sake. (1 go)', 'zh-CN': '严选日本清酒。', 'zh-TW': '嚴選日本清酒。', ru: 'Отборное сухое саке. (1 го)' },
     ingredients: null
   },
   {
@@ -1127,14 +1279,14 @@ const DISH_DATA = [
     ingredients: null
   },
   {
-    id: 'jw-barrel',
+    id: 'iw-barrel',
     cat: 'beverage',
     subcat: 'world-whisky',
     price: '¥880',
     priceNote: '(グラス)',
-    img: '[Placeholder: JWバーバー]',
+    img: '[Placeholder: IWハーパー]',
     tags: ['お酒', 'ウィスキー', '世界'],
-    name: { ja: 'JW.バーバー 12年', en: 'John Walker Barrels 12yr', 'zh-CN': 'JW桶装12年', 'zh-TW': 'JW桶裝12年', ru: 'John Walker Barrels 12 лет' },
+    name: { ja: 'IW.ハーパー 12年', en: 'Iwaki Harper 12yr', 'zh-CN': 'IW桶装12年', 'zh-TW': 'IW桶裝12年', ru: 'Iwaki Harper 12 лет' },
     desc: { ja: 'グラス¥880 / ボトル¥17,000。ストレート・ロック・ソーダ割対応。', en: 'Glass ¥880 / Bottle ¥17,000. Neat / on the rocks / soda available.', 'zh-CN': '杯¥880 / 整瓶¥17,000。可直饮/冰饮/苏打割。', 'zh-TW': '杯¥880 / 整瓶¥17,000。可直飲/冰飲/蘇打割。', ru: 'Стакан ¥880 / Бутылка ¥17,000. Пьюр / рокс / содовая.' },
     ingredients: null
   },
