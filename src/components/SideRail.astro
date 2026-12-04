@@ -120,7 +120,14 @@ const hoursWeekend = STORE.hours.weekend;
     });
 
     if (scrim) {
-      scrim.addEventListener('click', function () {
+      // 手机端：点了任何导航项就自动收起侧边栏
+  rail.querySelectorAll('.rail__link, .rail__foot a').forEach(function (link) {
+    link.addEventListener('click', function () {
+      if (mq.matches) apply('closed', true);
+    });
+  });
+
+  scrim.addEventListener('click', function () {
         apply('closed', true);
       });
     }
