@@ -120,11 +120,18 @@ const hoursWeekend = STORE.hours.weekend;
     });
 
     if (scrim) {
-      // 手机端：点了任何导航项就自动收起侧边栏
-  rail.querySelectorAll('.rail__link, .rail__foot a').forEach(function (link) {
-    link.addEventListener('click', function () {
-      if (mq.matches) apply('closed', true);
-    });
+      // 手机端：只要点了侧边栏里的任何可点项（含同页锚点），立刻收起
+  rail.addEventListener('click', function (e) {
+    if (!mq.matches) return;
+    var el = e.target && e.target.closest ? e.target.closest('a, button') : null;
+    // 伸缩块自己由 btn 的 handler 处理；其余点击一律收起
+    if (el && el.id === 'rail-toggle') return;
+    if (el || e.target === rail) apply('closed', true);
+  });
+
+  // 同页锚点（如 /ja/#philosophy）不会触发页面加载，靠 hashchange 兜底
+  window.addEventListener('hashchange', function () {
+    if (mq.matches) apply('closed', true);
   });
 
   scrim.addEventListener('click', function () {
