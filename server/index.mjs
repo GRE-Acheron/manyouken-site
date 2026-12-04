@@ -22,6 +22,7 @@ import { roleForPhrase, login, logout, currentUser, ROLES } from './auth.mjs';
 import { translateJa, autoFillDish } from './translate.mjs';
 import { renderQrPng, qrModuleInfo, CM_TO_PX } from './qr.mjs';
 import { publishAll } from './publish.mjs';
+import { commitFiles, githubConfigured } from './github.mjs';
 
 const PORT = Number(process.env.PORT ?? 8080);
 const HOST = process.env.HOST ?? '0.0.0.0';
@@ -178,11 +179,28 @@ app.post('/api/dishes/:id/image', async (request, reply) => {
   const src = `/images/dish/${filename}`;
   db.prepare(
     'INSERT INTO media (id, filename, src, mime, bytes, created_at, user_id) VALUES (?, ?, ?, ?, ?, ?, ?)'
-  ).run(id, filename, src, data.mimetype, bytes, new Date().toISOString(), request.user.id);
+  ).run(id, filename, src, data.mimetype, bytes, new Date().toISOString(), String(request.user?.role ?? request.user?.id ?? 'admin'));
 
   const images = [...(dish.images ?? []), { src, width: 1600, height: 1600 }];
   const updated = saveDish(request.params.id, { ...dish, images }, request.user);
-  return reply.code(201).send({ dish: updated, src });
+
+  // Render 是临时磁盘，重启就会丢图：配了 GitHub 就顺手把图片提交进仓库，
+  // 这样 Cloudflare 重新构建后图片是仓库里的文件，不会消失。
+  let github = null;
+  if (githubConfigured()) {
+    try {
+      github = await commitFiles(
+        ROOT,
+        [`public/images/dish/${filename}`],
+        `image: ${request.params.id} (${filename})`
+      );
+    } catch (err) {
+      request.log?.error?.({ err }, 'image commit failed');
+      github = { ok: false, error: String(err?.message ?? err) };
+    }
+  }
+
+  return reply.code(201).send({ dish: updated, src, github });
 });
 
 app.delete('/api/dishes/:id/image/:index', async (request, reply) => {
