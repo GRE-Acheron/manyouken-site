@@ -358,3 +358,55 @@ a { color: var(--tea); }
   .dish { grid-template-columns: 52px minmax(0, 1fr) auto; }
   .dish__thumb { width: 52px; height: 66px; }
 }
+
+
+/* ---------- 二维码 ---------- */
+.qr-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 1rem;
+  margin-top: 1.2rem;
+}
+
+.qr-card {
+  margin: 0;
+  padding: 0.8rem;
+  background: #fff;
+  border: 1px solid #e5e1d8;
+  border-radius: 6px;
+  text-align: center;
+}
+
+.qr-card img {
+  width: 100%;
+  max-width: 220px;
+  height: auto;
+  display: block;
+  margin: 0 auto 0.6rem;
+  image-rendering: pixelated;
+}
+
+.qr-card figcaption {
+  display: grid;
+  gap: 0.35rem;
+  font-size: 0.85rem;
+  color: #575550;
+}
+
+.qr-card figcaption b {
+  color: #1c1c1b;
+}
+
+.hint {
+  font-size: 0.86rem;
+  line-height: 1.75;
+  color: #575550;
+  max-width: 62ch;
+}
+
+.hint code {
+  font-family: ui-monospace, monospace;
+  background: #f3efe8;
+  padding: 0.1em 0.35em;
+  border-radius: 3px;
+}

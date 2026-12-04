@@ -103,6 +103,7 @@ const TABS = [
   ['store', '店铺'],
   ['services', '服务'],
   ['i18n', '文案'],
+  ['qr', '二维码'],
   ['publish', '发布'],
 ].filter(([id]) => id !== 'publish' || state.user?.canPublish);
 
@@ -149,6 +150,7 @@ function renderTab() {
   if (state.tab === 'store') return renderStore();
   if (state.tab === 'services') return renderServices();
   if (state.tab === 'i18n') return renderI18n();
+  if (state.tab === 'qr') return renderQr();
   if (state.tab === 'publish') return renderPublish();
   return '';
 }
@@ -464,6 +466,7 @@ function renderPublish() {
 /* ---------------------------------- 事件绑定 ---------------------------------- */
 
 function bindTab() {
+  bindQr();
   const q = document.getElementById('q');
   if (q) {
     q.addEventListener('input', () => {
@@ -840,3 +843,68 @@ async function bootstrap() {
     renderLogin();
   }
 })();
+
+/* ---------------------------------- 二维码 ---------------------------------- */
+
+function renderQr() {
+  const url = state.qrUrl ?? 'https://manyoken.jp/ja/';
+  const sizes = [
+    [5, '桌上立牌 / 小贴纸'],
+    [10, '收银台立牌'],
+    [15, '门口海报'],
+    [20, '橱窗贴纸'],
+  ];
+  return `
+    <section class="panel">
+      <h2 class="panel__title">店内二维码</h2>
+      <p class="hint">
+        填最终的网址（每个语言一个地址，中文客人可以印 <code>/zh-CN/</code> 那份）。这里按 300dpi 生成，
+        尺寸是<b>真实印刷厘米</b>，拿到打印店直接印，不用再缩放。二维码四周的留白已经按标准留了 4 个模组，
+        <b>不要自己再裁掉白边</b>。
+      </p>
+      <label class="field">
+        <span>网址</span>
+        <input id="qr-url" value="${esc(url)}" placeholder="https://manyoken.jp/ja/" />
+      </label>
+      <div class="qr-grid">
+        ${sizes
+          .map(
+            ([cm, use]) => `
+          <figure class="qr-card">
+            <img id="qr-${cm}" alt="${cm}cm 二维码" />
+            <figcaption>
+              <b>${cm} × ${cm} cm</b>
+              <span>${use}</span>
+              <a class="btn btn--ghost btn--sm" id="qr-dl-${cm}" download="manyoken-qr-${cm}cm.png">下载 PNG</a>
+            </figcaption>
+          </figure>`
+          )
+          .join('')}
+      </div>
+    </section>`;
+}
+
+function bindQr() {
+  const input = document.getElementById('qr-url');
+  if (!input) return;
+  const draw = () => {
+    const url = input.value.trim();
+    state.qrUrl = url;
+    [5, 10, 15, 20].forEach((cm) => {
+      const img = document.getElementById(`qr-${cm}`);
+      const dl = document.getElementById(`qr-dl-${cm}`);
+      if (!img) return;
+      const src = `/api/qr?cm=${cm}&url=${encodeURIComponent(url)}`;
+      img.src = src;
+      img.title = `${cm}cm`;
+      if (dl) dl.href = src;
+    });
+  };
+  input.addEventListener('change', draw);
+  input.addEventListener('input', () => {
+    clearTimeout(bindQr._t);
+    bindQr._t = setTimeout(draw, 500);
+  });
+  draw();
+}
+

@@ -20,6 +20,7 @@ import {
 } from './db.mjs';
 import { roleForPhrase, login, logout, currentUser, ROLES } from './auth.mjs';
 import { translateJa, autoFillDish } from './translate.mjs';
+import { renderQrPng, qrModuleInfo, CM_TO_PX } from './qr.mjs';
 import { publishAll } from './publish.mjs';
 
 const PORT = Number(process.env.PORT ?? 8080);
@@ -209,6 +210,7 @@ app.patch('/api/categories', async (request) => {
 /* 店舗情報・サービス・サイト設定 */
 for (const key of ['store', 'services', 'site']) {
   app.get(`/api/${key}`, async () => ({ data: getSetting(key) }));
+
   app.patch(`/api/${key}`, async (request) => {
     const before = getSetting(key);
     setSetting(key, request.body ?? {});
@@ -266,6 +268,26 @@ if (fs.existsSync(DIST)) {
     index: ['index.html'],
   });
 }
+
+/* ---------------- 二维码（印刷用） ---------------- */
+app.get('/api/qr', async (request, reply) => {
+  if (!request.user) return reply.code(401).send({ error: '未登录' });
+  const q = request.query ?? {};
+  const url = String(q.url ?? '').trim();
+  const cm = Math.min(30, Math.max(3, Number(q.cm ?? 10) || 10));
+  const dpi = Math.min(600, Math.max(150, Number(q.dpi ?? 300) || 300));
+  if (!/^https?:\/\//i.test(url)) {
+    return reply.code(400).send({ error: 'url must start with http(s)://' });
+  }
+  const png = await renderQrPng({ url, cm, dpi });
+  const info = await qrModuleInfo(url);
+  reply.header('content-type', 'image/png');
+  reply.header('cache-control', 'no-store');
+  reply.header('x-qr-cm', String(cm));
+  reply.header('x-qr-px', String(CM_TO_PX(cm, dpi)));
+  reply.header('x-qr-modules', String(info.modules));
+  return reply.send(png);
+});
 
 app.get('/', async (_, reply) => reply.redirect('/admin/'));
 
