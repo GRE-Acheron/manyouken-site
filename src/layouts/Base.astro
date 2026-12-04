@@ -44,7 +44,8 @@ const restaurantLd = restaurantJsonLd(lang);
     <title>{m.title}</title>
     <meta name="description" content={m.description} />
     <meta name="theme-color" content="#F7F5F0" />
-    {m.noindex && <meta name="robots" content="noindex,nofollow" />}
+    {/* 店内二维码专用：全站不参与搜索收录（要开放时删掉这一行） */}
+    <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex" />
     {m.canonical && <link rel="canonical" href={m.canonical} />}
 
     {
