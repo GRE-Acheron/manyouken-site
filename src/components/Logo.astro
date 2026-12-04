@@ -1,0 +1,149 @@
+---
+/**
+ * Logo — 名刺の意匠をそのまま WEB に移植した字標
+ *
+ * 構成（名刺の並び）:
+ *   縦罫 ┃ 縦組みの副題（ワンタン麺 & 香港飲茶 Dining）
+ *   その右に筆文字の「万葉軒」（名刺から切り出した PNG、飛白まで含む）
+ *   右下に嫩葉（ブランドの点景）
+ *
+ * variant:
+ *   rail   … 左レール用。副題・罫線は出さず「字標＋葉」だけ（小サイズで潰れるため）
+ *   hero   … ファーストビュー用。副題・罫線つきの完全形
+ *   footer … フッター用。副題なし・横並びの軽い形
+ */
+interface Props {
+  lang: string;
+  href: string;
+  variant?: 'rail' | 'hero' | 'footer' | 'inline';
+  /** 字標の高さ（CSS 値） */
+  size?: string;
+  class?: string;
+}
+
+const { lang, href, variant = 'rail', size, class: className = '' } = Astro.props as Props;
+
+// 副題は各言語のブランド副題（辞書から）
+import { t } from '../lib/i18n';
+import LeafMark from './LeafMark.astro';
+const subtitle = t(lang, 'brand.subtitle');
+
+const showSub = variant === 'hero';
+const showLeaf = variant !== 'footer';
+---
+
+<a
+  class={`logo logo--${variant} ${className}`.trim()}
+  href={href}
+  aria-label={t(lang, 'brand.name')}
+  style={size ? `--logo-size:${size};` : undefined}
+>
+  {
+    showSub && (
+      <span class="logo__side" aria-hidden="true">
+        <span class="logo__rule" />
+        <span class="logo__sub">{subtitle}</span>
+      </span>
+    )
+  }
+
+  <span class="logo__mark">
+    <img
+      src="/brand/wordmark-vertical.png"
+      alt={variant === 'hero' ? t(lang, 'brand.name') : ''}
+      width="318"
+      height="781"
+      decoding="async"
+      fetchpriority={variant === 'hero' ? 'high' : 'auto'}
+    />
+    {showLeaf && <span class="logo__leaf"><LeafMark size={variant === 'hero' ? 30 : 16} /></span>}
+  </span>
+</a>
+
+<script>
+  // 何もしない（クリックは通常のリンク遷移）。SPA 化しない。
+</script>
+
+<style>
+  .logo {
+    display: inline-flex;
+    align-items: flex-end;
+    gap: 0.7rem;
+    text-decoration: none;
+    color: var(--ink-900);
+    line-height: 1;
+  }
+
+  .logo__mark {
+    position: relative;
+    display: block;
+  }
+
+  .logo__mark img {
+    display: block;
+    height: var(--logo-size, 46px);
+    width: auto;
+  }
+
+  .logo__leaf {
+    position: absolute;
+    right: -0.34em;
+    bottom: 0.06em;
+    color: var(--leaf-500);
+    line-height: 0;
+  }
+
+  /* 副題（縦組み） */
+  .logo__side {
+    display: flex;
+    flex-direction: row-reverse;
+    align-items: flex-start;
+    gap: 0.5rem;
+    height: calc(var(--logo-size, 46px) * 1);
+  }
+
+  .logo__rule {
+    display: block;
+    width: 1px;
+    height: 100%;
+    background: var(--line-strong);
+  }
+
+  .logo__sub {
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+    font-family: var(--font-serif);
+    font-size: clamp(0.5rem, 0.42rem + 0.28vw, 0.62rem);
+    letter-spacing: 0.2em;
+    color: var(--ink-500);
+    white-space: nowrap;
+  }
+
+  .logo--rail {
+    --logo-size: 52px;
+  }
+
+  .logo--hero {
+    --logo-size: clamp(220px, 34vh, 360px);
+    align-items: center;
+    gap: 1.6rem;
+  }
+
+  .logo--hero .logo__side {
+    height: auto;
+    align-self: center;
+  }
+
+  .logo--footer {
+    --logo-size: 40px;
+  }
+
+  @media (max-width: 900px) {
+    .logo--hero {
+      --logo-size: clamp(180px, 26vh, 260px);
+    }
+    .logo--hero .logo__sub {
+      font-size: 0.46rem;
+    }
+  }
+</style>

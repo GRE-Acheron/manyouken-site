@@ -1,0 +1,286 @@
+---
+/**
+ * お品書き（分類ごとの内嵌ページ）
+ * 上の分類タブで切り替え、節の中の子分類は貼りついたまま。
+ */
+import Base from '../../../layouts/Base.astro';
+import DishCard from '../../../components/DishCard.astro';
+import DishDialog from '../../../components/DishDialog.astro';
+import { href, LANGUAGES, t, tx, type Lang } from '../../../lib/i18n';
+import { MENU_CATEGORIES, countOfCat, dishesByCat, dishesBySub, visibleDishes } from '../../../lib/menu';
+import { pageMeta } from '../../../lib/seo';
+
+export function getStaticPaths() {
+  return ['ja', 'en', 'zh-CN', 'zh-TW', 'ko', 'de', 'fr', 'es', 'ru'].map((code) => ({
+    params: { lang: code === 'zh-CN' ? 'zh-cn' : code === 'zh-TW' ? 'zh-tw' : code },
+    props: { lang: code as Lang },
+  }));
+}
+
+const { lang } = Astro.props as { lang: Lang };
+const cats = MENU_CATEGORIES.filter((c) => c.visible !== false);
+/* 入口页直接落在第一个分类（昼市）上 */
+const cat = cats[0];
+const catId = cat.id;
+const subs = cat.subs ?? [];
+const items = dishesByCat(catId);
+const route = '/menu';
+
+const seo = pageMeta({
+  lang,
+  route,
+  title: `${tx(cat.name, lang)}｜${t(lang, 'nav.menu')}｜${t(lang, 'brand.name')}`,
+  description: t(lang, 'seo.menu_desc'),
+});
+---
+
+<Base lang={lang} route={route} title={seo.title} description={seo.description}>
+  <header class="cat-head">
+    <div class="container">
+      <nav class="crumbs" aria-label={t(lang, 'nav.menu')}>
+        <a href={href(lang, '/')}>{t(lang, 'nav.home')}</a>
+        <span aria-hidden="true">／</span>
+        <a href={href(lang, '/menu')}>{t(lang, 'nav.menu')}</a>
+        <span aria-hidden="true">／</span>
+        <span aria-current="page">{tx(cat.name, lang)}</span>
+      </nav>
+      <h1 class="cat-head__title">{tx(cat.name, lang)}</h1>
+      {cat.note && <p class="cat-head__note">{tx(cat.note, lang)}</p>}
+      <p class="cat-head__meta micro">
+        <span>{t(lang, 'common.menu_count', { n: countOfCat(catId) })}</span>
+      </p>
+    </div>
+  </header>
+
+  <nav class="tabs" aria-label={t(lang, 'nav.menu')}>
+    <div class="container">
+      <ul class="tabs__list" role="list">
+        {
+          cats.map((c) => (
+            <li>
+              <a
+                class:list={['tabs__link', { 'is-active': c.id === catId }]}
+                href={href(lang, `/menu/${c.id}`)}
+                aria-current={c.id === catId ? 'page' : undefined}
+              >
+                {tx(c.name, lang)}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </nav>
+
+  <div class="container">
+    {subs.length > 0 && (
+      <nav class="subnav" aria-label={tx(cat.name, lang)}>
+        <ul class="subnav__list" role="list">
+          {subs.map((s) => (
+            <li>
+              <a class="subnav__link" href={`#sub-${s.id}`}>
+                {tx(s.name, lang)}
+                <span class="subnav__n">{dishesBySub(catId, s.id).length}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    )}
+
+    {subs.length > 0 ? (
+      subs.map((s) => {
+        const list = dishesBySub(catId, s.id);
+        if (list.length === 0) return null;
+        return (
+          <section class="sub" id={`sub-${s.id}`}>
+            <h2 class="sub__title">{tx(s.name, lang)}</h2>
+            <ul class="dish-grid" role="list">
+              {list.map((dish) => (
+                <DishCard dish={dish} lang={lang} interactive showDesc showImage level={3} />
+              ))}
+            </ul>
+          </section>
+        );
+      })
+    ) : (
+      <section class="sub">
+        <ul class="dish-grid" role="list">
+          {items.map((dish) => (
+            <DishCard dish={dish} lang={lang} interactive showDesc showImage level={3} />
+          ))}
+        </ul>
+      </section>
+    )}
+
+    <p class="cat-foot micro">
+      {t(lang, 'common.tax_included')}
+      <span aria-hidden="true">·</span>
+      {t(lang, 'common.price_note')}
+    </p>
+  </div>
+
+  <DishDialog lang={lang} dishes={visibleDishes()} />
+</Base>
+
+<style>
+  .cat-head {
+    padding: clamp(1.6rem, 3.4vw, 2.6rem) 0 clamp(1rem, 2vw, 1.4rem);
+  }
+
+  .crumbs {
+    display: flex;
+    align-items: center;
+    gap: 0.5em;
+    font-size: var(--fs-micro);
+    letter-spacing: 0.08em;
+    color: var(--ink-500);
+    margin-bottom: 1.1rem;
+  }
+
+  .crumbs a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .crumbs a:hover {
+    color: var(--tea-700);
+  }
+
+  .cat-head__title {
+    margin: 0 0 0.6rem;
+    font-family: var(--font-serif);
+    font-size: clamp(1.9rem, 1.3rem + 2.2vw, 2.8rem);
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    color: var(--ink-900);
+  }
+
+  .cat-head__note {
+    margin: 0 0 0.8rem;
+    font-size: var(--fs-small);
+    color: var(--ink-500);
+  }
+
+  .cat-head__meta {
+    display: flex;
+    gap: 0.6em;
+    color: var(--ink-500);
+  }
+
+  .tabs {
+    position: sticky;
+    top: var(--topbar-h);
+    z-index: 40;
+    background: color-mix(in srgb, var(--paper-100) 92%, transparent);
+    backdrop-filter: blur(8px);
+    border-block: 1px solid var(--line);
+  }
+
+  .tabs__list {
+    display: flex;
+    gap: clamp(0.7rem, 1.8vw, 1.8rem);
+    list-style: none;
+    margin: 0;
+    padding: 0.85rem 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .tabs__list::-webkit-scrollbar {
+    display: none;
+  }
+
+  .tabs__link {
+    position: relative;
+    display: inline-block;
+    white-space: nowrap;
+    font-size: var(--fs-small);
+    letter-spacing: 0.06em;
+    color: var(--ink-700);
+    text-decoration: none;
+    padding-bottom: 0.2rem;
+  }
+
+  .tabs__link::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -0.85rem;
+    height: 2px;
+    background: var(--tea-600);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform var(--dur) var(--ease);
+  }
+
+  .tabs__link:hover,
+  .tabs__link.is-active {
+    color: var(--ink-900);
+  }
+
+  .tabs__link.is-active::after {
+    transform: scaleX(1);
+  }
+
+  .subnav {
+    position: sticky;
+    top: calc(var(--topbar-h) + 3.3rem);
+    z-index: 20;
+    padding: 0.7rem 0;
+    background: color-mix(in srgb, var(--paper-100) 90%, transparent);
+    backdrop-filter: blur(6px);
+  }
+
+  .subnav__list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .subnav__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4em;
+    padding: 0.3em 0.8em;
+    border: 1px solid var(--line-strong);
+    border-radius: 2px;
+    font-size: var(--fs-micro);
+    letter-spacing: 0.05em;
+    color: var(--ink-700);
+    text-decoration: none;
+  }
+
+  .subnav__link:hover {
+    border-color: var(--tea-600);
+    color: var(--tea-700);
+  }
+
+  .subnav__n {
+    color: var(--ink-300);
+    font-size: 0.85em;
+  }
+
+  .sub {
+    padding-top: clamp(1.4rem, 2.6vw, 2.2rem);
+    scroll-margin-top: calc(var(--topbar-h) + 5.6rem);
+  }
+
+  .sub__title {
+    margin: 0 0 1.1rem;
+    font-family: var(--font-serif);
+    font-size: 1.06rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    color: var(--ink-700);
+  }
+
+  .cat-foot {
+    padding: clamp(1.6rem, 3vw, 2.4rem) 0 clamp(3rem, 6vw, 4.5rem);
+    color: var(--ink-500);
+  }
+</style>

@@ -1,0 +1,140 @@
+---
+/**
+ * SideRail — 左固定の折りたたみナビゲーション
+ *
+ * 旧サイト（v2）の「収縮するサイドバー」を踏襲しつつ、
+ * ・目立つ茶葉色の取っ手（常時クリック可）
+ * ・メニューを「ホームの次」に置く（先に食べたい客を迷わせない）
+ * ・理念は最後尾（じっくり読みたい人向け）
+ * という順序にしている。状態は localStorage に保存。
+ */
+import { t, href, metaOf, type Lang } from '../lib/i18n';
+import { STORE } from '../lib/menu';
+
+interface Props {
+  lang: Lang;
+  route?: string;
+}
+
+const { lang, route = '/' } = Astro.props as Props;
+const m = metaOf(lang);
+const home = `/${m.path}/`;
+
+const nav = [
+  { id: 'home', label: t(lang, 'nav.home'), to: home, key: '/', strong: false },
+  { id: 'menu', label: t(lang, 'nav.menu'), to: href(lang, '/menu'), key: '/menu', strong: true },
+  { id: 'philosophy', label: t(lang, 'nav.philosophy'), to: `${home}#philosophy`, key: '#philosophy', strong: false },
+  { id: 'store', label: t(lang, 'nav.store'), to: href(lang, '/store'), key: '/store', strong: false },
+].filter((item) => t(lang, `nav.${item.id}`) !== `nav.${item.id}`);
+
+const hoursWeekday = STORE.hours.weekday;
+const hoursWeekend = STORE.hours.weekend;
+---
+
+<aside class="rail" id="rail" aria-label={t(lang, 'nav.open')}>
+  <div class="rail__inner">
+    <nav class="rail__nav" aria-label={t(lang, 'nav.open')}>
+      <ul class="rail__list">
+        {
+          nav.map((item) => {
+            const active =
+              item.key === '/' ? route === '/' : item.key.startsWith('#') ? false : route.startsWith(item.key);
+            return (
+              <li>
+                <a
+                  class:list={['rail__link', item.strong && 'rail__link--menu']}
+                  href={item.to}
+                  aria-current={active ? 'page' : undefined}
+                >
+                  <span>{item.label}</span>
+                </a>
+              </li>
+            );
+          })
+        }
+      </ul>
+    </nav>
+
+    <div class="rail__foot">
+      <div class="rail__hours">
+        <div>{t(lang, 'store.day_weekday')} {hoursWeekday.open}–{hoursWeekday.close}</div>
+        <div>{t(lang, 'store.day_weekend')} {hoursWeekend.open}–{hoursWeekend.close}</div>
+      </div>
+      <a class="rail__tel" href={`tel:${STORE.tel}`}>{STORE.telDisplay}</a>
+    </div>
+  </div>
+
+  <button
+    class="rail__toggle"
+    type="button"
+    id="rail-toggle"
+    aria-controls="rail"
+    aria-expanded="true"
+    aria-label={t(lang, 'nav.close')}
+    data-label-open={t(lang, 'nav.close')}
+    data-label-closed={t(lang, 'nav.open')}
+  >
+    <span class="rail__toggle-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+  </button>
+</aside>
+
+<div class="rail__scrim" id="rail-scrim" hidden></div>
+
+<script is:inline>
+  (function () {
+    var KEY = 'manyoken_rail';
+    var html = document.documentElement;
+    var btn = document.getElementById('rail-toggle');
+    var scrim = document.getElementById('rail-scrim');
+    if (!btn) return;
+
+    var mq = window.matchMedia('(max-width: 900px)');
+
+    function stored() {
+      try {
+        var v = localStorage.getItem(KEY);
+        if (v === 'open' || v === 'closed') return v;
+      } catch (e) {}
+      return null;
+    }
+
+    function apply(state, persist) {
+      html.setAttribute('data-rail', state);
+      btn.setAttribute('aria-expanded', state === 'open' ? 'true' : 'false');
+      btn.setAttribute('aria-label', state === 'open' ? btn.dataset.labelOpen : btn.dataset.labelClosed);
+      if (scrim) scrim.hidden = state !== 'open' || !mq.matches;
+      html.style.overflow = mq.matches && state === 'open' ? 'hidden' : '';
+      if (persist) {
+        try {
+          localStorage.setItem(KEY, state);
+        } catch (e) {}
+      }
+    }
+
+    var saved = stored();
+    var initial = saved ? saved : mq.matches ? 'closed' : 'open';
+    apply(initial, false);
+
+    btn.addEventListener('click', function () {
+      apply(html.getAttribute('data-rail') === 'open' ? 'closed' : 'open', true);
+    });
+
+    if (scrim) {
+      scrim.addEventListener('click', function () {
+        apply('closed', true);
+      });
+    }
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && html.getAttribute('data-rail') === 'open' && mq.matches) {
+        apply('closed', true);
+      }
+    });
+
+    mq.addEventListener('change', function () {
+      var s = stored();
+      if (s) apply(s, false);
+      else apply(mq.matches ? 'closed' : 'open', false);
+    });
+  })();
+</script>

@@ -1,0 +1,777 @@
+---
+import Base from '../../layouts/Base.astro';
+import Logo from '../../components/Logo.astro';
+import ContourField from '../../components/ContourField.astro';
+import LeafMark from '../../components/LeafMark.astro';
+import DishCard from '../../components/DishCard.astro';
+import DishDialog from '../../components/DishDialog.astro';
+import { LANGUAGES, t, tx, metaOf, href, type Lang } from '../../lib/i18n';
+import {
+  STORE,
+  SERVICES,
+  visibleDishes,
+  dishesByCat,
+  dishesBySub,
+  signatureDishes,
+} from '../../lib/menu';
+
+export function getStaticPaths() {
+  return LANGUAGES.map((l) => ({ params: { lang: l.path }, props: { lang: l.code } }));
+}
+
+const { lang } = Astro.props as { lang: Lang };
+const m = metaOf(lang);
+const home = `/${m.path}/`;
+
+const teaParty = dishesByCat('tea-party');
+const picks = signatureDishes(3);
+const enabledServices = SERVICES.items.filter((s) => s.enabled);
+const address = STORE.address[lang] ?? STORE.address.ja;
+const access = STORE.access[lang] ?? STORE.access.ja;
+const mapUrl = STORE.links.googleMaps ?? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(STORE.address.ja)}`;
+
+const scenes = [
+  { key: 'scene1', mark: '壱', img: '/images/place/facade.jpg', w: 1280, h: 1280 },
+  { key: 'scene2', mark: '弐', img: '/images/dish/ebi-mushi.jpg', w: 500, h: 500 },
+  { key: 'scene3', mark: '参', img: '/images/place/interior.jpg', w: 1280, h: 1280 },
+];
+---
+
+<Base lang={lang} route="/" title={t(lang, 'seo.home_title')} description={t(lang, 'seo.home_desc')}>
+  {/* ============ HERO ============ */}
+  <section class="hero" id="top">
+    <div class="hero__art" aria-hidden="true">
+      <ContourField variant="hero" />
+    </div>
+    <h1 class="visually-hidden">{t(lang, 'seo.home_title')}</h1>
+
+    <div class="container hero__inner">
+      <p class="hero__eyebrow eyebrow">{t(lang, 'hero.eyebrow')}</p>
+
+      <div class="hero__lockup">
+        <Logo lang={lang} href={home} variant="hero" />
+      </div>
+
+      <p class="hero__slogan">{t(lang, 'brand.slogan')}</p>
+      <p class="hero__sub">{t(lang, 'hero.subtitle')}</p>
+
+      <div class="hero__cta">
+        <a class="btn btn--leaf hero__cta-main" href={href(lang, '/menu')}>
+          {t(lang, 'hero.cta_menu')}
+          <span aria-hidden="true">→</span>
+        </a>
+      </div>
+
+      <p class="hero__badge">
+        <span class="hero__badge-dot" aria-hidden="true" />
+        {t(lang, 'hero.lunch_badge')}
+      </p>
+    </div>
+
+    <a class="hero__scroll" href="#philosophy" aria-label={t(lang, 'hero.scroll')}>
+      <span class="hero__scroll-line" aria-hidden="true" />
+      {t(lang, 'hero.scroll')}
+    </a>
+  </section>
+
+  {/* ============ 理念（3 枚の大きな展示面） ============ */}
+  <section class="philosophy" id="philosophy" aria-labelledby="philosophy-title">
+    <div class="container philosophy__head">
+      <p class="eyebrow">{t(lang, 'philosophy.eyebrow')}</p>
+      <h2 class="philosophy__title" id="philosophy-title">{t(lang, 'scene.title')}</h2>
+    </div>
+
+    <div class="panels">
+      {
+        scenes.map((s, i) => (
+          <article class={`panel${i % 2 === 1 ? ' panel--flip' : ''}`} data-panel={i}>
+            <div class="panel__art" aria-hidden="true">
+              <ContourField variant="panel" lines={30} gap={12} amp={54} opacity={0.6} flip={i % 2 === 1} />
+            </div>
+            <div class="panel__mark" aria-hidden="true">{s.mark}</div>
+            <div class="panel__text">
+              <p class="panel__sub">{t(lang, `${s.key}.sub`)}</p>
+              <h3 class="panel__title">{t(lang, `${s.key}.title`)}</h3>
+              <p class="panel__body">{t(lang, `${s.key}.body`)}</p>
+            </div>
+            <figure class="panel__media">
+              <img src={s.img} alt="" width={s.w} height={s.h} loading="lazy" decoding="async" />
+            </figure>
+            <span class="panel__leaf" aria-hidden="true"><LeafMark size={26} /></span>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+    {/* ============ おすすめ ============ */}
+  <section class="section" id="recommend">
+    <div class="container">
+      <header class="sec-head">
+        <p class="eyebrow">{t(lang, 'signature.eyebrow')}</p>
+        <h2 class="sec-title">{t(lang, 'signature.title')}</h2>
+        <p class="sec-lead">{t(lang, 'signature.body')}</p>
+      </header>
+
+      <ul class="dish-grid dish-grid--three">
+        {
+          picks.map((dish) => (
+            <DishCard dish={dish} lang={lang} interactive showDesc showImage level={3} />
+          ))
+        }
+      </ul>
+
+      <div class="sec-cta">
+        <a class="btn btn--tea" href={href(lang, '/menu')}>
+          {t(lang, 'common.view_menu')}
+        </a>
+      </div>
+    </div>
+  </section>
+
+{/* ============ サービス ============ */}
+  <section class="section section--tight" id="services">
+    <div class="container">
+      <header class="sec-head sec-head--row">
+        <div>
+          <p class="eyebrow">{t(lang, 'services.eyebrow')}</p>
+          <h2 class="sec-title sec-title--sm">{t(lang, 'services.title')}</h2>
+        </div>
+      </header>
+      <ul class="svc">
+        {
+          enabledServices.map((s) => (
+            <li class="svc__item">
+              <span class="svc__dot" aria-hidden="true" />
+              {s.label[lang] ?? s.label.ja}
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  {/* ============ 店舗案内 ============ */}
+  <section class="section section--paper" id="store">
+    <div class="container store">
+      <div class="store__text">
+        <p class="eyebrow">{t(lang, 'store.eyebrow')}</p>
+        <h2 class="sec-title">{t(lang, 'store.title')}</h2>
+        <dl class="store__facts">
+          <div>
+            <dt>{t(lang, 'store.address')}</dt>
+            <dd>{address}</dd>
+          </div>
+          <div>
+            <dt>{t(lang, 'store.access')}</dt>
+            <dd set:html={access} />
+          </div>
+          <div>
+            <dt>{t(lang, 'store.hours')}</dt>
+            <dd>
+              {t(lang, 'store.day_weekday')} {STORE.hours.weekday.open}–{STORE.hours.weekday.close}<br />
+              {t(lang, 'store.day_weekend')} {STORE.hours.weekend.open}–{STORE.hours.weekend.close}<br />
+              <span class="store__muted">{t(lang, 'store.last_order')}</span>
+            </dd>
+          </div>
+          <div>
+            <dt>{t(lang, 'store.seats')}</dt>
+            <dd>{t(lang, 'store.seats_value')}</dd>
+          </div>
+        </dl>
+        <div class="store__cta">
+          <a class="btn btn--ink" href={href(lang, '/store')}>{t(lang, 'common.learn_more')}</a>
+          <a class="btn btn--ghost" href={`tel:${STORE.tel}`}>{STORE.telDisplay}</a>
+        </div>
+      </div>
+
+        <div class="store__map">
+        <a href={mapUrl} target="_blank" rel="noopener noreferrer" aria-label={t(lang, 'store.map_label')}>
+          <img src="/images/place/facade.jpg" alt="" width="1280" height="1280" loading="lazy" decoding="async" />
+          <span class="store__map-cap">{t(lang, 'store.map_open')} ↗</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <DishDialog lang={lang} dishes={visibleDishes()} />
+</Base>
+
+<style>
+  /* ================= HERO ================= */
+  .hero {
+    position: relative;
+    min-height: 100dvh;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: center;
+    padding: clamp(3.5rem, 10vh, 6rem) 0 clamp(6rem, 14vh, 9rem);
+    overflow: hidden;
+    background:
+      radial-gradient(118% 74% at 50% 42%, rgba(247, 245, 240, 0.92), rgba(247, 245, 240, 0.64) 40%, rgba(247, 245, 240, 0.3) 62%, rgba(247, 245, 240, 0) 82%),
+      var(--paper-100);
+  }
+
+  .hero__art {
+    position: absolute;
+    inset: 0;
+    opacity: 1;
+    pointer-events: none;
+  }
+
+  .hero__art :global(svg) {
+    width: 100%;
+    height: 100%;
+    min-height: 60vh;
+  }
+
+  .hero__inner {
+    position: relative;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 0.4rem;
+  }
+
+  .hero__eyebrow {
+    margin: 0 0 1.2rem;
+  }
+
+  .hero__lockup {
+    margin-bottom: 1.6rem;
+  }
+
+  .hero__slogan {
+    margin: 0 0 0.5rem;
+    max-width: min(100%, 40rem);
+    font-family: var(--font-serif);
+    font-size: clamp(1.05rem, 0.9rem + 0.55vw, 1.35rem);
+    letter-spacing: 0.14em;
+    line-height: 1.9;
+    color: var(--ink-900);
+  }
+
+  .hero__sub {
+    margin: 0 0 2rem;
+    max-width: min(100%, 32rem);
+    font-size: 0.92rem;
+    line-height: 2;
+    color: var(--ink-700);
+  }
+
+  .hero__cta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    max-width: 100%;
+    gap: 0.7rem;
+    align-items: center;
+  }
+
+  .hero__cta-main {
+    padding: 1.05rem 1.9rem;
+    font-size: 1rem;
+    letter-spacing: 0.12em;
+  }
+
+  .hero__badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 1.6rem 0 0;
+    padding: 0.45rem 0.85rem;
+    border: 1px solid var(--line-strong);
+    background: var(--paper-50);
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    color: var(--ink-700);
+  }
+
+  .hero__badge-dot {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--leaf-500);
+  }
+
+  .hero__scroll {
+    position: absolute;
+    left: 50%;
+    bottom: 1.6rem;
+    translate: -50% 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.6rem;
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    letter-spacing: 0.32em;
+    color: var(--ink-500);
+    text-decoration: none;
+  }
+
+  .hero__scroll-line {
+    width: 1px;
+    height: 46px;
+    background: linear-gradient(to bottom, transparent, var(--line-strong));
+  }
+
+  /* ================= 理念 ================= */
+  .philosophy {
+    padding: clamp(3rem, 8vh, 5.5rem) 0 clamp(2rem, 5vh, 4rem);
+    background: linear-gradient(180deg, var(--paper-100), var(--paper-50) 40%, var(--paper-200));
+  }
+
+  .philosophy__head {
+    margin-bottom: clamp(1.6rem, 4vh, 2.6rem);
+  }
+
+  .philosophy__title {
+    margin: 0.5rem 0 0;
+    font-family: var(--font-serif);
+    font-size: clamp(1.8rem, 1.4rem + 1.4vw, 2.6rem);
+    font-weight: 500;
+    letter-spacing: 0.16em;
+  }
+
+  .panels {
+    display: grid;
+    gap: 0;
+  }
+
+  .panel {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    align-items: center;
+    gap: clamp(1.2rem, 3vw, 3rem);
+    padding: clamp(3rem, 9vh, 6rem) max(var(--gutter), calc((100vw - var(--container)) / 2));
+    min-height: clamp(22rem, 52vh, 34rem);
+    overflow: hidden;
+  }
+
+  .panel + .panel {
+    border-top: 1px solid var(--line);
+  }
+
+  .panel--flip {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  }
+
+  .panel--flip .panel__text {
+    order: 2;
+  }
+
+  .panel__art {
+    position: absolute;
+    inset: 0;
+    opacity: 0.85;
+    pointer-events: none;
+  }
+
+  .panel__mark {
+    position: absolute;
+    top: clamp(1rem, 3vh, 2rem);
+    right: clamp(1rem, 3vw, 3rem);
+    font-family: var(--font-serif);
+    font-size: clamp(3.4rem, 9vh, 7rem);
+    line-height: 1;
+    color: var(--ink-900);
+    opacity: 0.07;
+    letter-spacing: 0.1em;
+  }
+
+  .panel__text {
+    position: relative;
+    z-index: 1;
+    max-width: 30rem;
+  }
+
+  .panel__media {
+    position: relative;
+    z-index: 1;
+    margin: 0;
+    aspect-ratio: 5 / 4;
+    overflow: hidden;
+    background: var(--paper-300);
+    box-shadow: 0 18px 40px -28px rgba(28, 28, 27, 0.4);
+  }
+
+  .panel__media img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: saturate(0.92) contrast(1.02);
+  }
+
+  .panel--flip .panel__media {
+    order: 1;
+  }
+
+  .panel__sub {
+    margin: 0 0 1rem;
+    font-family: var(--font-sans);
+    font-size: 0.68rem;
+    letter-spacing: 0.34em;
+    text-transform: uppercase;
+    color: var(--leaf-600);
+  }
+
+  .panel__title {
+    margin: 0 0 1.3rem;
+    font-family: var(--font-serif);
+    font-size: clamp(2.1rem, 1.5rem + 2.4vw, 3.6rem);
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    line-height: 1.25;
+    color: var(--ink-900);
+  }
+
+  .panel__body {
+    margin: 0 0 1.6rem;
+    font-size: clamp(0.9rem, 0.85rem + 0.2vw, 1rem);
+    line-height: 2.15;
+    color: var(--ink-700);
+  }
+
+  .panel__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.82rem;
+    letter-spacing: 0.14em;
+    color: var(--ink-900);
+    text-decoration: none;
+    border-bottom: 1px solid var(--line-strong);
+    padding-bottom: 0.25rem;
+  }
+
+  .panel__link:hover {
+    color: var(--leaf-600);
+    border-bottom-color: var(--leaf-500);
+  }
+
+  .panel__leaf {
+    position: absolute;
+    right: clamp(1.4rem, 4vw, 4rem);
+    bottom: clamp(1.4rem, 4vh, 2.6rem);
+    color: var(--leaf-500);
+    opacity: 0.85;
+  }
+
+  .panel--flip .panel__leaf {
+    right: auto;
+    left: clamp(1.4rem, 4vw, 4rem);
+  }
+
+  @media (max-width: 900px) {
+    .panel,
+    .panel--flip {
+      grid-template-columns: 1fr;
+      min-height: auto;
+      padding-block: clamp(2.6rem, 8vh, 4rem);
+    }
+
+    .panel--flip .panel__text {
+      order: 0;
+    }
+
+    .panel__title {
+      font-size: clamp(2rem, 1.4rem + 3vw, 2.6rem);
+    }
+  }
+
+  /* ================= 共通セクション ================= */
+  .section {
+    padding: clamp(3rem, 8vh, 5.5rem) 0;
+  }
+
+  .section--paper {
+    background: var(--paper-50);
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .section--tight {
+    padding: clamp(2.2rem, 5vh, 3.4rem) 0;
+  }
+
+  .sec-head {
+    margin-bottom: clamp(1.8rem, 4vh, 2.8rem);
+    max-width: 46rem;
+  }
+
+  .sec-head--row {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1.4rem;
+    max-width: none;
+  }
+
+  .sec-title {
+    margin: 0.5rem 0 0.9rem;
+    font-family: var(--font-serif);
+    font-size: var(--fs-h2);
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    line-height: 1.5;
+  }
+
+  .sec-title--sm {
+    font-size: clamp(1.2rem, 1.05rem + 0.6vw, 1.5rem);
+    margin-bottom: 0;
+  }
+
+  .sec-lead {
+    margin: 0;
+    color: var(--ink-700);
+    line-height: 2;
+    font-size: 0.94rem;
+  }
+
+  .sec-note {
+    margin: 0.7rem 0 0;
+    font-size: 0.76rem;
+    color: var(--ink-500);
+  }
+
+  .sec-cta {
+    margin-top: clamp(1.6rem, 3vh, 2.4rem);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.7rem;
+  }
+
+  .dish-grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+    gap: clamp(0.9rem, 1.6vw, 1.4rem);
+  }
+
+  @media (max-width: 719px) {
+    .dish-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  /* ---- コース ---- */
+  .course-grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
+  }
+
+  .course {
+    background: var(--paper-100);
+    padding: clamp(1.4rem, 3vw, 2.1rem);
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  .course__no {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    letter-spacing: 0.24em;
+    color: var(--leaf-600);
+  }
+
+  .course__name {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-size: 1.24rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+  }
+
+  .course__price {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-size: 1.5rem;
+    letter-spacing: 0.02em;
+  }
+
+  .course__desc {
+    margin: 0;
+    font-size: 0.86rem;
+    line-height: 1.9;
+    color: var(--ink-700);
+    flex: 1 1 auto;
+  }
+
+  .course__meta {
+    margin: 0;
+    font-size: 0.74rem;
+    color: var(--ink-500);
+  }
+
+  .tea {
+    margin-top: 1px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem 2rem;
+    padding: clamp(1.3rem, 3vw, 1.9rem);
+    background: var(--leaf-tint);
+    border: 1px solid color-mix(in srgb, var(--leaf-500) 26%, var(--line));
+  }
+
+  .tea__name {
+    margin: 0 0 0.4rem;
+    font-family: var(--font-serif);
+    font-size: 1.15rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+  }
+
+  .tea__desc {
+    margin: 0;
+    font-size: 0.84rem;
+    line-height: 1.8;
+    color: var(--ink-700);
+    max-width: 44rem;
+  }
+
+  .tea__price {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-size: 1.5rem;
+  }
+
+  /* ---- 点心 ---- */
+  .dimsum-group + .dimsum-group {
+    margin-top: clamp(1.8rem, 4vh, 2.6rem);
+  }
+
+  .dimsum-group__title {
+    margin: 0 0 0.9rem;
+    font-family: var(--font-sans);
+    font-size: 0.76rem;
+    font-weight: 500;
+    letter-spacing: 0.26em;
+    color: var(--leaf-600);
+  }
+
+  /* ---- サービス ---- */
+  .svc {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .svc__item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 0.9rem;
+    border: 1px solid var(--line-strong);
+    background: var(--paper-100);
+    font-size: 0.8rem;
+    color: var(--ink-700);
+  }
+
+  .svc__dot {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--leaf-500);
+  }
+
+  /* ---- 店舗 ---- */
+  .store {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+    gap: clamp(1.6rem, 4vw, 3.4rem);
+    align-items: start;
+  }
+
+  .store__facts {
+    margin: 1.4rem 0 0;
+    display: grid;
+    gap: 1rem;
+  }
+
+  .store__facts dt {
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+    color: var(--ink-500);
+    margin-bottom: 0.25rem;
+  }
+
+  .store__facts dd {
+    margin: 0;
+    font-size: 0.9rem;
+    line-height: 1.9;
+    color: var(--ink-900);
+  }
+
+  .store__muted {
+    color: var(--ink-500);
+    font-size: 0.8rem;
+  }
+
+  .store__cta {
+    margin-top: 1.6rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.7rem;
+  }
+
+  .store__map a {
+    position: relative;
+    display: block;
+    border: 1px solid var(--line);
+    background: var(--paper-100);
+    text-decoration: none;
+    overflow: hidden;
+    min-height: 16rem;
+    aspect-ratio: 4 / 3;
+  }
+
+  .store__map img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 600ms var(--ease);
+  }
+
+  .store__map a:hover img {
+    transform: scale(1.03);
+  }
+
+  .store__map-cap {
+    position: absolute;
+    left: 1.2rem;
+    bottom: 1.1rem;
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    color: var(--ink-900);
+    background: var(--paper-50);
+    padding: 0.4rem 0.7rem;
+    border: 1px solid var(--line-strong);
+  }
+
+  @media (max-width: 900px) {
+    .store {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

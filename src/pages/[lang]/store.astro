@@ -1,0 +1,351 @@
+---
+import Base from '../../layouts/Base.astro';
+import ContourField from '../../components/ContourField.astro';
+import { LANGUAGES, t, metaOf, href, type Lang } from '../../lib/i18n';
+import { STORE, SERVICES } from '../../lib/menu';
+
+export function getStaticPaths() {
+  return LANGUAGES.map((l) => ({ params: { lang: l.path }, props: { lang: l.code } }));
+}
+
+const { lang } = Astro.props as { lang: Lang };
+const m = metaOf(lang);
+
+const address = STORE.address[lang] ?? STORE.address.ja;
+const access = STORE.access[lang] ?? STORE.access.ja;
+const mapQuery = encodeURIComponent(STORE.address.ja);
+const mapUrl = STORE.links.googleMaps ?? `https://www.google.com/maps/search/?api=1&query=${mapQuery}`;
+const mapEmbed = `https://www.google.com/maps?q=${mapQuery}&z=17&hl=${m.htmlLang}&output=embed`;
+const enabledServices = SERVICES.items.filter((s) => s.enabled);
+---
+
+<Base
+  lang={lang}
+  route="/store"
+  title={`${t(lang, 'nav.store')}｜${t(lang, 'brand.name')}`}
+  description={t(lang, 'seo.store_desc')}
+>
+  <header class="store-head">
+    <ContourField variant="band" lines={16} opacity={0.4} class="store-head__contour" />
+    <div class="container store-head__inner">
+      <p class="eyebrow">{t(lang, 'store.eyebrow')}</p>
+      <h1 class="store-head__title">{t(lang, 'store.title')}</h1>
+      <p class="store-head__lead">{address}</p>
+    </div>
+  </header>
+
+  <div class="container store-body">
+    {/* 地図：そのまま拡大縮小できる埋め込み＋外部マップへの導線 */}
+    <section class="map" aria-label={t(lang, 'store.map_label')}>
+      <div class="map__frame">
+        <iframe
+          src={mapEmbed}
+          title={`${t(lang, 'brand.name')} — ${t(lang, 'store.map_label')}`}
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          allowfullscreen
+        ></iframe>
+      </div>
+      <div class="map__bar">
+        <p class="map__cap">{address}</p>
+        <a class="btn btn--leaf btn--sm" href={mapUrl} target="_blank" rel="noopener noreferrer">
+          {t(lang, 'store.map_open')}
+          <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </section>
+
+    <div class="panels">
+      <section class="panel">
+        <h2 class="panel__title">{t(lang, 'store.access')}</h2>
+        <p class="panel__body" set:html={access} />
+      </section>
+
+      <section class="panel">
+        <h2 class="panel__title">{t(lang, 'store.hours')}</h2>
+        <dl class="kv">
+          <div>
+            <dt>{t(lang, 'store.day_weekday')}</dt>
+            <dd>{STORE.hours.weekday.open}–{STORE.hours.weekday.close}</dd>
+          </div>
+          <div>
+            <dt>{t(lang, 'store.day_weekend')}</dt>
+            <dd>{STORE.hours.weekend.open}–{STORE.hours.weekend.close}</dd>
+          </div>
+          <div>
+            <dt>{t(lang, 'store.closed')}</dt>
+            <dd>{t(lang, 'store.closed_tuesday')}</dd>
+          </div>
+        </dl>
+        <p class="panel__note">{t(lang, 'store.last_order')}</p>
+      </section>
+
+      <section class="panel">
+        <h2 class="panel__title">{t(lang, 'store.seats')}</h2>
+        <dl class="kv">
+          <div>
+            <dt>{t(lang, 'store.seats')}</dt>
+            <dd>{t(lang, 'store.seats_value')}</dd>
+          </div>
+          <div>
+            <dt>{t(lang, 'store.smoking')}</dt>
+            <dd>{STORE.smoking.note[lang] ?? STORE.smoking.note.ja}</dd>
+          </div>
+        </dl>
+      </section>
+
+      <section class="panel">
+        <h2 class="panel__title">{t(lang, 'store.tel')}</h2>
+        <p class="panel__tel">
+          <a href={`tel:${STORE.tel}`}>{STORE.telDisplay}</a>
+        </p>
+        <p class="panel__note">{t(lang, 'store.takeout')}</p>
+        <p class="panel__note">{t(lang, 'store.reservation_note')}</p>
+      </section>
+
+      <figure class="panel panel--photo">
+        <img src="/images/place/interior.jpg" alt={t(lang, 'store.photo_alt')} width="1280" height="1280" loading="lazy" decoding="async" />
+      </figure>
+    </div>
+
+    <section class="services">
+      <h2 class="services__title">{t(lang, 'services.title')}</h2>
+      <ul class="services__list">
+        {
+          enabledServices.map((s) => (
+            <li class="services__item">
+              <span class="services__dot" aria-hidden="true" />
+              {s.label[lang] ?? s.label.ja}
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <div class="store-cta">
+      <a class="btn btn--ink" href={href(lang, '/menu')}>{t(lang, 'common.view_menu')}</a>
+      <a class="btn btn--ghost" href={href(lang, '/menu/course')}>{t(lang, 'course.cta')}</a>
+    </div>
+  </div>
+</Base>
+
+<style>
+  .store-head {
+    position: relative;
+    padding: clamp(3.2rem, 9vh, 6rem) 0 clamp(1.6rem, 3vh, 2.4rem);
+    overflow: hidden;
+  }
+
+  .store-head__contour {
+    position: absolute;
+    inset: auto 0 -10% 0;
+    opacity: 0.45;
+  }
+
+  .store-head__inner {
+    position: relative;
+  }
+
+  .store-head__title {
+    margin: 0.6rem 0 0.7rem;
+    font-family: var(--font-serif);
+    font-size: var(--fs-h1);
+    font-weight: 500;
+    letter-spacing: 0.08em;
+  }
+
+  .store-head__lead {
+    margin: 0;
+    color: var(--ink-700);
+    line-height: 1.9;
+  }
+
+  .store-body {
+    padding-bottom: clamp(3rem, 8vh, 6rem);
+  }
+
+  /* ---- 地図 ---- */
+  .map {
+    margin-bottom: clamp(2rem, 4vh, 3rem);
+  }
+
+  .map__frame {
+    position: relative;
+    border: 1px solid var(--line);
+    background: var(--paper-200);
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+  }
+
+  .map__frame iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    filter: saturate(0.75) contrast(0.96);
+  }
+
+  .map__bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.8rem 1.4rem;
+    padding-top: 0.9rem;
+    border-top: 1px solid var(--line);
+    margin-top: 0.9rem;
+  }
+
+  .map__cap {
+    margin: 0;
+    font-size: 0.88rem;
+    color: var(--ink-700);
+  }
+
+  .map__cap + .btn,
+  .map__bar .btn {
+    margin-left: auto;
+  }
+
+  /* ---- 情報パネル ---- */
+  .panels {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
+  }
+
+  .panel {
+    background: var(--paper-100);
+    padding: clamp(1.3rem, 2.4vw, 1.9rem);
+  }
+
+  .panel--photo {
+    margin: 0;
+    padding: 0;
+    min-height: 12rem;
+    overflow: hidden;
+  }
+
+  .panel--photo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .panel__title {
+    margin: 0 0 1rem;
+    font-family: var(--font-serif);
+    font-size: 1rem;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    color: var(--ink-900);
+  }
+
+  .panel__body {
+    margin: 0;
+    font-size: 0.9rem;
+    line-height: 1.95;
+    color: var(--ink-700);
+  }
+
+  .panel__note {
+    margin: 0.9rem 0 0;
+    font-size: 0.78rem;
+    line-height: 1.8;
+    color: var(--ink-500);
+  }
+
+  .panel__tel {
+    margin: 0 0 0.4rem;
+  }
+
+  .panel__tel a {
+    font-family: var(--font-mono);
+    font-size: 1.15rem;
+    letter-spacing: 0.06em;
+    color: var(--ink-900);
+    text-decoration: none;
+  }
+
+  .panel__tel a:hover {
+    color: var(--leaf-600);
+  }
+
+  .kv {
+    margin: 0;
+    display: grid;
+    gap: 0.55rem;
+  }
+
+  .kv > div {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.2rem 0.9rem;
+  }
+
+  .kv dt {
+    font-size: 0.76rem;
+    letter-spacing: 0.1em;
+    color: var(--ink-500);
+    min-width: 5.5em;
+  }
+
+  .kv dd {
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--ink-900);
+  }
+
+  /* ---- サービス ---- */
+  .services {
+    margin-top: clamp(2rem, 4vh, 3rem);
+    padding-top: clamp(1.6rem, 3vh, 2.2rem);
+    border-top: 1px solid var(--line);
+  }
+
+  .services__title {
+    margin: 0 0 1.1rem;
+    font-family: var(--font-serif);
+    font-size: 1.05rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+  }
+
+  .services__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .services__item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 0.9rem;
+    border: 1px solid var(--line);
+    font-size: 0.8rem;
+    color: var(--ink-700);
+    background: var(--paper-50);
+  }
+
+  .services__dot {
+    width: 5px;
+    height: 5px;
+    background: var(--leaf-500);
+    border-radius: 50%;
+  }
+
+  .store-cta {
+    margin-top: clamp(2.4rem, 5vh, 3.4rem);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+  }
+</style>

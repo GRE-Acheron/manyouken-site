@@ -1,0 +1,62 @@
+---
+/**
+ * PageTop — 内页左上角的品牌角标（字标 + 嫩叶）
+ * 侧栏只负责导航，logo 归内容区，点一下回首页。
+ */
+import Logo from './Logo.astro';
+import { href, type Lang } from '../lib/i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+---
+
+<div class="pagetop">
+  <a class="pagetop__brand" href={href(lang, '/')} aria-label={lang === 'ja' ? '万葉軒 ホーム' : '万葉軒 Home'}>
+    <Logo lang={lang} variant="rail" />
+  </a>
+  <slot />
+</div>
+
+<style>
+  .pagetop {
+    width: 100%;
+    align-self: flex-start;
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-start;
+    gap: 1.5rem;
+    margin-bottom: clamp(1.4rem, 3vw, 2.2rem);
+  }
+
+  .pagetop__brand {
+    display: block;
+    line-height: 0;
+    color: inherit;
+    text-decoration: none;
+    opacity: 0.92;
+    transition: opacity var(--dur) var(--ease);
+  }
+
+  .pagetop__brand:hover,
+  .pagetop__brand:focus-visible {
+    opacity: 1;
+  }
+
+  /* 让内页的角标比侧栏那版再小一点，别抢标题 */
+  .pagetop__brand :global(.logo--rail) {
+    --logo-size: 58px;
+  }
+
+  @media (max-width: 600px) {
+    .pagetop {
+      margin-bottom: 1.1rem;
+    }
+
+    .pagetop__brand :global(.logo--rail) {
+      --logo-size: 48px;
+    }
+  }
+</style>

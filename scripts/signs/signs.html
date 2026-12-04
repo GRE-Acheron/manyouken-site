@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <title>万葉軒 サイン</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600&family=Noto+Sans+JP:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --paper: #f7f5f0;
+        --paper-2: #f3efea;
+        --ink: #1c1c1b;
+        --ink-2: #575550;
+        --ink-3: #8c8881;
+        --line: #e5e1d8;
+        --line-strong: #d8d3c8;
+        --contour: #d9d4c6;
+        --tea: #6b4f35;
+        --leaf: #8fb339;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html,
+      body {
+        height: 100%;
+      }
+
+      body {
+        background: var(--paper);
+        color: var(--ink);
+        font-family: 'Shippori Mincho', 'Yu Mincho', 'YuMincho', serif;
+        -webkit-font-smoothing: antialiased;
+        overflow: hidden;
+      }
+
+      /* 紙の繊維（ごく淡いノイズ） */
+      body::before {
+        content: '';
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        opacity: 0.5;
+        mix-blend-mode: multiply;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.86' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.09'/%3E%3C/svg%3E");
+      }
+
+      .sign {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        padding: 7% 9%;
+        text-align: center;
+      }
+
+      /* 外枠の細線 */
+      .sign::after {
+        content: '';
+        position: absolute;
+        inset: 4.2%;
+        border: 1px solid var(--line-strong);
+        pointer-events: none;
+      }
+
+      /* 山水の等高線（下辺） */
+      .contour {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 34%;
+        opacity: 0.85;
+        pointer-events: none;
+      }
+
+      .contour svg {
+        width: 100%;
+        height: 100%;
+        display: block;
+      }
+
+      .mark {
+        position: absolute;
+        top: 7.4%;
+        left: 0;
+        right: 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 0.55em;
+        font-size: clamp(11px, 1.05vh, 22px);
+        letter-spacing: 0.34em;
+        color: var(--ink-3);
+      }
+
+      .mark span {
+        display: block;
+        width: 1.6em;
+        height: 1px;
+        background: var(--line-strong);
+      }
+
+      .body {
+        position: relative;
+        z-index: 2;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 2.8vh;
+        min-height: 100%;
+        padding-bottom: 5vh;
+      }
+
+      .icon {
+        display: block;
+        width: min(19vh, 31vw);
+        height: auto;
+      }
+
+      .icon path,
+      .icon line,
+      .icon rect,
+      .icon circle {
+        vector-effect: non-scaling-stroke;
+      }
+
+      .kanji {
+        font-size: min(9.6vh, 19.5vw);
+        font-weight: 500;
+        letter-spacing: 0.12em;
+        line-height: 1.04;
+        text-indent: 0.12em;
+        white-space: nowrap;
+      }
+
+      .en {
+        font-family: 'Noto Sans JP', 'Segoe UI', sans-serif;
+        font-size: clamp(9px, 1.7vh, 26px);
+        letter-spacing: 0.44em;
+        text-indent: 0.44em;
+        color: var(--ink-2);
+        text-transform: uppercase;
+      }
+
+      .rule {
+        width: clamp(28px, 7vh, 90px);
+        height: 1px;
+        background: var(--line-strong);
+      }
+
+      .note {
+        font-size: clamp(11px, 2.15vh, 34px);
+        letter-spacing: 0.1em;
+        color: var(--ink);
+        line-height: 1.8;
+      }
+
+      .note small {
+        display: block;
+        margin-top: 0.55em;
+        font-family: 'Noto Sans JP', 'Segoe UI', sans-serif;
+        font-size: 0.52em;
+        letter-spacing: 0.3em;
+        color: var(--ink-3);
+        text-transform: uppercase;
+      }
+
+      .leaf {
+        position: absolute;
+        right: 8.4%;
+        bottom: 7.6%;
+        width: clamp(14px, 3.4vh, 46px);
+        color: var(--leaf);
+        opacity: 0.92;
+      }
+
+      /* 16:9（横）では字を少し小さく、余白を広く */
+      body.landscape .sign {
+        padding: 6% 12%;
+      }
+
+      body.landscape .body {
+        gap: 2.4vh;
+      }
+
+      body.landscape .kanji {
+        font-size: min(11vh, 12vw);
+      }
+
+      /* 16:9：横向更宽，字与图形按宽度放大，避免显得空 */
+      body.wide .body {
+        gap: 3vh;
+      }
+      body.wide .kanji {
+        font-size: min(13vh, 9vw);
+      }
+      body.wide .icon {
+        width: min(17vh, 13vw);
+      }
+      body.wide .note {
+        font-size: min(2.8vh, 1.6vw);
+      }
+      body.wide .mark {
+        font-size: min(2.4vh, 1.2vw);
+      }
+
+    </style>
+  </head>
+  <body>
+    <div class="sign">
+      <div class="mark"><span></span>万葉軒<span></span></div>
+
+      <div class="contour">
+        <svg viewBox="0 0 1200 420" preserveAspectRatio="none" aria-hidden="true">
+          <g fill="none" stroke="var(--contour)" stroke-width="1">
+            <path d="M0,300 C150,272 240,318 380,290 S620,246 760,280 S980,322 1200,286" />
+            <path d="M0,330 C160,304 250,348 392,318 S628,278 764,310 S986,350 1200,316" />
+            <path d="M0,360 C170,336 258,378 402,348 S636,310 768,340 S992,380 1200,346" />
+            <path d="M0,392 C180,370 266,408 412,378 S644,342 772,370 S998,410 1200,376" />
+            <path d="M0,424 C190,404 274,438 422,408 S652,374 776,400 S1004,440 1200,406" />
+          </g>
+        </svg>
+      </div>
+
+      <!-- RESTROOM -->
+      <div class="body" data-kind="restroom">
+        <svg class="icon" viewBox="0 0 120 92" fill="none" aria-hidden="true">
+          <line x1="104" y1="46" x2="24" y2="46" stroke="var(--ink)" stroke-width="2.2" stroke-linecap="square" />
+          <path d="M44 26 L22 46 L44 66" stroke="var(--ink)" stroke-width="2.2" stroke-linecap="square" stroke-linejoin="miter" fill="none" />
+          <line x1="104" y1="8" x2="104" y2="84" stroke="var(--line-strong)" stroke-width="2" />
+        </svg>
+
+        <div class="kanji">お手洗い</div>
+        <div class="en">Restroom</div>
+        <div class="rule"></div>
+        <div class="note">
+          左へお進みください
+          <small>Please proceed to the left</small>
+        </div>
+      </div>
+
+      <!-- SMOKING -->
+      <div class="body" data-kind="smoking" style="display: none">
+        <svg class="icon" viewBox="0 0 140 92" fill="none" aria-hidden="true">
+          <rect x="18" y="46" width="76" height="12" rx="1.5" stroke="var(--ink)" stroke-width="2.2" />
+          <line x1="18" y1="52" x2="18" y2="52" stroke="var(--ink)" />
+          <line x1="98" y1="46" x2="98" y2="58" stroke="var(--ink)" stroke-width="2.2" />
+          <rect x="106" y="46" width="16" height="12" rx="1.5" stroke="var(--ink)" stroke-width="2.2" />
+          <path d="M112 36 c7 -7 -7 -13 0 -21" stroke="var(--ink-2)" stroke-width="1.7" stroke-linecap="round" fill="none" />
+          <path d="M122 34 c7 -7 -7 -13 0 -21" stroke="var(--ink-2)" stroke-width="1.7" stroke-linecap="round" fill="none" />
+          <circle cx="110" cy="46" r="2.4" fill="var(--ink)" />
+          <line x1="12" y1="72" x2="128" y2="72" stroke="var(--line-strong)" stroke-width="2" />
+        </svg>
+
+        <div class="kanji">喫煙所</div>
+        <div class="en">Smoking area</div>
+        <div class="rule"></div>
+        <div class="note">
+          ドアは必ずお閉めください
+          <small>Please close the door</small>
+        </div>
+      </div>
+
+      <svg class="leaf" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <path d="M27 5c-9 .4-15 4.4-17.4 10.4-1 2.6-.8 5.4.5 7.6 1.3 2.2 3.6 3.4 6.1 3 6.2-1 10.4-7.1 10.8-16V5Z" fill="currentColor" fill-opacity=".16" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" />
+        <path d="M25.2 7.4C19 10.6 14.2 15.6 11.2 22" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" />
+        <path d="M8 27c-1.6-.6-2.6-2-2.8-3.6" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" />
+      </svg>
+    </div>
+
+    <script>
+      const params = new URLSearchParams(location.search);
+      const kind = params.get('kind') === 'smoking' ? 'smoking' : 'restroom';
+      document.querySelectorAll('.body').forEach((el) => {
+        el.style.display = el.dataset.kind === kind ? '' : 'none';
+      });
+      const ratio = params.get('ratio') || '916';
+  if (ratio === '169' || ratio === '43') document.body.classList.add('landscape');
+  if (ratio === '169') document.body.classList.add('wide');
+      if (params.get('noicon') === '1') document.querySelector(`[data-kind="${kind}"]`).style.gap = '2.2vh';
+    </script>
+  </body>
+</html>

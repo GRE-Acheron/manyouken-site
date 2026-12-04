@@ -1,0 +1,334 @@
+﻿---
+/**
+ * DishDialog — 1 品の詳細（ネイティブ <dialog>）
+ *
+ * ・ページに 1 個だけ置く。カードの [data-dish-id] を押すと中身を差し替えて開く。
+ * ・中身は JSON（<script type="application/json">）から。JS 無効時は
+ *   カード側の本文（品名・価格・説明・材料）がそのまま読めるので情報は失われない。
+ */
+import { t, formatNumber, formatPrice, type Lang } from '../lib/i18n';
+import {
+  visibleDishes,
+  primaryImage,
+  statusKey,
+  availabilityNote,
+  dishLabel,
+  dishCount,
+  type Dish,
+} from '../lib/menu';
+
+interface Props {
+  lang: Lang;
+  dishes?: Dish[];
+}
+
+const { lang, dishes } = Astro.props as Props;
+const list = (dishes ?? visibleDishes()).filter((d) => d.visible !== false);
+
+const payload = list.map((d) => {
+  const st = statusKey(d);
+  const img = primaryImage(d);
+  return {
+    id: d.id,
+    name: dishLabel(d, lang),
+    desc: d.desc?.[lang] ?? '',
+    ing: d.ingredients?.[lang] ?? '',
+    allergens: (d.allergens ?? []).join('・'),
+    price: formatPrice(d.price, lang),
+    priceNote: d.priceNote ?? '',
+    count: dishCount(d, lang),
+    status: st ? { label: t(lang, st), note: availabilityNote(d, lang) } : null,
+    img: img?.src ?? null,
+    imgAlt: img?.alt ?? dishLabel(d, lang),
+  };
+});
+
+const ui = {
+  detail: t(lang, 'dish.detail'),
+  ingredients: t(lang, 'dish.ingredients'),
+  allergens: t(lang, 'dish.allergens'),
+  close: t(lang, 'dish.close'),
+  unsplash: t(lang, 'dish.no_image'),
+};
+---
+
+<dialog class="dish-dialog" id="dish-dialog" aria-labelledby="dd-title">
+  <div class="dd__panel">
+    <button class="dd__close" type="button" data-dd-close aria-label={ui.close}>
+      <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4">
+        <path d="M3 3l10 10M13 3L3 13" />
+      </svg>
+    </button>
+
+    <figure class="dd__media" data-dd="media" hidden>
+      <img alt="" width="960" height="640" />
+    </figure>
+
+    <div class="dd__body">
+      <p class="dd__status badge" data-dd="status" hidden></p>
+      <h2 class="dd__title" id="dd-title" data-dd="title"></h2>
+      <p class="dd__desc" data-dd="desc"></p>
+
+      <dl class="dd__facts">
+        <div data-dd="row-ing" hidden>
+          <dt>{ui.ingredients}</dt>
+          <dd data-dd="ing"></dd>
+        </div>
+        <div data-dd="row-allergens" hidden>
+          <dt>{ui.allergens}</dt>
+          <dd data-dd="allergens"></dd>
+        </div>
+      </dl>
+
+      <p class="dd__price" data-dd="price"></p>
+      <p class="dd__note" data-dd="priceNote" hidden></p>
+    </div>
+  </div>
+</dialog>
+
+<script type="application/json" id="dish-payload" set:html={JSON.stringify(payload)} />
+
+<script is:inline define:vars={{ DISHES: payload, UI: ui }}>
+  (function () {
+    var dlg = document.getElementById('dish-dialog');
+    if (!dlg || !dlg.showModal) return;
+
+    var byId = {};
+    (DISHES || []).forEach(function (d) {
+      byId[d.id] = d;
+    });
+
+    var q = function (key) {
+      return dlg.querySelector('[data-dd="' + key + '"]');
+    };
+
+    function open(id, trigger) {
+      var d = byId[id];
+      if (!d) return;
+
+      var media = q('media');
+      var img = media ? media.querySelector('img') : null;
+      if (d.img && media && img) {
+        img.src = d.img;
+        img.alt = d.imgAlt || d.name;
+        media.hidden = false;
+      } else if (media) {
+        media.hidden = true;
+      }
+
+      q('title').textContent = d.name;
+      if (d.count) q('title').insertAdjacentHTML('beforeend', ' <span class="dd__count">' + d.count + '</span>');
+
+      var desc = q('desc');
+      desc.textContent = d.desc || '';
+      desc.hidden = !d.desc;
+
+      var status = q('status');
+      if (d.status) {
+        status.textContent = d.status.note ? d.status.label + '（' + d.status.note + '）' : d.status.label;
+        status.hidden = false;
+      } else if (status) {
+        status.hidden = true;
+      }
+
+      var rowIng = q('row-ing');
+      if (d.ing) {
+        q('ing').textContent = d.ing;
+        rowIng.hidden = false;
+      } else if (rowIng) {
+        rowIng.hidden = true;
+      }
+
+      var rowAl = q('row-allergens');
+      if (d.allergens) {
+        q('allergens').textContent = d.allergens;
+        rowAl.hidden = false;
+      } else if (rowAl) {
+        rowAl.hidden = true;
+      }
+
+      q('price').textContent = d.price;
+      var note = q('priceNote');
+      if (d.priceNote) {
+        note.textContent = d.priceNote;
+        note.hidden = false;
+      } else if (note) {
+        note.hidden = true;
+      }
+
+      dlg.dataset.trigger = '';
+      if (trigger && trigger.id) dlg.dataset.trigger = trigger.id;
+      dlg.showModal();
+      document.documentElement.style.overflow = 'hidden';
+    }
+
+    var lastTrigger = null;
+
+    document.addEventListener('click', function (e) {
+      var btn = e.target.closest('[data-dish-id]');
+      if (btn) {
+        lastTrigger = btn;
+        open(btn.getAttribute('data-dish-id'), btn);
+        return;
+      }
+      if (e.target.closest('[data-dd-close]')) {
+        dlg.close();
+      }
+    });
+
+    dlg.addEventListener('click', function (e) {
+      // パネル外（バックドロップ）クリックで閉じる
+      if (!e.target.closest('.dd__panel')) dlg.close();
+    });
+
+    dlg.addEventListener('close', function () {
+      document.documentElement.style.overflow = '';
+      if (lastTrigger && lastTrigger.focus) lastTrigger.focus();
+    });
+  })();
+</script>
+
+<style>
+  .dish-dialog {
+    width: min(46rem, calc(100vw - 2rem));
+    max-height: calc(100dvh - 2rem);
+    padding: 0;
+    border: 1px solid var(--line-strong);
+    border-radius: 6px;
+    background: var(--paper-100);
+    color: var(--ink-900);
+    overflow: hidden;
+    box-shadow: 0 40px 90px -60px rgba(28, 28, 27, 0.85);
+  }
+
+  .dish-dialog::backdrop {
+    background: rgba(28, 28, 27, 0.3);
+    backdrop-filter: blur(6px);
+  }
+
+  .dd__panel {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: clamp(1.1rem, 2.4vw, 1.6rem);
+    max-height: calc(100dvh - 2rem);
+    overflow-y: auto;
+    /* 縁に余白を残す：中の写真が小窓の端に接しないように */
+    padding: clamp(1rem, 2.4vw, 1.6rem);
+  }
+
+  @media (min-width: 720px) {
+    .dd__panel:has(.dd__media:not([hidden])) {
+      grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+      align-items: start;
+    }
+  }
+
+  .dd__media {
+    margin: 0;
+    background: var(--paper-200);
+    border-radius: 3px;
+    overflow: hidden;
+    aspect-ratio: 4 / 3;
+    align-self: start;
+  }
+
+  .dd__media img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .dd__body {
+    padding: 0.2rem clamp(0.2rem, 1vw, 0.6rem) 0.4rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+  }
+
+  .dd__title {
+    font-family: var(--font-serif);
+    font-size: clamp(1.3rem, 1.05rem + 0.9vw, 1.75rem);
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    line-height: 1.4;
+    margin: 0;
+  }
+
+  .dd__count {
+    font-family: var(--font-sans);
+    font-size: 0.82rem;
+    font-weight: 400;
+    color: var(--ink-500);
+    letter-spacing: 0.04em;
+  }
+
+  .dd__desc {
+    margin: 0;
+    color: var(--ink-700);
+    line-height: 1.85;
+    font-size: 0.95rem;
+  }
+
+  .dd__facts {
+    margin: 0;
+    display: grid;
+    gap: 0.55rem;
+    border-top: 1px solid var(--line);
+    padding-top: 0.9rem;
+  }
+
+  .dd__facts dt {
+    font-size: 0.72rem;
+    letter-spacing: 0.16em;
+    color: var(--ink-500);
+    margin-bottom: 0.2rem;
+  }
+
+  .dd__facts dd {
+    margin: 0;
+    font-size: 0.88rem;
+    line-height: 1.8;
+    color: var(--ink-700);
+  }
+
+  .dd__price {
+    margin: 0.2rem 0 0;
+    font-family: var(--font-serif);
+    font-size: 1.35rem;
+    letter-spacing: 0.04em;
+  }
+
+  .dd__note {
+    margin: 0;
+    font-size: 0.76rem;
+    color: var(--ink-500);
+  }
+
+  .dd__close {
+    position: absolute;
+    top: 0.7rem;
+    right: 0.7rem;
+    z-index: 2;
+    width: 2.2rem;
+    height: 2.2rem;
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--line);
+    background: var(--paper-50);
+    color: var(--ink-700);
+    cursor: pointer;
+    border-radius: 50%;
+  }
+
+  .dd__close:hover {
+    color: var(--ink-900);
+    border-color: var(--line-strong);
+  }
+
+  .dd__status {
+    align-self: flex-start;
+    margin: 0;
+  }
+</style>

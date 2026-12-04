@@ -1,0 +1,134 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://manyoken.example/schema/menu.schema.json",
+  "title": "万葉軒 菜单数据（menu.json）",
+  "type": "object",
+  "required": ["schemaVersion", "currency", "categories", "items"],
+  "additionalProperties": false,
+  "definitions": {
+    "i18nText": {
+      "type": "object",
+      "description": "9 语言文案；ja 为权威源，其余语言缺省时视为未翻译",
+      "properties": {
+        "ja": { "type": "string", "description": "日本語（必須）" },
+        "en": { "type": "string" },
+        "zh-CN": { "type": "string" },
+        "zh-TW": { "type": "string" },
+        "ko": { "type": "string" },
+        "de": { "type": "string" },
+        "fr": { "type": "string" },
+        "es": { "type": "string" },
+        "ru": { "type": "string" }
+      },
+      "required": ["ja"],
+      "additionalProperties": false
+    },
+    "count": {
+      "type": "object",
+      "description": "数量/份数（如「2個」「10個」「2本」），9 语言全量文案，用于渲染徽标",
+      "properties": {
+        "ja": { "type": "string" },
+        "en": { "type": "string" },
+        "zh-CN": { "type": "string" },
+        "zh-TW": { "type": "string" },
+        "ko": { "type": "string" },
+        "de": { "type": "string" },
+        "fr": { "type": "string" },
+        "es": { "type": "string" },
+        "ru": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "image": {
+      "type": "object",
+      "required": ["src", "alt"],
+      "additionalProperties": false,
+      "properties": {
+        "src": { "type": "string", "description": "站点内绝对路径，如 /images/dishes/xxx.webp" },
+        "alt": { "$ref": "#/definitions/i18nText" },
+        "width": { "type": "integer" },
+        "height": { "type": "integer" }
+      }
+    },
+    "item": {
+      "type": "object",
+      "required": [
+        "id", "cat", "sort", "visible", "price", "status",
+        "name", "desc", "ingredients", "allergens", "images", "tags"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9-]+$", "description": "稳定唯一 id，勿因改名而变动" },
+        "cat": { "type": "string", "description": "必须存在于 categories[].id" },
+        "subcat": { "type": ["string", "null"], "description": "staple / dimsum 必填" },
+        "sort": { "type": "integer", "description": "排序权重，步进 10 便于插入" },
+        "visible": { "type": "boolean", "description": "false = 站内隐藏但保留数据" },
+        "price": { "type": "integer", "minimum": 1, "description": "含税价（日元整数，渲染时加千分位）" },
+        "oldPrice": { "type": ["integer", "null"], "description": "改价前价格，仅存档" },
+        "priceNote": { "type": ["string", "null"], "description": "如「+300円」「+100g」" },
+        "status": {
+          "enum": ["available", "sold_out", "off_hours"],
+          "description": "available 不显示徽标；sold_out 朱砂红；off_hours 秋香金"
+        },
+        "statusNote": { "$ref": "#/definitions/i18nText" },
+        "availability": {
+          "type": ["object", "null"],
+          "additionalProperties": false,
+          "properties": {
+            "lunch": { "type": "boolean" },
+            "dinner": { "type": "boolean" },
+            "weekdayOnly": { "type": "boolean" },
+            "weekendOnly": { "type": "boolean" },
+            "from": { "type": "string", "description": "HH:MM" },
+            "to": { "type": "string", "description": "HH:MM" },
+            "season": { "type": "string" }
+          }
+        },
+        "count": { "$ref": "#/definitions/count" },
+        "name": { "$ref": "#/definitions/i18nText" },
+        "desc": { "$ref": "#/definitions/i18nText" },
+        "ingredients": { "$ref": "#/definitions/i18nText" },
+        "allergens": { "type": "array", "items": { "type": "string" }, "description": "代号数组，如 shrimp/egg/pork" },
+        "images": { "type": "array", "items": { "$ref": "#/definitions/image" } },
+        "tags": { "type": "array", "items": { "type": "string" } },
+        "updatedAt": { "type": "string", "description": "YYYY-MM-DD" }
+      }
+    }
+  },
+  "properties": {
+    "schemaVersion": { "type": "integer", "const": 1 },
+    "updatedAt": { "type": "string" },
+    "currency": { "type": "string", "const": "JPY" },
+    "taxIncluded": { "type": "boolean" },
+    "sourceOfTruth": { "type": "string" },
+    "categories": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "sort", "title", "subs"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string" },
+          "sort": { "type": "integer" },
+          "visible": { "type": "boolean" },
+          "title": { "$ref": "#/definitions/i18nText" },
+          "intro": { "$ref": "#/definitions/i18nText" },
+          "subs": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["id", "title"],
+              "additionalProperties": false,
+              "properties": {
+                "id": { "type": "string" },
+                "sort": { "type": "integer" },
+                "title": { "$ref": "#/definitions/i18nText" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "items": { "type": "array", "items": { "$ref": "#/definitions/item" } }
+  }
+}

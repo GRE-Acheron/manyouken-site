@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "siteUrl": null,
+  "defaultLang": "ja",
+  "languages": [
+    {
+      "code": "ja",
+      "path": "ja",
+      "htmlLang": "ja",
+      "label": "日本語",
+      "ogLocale": "ja_JP",
+      "primary": true
+    },
+    {
+      "code": "en",
+      "path": "en",
+      "htmlLang": "en",
+      "label": "English",
+      "ogLocale": "en_US"
+    },
+    {
+      "code": "zh-CN",
+      "path": "zh-cn",
+      "htmlLang": "zh-Hans",
+      "label": "简体中文",
+      "ogLocale": "zh_CN"
+    },
+    {
+      "code": "zh-TW",
+      "path": "zh-tw",
+      "htmlLang": "zh-Hant",
+      "label": "繁體中文",
+      "ogLocale": "zh_TW"
+    },
+    {
+      "code": "ko",
+      "path": "ko",
+      "htmlLang": "ko",
+      "label": "한국어",
+      "ogLocale": "ko_KR"
+    },
+    {
+      "code": "de",
+      "path": "de",
+      "htmlLang": "de",
+      "label": "Deutsch",
+      "ogLocale": "de_DE"
+    },
+    {
+      "code": "fr",
+      "path": "fr",
+      "htmlLang": "fr",
+      "label": "Français",
+      "ogLocale": "fr_FR"
+    },
+    {
+      "code": "es",
+      "path": "es",
+      "htmlLang": "es",
+      "label": "Español",
+      "ogLocale": "es_ES"
+    },
+    {
+      "code": "ru",
+      "path": "ru",
+      "htmlLang": "ru",
+      "label": "Русский",
+      "ogLocale": "ru_RU"
+    }
+  ],
+  "storageKey": "manyoken_lang",
+  "analytics": {
+    "enabled": false,
+    "provider": null,
+    "id": null
+  },
+  "legacyDomains": [
+    "manyoken-homepage-yc6z.vercel.app"
+  ],
+  "jsonLd": {
+    "priceRange": "¥1,000 - ¥8,800",
+    "servesCuisine": [
+      "Hong Kong cuisine",
+      "Dim sum",
+      "Wonton noodles",
+      "Chinese cuisine"
+    ],
+    "acceptsReservations": false
+  },
+  "reviewNotes": [
+    "siteUrl 待正式域名确定后填写（影响 canonical / sitemap / OG）",
+    "analytics 默认关闭，需要时再开",
+    "legacyDomains 用于旧预览地址 301 跳转配置"
+  ]
+}

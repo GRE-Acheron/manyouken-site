@@ -1,0 +1,842 @@
+/* 万葉軒 管理画面（构建不要の素の JS） */
+
+const LANGS = ['ja', 'en', 'zh-CN', 'zh-TW', 'ko', 'de', 'fr', 'es', 'ru'];
+const LANG_LABEL = { ja: '日本語', en: 'English', 'zh-CN': '简体中文', 'zh-TW': '繁體中文', ko: '한국어', de: 'Deutsch', fr: 'Français', es: 'Español', ru: 'Русский' };
+const STATUS = { available: '在售', sold_out: '售罄', off_hours: '时段外' };
+
+const app = document.getElementById('app');
+
+const state = {
+  user: null,
+  tab: 'dishes',
+  dishes: [],
+  categories: [],
+  query: '',
+  filterCat: '',
+  editing: null,
+  editLang: 'ja',
+  lang: 'ja',
+  i18n: null,
+  i18nQuery: '',
+  users: [],
+  toastTimer: 0,
+};
+
+/* ---------------------------------- 工具 ---------------------------------- */
+
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+async function api(path, options = {}) {
+  const res = await fetch('/api' + path, {
+    credentials: 'same-origin',
+    ...options,
+    headers: options.body && !(options.body instanceof FormData)
+      ? { 'content-type': 'application/json', ...(options.headers ?? {}) }
+      : (options.headers ?? {}),
+  });
+  if (res.status === 401) {
+    state.user = null;
+    render();
+    throw new Error('登录が必要です');
+  }
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(data.error ?? '错误が発生しました');
+  return data;
+}
+
+function toast(message) {
+  let el = document.querySelector('.toast');
+  if (!el) {
+    el = document.createElement('div');
+    el.className = 'toast';
+    document.body.appendChild(el);
+  }
+  el.textContent = message;
+  el.dataset.show = 'true';
+  clearTimeout(state.toastTimer);
+  state.toastTimer = setTimeout(() => (el.dataset.show = 'false'), 2200);
+}
+
+const money = (n) => `¥${Number(n ?? 0).toLocaleString('ja-JP')}`;
+
+/* ---------------------------------- 登录 ---------------------------------- */
+
+function renderLogin() {
+  app.innerHTML = `
+    <div class="login">
+      <form class="login__card" id="login-form">
+        <p class="login__mark">万葉軒</p>
+        <p class="login__sub">内容管理 · CONTENT</p>
+        <div class="field">
+          <label for="passphrase">合言葉</label>
+          <input class="input" id="passphrase" type="password" autocomplete="off"
+                 autocapitalize="characters" spellcheck="false" required
+                 placeholder="请输入合言葉" />
+        </div>
+        <button class="btn" style="width:100%" type="submit">进入</button>
+      </form>
+    </div>`;
+
+  const input = document.getElementById('passphrase');
+  input.focus();
+
+  document.getElementById('login-form').addEventListener('submit', async (event) => {
+    event.preventDefault();
+    try {
+      const data = await api('/login', {
+        method: 'POST',
+        body: JSON.stringify({ passphrase: input.value.trim() }),
+      });
+      state.user = data.user;
+      await bootstrap();
+    } catch (error) {
+      input.select();
+      toast(error.message);
+    }
+  });
+}
+
+/* ---------------------------------- 布局 ---------------------------------- */
+
+const TABS = [
+  ['dishes', '菜品'],
+  ['store', '店铺'],
+  ['services', '服务'],
+  ['i18n', '文案'],
+  ['publish', '发布'],
+].filter(([id]) => id !== 'publish' || state.user?.canPublish);
+
+function renderShell() {
+  const inner = state.editing ? renderEditor() : renderTab();
+  app.innerHTML = `
+    <div class="topbar">
+      <p class="topbar__title">万葉軒 管理</p>
+      <span class="topbar__user">${esc(state.user.name)}</span>
+      <button class="btn btn--ghost btn--sm" id="logout">退出</button>
+    </div>
+    ${state.editing ? '' : `<nav class="tabs">${TABS.map(([id, label]) =>
+      `<button class="tab" data-tab="${id}" aria-selected="${state.tab === id}">${label}</button>`).join('')}</nav>`}
+    <main class="main">${inner}</main>`;
+
+  app.querySelectorAll('[data-tab]').forEach((el) =>
+    el.addEventListener('click', () => {
+      state.tab = el.dataset.tab;
+      state.editing = null;
+      render();
+    }));
+
+  document.getElementById('logout').addEventListener('click', async () => {
+    await api('/logout', { method: 'POST' });
+    state.user = null;
+    render();
+  });
+
+  bindTab();
+}
+
+function render() {
+  if (!state.user) {
+    renderLogin();
+    return;
+  }
+  renderShell();
+}
+
+/* ---------------------------------- 菜品列表 ---------------------------------- */
+
+function renderTab() {
+  if (state.tab === 'dishes') return renderDishes();
+  if (state.tab === 'store') return renderStore();
+  if (state.tab === 'services') return renderServices();
+  if (state.tab === 'i18n') return renderI18n();
+  if (state.tab === 'publish') return renderPublish();
+  return '';
+}
+
+function renderDishes() {
+  const cats = state.categories;
+  const list = state.dishes.filter((d) => {
+    if (state.filterCat && d.cat !== state.filterCat) return false;
+    if (!state.query) return true;
+    const needle = state.query.toLowerCase();
+    return Object.values(d.name ?? {}).some((v) => v && String(v).toLowerCase().includes(needle)) || d.id.includes(needle);
+  });
+
+  return `
+    <div class="field">
+      <input class="input" id="q" placeholder="按菜名 / id 搜索" value="${esc(state.query)}" />
+    </div>
+    <div class="row" style="margin-bottom:12px">
+      <select class="select" id="filter-cat">
+        <option value="">全部分类 (${state.dishes.length})</option>
+        ${cats.map((c) => `<option value="${c.id}" ${state.filterCat === c.id ? 'selected' : ''}>${esc(c.name?.['zh-CN'] ?? c.name?.ja ?? c.id)} (${state.dishes.filter((d) => d.cat === c.id).length})</option>`).join('')}
+      </select>
+      <button class="btn" id="new-dish" style="flex:0 0 auto">＋ 新規</button>
+    </div>
+    <div class="list">
+      ${list.map((d) => `
+        <article class="dish" data-id="${esc(d.id)}">
+          <div class="dish__thumb">${d.images?.[0]?.src ? `<img src="${esc(d.images[0].src)}" alt="" loading="lazy" />` : 'no img'}</div>
+          <div>
+            <div class="dish__name">${esc(d.name?.ja ?? d.id)}</div>
+            <div class="dish__meta">
+              ${esc(catName(d.cat))}${d.subcat ? ' / ' + esc(subName(d)) : ''}
+              ${d.status !== 'available' ? `<span class="pill ${d.status === 'sold_out' ? 'pill--soldout' : 'pill--off'}">${STATUS[d.status]}</span>` : ''}
+              ${d.visible === false ? '<span class="pill pill--hidden">隐藏</span>' : ''}
+            </div>
+          </div>
+          <div class="dish__price">${money(d.price)}</div>
+        </article>`).join('')}
+    </div>
+    <p class="muted" style="margin-top:14px">${list.length} 件を表示</p>`;
+}
+
+const catName = (id) => state.categories.find((c) => c.id === id)?.name?.ja ?? id;
+const subName = (dish) => {
+  const cat = state.categories.find((c) => c.id === dish.cat);
+  const sub = cat?.subs?.find((s) => s.id === dish.subcat);
+  return sub?.name?.ja ?? dish.subcat;
+};
+
+/* ---------------------------------- 菜品编辑 ---------------------------------- */
+
+function renderEditor() {
+  const d = state.editing;
+  const lang = state.editLang;
+  const name = d.name?.[lang] ?? '';
+  const desc = d.desc?.[lang] ?? '';
+  const ingRaw = d.ingredients?.[lang];
+  const ing = Array.isArray(ingRaw) ? ingRaw.join('、') : (ingRaw ?? '');
+  const alRaw = d.allergens;
+  const allergens = Array.isArray(alRaw) ? alRaw.join('、') : (alRaw ?? '');
+
+  return `
+    <div class="editor-head">
+      <button class="btn btn--ghost btn--sm" id="back">← 一覧</button>
+      <h2>${esc(d.name?.ja ?? d.id)}</h2>
+    </div>
+
+    <div class="card">
+      <div class="row">
+        <div class="field" style="flex:1 1 120px">
+          <label>id（変更不可）</label>
+          <input class="input" value="${esc(d.id)}" disabled />
+        </div>
+        <div class="field" style="flex:1 1 120px">
+          <label>分類</label>
+          <select class="select" id="f-cat">
+            ${state.categories.map((c) => `<option value="${c.id}" ${d.cat === c.id ? 'selected' : ''}>${esc(c.name?.['zh-CN'] ?? c.name?.ja ?? c.id)}</option>`).join('')}
+          </select>
+        </div>
+        <div class="field" style="flex:1 1 120px">
+          <label>小分類</label>
+          <select class="select" id="f-subcat">
+            <option value="">—</option>
+            ${(state.categories.find((c) => c.id === d.cat)?.subs ?? []).map((s) =>
+              `<option value="${s.id}" ${d.subcat === s.id ? 'selected' : ''}>${esc(s.name?.['zh-CN'] ?? s.name?.ja ?? s.id)}</option>`).join('')}
+          </select>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="field" style="flex:1 1 120px">
+          <label>价格（日元）</label>
+          <input class="input" id="f-price" type="number" inputmode="numeric" value="${Number(d.price ?? 0)}" />
+        </div>
+        <div class="field" style="flex:1 1 120px">
+          <label>原价（可空）</label>
+          <input class="input" id="f-oldprice" type="number" inputmode="numeric" value="${d.oldPrice && d.oldPrice !== d.price ? d.oldPrice : ''}" />
+        </div>
+        <div class="field" style="flex:1 1 120px">
+          <label>状态</label>
+          <select class="select" id="f-status">
+            ${Object.entries(STATUS).map(([k, v]) => `<option value="${k}" ${d.status === k ? 'selected' : ''}>${v}</option>`).join('')}
+          </select>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="field" style="flex:1 1 120px">
+          <label>排序（步进 10）</label>
+          <input class="input" id="f-sort" type="number" value="${Number(d.sort ?? 100)}" />
+        </div>
+        <div class="field" style="flex:1 1 120px">
+          <label>表示</label>
+          <select class="select" id="f-visible">
+            <option value="true" ${d.visible !== false ? 'selected' : ''}>显示</option>
+            <option value="false" ${d.visible === false ? 'selected' : ''}>隐藏（站点から消す）</option>
+          </select>
+        </div>
+        <div class="field" style="flex:1 1 120px">
+          <label>数量表記（例：2個）</label>
+          <input class="input" id="f-count" value="${esc(d.count?.[lang] ?? '')}" />
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="langbar">
+        ${LANGS.map((l) => `<button data-lang="${l}" aria-pressed="${lang === l}">${LANG_LABEL[l]}</button>`).join('')}
+        <button class="btn btn--ghost btn--sm" id="mt" type="button"
+          ${lang === 'ja' ? 'disabled title="日语是基准"'
+            : `title="把日语机翻成 ${LANG_LABEL[lang]}"`}>机翻日语 → ${LANG_LABEL[lang]}</button>
+      </div>
+      <div class="field" style="margin-top:10px">
+        <label>菜名（${LANG_LABEL[lang]}）</label>
+        <input class="input" id="f-name" value="${esc(name)}" />
+      </div>
+      <div class="field">
+        <label>説明（${LANG_LABEL[lang]}）— 空欄なら站点に表示しません</label>
+        <textarea class="textarea" id="f-desc">${esc(desc)}</textarea>
+      </div>
+      <div class="field">
+        <label>材料（${LANG_LABEL[lang]}）— 「、」区切り</label>
+        <input class="input" id="f-ing" value="${esc(ing)}" />
+      </div>
+      <div class="field">
+        <label>过敏原（用「、」分隔・各语言共用）</label>
+        <input class="input" id="f-allergen" value="${esc(allergens)}" />
+      </div>
+    </div>
+
+    <div class="card">
+      <label class="muted">照片（第一张作为列表与卡片封面）</label>
+      <div class="thumbs" style="margin-top:8px">
+        ${(d.images ?? []).map((img, i) => `
+          <div class="thumb">
+            <img src="${esc(img.src)}" alt="" />
+            <button class="thumb__del" data-del-img="${i}" title="删除">✕</button>
+          </div>`).join('')}
+        <label class="upload">
+          ＋ 添加照片
+          <input type="file" id="f-file" accept="image/*" hidden />
+        </label>
+      </div>
+    </div>
+
+    <div class="sticky-actions">
+      <button class="btn" id="save" style="flex:1">保存</button>
+      <button class="btn btn--danger btn--sm" id="del">删除</button>
+    </div>`;
+}
+
+/* ---------------------------------- 店铺 / 服务 / 文案 / 分类 / 账号 / 发布 ---------------------------------- */
+
+function renderStore() {
+  const s = state.store ?? {};
+  const hours = s.hours ?? {};
+  const rows = [
+    ['店名（ja）', 'brand.name.ja', s.brand?.name?.ja],
+    ['住所（ja）', 'address.ja', s.address?.ja],
+    ['電話', 'telDisplay', s.telDisplay],
+    ['平日 開店', 'hours.weekday.open', hours.weekday?.open],
+    ['平日 閉店', 'hours.weekday.close', hours.weekday?.close],
+    ['平日 L.O.', 'hours.weekday.lastOrder', hours.weekday?.lastOrder],
+    ['休日 開店', 'hours.weekend.open', hours.weekend?.open],
+    ['休日 閉店', 'hours.weekend.close', hours.weekend?.close],
+    ['休日 L.O.', 'hours.weekend.lastOrder', hours.weekend?.lastOrder],
+  ];
+
+  return `
+    <div class="card">
+      <div class="kv">
+        ${rows.map(([label, path, value]) => `
+          <div class="kv__row">
+            <label class="muted">${label}</label>
+            <input class="input" data-store-path="${path}" value="${esc(value ?? '')}" />
+          </div>`).join('')}
+      </div>
+      <div class="field" style="margin-top:14px">
+        <label>外部链接（Google 地图 / 食べ日志 / 予約）</label>
+        <div class="kv">
+          ${['googleMaps', 'tabelog', 'reservation', 'instagram'].map((k) => `
+            <div class="kv__row">
+              <label class="muted">${k}</label>
+              <input class="input" data-link="${k}" value="${esc(s.links?.[k] ?? '')}" placeholder="https://…" />
+            </div>`).join('')}
+        </div>
+      </div>
+    </div>
+    <div class="sticky-actions"><button class="btn" id="save-store" style="flex:1">保存</button></div>`;
+}
+
+function renderServices() {
+  const items = state.services?.items ?? [];
+  return `
+    <div class="card">
+      ${items.map((s) => `
+        <div class="kv__row" style="margin-bottom:10px">
+          <label class="muted">${esc(s.label?.ja ?? s.id)}</label>
+          <select class="select" data-service="${s.id}">
+            <option value="true" ${s.enabled ? 'selected' : ''}>显示</option>
+            <option value="false" ${!s.enabled ? 'selected' : ''}>隠す</option>
+          </select>
+        </div>`).join('')}
+    </div>
+    <div class="sticky-actions"><button class="btn" id="save-services" style="flex:1">保存</button></div>`;
+}
+
+function renderI18n() {
+  const data = state.i18n?.data ?? {};
+  const entries = Object.entries(data).filter(([k, v]) =>
+    !state.i18nQuery || k.toLowerCase().includes(state.i18nQuery.toLowerCase()) || String(v).includes(state.i18nQuery));
+  return `
+    <div class="row" style="margin-bottom:10px">
+      <select class="select" id="i18n-lang">
+        ${LANGS.map((l) => `<option value="${l}" ${state.lang === l ? 'selected' : ''}>${LANG_LABEL[l]}</option>`).join('')}
+      </select>
+      <input class="input" id="i18n-q" placeholder="Key / 文言で絞り込み" value="${esc(state.i18nQuery)}" />
+    </div>
+    <div class="card">
+      ${entries.map(([k, v]) => `
+        <div class="field">
+          <label>${esc(k)}</label>
+          <input class="input" data-i18n-key="${esc(k)}" value="${esc(v ?? '')}" />
+        </div>`).join('')}
+    </div>
+    <div class="sticky-actions"><button class="btn" id="save-i18n" style="flex:1">保存</button></div>`;
+}
+
+function renderCategories() {
+  return `
+    <div class="card">
+      <p class="muted">分類名は 9 言語ぶんあります。ここでは日本語と中国語・英語だけ直せます（他言語は「文案」ではなく JSON の <code>name</code> に直接）。</p>
+      ${state.categories.map((c, i) => `
+        <div class="card" style="margin-top:12px">
+          <div class="row">
+            <div class="field"><label>id</label><input class="input" value="${esc(c.id)}" disabled /></div>
+            <div class="field"><label>排序</label><input class="input" type="number" data-cat-sort="${i}" value="${c.sort}" /></div>
+            <div class="field"><label>表示</label>
+              <select class="select" data-cat-visible="${i}">
+                <option value="true" ${c.visible !== false ? 'selected' : ''}>表示</option>
+                <option value="false" ${c.visible === false ? 'selected' : ''}>隠す</option>
+              </select>
+            </div>
+          </div>
+          ${['ja', 'zh-CN', 'en'].map((l) => `
+            <div class="field"><label>名称（${LANG_LABEL[l]}）</label>
+              <input class="input" data-cat-name="${i}|${l}" value="${esc(c.name?.[l] ?? '')}" /></div>`).join('')}
+        </div>`).join('')}
+    </div>
+    <div class="sticky-actions"><button class="btn" id="save-cats" style="flex:1">保存</button></div>`;
+}
+
+function renderUsers() {
+  const canEdit = state.user.role === 'admin';
+  return `
+    ${canEdit ? `
+    <div class="card">
+      <p class="muted">店長・员工の账号を追加します（手机からでも可）。</p>
+      <div class="field"><label>名前</label><input class="input" id="u-name" /></div>
+      <div class="field"><label>邮箱</label><input class="input" id="u-email" type="email" /></div>
+      <div class="field"><label>密码</label><input class="input" id="u-password" type="text" /></div>
+      <div class="field"><label>権限</label>
+        <select class="select" id="u-role">
+          <option value="editor">編集者（内容だけ）</option>
+          <option value="admin">管理者（公開・账号も）</option>
+        </select>
+      </div>
+      <button class="btn" id="add-user">追加</button>
+    </div>` : '<p class="muted">账号管理は管理者のみです。</p>'}
+    <div class="list">
+      ${state.users.map((u) => `
+        <div class="card" style="margin:0">
+          <strong>${esc(u.name)}</strong>
+          <div class="muted">${esc(u.email)} ・ ${u.role === 'admin' ? '管理者' : '編集者'}${u.last_login_at ? ' ・ 最終登录 ' + new Date(u.last_login_at).toLocaleString('ja-JP') : ''}</div>
+        </div>`).join('')}
+    </div>`;
+}
+
+function renderPublish() {
+  return `
+    <div class="card">
+      <p>編集内容はまだ下書き状态です。「公開」で <code>src/data/*.json</code> に書き出し、站点の构建対象に反映します。</p>
+      <p class="muted">DEPLOY_HOOK_URL を設定していれば、書き出し後に自動で部署されます。</p>
+      <button class="btn" id="publish">公開する</button>
+      <div id="publish-result" class="muted" style="margin-top:12px"></div>
+    </div>
+    <div class="card">
+      <p class="muted">最近の変更</p>
+      <div id="revisions" class="muted">読み込み中…</div>
+    </div>`;
+}
+
+/* ---------------------------------- 事件绑定 ---------------------------------- */
+
+function bindTab() {
+  const q = document.getElementById('q');
+  if (q) {
+    q.addEventListener('input', () => {
+      state.query = q.value;
+      render();
+      document.getElementById('q').focus();
+      document.getElementById('q').setSelectionRange(q.value.length, q.value.length);
+    });
+  }
+
+  const filter = document.getElementById('filter-cat');
+  if (filter) filter.addEventListener('change', () => { state.filterCat = filter.value; render(); });
+
+  const addDish = document.getElementById('new-dish');
+  if (addDish) addDish.addEventListener('click', createDish);
+
+  app.querySelectorAll('.dish').forEach((el) =>
+    el.addEventListener('click', () => openDish(el.dataset.id)));
+
+  if (state.tab === 'store') bindStore();
+  if (state.tab === 'services') bindServices();
+  if (state.tab === 'i18n') bindI18n();
+  if (state.tab === 'categories') bindCategories();
+  if (state.tab === 'publish') bindPublish();
+  if (state.editing) bindEditor();
+}
+
+function bindEditor() {
+  document.getElementById('back').addEventListener('click', () => { state.editing = null; render(); });
+
+  app.querySelectorAll('[data-lang]').forEach((el) =>
+    el.addEventListener('click', () => {
+      state.editLang = el.dataset.lang;
+      render();
+    }));
+
+  document.getElementById('f-cat').addEventListener('change', () => {
+    state.editing.cat = document.getElementById('f-cat').value;
+    state.editing.subcat = '';
+    render();
+  });
+
+  app.querySelectorAll('[data-del-img]').forEach((el) =>
+    el.addEventListener('click', async () => {
+      const index = Number(el.dataset.delImg);
+      if (!confirm('この写真を删除しますか？')) return;
+      try {
+        const data = await api(`/dishes/${state.editing.id}/image/${index}`, { method: 'DELETE' });
+        state.editing = data.dish;
+        toast('删除しました');
+        render();
+      } catch (error) { toast(error.message); }
+    }));
+
+  const file = document.getElementById('f-file');
+  file?.addEventListener('change', async () => {
+    const picked = file.files?.[0];
+    if (!picked) return;
+    const form = new FormData();
+    form.append('file', picked);
+    toast('上传中…');
+    try {
+      const data = await api(`/dishes/${state.editing.id}/image`, { method: 'POST', body: form });
+      state.editing = data.dish;
+      toast('追加しました');
+      render();
+    } catch (error) { toast(error.message); }
+  });
+
+  document.getElementById('save').addEventListener('click', saveDish);
+
+  const mtBtn = document.getElementById('mt');
+  if (mtBtn && !mtBtn.disabled) {
+    mtBtn.addEventListener('click', async () => {
+      const target = state.editLang;
+      const editing = state.editing ?? {};
+      const jaName = String(editing.name?.ja ?? '').trim();
+      const jaDesc = String(editing.desc?.ja ?? '').trim();
+      if (!jaName && !jaDesc) return toast('日语内容为空，没有可机翻的文本');
+      mtBtn.disabled = true;
+      const original = mtBtn.textContent;
+      mtBtn.textContent = '机翻中…';
+      try {
+        for (const [field, text, inputId] of [
+          ['name', jaName, 'f-name'],
+          ['desc', jaDesc, 'f-desc'],
+        ]) {
+          if (!text) continue;
+          const r = await api('/translate', {
+            method: 'POST',
+            body: JSON.stringify({ text, to: target }),
+          });
+          const el = document.getElementById(inputId);
+          if (el && r.text) el.value = r.text;
+        }
+        toast('已机翻，检查后点保存');
+      } catch (error) {
+        toast('机翻失败：' + error.message);
+      } finally {
+        mtBtn.disabled = false;
+        mtBtn.textContent = original;
+      }
+    });
+  }
+  document.getElementById('del').addEventListener('click', async () => {
+    if (!confirm('この品を删除しますか？（元に戻せません）')) return;
+    try {
+      await api(`/dishes/${state.editing.id}`, { method: 'DELETE' });
+      await refreshDishes();
+      state.editing = null;
+      toast('删除しました');
+      render();
+    } catch (error) { toast(error.message); }
+  });
+}
+
+function collectDish() {
+  const d = state.editing;
+  const lang = state.editLang;
+  const val = (id) => document.getElementById(id)?.value ?? '';
+
+  d.cat = val('f-cat');
+  d.subcat = val('f-subcat') || null;
+  d.price = Number(val('f-price') || 0);
+  const old = val('f-oldprice');
+  d.oldPrice = old === '' ? null : Number(old);
+  d.status = val('f-status');
+  d.sort = Number(val('f-sort') || 100);
+  d.visible = val('f-visible') !== 'false';
+
+  d.count = d.count ?? {};
+  d.count[lang] = val('f-count') || null;
+
+  d.name = d.name ?? {};
+  d.name[lang] = val('f-name');
+
+  d.desc = d.desc ?? {};
+  d.desc[lang] = val('f-desc');
+
+  d.ingredients = d.ingredients ?? {};
+  d.ingredients[lang] = val('f-ing').split(/[、,]/).map((s) => s.trim()).filter(Boolean);
+
+  d.allergens = val('f-allergen').split(/[、,]/).map((s) => s.trim()).filter(Boolean);
+  return d;
+}
+
+async function saveDish() {
+  try {
+    const payload = collectDish();
+    const data = await api(`/dishes/${payload.id}`, { method: 'PATCH', body: JSON.stringify(payload) });
+    state.editing = data.dish;
+    await refreshDishes();
+    toast('已保存');
+    render();
+  } catch (error) { toast(error.message); }
+}
+
+async function createDish() {
+  const id = prompt('新しい品の id（例: ebimayo-2）');
+  if (!id) return;
+  try {
+    const data = await api('/dishes', {
+      method: 'POST',
+      body: JSON.stringify({
+        id: id.trim(),
+        cat: state.filterCat || state.categories[0]?.id || 'dish',
+        name: { ja: '新しい品' },
+        price: 0,
+        sort: 900,
+      }),
+    });
+    await refreshDishes();
+    state.editing = data.dish;
+    state.editLang = 'ja';
+    render();
+  } catch (error) { toast(error.message); }
+}
+
+/* ---- 店铺 ---- */
+
+function bindStore() {
+  document.getElementById('save-store').addEventListener('click', async () => {
+    const store = structuredClone(state.store ?? {});
+    const setPath = (path, value) => {
+      const parts = path.split('.');
+      let target = store;
+      for (const part of parts.slice(0, -1)) target = target[part] = target[part] ?? {};
+      target[parts.at(-1)] = value;
+    };
+    app.querySelectorAll('[data-store-path]').forEach((el) => setPath(el.dataset.storePath, el.value));
+    app.querySelectorAll('[data-link]').forEach((el) => {
+      store.links = store.links ?? {};
+      store.links[el.dataset.link] = el.value || null;
+    });
+    try {
+      const data = await api('/store', { method: 'PATCH', body: JSON.stringify(store) });
+      state.store = data.data;
+      toast('已保存');
+    } catch (error) { toast(error.message); }
+  });
+}
+
+/* ---- 服务 ---- */
+
+function bindServices() {
+  document.getElementById('save-services').addEventListener('click', async () => {
+    const services = structuredClone(state.services ?? {});
+    app.querySelectorAll('[data-service]').forEach((el) => {
+      const item = services.items.find((s) => s.id === el.dataset.service);
+      if (item) item.enabled = el.value === 'true';
+    });
+    try {
+      const data = await api('/services', { method: 'PATCH', body: JSON.stringify(services) });
+      state.services = data.data;
+      toast('已保存');
+    } catch (error) { toast(error.message); }
+  });
+}
+
+/* ---- 文案 ---- */
+
+function bindI18n() {
+  document.getElementById('i18n-lang').addEventListener('change', async (event) => {
+    state.lang = event.target.value;
+    state.i18n = await api(`/i18n/${state.lang}`);
+    render();
+  });
+
+  document.getElementById('i18n-q').addEventListener('input', (event) => {
+    state.i18nQuery = event.target.value;
+    render();
+    const el = document.getElementById('i18n-q');
+    el.focus();
+    el.setSelectionRange(el.value.length, el.value.length);
+  });
+
+  document.getElementById('save-i18n').addEventListener('click', async () => {
+    const data = structuredClone(state.i18n.data);
+    app.querySelectorAll('[data-i18n-key]').forEach((el) => {
+      data[el.dataset.i18nKey] = el.value;
+    });
+    try {
+      await api(`/i18n/${state.lang}`, { method: 'PATCH', body: JSON.stringify(data) });
+      state.i18n.data = data;
+      toast('已保存');
+    } catch (error) { toast(error.message); }
+  });
+}
+
+/* ---- 分类 ---- */
+
+function bindCategories() {
+  document.getElementById('save-cats').addEventListener('click', async () => {
+    const cats = structuredClone(state.categories);
+    app.querySelectorAll('[data-cat-sort]').forEach((el) => { cats[Number(el.dataset.catSort)].sort = Number(el.value); });
+    app.querySelectorAll('[data-cat-visible]').forEach((el) => { cats[Number(el.dataset.catVisible)].visible = el.value === 'true'; });
+    app.querySelectorAll('[data-cat-name]').forEach((el) => {
+      const [i, lang] = el.dataset.catName.split('|');
+      cats[Number(i)].name = cats[Number(i)].name ?? {};
+      cats[Number(i)].name[lang] = el.value;
+    });
+    try {
+      const data = await api('/categories', { method: 'PATCH', body: JSON.stringify({ categories: cats }) });
+      state.categories = data.categories;
+      toast('已保存');
+      render();
+    } catch (error) { toast(error.message); }
+  });
+}
+
+/* ---- 账号 ---- */
+
+function bindUsers() {
+  const add = document.getElementById('add-user');
+  add?.addEventListener('click', async () => {
+    try {
+      await api('/users', {
+        method: 'POST',
+        body: JSON.stringify({
+          name: document.getElementById('u-name').value,
+          email: document.getElementById('u-email').value,
+          password: document.getElementById('u-password').value,
+          role: document.getElementById('u-role').value,
+        }),
+      });
+      await refreshUsers();
+      toast('追加しました');
+      render();
+    } catch (error) { toast(error.message); }
+  });
+}
+
+/* ---- 发布 ---- */
+
+function bindPublish() {
+  const btn = document.getElementById('publish');
+  btn.addEventListener('click', async () => {
+    btn.disabled = true;
+    btn.textContent = '書き出し中…';
+    try {
+      const data = await api('/publish', { method: 'POST' });
+      document.getElementById('publish-result').innerHTML =
+        `書き出し完了：菜品 ${data.items} 件 / 分類 ${data.categories} 件<br />` +
+        (data.deploy?.triggered ? `部署を開始しました（HTTP ${data.deploy.status}）` : `部署钩子未設定：${esc(data.deploy?.reason ?? '')}`);
+      toast('公開しました');
+      await refreshRevisions();
+    } catch (error) {
+      toast(error.message);
+    } finally {
+      btn.disabled = false;
+      btn.textContent = '公開する';
+    }
+  });
+  refreshRevisions();
+}
+
+async function refreshRevisions() {
+  const box = document.getElementById('revisions');
+  if (!box) return;
+  try {
+    const data = await api('/revisions');
+    box.innerHTML = data.revisions.length
+      ? data.revisions.slice(0, 12).map((r) =>
+        `${new Date(r.at).toLocaleString('ja-JP')} ・ ${esc(r.user_name ?? '—')} ・ ${esc(r.kind)} ${esc(r.ref)}`).join('<br />')
+      : 'まだ変更はありません';
+  } catch {
+    box.textContent = '取得できませんでした';
+  }
+}
+
+/* ---------------------------------- 数据加载 ---------------------------------- */
+
+async function refreshDishes() {
+  const data = await api('/dishes');
+  state.dishes = data.dishes;
+}
+
+async function refreshUsers() {
+  try {
+    const data = await api('/users');
+    state.users = data.users;
+  } catch {
+    state.users = [];
+  }
+}
+
+async function openDish(id) {
+  const data = await api(`/dishes/${id}`);
+  state.editing = data.dish;
+  state.editLang = 'ja';
+  render();
+}
+
+async function bootstrap() {
+  const [cats, store, services] = await Promise.all([
+    api('/categories'),
+    api('/store'),
+    api('/services'),
+  ]);
+  state.categories = cats.categories;
+  state.store = store.data;
+  state.services = services.data;
+  await refreshDishes();
+  if (state.tab === 'i18n') state.i18n = await api(`/i18n/${state.lang}`);
+  render();
+}
+
+(async function start() {
+  try {
+    const me = await api('/me');
+    state.user = me.user;
+    await bootstrap();
+  } catch {
+    renderLogin();
+  }
+})();

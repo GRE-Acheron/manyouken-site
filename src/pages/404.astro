@@ -1,0 +1,103 @@
+---
+/**
+ * 404：语言由 URL 推断，若无法推断则回退日语
+ * 说明：静态托管（Vercel/Netlify）会自动使用 404.html
+ */
+import Base from '../layouts/Base.astro';
+import ContourField from '../components/ContourField.astro';
+import LeafMark from '../components/LeafMark.astro';
+import { t, href, LANGUAGES, type Lang } from '../lib/i18n';
+
+const path = Astro.url?.pathname ?? '/';
+const seg = path.split('/').filter(Boolean)[0]?.toLowerCase() ?? '';
+const hit = LANGUAGES.find((l) => l.path === seg);
+const lang = (hit?.code ?? 'ja') as Lang;
+---
+
+<Base lang={lang} route="/" title="404 — 万葉軒" noindex>
+  <section class="nf">
+    <div class="nf__contours" aria-hidden="true">
+      <ContourField variant="band" lines={8} />
+    </div>
+    <div class="container nf__inner">
+      <p class="nf__code mono">404</p>
+      <h1 class="nf__title">お探しのページは見つかりませんでした。</h1>
+      <p class="nf__lead">
+        ページが移動または削除された可能性があります。<br />
+        下のリンクからお戻りください。
+      </p>
+      <div class="nf__actions">
+        <a class="btn btn--ink" href={href(lang, '/')}>{t(lang, 'common.back_home')}</a>
+        <a class="btn btn--ghost" href={href(lang, '/menu')}>{t(lang, 'nav.menu')}</a>
+      </div>
+      <span class="nf__leaf" aria-hidden="true"><LeafMark size={26} /></span>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .nf {
+    position: relative;
+    display: grid;
+    place-items: center;
+    min-height: min(86svh, 760px);
+    padding: calc(var(--header-h) + 3rem) 0 4rem;
+    overflow: hidden;
+    isolation: isolate;
+    text-align: center;
+  }
+
+  .nf__contours {
+    position: absolute;
+    inset: auto 0 -10% 0;
+    height: 120%;
+    z-index: -1;
+    opacity: 0.5;
+    mask-image: radial-gradient(110% 80% at 50% 60%, #000 0%, transparent 72%);
+    -webkit-mask-image: radial-gradient(110% 80% at 50% 60%, #000 0%, transparent 72%);
+  }
+
+  .nf__inner {
+    display: grid;
+    justify-items: center;
+    gap: 1rem;
+    max-width: 34rem;
+  }
+
+  .nf__code {
+    margin: 0;
+    font-size: 0.7rem;
+    letter-spacing: 0.4em;
+    color: var(--leaf-600);
+  }
+
+  .nf__title {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-weight: 400;
+    font-size: clamp(1.2rem, 0.95rem + 1.1vw, 1.6rem);
+    line-height: 1.9;
+    letter-spacing: 0.06em;
+    color: var(--ink-900);
+  }
+
+  .nf__lead {
+    margin: 0;
+    font-size: var(--fs-small);
+    line-height: 2;
+    color: var(--ink-700);
+  }
+
+  .nf__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.7rem;
+    margin-top: 0.8rem;
+  }
+
+  .nf__leaf {
+    margin-top: 0.6rem;
+    color: var(--leaf-500);
+  }
+</style>

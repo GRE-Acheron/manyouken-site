@@ -1,0 +1,100 @@
+/* 万葉軒 设计令牌（Design Tokens v1）
+   取自品牌名片：和纸宣纸白 + 书法炭黑 + 一片嫩茶芽绿 + 极淡水墨等高线 */
+
+:root {
+  --topbar-h: 64px;
+  /* ---- 纸 ---- */
+  --paper-50: #FBFAF7;
+  --paper-100: #F7F5F0;
+  --paper-200: #F3EFEA;
+  --paper-300: #EDE8E1;
+  --paper-400: #E4DED4;
+
+  /* ---- 墨 ---- */
+  --ink-900: #1C1C1B;
+  --ink-800: #2A2A28;
+  --ink-700: #575550;
+  --ink-500: #8C8881;
+  --ink-300: #B6B2A9;
+
+  /* ---- 线 ---- */
+  --line: #E5E1D8;
+  --line-strong: #D8D3C8;
+
+  /* ---- 水墨等高线 ---- */
+  --contour-1: #C7C2B4;
+  --contour-2: #B3AD9C;
+
+  /* ---- 点睛：嫩茶芽绿 ---- */
+  --leaf-400: #A3C452;
+  --leaf-500: #8FB339;
+  --leaf-600: #7DA32E;
+  --leaf-tint: rgba(143, 179, 57, 0.1);
+  --leaf-tint-strong: rgba(143, 179, 57, 0.18);
+
+  /* ---- 状态 ---- */
+  --vermilion: #B84A39;
+  --vermilion-tint: rgba(184, 74, 57, 0.08);
+  --oldgold: #9E7B3B;
+  --oldgold-tint: rgba(158, 123, 59, 0.1);
+
+  /* 茶（ボタン・強調ブロックの主色。緑は点のアクセントに格下げ） */
+  --tea-500: #7C5E3F;
+  --tea-600: #6B4F35;
+  --tea-700: #573F2A;
+  --tea-800: #46321F;
+  --tea-tint: rgba(107, 79, 53, 0.08);
+  --tea-tint-strong: rgba(107, 79, 53, 0.16);
+
+  /* ---- 字体 ---- */
+  --font-serif: 'Shippori Mincho', 'Noto Serif JP', 'Yu Mincho', 'Hiragino Mincho ProN', 'Noto Serif SC', 'Songti SC', serif;
+  --font-sans: 'Noto Sans JP', 'Noto Sans', 'Inter', -apple-system, BlinkMacSystemFont,
+    'Helvetica Neue', Arial, 'Hiragino Sans', sans-serif;
+  --font-mono: ui-monospace, 'SFMono-Regular', 'Cascadia Mono', 'Segoe UI Mono', 'Noto Sans Mono',
+    monospace;
+
+  /* ---- 字号（clamp 流式） ---- */
+  --fs-display: clamp(3.4rem, 1.6rem + 9vw, 8.2rem);
+  --fs-h1: clamp(2.1rem, 1.4rem + 3.2vw, 3.4rem);
+  --fs-h2: clamp(1.55rem, 1.2rem + 1.6vw, 2.3rem);
+  --fs-h3: clamp(1.15rem, 1.03rem + 0.5vw, 1.4rem);
+  --fs-body: clamp(0.95rem, 0.92rem + 0.14vw, 1.06rem);
+  --fs-small: 0.86rem;
+  --fs-micro: 0.76rem;
+
+  /* ---- 间距 ---- */
+  --sp-1: 0.25rem;
+  --sp-2: 0.5rem;
+  --sp-3: 0.75rem;
+  --sp-4: 1rem;
+  --sp-5: 1.5rem;
+  --sp-6: 2rem;
+  --sp-7: 3rem;
+  --sp-8: 4.5rem;
+  --sp-9: 6.5rem;
+  --sp-10: 9rem;
+
+  /* ---- 版心 ---- */
+  --container: 1140px;
+  --container-narrow: 760px;
+  --gutter: clamp(1.15rem, 0.6rem + 2.4vw, 3rem);
+
+  /* ---- 圆角 / 阴影 / 动效 ---- */
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --radius-lg: 8px;
+  --shadow-hair: 0 1px 0 rgba(28, 28, 27, 0.04);
+  --shadow-soft: 0 1px 2px rgba(28, 28, 27, 0.04), 0 18px 40px -28px rgba(28, 28, 27, 0.28);
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --dur-fast: 160ms;
+  --dur: 320ms;
+  --dur-slow: 620ms;
+
+  --header-h: 76px;
+}
+
+@media (max-width: 720px) {
+  :root {
+    --header-h: 64px;
+  }
+}

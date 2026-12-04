@@ -1,0 +1,9 @@
+# 上线前默认禁止收录：正式域名确定后，把 Disallow 删掉并解开注释的 Sitemap 行
+# 原因：预览环境不应进入搜索引擎索引
+User-agent: *
+Disallow: /
+
+# 正式上线时改为：
+# User-agent: *
+# Allow: /
+# Sitemap: https://<your-domain>/sitemap.xml

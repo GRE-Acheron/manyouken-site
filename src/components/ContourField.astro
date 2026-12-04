@@ -1,0 +1,152 @@
+---
+/**
+ * ContourField — 名片底纹（水墨山峦等高线）
+ *
+ * 一条连绵起伏的山脊线，向下等距复制成一层层等高线；
+ * 越往下层间距越松、起伏越大，靠近底部再淡出，形成"远山—近山"的呼吸感。
+ * 纯 SVG，无位图、无动画，首屏立即渲染。
+ */
+interface Props {
+  variant?: 'hero' | 'band' | 'footer' | 'panel';
+  class?: string;
+  opacity?: number;
+}
+
+const { variant = 'hero', class: className = '', opacity } = Astro.props;
+
+interface Preset {
+  w: number;
+  h: number;
+  lines: number;
+  gap: number;
+  amp: number;
+  base: number;
+  tone: number;
+  peaks: number[];
+}
+
+const PRESETS: Record<string, Preset> = {
+  hero: { w: 1600, h: 780, lines: 42, gap: 12, amp: 78, base: 320, tone: 0.92, peaks: [0.13, 0.34, 0.58, 0.83] },
+  band: { w: 1600, h: 460, lines: 26, gap: 11, amp: 40, base: 150, tone: 0.8, peaks: [0.2, 0.55, 0.82] },
+  footer: { w: 1600, h: 420, lines: 22, gap: 10, amp: 34, base: 150, tone: 0.7, peaks: [0.18, 0.62] },
+  panel: { w: 800, h: 620, lines: 30, gap: 11, amp: 58, base: 230, tone: 0.85, peaks: [0.22, 0.68] },
+};
+
+const p = PRESETS[variant] ?? PRESETS.hero;
+const STEPS = 48;
+
+function hash(n: number) {
+  const s = Math.sin(n * 127.1 + 311.7) * 43758.5453;
+  return s - Math.floor(s);
+}
+
+/* 山脊：几个高斯峰 + 两层正弦，起伏错落 */
+function ridge(t: number): number {
+  let v = 0;
+  p.peaks.forEach((c, i) => {
+    const spread = 0.1 + 0.09 * hash(i * 3.3 + 1.1);
+    const h = 0.62 + 0.38 * hash(i * 7.7 + 2.9);
+    v += Math.exp(-Math.pow((t - c) / spread, 2)) * h;
+  });
+  v += 0.16 * Math.sin(t * 5.3 + 0.7) + 0.08 * Math.sin(t * 12.9 + 2.1);
+  return Math.max(0, v);
+}
+
+interface Line {
+  d: string;
+  opacity: number;
+  weight: number;
+}
+
+const lines: Line[] = [];
+const n = p.lines;
+
+for (let i = 0; i < n; i++) {
+  const k = i / (n - 1); // 0 = 最上层
+  const yOffset = p.base + i * p.gap;
+  const ampScale = 1 + k * 0.85;
+  const pts: [number, number][] = [];
+
+  for (let s = 0; s <= STEPS; s++) {
+    const t = s / STEPS;
+    // 左宽右收：振幅与线距沿 x 递减，右侧像远山收束
+    const taper = 1.18 - 0.72 * Math.pow(t, 0.85);
+    const jitter = 1 + 0.05 * Math.sin(t * 23 + i * 1.7) + 0.03 * Math.sin(t * 41 + i * 0.9);
+    const y = yOffset - ridge(t) * p.amp * ampScale * taper * jitter;
+    pts.push([t * p.w, y]);
+  }
+
+  /* Catmull-Rom → 三次贝塞尔，线条才顺 */
+  let d = `M ${pts[0][0].toFixed(1)} ${pts[0][1].toFixed(1)}`;
+  for (let s = 0; s < pts.length - 1; s++) {
+    const p0 = pts[Math.max(0, s - 1)];
+    const p1 = pts[s];
+    const p2 = pts[s + 1];
+    const p3 = pts[Math.min(pts.length - 1, s + 2)];
+    const c1x = p1[0] + (p2[0] - p0[0]) / 6;
+    const c1y = p1[1] + (p2[1] - p0[1]) / 6;
+    const c2x = p2[0] - (p3[0] - p1[0]) / 6;
+    const c2y = p2[1] - (p3[1] - p1[1]) / 6;
+    d += ` C ${c1x.toFixed(1)} ${c1y.toFixed(1)} ${c2x.toFixed(1)} ${c2y.toFixed(1)} ${p2[0].toFixed(1)} ${p2[1].toFixed(1)}`;
+  }
+
+  lines.push({
+    d,
+    opacity: (0.42 + 0.58 * k) * 0.9,
+    weight: i % 6 === 0 ? 1.15 : 0.9,
+  });
+}
+
+const wrapOpacity = opacity ?? 1;
+const id = `c-${variant}`;
+---
+
+<svg
+  class:list={['contour', `contour--${variant}`, className]}
+  viewBox={`0 0 ${p.w} ${p.h}`}
+  preserveAspectRatio="xMidYMax slice"
+  aria-hidden="true"
+  focusable="false"
+  style={`--contour-opacity:${wrapOpacity};--contour-tone:${p.tone}`}
+>
+  <defs>
+    <linearGradient id={id} x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F7F5F0" stop-opacity="0" />
+      <stop offset="0.24" stop-color="#F7F5F0" stop-opacity="0.55" />
+      <stop offset="0.62" stop-color="#F7F5F0" stop-opacity="1" />
+    </linearGradient>
+    <mask id={`${id}-m`}>
+      <rect x="0" y="0" width={p.w} height={p.h} fill={`url(#${id})`} />
+    </mask>
+  </defs>
+
+  <g mask={`url(#${id}-m)`}>
+    {
+      lines.map((l) => (
+        <path d={l.d} stroke-width={l.weight} opacity={(l.opacity * p.tone).toFixed(3)} />
+      ))
+    }
+  </g>
+</svg>
+
+<style>
+  .contour {
+    display: block;
+    width: 100%;
+    height: 100%;
+    opacity: var(--contour-opacity, 1);
+    pointer-events: none;
+  }
+
+  .contour path {
+    fill: none;
+    stroke: var(--contour-1);
+    stroke-linecap: round;
+    vector-effect: non-scaling-stroke;
+  }
+
+  /* 每隔几根线加重一点，像名片上的刻线有粗细变化 */
+  .contour path[stroke-width='1.15'] {
+    stroke: var(--contour-2);
+  }
+</style>

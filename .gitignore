@@ -17,3 +17,22 @@ Desktop.ini
 *.tmp
 *.bak
 *.log
+
+# ---- Node / Astro ----
+node_modules/
+dist/
+.astro/
+.pnpm-store/
+
+# ---- 本地环境变量（部署时在托管平台配置，不要提交）----
+.env
+.env.*
+!.env.example
+
+# ---- 记忆库（本机 DSH 插件数据，勿提交）----
+.dsh-meow/
+
+# ---- 后台本地数据（数据库与上传图，按需备份，勿提交）----
+server/data/*.db
+server/data/*.db-*
+

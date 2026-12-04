@@ -1,0 +1,139 @@
+---
+/**
+ * 根路径 /：按「上次选择 → 浏览器语言 → 默认 ja」跳转
+ * - 纯静态托管无法做服务端 302，这里用 meta + JS 双保险，并给 crawler 完整 hreflang
+ * - 不做全屏遮罩、不做动画：跳转前只显示和纸背景
+ */
+import site from '../data/site.json';
+import { DEFAULT_LANG, LANGUAGES, metaOf, alternates, href } from '../lib/i18n';
+
+const alts = alternates('/');
+const langCodes = LANGUAGES.map((l) => ({ code: l.code, path: l.path }));
+const langsJson = JSON.stringify(langCodes);
+const defaultPath = `/${metaOf(DEFAULT_LANG).path}/`;
+const storageKey = site.storageKey;
+---
+
+<!doctype html>
+<html lang={metaOf(DEFAULT_LANG).htmlLang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>万葉軒 | MANYOKEN — ワンタン麺 &amp; 香港飲茶</title>
+    <meta name="description" content="東京・日本橋人形町の香港飲茶「万葉軒」。ワンタン麺と点心、ランチセット。人形町駅A5出口徒歩1分。" />
+    <meta name="robots" content="noindex,follow" />
+    {alts.map((a) => <link rel="alternate" hreflang={a.lang} href={a.href} />)}
+    <link rel="alternate" hreflang="x-default" href={href(DEFAULT_LANG, '/')} />
+    <link rel="canonical" href={href(DEFAULT_LANG, '/')} />
+    <link rel="icon" type="image/png" href="/brand/favicon-32.png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/brand/apple-touch-icon.png" />
+    <style>
+      :root {
+        color-scheme: light;
+      }
+      html,
+      body {
+        height: 100%;
+        margin: 0;
+        background: #f7f5f0;
+        color: #575550;
+        font-family: system-ui, -apple-system, 'Noto Sans JP', sans-serif;
+      }
+      main {
+        display: grid;
+        place-content: center;
+        min-height: 100%;
+        padding: 2rem;
+        text-align: center;
+        gap: 1.1rem;
+      }
+      img {
+        width: 54px;
+        height: auto;
+        margin: 0 auto;
+        opacity: 0.92;
+      }
+      p {
+        margin: 0;
+        font-size: 0.86rem;
+        letter-spacing: 0.08em;
+      }
+      ul {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0.4rem 1rem;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        font-size: 0.8rem;
+      }
+      a {
+        color: #575550;
+        text-decoration: none;
+        border-bottom: 1px solid #d8d3c8;
+        padding-bottom: 1px;
+      }
+      a:hover {
+        color: #7da32e;
+        border-bottom-color: #8fb339;
+      }
+    </style>
+    <script is:inline define:vars={{ defaultPath, storageKey, langsJson }}>
+      (function () {
+        try {
+          var langs = JSON.parse(langsJson);
+          var pick = null;
+          var stored = localStorage.getItem(storageKey);
+          if (stored && langs.some((l) => l.code === stored)) pick = stored;
+          if (!pick) {
+            var nav = (navigator.languages || [navigator.language || '']).map(function (x) {
+              return String(x).toLowerCase();
+            });
+            for (var i = 0; i < nav.length && !pick; i++) {
+              var tag = nav[i];
+              var exact = langs.find(function (l) {
+                return l.code.toLowerCase() === tag;
+              });
+              if (exact) {
+                pick = exact.code;
+                break;
+              }
+              var base = tag.split('-')[0];
+              var loose = langs.find(function (l) {
+                return l.code.toLowerCase().split('-')[0] === base;
+              });
+              if (loose) pick = loose.code;
+            }
+          }
+          var target = pick
+            ? '/' + langs.find((l) => l.code === pick).path + '/'
+            : defaultPath;
+          location.replace(target);
+        } catch (e) {
+          location.replace(defaultPath);
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <main>
+      <img src="/brand/wordmark-vertical.png" alt="万葉軒" width="318" height="781" />
+      <p>言語を選択してください / Select language</p>
+      <ul>
+        {
+          LANGUAGES.map((l) => (
+            <li>
+              <a href={`/${l.path}/`} hreflang={l.code}>
+                {l.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <noscript>
+        <p><a href={defaultPath}>日本語サイトへ</a></p>
+      </noscript>
+    </main>
+  </body>
+</html>

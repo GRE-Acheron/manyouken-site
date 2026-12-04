@@ -1,0 +1,193 @@
+---
+import { alternates, href, LANGUAGES, metaOf, STORAGE_KEY, t, type Lang } from '../lib/i18n';
+
+interface Props {
+  lang: Lang;
+  route?: string;
+  variant?: 'header' | 'footer';
+}
+const { lang, route = '/', variant = 'header' } = Astro.props;
+const current = metaOf(lang);
+const list = alternates(route);
+---
+
+<div class={`lang lang--${variant}`} data-lang-switcher>
+  <details class="lang__details">
+    <summary class="lang__summary" aria-label={t(lang, 'a11y.lang_switch')}>
+      <svg class="lang__globe" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+        <circle cx="10" cy="10" r="7.4" stroke="currentColor" stroke-width="1.1" />
+        <ellipse cx="10" cy="10" rx="3.2" ry="7.4" stroke="currentColor" stroke-width="1.1" />
+        <path d="M2.8 10h14.4M4 6.2h12M4 13.8h12" stroke="currentColor" stroke-width="1.1" />
+      </svg>
+      <span class="lang__current">{current.label}</span>
+      <svg class="lang__caret" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+        <path d="M2.5 4.5 6 8l3.5-3.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" />
+      </svg>
+    </summary>
+    <ul class="lang__list" role="list">
+      {
+        list.map(({ lang: code }) => (
+          <li>
+            <a
+              class:list={['lang__item', { 'is-current': code === lang }]}
+              href={href(code, route)}
+              hreflang={code}
+              lang={metaOf(code).htmlLang}
+              aria-current={code === lang ? 'true' : undefined}
+              data-set-lang={code}
+            >
+              <span class="lang__native">{metaOf(code).label}</span>
+              <span class="lang__code">{metaOf(code).path}</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </details>
+</div>
+
+<script>
+  const KEY = 'manyoken_lang';
+  document.querySelectorAll('[data-lang-switcher]').forEach((root) => {
+    root.querySelectorAll('[data-set-lang]').forEach((a) => {
+      a.addEventListener('click', () => {
+        try {
+          localStorage.setItem(KEY, (a as HTMLElement).dataset.setLang || '');
+        } catch {
+          /* 隐私模式下忽略 */
+        }
+      });
+    });
+  });
+  // 点击外部关闭
+  document.addEventListener('click', (e) => {
+    document.querySelectorAll('details.lang__details[open]').forEach((d) => {
+      if (!d.contains(e.target as Node)) d.removeAttribute('open');
+    });
+  });
+</script>
+
+<style>
+  .lang {
+    position: relative;
+    font-family: var(--font-sans);
+  }
+
+  .lang__summary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.42em;
+    padding: 0.42em 0.6em;
+    border: 1px solid transparent;
+    border-radius: var(--radius-sm);
+    font-size: var(--fs-micro);
+    letter-spacing: 0.06em;
+    color: var(--ink-700);
+    cursor: pointer;
+    list-style: none;
+    transition: border-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease),
+      background var(--dur-fast) var(--ease);
+  }
+  .lang__summary::-webkit-details-marker {
+    display: none;
+  }
+  .lang__summary:hover {
+    color: var(--ink-900);
+    border-color: var(--line);
+    background: var(--paper-50);
+  }
+
+  .lang__globe,
+  .lang__caret {
+    width: 1.05em;
+    height: 1.05em;
+    flex: none;
+    opacity: 0.75;
+  }
+
+  .lang__details[open] .lang__caret {
+    transform: rotate(180deg);
+  }
+
+  .lang__list {
+    position: absolute;
+    top: calc(100% + 6px);
+    right: 0;
+    z-index: 60;
+    min-width: 12.5rem;
+    margin: 0;
+    padding: 0.35rem;
+    list-style: none;
+    background: var(--paper-50);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-soft);
+  }
+
+  .lang__item {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.5em 0.7em;
+    border-radius: 2px;
+    font-size: var(--fs-small);
+    color: var(--ink-700);
+    text-decoration: none;
+  }
+
+  .lang__item:hover {
+    background: var(--leaf-tint);
+    color: var(--ink-900);
+  }
+
+  .lang__item.is-current {
+    color: var(--leaf-600);
+    background: var(--leaf-tint);
+  }
+
+  .lang__item.is-current .lang__native::before {
+    content: '· ';
+  }
+
+  .lang__code {
+    font-size: var(--fs-micro);
+    letter-spacing: 0.08em;
+    color: var(--ink-300);
+    text-transform: uppercase;
+  }
+
+  .lang--footer .lang__summary {
+    color: var(--ink-500);
+  }
+
+  /* 右上固定（全站唯一の言語切替。翻訳まわりはここに集約） */
+  .lang--fab {
+    position: fixed;
+    top: clamp(0.65rem, 1.6vw, 1.1rem);
+    right: clamp(0.65rem, 1.6vw, 1.35rem);
+    z-index: 75;
+  }
+
+  .lang--fab .lang__summary {
+    padding: 0.45em 0.75em;
+    background: rgba(251, 250, 247, 0.94);
+    border-color: var(--line);
+    box-shadow: 0 10px 24px -20px rgba(28, 28, 27, 0.65);
+    backdrop-filter: blur(6px);
+  }
+
+  .lang--fab .lang__summary:hover {
+    background: var(--paper-50);
+    border-color: var(--line-strong);
+  }
+
+  .lang--fab .lang__item:hover {
+    background: var(--tea-tint);
+  }
+
+  .lang--fab .lang__item.is-current {
+    color: var(--tea-700);
+    background: var(--tea-tint);
+  }
+</style>

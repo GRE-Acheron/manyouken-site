@@ -1,0 +1,32 @@
+{
+  "name": "manyoken-site",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "万葉軒（MANYOKEN）官方網站 — Astro 多語系靜態站",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "data:migrate": "node scripts/migrate-menu.mjs && node scripts/migrate-i18n.mjs",
+    "data:validate": "node scripts/validate-data.mjs",
+    "data:validate:strict": "node scripts/validate-data.mjs --strict",
+    "verify": "npm run data:validate && npm run build",
+    "serve": "node server/index.mjs",
+    "publish": "node server/publish.mjs"
+  },
+  "dependencies": {
+    "astro": "^7.4.14"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "devDependencies": {
+    "@fastify/cookie": "^11.1.5",
+    "@fastify/multipart": "^10.1.9",
+    "@fastify/static": "^11.0.0",
+    "fastify": "^5.12.8",
+    "puppeteer-core": "^26.0.0"
+  }
+}

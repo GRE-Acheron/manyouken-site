@@ -1,0 +1,261 @@
+/* ==========================================================================
+   万葉軒 — 左側固定ナビ（折りたたみ式レール）
+   設計方針：PC/タブレット/スマホ共通で「左の縦レール」を正とする。
+   ・常時表示の細いレール + 目立つ茶葉色の取っ手（トグル）
+   ・開くと 288px のパネルがスライドイン、本文は押し出される
+   ========================================================================== */
+
+:root {
+  --rail-w: 288px;
+  --rail-x: var(--rail-w);
+}
+
+/* ---- レイアウト ---- */
+.site {
+  min-height: 100dvh;
+}
+
+.rail {
+  position: fixed;
+  inset: 0 auto 0 0;
+  width: var(--rail-w);
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0) 38%),
+    var(--paper-100);
+  border-right: 1px solid var(--line);
+  transform: translateX(0);
+  transition: transform var(--dur-slow) var(--ease);
+  will-change: transform;
+}
+
+.rail__inner {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(1.6rem, 3vh, 2.6rem);
+  padding: clamp(1.5rem, 3vh, 2.4rem) clamp(1.4rem, 2.2vw, 2rem) 1.6rem;
+  height: 100%;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.rail__brand {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+}
+
+.rail__nav {
+  flex: 1 1 auto;
+}
+
+.rail__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+
+.rail__link {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  padding: 0.72rem 0.2rem 0.72rem 0;
+  text-decoration: none;
+  color: var(--ink-700);
+  font-family: var(--font-serif);
+  font-size: 0.98rem;
+  letter-spacing: 0.1em;
+  border-bottom: 1px solid transparent;
+  transition: color var(--dur) var(--ease), border-color var(--dur) var(--ease);
+}
+
+.rail__link:hover,
+.rail__link:focus-visible {
+  color: var(--ink-900);
+  border-bottom-color: var(--line-strong);
+}
+
+.rail__link[aria-current="page"] {
+  color: var(--ink-900);
+}
+
+.rail__link[aria-current="page"] .rail__num {
+  color: var(--leaf-600);
+}
+
+.rail__num {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.16em;
+  color: var(--ink-300);
+  font-variant-numeric: tabular-nums;
+  min-width: 1.9em;
+}
+
+.rail__link--menu {
+  font-size: 1.12rem;
+  font-weight: 600;
+}
+
+/* メニューは常に目立たせる */
+.rail__link--menu .rail__num {
+  color: var(--leaf-600);
+}
+
+.rail__foot {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  padding-top: 1.1rem;
+  border-top: 1px solid var(--line);
+}
+
+.rail__tel {
+  font-family: var(--font-mono);
+  font-size: 0.92rem;
+  letter-spacing: 0.08em;
+  color: var(--ink-700);
+  text-decoration: none;
+}
+
+.rail__tel:hover {
+  color: var(--leaf-600);
+}
+
+.rail__hours {
+  font-size: 0.72rem;
+  line-height: 1.7;
+  letter-spacing: 0.06em;
+  color: var(--ink-500);
+}
+
+/* ---- 取っ手（茶葉色・目立つ） ---- */
+.rail__toggle {
+  position: absolute;
+  top: 50%;
+  right: -22px;
+  translate: 0 -50%;
+  width: 22px;
+  height: 78px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  background: var(--tea-600);
+  color: #fff;
+  border-radius: 0 3px 3px 0;
+  box-shadow: 2px 0 10px rgba(28, 28, 27, 0.08);
+  transition: background var(--dur) var(--ease), height var(--dur) var(--ease);
+}
+
+.rail__toggle:hover,
+.rail__toggle:focus-visible {
+  background: var(--tea-700);
+  height: 104px;
+}
+
+.rail__toggle-bars {
+  display: grid;
+  gap: 3px;
+  width: 10px;
+}
+
+.rail__toggle-bars i {
+  display: block;
+  height: 1px;
+  background: currentColor;
+  transition: transform var(--dur) var(--ease), opacity var(--dur) var(--ease);
+}
+
+/* ---- 本文側 ---- */
+.page {
+  padding-left: var(--rail-w);
+  transition: padding-left var(--dur-slow) var(--ease);
+}
+
+/* ---- 閉じた状態 ---- */
+html[data-rail="closed"] .rail {
+  transform: translateX(calc(-1 * var(--rail-w)));
+}
+
+html[data-rail="closed"] .page {
+  padding-left: 0;
+}
+
+html[data-rail="closed"] .rail__toggle {
+  right: -30px;
+  width: 30px;
+}
+
+html[data-rail="closed"] .rail__toggle-bars i:nth-child(1) {
+  transform: translateX(-1px) scaleX(0.6);
+}
+
+html[data-rail="closed"] .rail__toggle-bars i:nth-child(3) {
+  transform: translateX(-1px) scaleX(0.6);
+}
+
+/* 閉じている時は開く方向を指す矢印っぽく */
+html[data-rail="closed"] .rail__toggle::after {
+  content: "";
+  position: absolute;
+  right: 6px;
+  width: 0;
+  height: 0;
+  border-left: 5px solid currentColor;
+  border-top: 4px solid transparent;
+  border-bottom: 4px solid transparent;
+  opacity: 0.85;
+}
+
+html[data-rail="closed"] .rail__toggle-bars {
+  opacity: 0;
+}
+
+/* ---- モバイル：オーバーレイ ---- */
+.rail__scrim {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .rail {
+    box-shadow: 12px 0 40px rgba(28, 28, 27, 0.08);
+  }
+
+  html[data-rail="open"] .page {
+    padding-left: 0;
+  }
+
+  html[data-rail="open"] .rail__scrim {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 55;
+    background: rgba(28, 28, 27, 0.16);
+    backdrop-filter: blur(1px);
+  }
+
+  .rail__toggle {
+    right: -28px;
+    width: 28px;
+    height: 86px;
+    /* 手机端挪到左下角，别去挡正文和分类按钮 */
+    top: auto;
+    bottom: 1.1rem;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rail,
+  .page,
+  .rail__toggle {
+    transition-duration: 0.01ms !important;
+  }
+}

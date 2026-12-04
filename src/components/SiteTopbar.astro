@@ -1,0 +1,112 @@
+---
+/**
+ * SiteTopbar — 内容区顶栏：左 logo、右语言切换
+ */
+import LangSwitcher from './LangSwitcher.astro';
+import { href, type Lang } from '../lib/i18n';
+
+interface Props {
+  lang: Lang;
+  route?: string;
+}
+
+const { lang, route = '/' } = Astro.props;
+---
+
+<header class="topbar">
+  <div class="topbar__inner">
+    <a class="topbar__brand" href={href(lang, '/')} aria-label={lang === 'ja' ? '万葉軒 ホーム' : '万葉軒 Home'}>
+      <span class="topbar__lockup">
+      <img
+        class="topbar__mark"
+        src="/brand/wordmark-vertical.png"
+        alt=""
+        width="318"
+        height="781"
+        decoding="async"
+      />
+      <span class="topbar__leaf" aria-hidden="true">
+        <svg viewBox="0 0 32 32" width="14" height="14" fill="none" stroke="var(--leaf-500)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M15 27C15 19 18 12 26 6" />
+          <path d="M22 8.5c2.6-.6 5 .4 6 1-.6 2.6-2.4 4.6-5 5.2-1.6.4-2.8-.9-1-6.2Z" fill="rgba(143,179,57,.18)" />
+          <path d="M15 27c-4.6-.6-7.4-3.2-8-7.4 3.4-1 6 .2 7 1.6" />
+        </svg>
+      </span>
+      </span>
+    </a>
+    <LangSwitcher lang={lang} route={route} />
+  </div>
+</header>
+
+<style>
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 70;
+    background: color-mix(in srgb, var(--paper-100) 88%, transparent);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid color-mix(in srgb, var(--line) 70%, transparent);
+  }
+
+  .topbar__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    height: var(--topbar-h);
+    padding-inline: clamp(1.1rem, 3vw, 2.6rem);
+  }
+
+  .topbar__brand {
+    display: inline-flex;
+    align-items: center;
+    flex: 0 0 auto;
+    margin-right: auto;
+    text-decoration: none;
+    color: inherit;
+    opacity: 0.94;
+    transition: opacity var(--dur) var(--ease);
+  }
+
+  .topbar__brand:hover {
+    opacity: 1;
+  }
+
+  .topbar__lockup {
+    position: relative;
+    display: inline-flex;
+    align-items: flex-end;
+  }
+
+  .topbar__leaf {
+    position: absolute;
+    right: -8px;
+    bottom: -2px;
+    line-height: 0;
+  }
+
+  .topbar__mark {
+    display: block;
+    height: 44px;
+    width: auto;
+  }
+
+  @media (max-width: 720px) {
+    .topbar__lockup {
+    position: relative;
+    display: inline-flex;
+    align-items: flex-end;
+  }
+
+  .topbar__leaf {
+    position: absolute;
+    right: -8px;
+    bottom: -2px;
+    line-height: 0;
+  }
+
+  .topbar__mark {
+      height: 38px;
+    }
+  }
+</style>

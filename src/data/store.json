@@ -1,0 +1,194 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-05",
+  "brand": {
+    "name": {
+      "ja": "万葉軒",
+      "en": "MANYOKEN",
+      "zh-CN": "万叶轩",
+      "zh-TW": "萬葉軒",
+      "ko": "만요켄",
+      "de": "MANYOKEN",
+      "fr": "MANYOKEN",
+      "es": "MANYOKEN",
+      "ru": "МАНЬЁКЭН"
+    },
+    "subtitle": {
+      "ja": "ワンタン麺 & 香港飲茶 Dining",
+      "en": "Wonton Noodles & Hong Kong Dim Sum",
+      "zh-CN": "云吞面 & 香港饮茶 Dining",
+      "zh-TW": "雲吞麵 & 香港飲茶 Dining",
+      "ko": "완탕면 & 홍콩 딤섬 다이닝",
+      "de": "Wonton-Nudeln & Hongkonger Dim Sum",
+      "fr": "Nouilles Wonton & Dim Sum de Hong Kong",
+      "es": "Fideos Wonton y Dim Sum de Hong Kong",
+      "ru": "Лапша вонтон и гонконгские димсамы"
+    },
+    "slogan": {
+      "ja": "一食入魂の真心を込めて、幸せと満足を届ける。",
+      "en": "Every dish with all our heart — bringing you happiness and satisfaction.",
+      "zh-CN": "一食入魂，以真心奉上幸福与满足。",
+      "zh-TW": "一食入魂，以真心奉上幸福與滿足。",
+      "ko": "한 그릇에 온 마음을 담아, 행복과 만족을 전합니다.",
+      "de": "Mit ganzem Herzen gekocht – für Glück und Zufriedenheit.",
+      "fr": "Chaque plat préparé de tout cœur, pour votre bonheur et votre satisfaction.",
+      "es": "Cada plato con todo el corazón, para ofrecerle felicidad y satisfacción.",
+      "ru": "Каждое блюдо — от всего сердца, чтобы подарить радость и удовлетворение."
+    }
+  },
+  "postalCode": null,
+  "address": {
+    "ja": "東京都中央区日本橋人形町3-7-10 日本橋DOLL-3 1F",
+    "en": "Nihombashi DOLL-3 1F, 3-7-10 Nihombashi-Ningyocho, Chuo-ku, Tokyo",
+    "zh-CN": "东京都中央区日本桥人形町3-7-10 日本桥DOLL-3 1F",
+    "zh-TW": "東京都中央區日本橋人形町3-7-10 日本橋DOLL-3 1F",
+    "ko": "도쿄도 주오구 니혼바시 닌교초 3-7-10 니혼바시 DOLL-3 1F",
+    "de": "Nihombashi DOLL-3 1F, 3-7-10 Nihombashi-Ningyocho, Chuo-ku, Tokio",
+    "fr": "Nihombashi DOLL-3 1F, 3-7-10 Nihombashi-Ningyocho, Chuo-ku, Tokyo",
+    "es": "Nihombashi DOLL-3 1F, 3-7-10 Nihombashi-Ningyocho, Chuo-ku, Tokio",
+    "ru": "Nihombashi DOLL-3 1F, 3-7-10 Nihombashi-Ningyocho, Chuo-ku, Токио"
+  },
+  "tel": "+81366612268",
+  "telDisplay": "03-6661-2268",
+  "hours": {
+    "weekday": {
+      "label": {
+        "ja": "平日",
+        "en": "Weekdays",
+        "zh-CN": "平日",
+        "zh-TW": "平日",
+        "ko": "평일",
+        "de": "Werktags",
+        "fr": "En semaine",
+        "es": "Entre semana",
+        "ru": "Будни"
+      },
+      "open": "11:00",
+      "close": "23:00",
+      "lastOrder": "22:30"
+    },
+    "weekend": {
+      "label": {
+        "ja": "土日祝",
+        "en": "Sat, Sun & Holidays",
+        "zh-CN": "周末及节假日",
+        "zh-TW": "週末及節假日",
+        "ko": "토요일·일요일·공휴일",
+        "de": "Sa, So & Feiertage",
+        "fr": "Sam, dim & jours fériés",
+        "es": "Sáb, dom y festivos",
+        "ru": "Сб, вс и праздники"
+      },
+      "open": "11:00",
+      "close": "22:00",
+      "lastOrder": "21:30"
+    },
+    "closedDays": [
+      "tuesday"
+    ],
+    "closedNote": {
+      "ja": "火曜定休",
+      "en": "Closed on Tuesdays",
+      "zh-CN": "周二休息",
+      "zh-TW": "週二休息",
+      "ko": "화요일 휴무",
+      "de": "Dienstag Ruhetag",
+      "fr": "Fermé le mardi",
+      "es": "Cerrado los martes",
+      "ru": "Вторник — выходной"
+    },
+    "lastOrderNote": {
+      "ja": "閉店30分前がラストオーダーです。",
+      "en": "Last order is 30 minutes before closing.",
+      "zh-CN": "最后点单为闭店前30分钟。",
+      "zh-TW": "最後點單為閉店前30分鐘。",
+      "ko": "라스트 오더는 폐점 30분 전입니다.",
+      "de": "Letzte Bestellung 30 Minuten vor Schließung.",
+      "fr": "Dernière commande 30 minutes avant la fermeture.",
+      "es": "Último pedido 30 minutos antes del cierre.",
+      "ru": "Последний заказ — за 30 минут до закрытия."
+    },
+    "lunch": {
+      "label": {
+        "ja": "ランチタイム",
+        "en": "Lunch",
+        "zh-CN": "午餐时段",
+        "zh-TW": "午餐時段",
+        "ko": "런치 타임",
+        "de": "Mittagstisch",
+        "fr": "Déjeuner",
+        "es": "Almuerzo",
+        "ru": "Обед"
+      },
+      "open": "11:00",
+      "close": "14:00",
+      "days": "weekdays"
+    }
+  },
+  "seats": {
+    "total": 34,
+    "counter": 6,
+    "table": 28,
+    "note": {
+      "ja": "カウンター6席、テーブル28席（約34席）。",
+      "en": "6 counter seats and 28 table seats (approx. 34 seats).",
+      "zh-CN": "吧台6席、桌席28席（约34席）。",
+      "zh-TW": "吧台6席、桌席28席（約34席）。",
+      "ko": "카운터 6석, 테이블 28석(약 34석).",
+      "de": "6 Plätze an der Theke, 28 Tischplätze (ca. 34 Plätze).",
+      "fr": "6 places au comptoir et 28 places en salle (env. 34 places).",
+      "es": "6 asientos de barra y 28 en mesa (aprox. 34 asientos).",
+      "ru": "6 мест за стойкой и 28 за столами (около 34 мест)."
+    }
+  },
+  "smoking": {
+    "indoor": "non_smoking",
+    "note": {
+      "ja": "全席禁煙。喫煙スペースは裏口付近にございます。",
+      "en": "Fully non-smoking inside. A smoking area is available near the back entrance.",
+      "zh-CN": "全席禁烟。吸烟区设于后门附近。",
+      "zh-TW": "全席禁菸。吸菸區設於後門附近。",
+      "ko": "전 좌석 금연. 흡연 구역은 뒷문 근처에 있습니다.",
+      "de": "Vollständig rauchfrei. Raucherbereich beim Hintereingang.",
+      "fr": "Entièrement non-fumeur. Espace fumeurs près de l'entrée arrière.",
+      "es": "Totalmente libre de humo. Zona de fumadores junto a la puerta trasera.",
+      "ru": "Полностью некурящий зал. Место для курения у заднего входа."
+    }
+  },
+  "access": {
+    "ja": "都営浅草線・東京メトロ日比谷線「人形町駅」A5出口より徒歩約1分（DAISOの右側、約15m先）。<br>東京メトロ半蔵門線「水天宮前駅」8出口より徒歩約5分。",
+    "en": "About 1 minute on foot from Exit A5 of Ningyocho Station (Toei Asakusa Line / Tokyo Metro Hibiya Line) — about 15 m to the right of DAISO.<br>About 5 minutes on foot from Exit 8 of Suitengumae Station (Tokyo Metro Hanzomon Line).",
+    "zh-CN": "都营浅草线・东京Metro日比谷线「人形町站」A5出口步行约1分钟（DAISO右侧约15米）。<br>东京Metro半藏门线「水天宫前站」8出口步行约5分钟。",
+    "zh-TW": "都營淺草線・東京Metro日比谷線「人形町站」A5出口步行約1分鐘（DAISO右側約15公尺）。<br>東京Metro半藏門線「水天宮前站」8出口步行約5分鐘。",
+    "ko": "도에이 아사쿠사선·도쿄메트로 히비야선 「닌교초역」 A5 출구에서 도보 약 1분(DAISO 오른쪽 약 15m).<br>도쿄메트로 한조몬선 「스이텐구마에역」 8번 출구에서 도보 약 5분.",
+    "de": "Ca. 1 Minute zu Fuß von Ausgang A5 der Station Ningyocho (Toei Asakusa Linie / Tokyo Metro Hibiya Linie) — ca. 15 m rechts von DAISO.<br>Ca. 5 Minuten von Ausgang 8 der Station Suitengumae (Tokyo Metro Hanzomon Linie).",
+    "fr": "Environ 1 minute à pied de la sortie A5 de la gare de Ningyocho (ligne Toei Asakusa / Tokyo Metro Hibiya) — à environ 15 m à droite de DAISO.<br>Environ 5 minutes à pied de la sortie 8 de la gare de Suitengumae (Tokyo Metro Hanzomon).",
+    "es": "Aproximadamente 1 minuto a pie desde la salida A5 de la estación Ningyocho (línea Toei Asakusa / Tokyo Metro Hibiya), unos 15 m a la derecha de DAISO.<br>Aproximadamente 5 minutos desde la salida 8 de la estación Suitengumae (Tokyo Metro Hanzomon).",
+    "ru": "Около 1 минуты пешком от выхода A5 станции Нингётё (линия Тоэй Асакуса / Tokyo Metro Хибия) — примерно 15 м правее DAISO.<br>Около 5 минут пешком от выхода 8 станции Суйтэнгумаэ (Tokyo Metro Хандзомон)."
+  },
+  "takeout": {
+    "ja": "お電話にてご注文を承ります。ご注文後にご来店いただきお受け取りください。",
+    "en": "Orders are accepted by phone. Please pick up your order at the restaurant.",
+    "zh-CN": "请电话订餐，下单后到店取餐。",
+    "zh-TW": "請電話訂餐，下單後到店取餐。",
+    "ko": "전화로 주문을 받습니다. 주문 후 매장에서 수령해 주세요.",
+    "de": "Bestellungen telefonisch. Abholung im Restaurant.",
+    "fr": "Commandes par téléphone. Retrait sur place.",
+    "es": "Pedidos por teléfono. Recogida en el restaurante.",
+    "ru": "Заказы по телефону. Получение в ресторане."
+  },
+  "links": {
+    "reservation": null,
+    "tabelog": null,
+    "googleMaps": null,
+    "googleBusinessProfile": null,
+    "instagram": null
+  },
+  "linksNote": "外部链接待店方提供；为空时页面不渲染对应 CTA，只保留电话与地址。",
+  "reviewNotes": [
+    "火曜定休 与 営業時間 为店方口头口径 + 菜单实物交叉确认结果，上线前请店长最后核对一次",
+    "郵便番号 / 緯度経度 未提供，JSON-LD 的 geo 与 postalCode 暂缺",
+    "席数为保守口径（约34席），未写拼桌极限40席",
+    "外部预约/点评/SNS 链接待填，见 links 字段"
+  ]
+}

@@ -1,0 +1,135 @@
+set||lunch-set-1|¥1,500|名物醤油海老入りワンタン麺セット
+set||lunch-set-2|¥1,500|名物塩海老入りワンタン麺セット
+set||lunch-set-3|¥1,500|国産豚角煮麺セット
+set||lunch-set-4|¥1,500|香港伝統牛バラ麺セット
+set||lunch-set-5|¥1,500|担々麺セット
+tea-party||tea-party-premium|¥1,950|万葉軒飲茶宴 
+dimsum|steam|ebi-mushi|¥550|海老の蒸し餃子
+dimsum|steam|buta-ebi-shumai|¥550|豚肉と海老の焼売
+dimsum|steam|kani-mushi|¥600|蟹蒸し餃子
+dimsum|steam|kani-miso-shumai|¥600|蟹味噌入り海老の焼売
+dimsum|steam|shoronpo|¥600|国産銘柄豚小籠包
+dimsum|steam|fukahire-shoronpo|¥900|ふかひれ入り小籠包
+dimsum|steam|char-siu-man|¥650|チャーシューまん
+dimsum|steam|spareribs|¥1,000|骨付きスペアリブの豆鼓蒸し
+dimsum|steam|yakusho-mushi|¥1,100|海老と豚肉の薬膳蒸し
+dimsum|steam|chimaki|¥900|蓮の葉ちまき
+dimsum|steam|nira-ebi-mushi|¥550|ニラ海老蒸し餃子
+dimsum|pan|daikon-mochi|¥550|大根餅
+dimsum|pan|yaki-gyoza|¥550|焼きニラ海老餃子
+dimsum|deep|age-gyoza|¥550|揚げ餃子
+dimsum|deep|ebi-age-harumaki|¥600|海老湯葉春巻
+dimsum|deep|ebi-puri-harumaki|¥600|エビぷりぷり春巻
+dimsum|deep|ensui-gyoza|¥550|揚げ五目もち
+dimsum|deep|harumaki|¥550|五目揚げ春巻
+dimsum|deep|age-wonton|¥700|名物揚げワンタン
+staple|noodle|wantan-men-shoyu|¥1,000|名物醤油海老ワンタン麺
+staple|noodle|wantan-men-shio|¥1,000|名物塩海老ワンタン麺
+staple|noodle|buta-kakuni-men|¥1,100|国産豚角煮麺
+staple|noodle|gyu-bara-men|¥1,100|香港伝統牛バラ麺
+staple|noodle|tantan-men|¥1,000|担々麺
+staple|rice|gyu-bara-gohan|¥1,100|香港伝統牛バラご飯
+staple|rice|chashu-chahan|¥1,100|チャーシュー炒飯
+staple|rice|kaisen-chahan|¥1,300|海鮮炒飯
+staple|congee|kaisen-okayu|¥1,100|海鮮お粥
+staple|congee|buta-okayu|¥900|国産銘柄豚のピータン入りお粥
+dish||zensai|¥1650|前菜の盛り合わせ
+dish||mushi-tori|¥900|蒸し鶏の冷菜
+dish||shisentori|¥1300|鶏肉と彩野菜の四川仕立て
+dish||piitan|¥850|ピータン
+dish||chashu|¥1,100|自家製チャーシュー
+dish||zasai|¥550|ザーサイ
+dish||kurage|¥1000|クラゲのコリコリ冷菜
+dish||buroxtukori|¥1600|ブロッコリーの蟹肉あんあけ
+dish||yasai|¥1200|中国季節野菜の炒め物
+dish||ikaitame|¥1500|イカと彩野菜のピリ辛炒め
+dish||xo-sauce|¥2,200|海の幸XO醤仕上げ
+dish||mayunezu|¥1500|エビレモン風味マヨネーズ
+dish||ebichiri|¥1500|エビのチリソース煮
+dish||ebi-tamago|¥1,500|海老と玉子の炒め
+dish||gyu-bara|¥1,300|香港伝統牛バラ
+dish||wagyu|¥3,200|和牛と彩り野菜のオイスターソース炒め
+dish||gyu-kosho|¥1,800|牛肉の黒胡椒炒め
+dish||buta-kakuni|¥1,300|国産豚角煮
+dish||zubuta|¥1,750|国産銘柄酢豚
+dish||fukahire|¥8800|特大ふかひれ姿煮込み
+dish||awabi|¥5800|アワビとキノコうま煮
+dish||fukahiresuupu|¥1300|ふかひれスープ（一人前）
+dish||umisuupu|¥980|海の幸スープ
+course||wa-course|¥4,200|【和】コース
+course||shin-course|¥5,200|【真】コース
+course||hana-course|¥6,200|【華】コース
+dessert||annin-tofu|¥650|当店自慢のやわらか杏仁豆腐
+dessert||mango-pudding|¥650|果肉入りフレッシュマンゴーのプリン
+dessert||coconut|¥500|ココナッツミルクタピオカ入り
+dessert||goma-dango|¥780|黒ゴマ餡白ごま団子
+dessert||custard-man|¥650|揚げカスタード饅頭
+beverage|softdrink|oolong|¥550|烏龍茶
+beverage|softdrink|green-tea|¥550|緑茶
+beverage|softdrink|jasmine-cold|¥550|自家製冷製ジャスミン茶
+beverage|softdrink|ginger-ale|¥550|ジンジャーエール
+beverage|softdrink|cola|¥550|コーラ
+beverage|softdrink|orange-juice|¥550|オレンジジュース
+beverage|beer|premium-malts|¥650|ザ・プレミアム・モルツ 香るエール生中
+beverage|beer|tsingtao|¥720|青島ビール
+beverage|beer|all-free|¥550|オールフリー
+beverage|sour|lemon-sour|¥600|こだわりレモンサワー
+beverage|sour|mega-lemon-sour|¥1,000|メガレモンサワー
+beverage|sour|tomato-sour|¥550|トマトサワー
+beverage|sour|kyoho-sour|¥550|巨峰サワー
+beverage|sour|oolong-hi|¥550|ウーロンハイ
+beverage|sour|green-tea-hi|¥550|緑茶ハイ
+beverage|sour|shekwasha-sour|¥550|シークワーサーサワー
+beverage|sour|jasmine-soda|¥600|ジャスミンソーダ
+beverage|sour|jasmine-hi|¥650|自家製ジャスミン茶割り
+beverage|sour|sui-gin-soda|¥480|翠ジンソーダ
+beverage|highball|kaku-highball|¥720|角ハイボール
+beverage|highball|mega-kaku-highball|¥1,200|メガ角ハイボール
+beverage|highball|jim-beam-highball|¥620|ジムビームハイボール
+beverage|highball|chita-highball|¥850|知多風香るハイボール
+beverage|highball|ao-highball|¥850|碧ハイボール
+beverage|highball|hakushu-highball|¥1,100|白州ハイボール
+beverage|highball|yamazaki-highball|¥1,100|山崎ハイボール
+beverage|highball|hibiki-highball|¥1,200|響ハイボール
+beverage|shochu|daiso-shochu|¥600|大隅（麦・芋）
+beverage|shochu|ichiryu-no-mugi|¥650|一粒の麦
+beverage|shochu|kuro-kirishima|¥650|黒霧島（芋）
+beverage|shochu|tominoho-zan|¥700|富乃宝山（芋）
+beverage|sake|yoshinogawa|¥800|吉乃川 厳選辛口
+beverage|sake|urasaka|¥900|浦霞 純米
+beverage|sake|kokuryu|¥1,000|黒龍 純米吟醸
+beverage|sake|hakkaisan|¥1,200|八海山 大吟醸
+beverage|premium-whisky|hakushu-bottle|¥1,100|白州
+beverage|premium-whisky|yamazaki-bottle|¥1,100|山崎
+beverage|premium-whisky|hibiki-bottle|¥1,200|響
+beverage|world-whisky|chivas-nara|¥880|シーバス・ミズナラ12年
+beverage|world-whisky|iw-barrel|¥880|IW.ハーパー 12年
+beverage|world-whisky|macallan-dc|¥1,200|マッカラン ダブルカスク 12年
+beverage|world-whisky|ballantines|¥1,100|バランタイン
+beverage|umeshu|nanko-umeshu|¥600|紀州産 南高梅酒
+beverage|umeshu|yamazaki-umeshu|¥650|山崎蒸溜所貯蔵梅酒 ブレンド
+beverage|shaoxing|guyue-5yr|¥650|古越龍山陳年 5年
+beverage|shaoxing|guyue-8yr|¥750|古越龍山陳年 8年
+beverage|shaoxing|guyue-10yr|¥1,000|古越龍山陳年 10年
+beverage|shaoxing|guyue-chenglong|¥1,000|古越龍山澄龍
+beverage|shaoxing|tangsong-shaofeng|¥980|唐宋紹峰 青壺花雕10年陳
+beverage|baijiu|mingjiang-baijiu|¥880|明江四川白酒 45°
+beverage|baijiu|gujing-gongjiu|¥850|古井貢酒（龍瓶）38°
+beverage|baijiu|site-baijiu|¥980|四特酒 52°
+beverage|wine|bourgogne-pinot|¥6,200|ブシャール・ペール・エ・フィス ブルゴーニュ・ピノ・ノワール "ラ・ブィニェ"
+beverage|wine|bordeaux-blanc|¥5,200|ヴィーニャ・ラ・ロサ・ド・ロートミルト パウィヨン・デュ・ラック ボルドー・ブラン
+beverage|wine|chablis-william|¥6,200|ウィリアム・フェーブル シャブリ
+beverage|wine|chablis-premier|¥7,200|シャブリ ラ・ピエレレ / ラ・シャブリ
+beverage|wine|house-red|¥600|ハウスワイン 赤
+beverage|wine|house-white|¥600|ハウスワイン 白
+beverage|wine|anjou-brut|¥3,200|アンジュエール ブリュット
+beverage|wine|laurent-perrier|¥16,500|ローラン・ペリエ ラ・キュベ
+beverage|wine|veuve-cliquot|¥19,800|ヴーヴ・クリコ イエローラベル
+beverage|wine|red-cabernet-chile|¥3,900|ヴィーニャ・ラ・ロサ シエン・イ・セロ カベルネ（チリ）
+beverage|wine|bordeaux-rouge|¥5,200|ドメーヌ・バロン・ド・ドートシルト パウィヨン
+beverage|chinese-tea|tieguanyin|¥700|鉄観音
+beverage|chinese-tea|wuyi-rock|¥750|武夷岩茶
+beverage|chinese-tea|zhengshan-xiaozhong|¥700|正山小種
+beverage|chinese-tea|rose-tea|¥700|薔薇茶
+beverage|chinese-tea|bitong-lu-cha|¥750|碧通天緑茶
+beverage|chinese-tea|chrysanthemum|¥700|菊茶

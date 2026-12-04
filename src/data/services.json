@@ -1,0 +1,140 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-05",
+  "title": {
+    "ja": "店内サービス・設備案内",
+    "en": "Services & Facilities",
+    "zh-CN": "店内服务・设施",
+    "zh-TW": "店內服務・設施",
+    "ko": "매장 서비스·시설 안내",
+    "de": "Service & Ausstattung",
+    "fr": "Services & équipements",
+    "es": "Servicios e instalaciones",
+    "ru": "Услуги и удобства"
+  },
+  "intro": {
+    "ja": "小さなお子様連れでも、お一人様でも、どうぞ気軽に。",
+    "en": "Whether with small children or dining alone, please feel at ease.",
+    "zh-CN": "带小朋友也好，一个人来也好，都请随意。",
+    "zh-TW": "帶小朋友也好，一個人來也好，都請隨意。",
+    "ko": "어린이와 함께, 혼자서도 편하게 오세요.",
+    "de": "Ob mit kleinen Kindern oder allein — fühlen Sie sich wohl.",
+    "fr": "Avec de jeunes enfants ou en solo, venez en toute simplicité.",
+    "es": "Con niños pequeños o solo, venga con total tranquilidad.",
+    "ru": "С маленькими детьми или один — приходите спокойно."
+  },
+  "items": [
+    {
+      "id": "paper-apron",
+      "enabled": true,
+      "icon": "apron",
+      "label": {
+        "ja": "紙エプロンあり",
+        "en": "Paper aprons available",
+        "zh-CN": "提供纸质围裙",
+        "zh-TW": "提供紙質圍裙",
+        "ko": "종이 앞치마 제공",
+        "de": "Papierschürzen vorhanden",
+        "fr": "Tabliers en papier disponibles",
+        "es": "Delantales de papel disponibles",
+        "ru": "Есть бумажные фартуки"
+      }
+    },
+    {
+      "id": "kids-tableware",
+      "enabled": true,
+      "icon": "kids",
+      "label": {
+        "ja": "お子様用食器あり",
+        "en": "Children's tableware available",
+        "zh-CN": "提供儿童餐具",
+        "zh-TW": "提供兒童餐具",
+        "ko": "어린이 식기 제공",
+        "de": "Kindergeschirr vorhanden",
+        "fr": "Vaisselle pour enfants disponible",
+        "es": "Vajilla infantil disponible",
+        "ru": "Есть детская посуда"
+      }
+    },
+    {
+      "id": "counter-solo",
+      "enabled": true,
+      "icon": "counter",
+      "label": {
+        "ja": "カウンター席・お一人様歓迎",
+        "en": "Counter seats — solo diners welcome",
+        "zh-CN": "吧台席・欢迎一人用餐",
+        "zh-TW": "吧檯席・歡迎一人用餐",
+        "ko": "카운터석·혼자 식사 환영",
+        "de": "Thekenplätze — auch für Alleinreisende",
+        "fr": "Comptoir — clients seuls bienvenus",
+        "es": "Barra — bienvenidos quienes comen solos",
+        "ru": "Места за стойкой — приходите одни"
+      }
+    },
+    {
+      "id": "cashless",
+      "enabled": true,
+      "icon": "card",
+      "label": {
+        "ja": "キャッシュレス決済対応",
+        "en": "Cashless payment accepted",
+        "zh-CN": "支持无现金支付",
+        "zh-TW": "支援無現金支付",
+        "ko": "현금 없는 결제 가능",
+        "de": "Bargeldlose Zahlung möglich",
+        "fr": "Paiement sans espèces accepté",
+        "es": "Se acepta pago sin efectivo",
+        "ru": "Принимается безналичная оплата"
+      }
+    },
+    {
+      "id": "non-smoking",
+      "enabled": true,
+      "icon": "nosmoke",
+      "label": {
+        "ja": "全席禁煙（裏口付近に喫煙スペースあり）",
+        "en": "Fully non-smoking (smoking area near back entrance)",
+        "zh-CN": "全席禁烟（后门附近设吸烟区）",
+        "zh-TW": "全席禁菸（後門附近設吸菸區）",
+        "ko": "전 좌석 금연(뒷문 근처 흡연 구역 있음)",
+        "de": "Vollständig rauchfrei (Raucherbereich beim Hintereingang)",
+        "fr": "Entièrement non-fumeur (espace fumeurs près de l'entrée arrière)",
+        "es": "Totalmente libre de humo (zona de fumadores junto a la puerta trasera)",
+        "ru": "Полностью некурящий зал (место для курения у заднего входа)"
+      }
+    },
+    {
+      "id": "luggage-basket",
+      "enabled": false,
+      "icon": "basket",
+      "label": {
+        "ja": "荷物カゴあり",
+        "en": "Bags baskets available",
+        "zh-CN": "提供置物篮",
+        "zh-TW": "提供置物籃",
+        "ko": "짐 바구니 제공",
+        "de": "Körbe für Taschen vorhanden",
+        "fr": "Paniers pour sacs disponibles",
+        "es": "Cestas para bolsos disponibles",
+        "ru": "Есть корзины для сумок"
+      }
+    },
+    {
+      "id": "seasoning",
+      "enabled": true,
+      "icon": "pepper",
+      "label": {
+        "ja": "白胡椒・鮮姜糸はお申し付けください",
+        "en": "White pepper and fresh ginger on request",
+        "zh-CN": "白胡椒、鲜姜丝可按需提供",
+        "zh-TW": "白胡椒、鮮薑絲可依需求提供",
+        "ko": "흰 후추·생강채는 요청 시 제공",
+        "de": "Weißer Pfeffer und frischer Ingwer auf Anfrage",
+        "fr": "Poivre blanc et gingembre frais sur demande",
+        "es": "Pimienta blanca y jengibre fresco a petición",
+        "ru": "Белый перец и свежий имбирь по запросу"
+      }
+    }
+  ]
+}

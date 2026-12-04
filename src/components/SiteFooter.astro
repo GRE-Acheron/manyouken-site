@@ -1,0 +1,240 @@
+---
+import Logo from './Logo.astro';
+import LangSwitcher from './LangSwitcher.astro';
+import { href, t, tx, type Lang } from '../lib/i18n';
+import { STORE } from '../lib/menu';
+
+interface Props {
+  lang: Lang;
+  route?: string;
+}
+const { lang, route = '/' } = Astro.props;
+
+const year = new Date().getFullYear();
+const hours = STORE.hours;
+const navItems = [
+  { route: '/menu/', key: 'nav.menu' },
+  { route: '/menu/course', key: 'nav.course' },
+  { route: '/store/', key: 'nav.store' },
+];
+const address = tx(STORE.address, lang);
+const access = tx(STORE.access, lang);
+const tel = STORE.telDisplay;
+const telHref = `tel:${STORE.tel}`;
+---
+
+<footer class="footer">
+  <div class="footer__contours" aria-hidden="true"></div>
+
+  <div class="container footer__inner">
+    <div class="footer__brand">
+      <Logo lang={lang} variant="footer" />
+      <p class="footer__slogan">{t(lang, 'brand.slogan')}</p>
+      <ul class="footer__nav" role="list">
+        {
+          navItems.map((item) => (
+            <li>
+              <a href={href(lang, item.route)}>{t(lang, item.key)}</a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+    <div class="footer__info">
+      <dl class="footer__dl">
+        <div>
+          <dt>{t(lang, 'store.address')}</dt>
+          <dd>{address}</dd>
+        </div>
+        <div>
+          <dt>{t(lang, 'store.access')}</dt>
+          <dd><Fragment set:html={access} /></dd>
+        </div>
+        <div>
+          <dt>{t(lang, 'store.hours')}</dt>
+          <dd>
+            {t(lang, 'store.hours_weekday')}<br />
+            {t(lang, 'store.hours_weekend')}<br />
+            <span class="muted small">{t(lang, 'store.last_order')}</span>
+          </dd>
+        </div>
+        <div>
+          <dt>{t(lang, 'store.closed')}</dt>
+          <dd>{t(lang, 'store.closed_tuesday')}</dd>
+        </div>
+        <div>
+          <dt>{t(lang, 'store.tel')}</dt>
+          <dd><a href={telHref}>{tel}</a></dd>
+        </div>
+      </dl>
+    </div>
+
+    <div class="footer__aside">
+      <p class="footer__note">{t(lang, 'brand.subtitle')}</p>
+    </div>
+  </div>
+
+  <div class="footer__base">
+    <div class="container footer__base-inner">
+      <p class="micro">© {year} {t(lang, 'brand.name')}. {t(lang, 'footer.rights')}</p>
+      <p class="micro muted"><a href={href(lang, '/')}>万葉軒</a> · MANYOKEN</p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    position: relative;
+    margin-top: var(--sp-9);
+    border-top: 1px solid var(--line);
+    background: var(--paper-200);
+    overflow: hidden;
+  }
+
+  .footer__contours {
+    position: absolute;
+    inset: auto 0 0 0;
+    height: 200px;
+    background-image: repeating-linear-gradient(
+      100deg,
+      transparent 0 18px,
+      var(--contour-1) 18px 19px,
+      transparent 19px 38px
+    );
+    opacity: 0.12;
+    mask-image: linear-gradient(to top, #000 0%, transparent 85%);
+    pointer-events: none;
+  }
+
+  .footer__inner {
+    position: relative;
+    display: grid;
+    gap: var(--sp-6);
+    padding-block: var(--sp-7) var(--sp-6);
+  }
+
+  .footer__brand {
+    display: grid;
+    gap: var(--sp-3);
+    align-content: start;
+    justify-items: start;
+  }
+
+  .footer__slogan {
+    font-family: var(--font-serif);
+    font-size: 0.92rem;
+    letter-spacing: 0.06em;
+    color: var(--ink-700);
+    line-height: 1.9;
+    max-width: 22em;
+  }
+
+  .footer__nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.1rem;
+    margin: var(--sp-2) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .footer__nav a {
+    font-size: var(--fs-small);
+    color: var(--ink-700);
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    padding-bottom: 2px;
+  }
+
+  .footer__nav a:hover {
+    color: var(--ink-900);
+    border-bottom-color: var(--leaf-500);
+  }
+
+  .footer__dl {
+    display: grid;
+    gap: var(--sp-3);
+    margin: 0;
+    font-size: var(--fs-small);
+    color: var(--ink-700);
+  }
+
+  .footer__dl > div {
+    display: grid;
+    grid-template-columns: 5.4em 1fr;
+    gap: 0.8rem;
+    align-items: start;
+  }
+
+  .footer__dl dt {
+    font-family: var(--font-serif);
+    font-size: var(--fs-micro);
+    letter-spacing: 0.16em;
+    color: var(--ink-500);
+    padding-top: 0.28em;
+  }
+
+  .footer__dl dd {
+    margin: 0;
+    line-height: 1.8;
+  }
+
+  .footer__aside {
+    display: grid;
+    gap: var(--sp-3);
+    align-content: start;
+    justify-items: start;
+  }
+
+  .footer__note {
+    font-size: var(--fs-micro);
+    color: var(--ink-500);
+    line-height: 1.9;
+    max-width: 24em;
+  }
+
+  .footer__base {
+    position: relative;
+    border-top: 1px solid var(--line);
+    padding-block: var(--sp-4);
+  }
+
+  .footer__base-inner {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--sp-2);
+    color: var(--ink-500);
+  }
+
+  .footer__base a {
+    text-decoration: none;
+    color: inherit;
+  }
+
+  @media (min-width: 760px) {
+    .footer__inner {
+      grid-template-columns: 1fr 1fr;
+    }
+    .footer__aside {
+      grid-column: 1 / -1;
+      grid-auto-flow: column;
+      justify-content: space-between;
+      align-items: center;
+    }
+  }
+
+  @media (min-width: 1040px) {
+    .footer__inner {
+      grid-template-columns: 1.1fr 1.2fr 0.8fr;
+      gap: var(--sp-7);
+    }
+    .footer__aside {
+      grid-column: auto;
+      grid-auto-flow: row;
+      justify-content: start;
+      align-items: start;
+    }
+  }
+</style>
