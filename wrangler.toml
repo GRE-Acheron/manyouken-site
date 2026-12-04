@@ -1,0 +1,13 @@
+# Cloudflare Pages 部署配置
+#
+# 用法（二选一）：
+#   A. 在 Cloudflare 控制台连 Git：框架选 Astro，构建命令 pnpm build，输出目录 dist
+#   B. 本地直传：npx wrangler pages deploy dist --project-name manyouken
+#
+# 注意：这是「官网静态站」的托管，跟后台（Render）是两套东西。
+
+name = "manyouken"
+compatibility_date = "2026-12-01"
+pages_build_output_dir = "./dist"
+
+# 静态站不需要 Node 运行时；构建阶段由 Cloudflare 的构建镜像完成
