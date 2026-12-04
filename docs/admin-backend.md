@@ -131,3 +131,61 @@ robocopy public\images\dish D:\backup\manyoken\images /E
 - **照片上传失败**：检查 `public/images/dish/` 是否可写、磁盘是否满
 - **想退回上一版内容**：数据库有 `revisions` 表（谁在什么时候改了哪道菜）；JSON 与图片也可以纳入 git，出错直接 `git checkout` 回滚
 - **想批量导入**：直接编辑 `src/data/menu.json` 后跑一次 `node server/publish.mjs` 会以 JSON 为准；反过来可以在后台点发布让 JSON 以库为准——**两边都可改，但不要同时改**，以免互相覆盖
+
+
+---
+
+## 8. 让手机直接用：把后端放到云上 + 提交落到 GitHub
+
+本地跑只在同一个 Wi-Fi 里能用。要让店长手机随时在外面打开，需要把这个后端放到一台常驻的主机（Render / Railway / Fly.io / VPS 都行），并让「发布」直接提交到 GitHub 仓库。
+
+### 8.1 一次性准备：GitHub 访问令牌
+
+1. GitHub → Settings → Developer settings → **Fine-grained tokens** → Generate new token
+2. Repository access：只选 `GRE-Acheron/manyouken-site`
+3. Permissions → **Contents: Read and write**
+4. 复制令牌（`github_pat_...`）
+
+### 8.2 部署后端（以 Render 为例）
+
+1. Render → New → **Web Service** → 连到 `GRE-Acheron/manyouken-site`
+2. Build command：`corepack pnpm install --prod=false`（或 `npm install`）
+3. Start command：`node server/index.mjs`
+4. 环境变量：
+
+| Key | 值 |
+| --- | --- |
+| `PORT` | 留空（Render 自动注入） |
+| `GITHUB_TOKEN` | 上面生成的令牌 |
+| `GITHUB_REPO` | `GRE-Acheron/manyouken-site` |
+| `GITHUB_BRANCH` | `main` |
+| `DEPLOY_HOOK_URL` | Vercel 项目的 Deploy Hook（可留空，GitHub 提交本身就会触发 Vercel） |
+| `ADMIN_PHRASE` / `STAFF_PHRASE` | 可选，默认 `MANYOKEN` / `MYK` |
+
+5. 部署完成后得到 `https://manyoken-admin.onrender.com` 之类的地址
+
+> Render 免费实例会休眠，第一次打开要等十几秒；图片上传存在实例磁盘上，实例重建会丢——建议把 Render 的磁盘（Disk）挂到 `/opt/render/project/src/public/images` 与 `server/data`，或者干脆不用上传功能、图片走仓库 `public/images/dish/`。
+
+### 8.3 手机安装
+
+1. 手机打开 `https://<后端地址>/admin/`
+2. 输入 `MANYOKEN`（店长）或 `MYK`（店员）
+3. iOS：分享 → 添加到主屏幕；Android：菜单 → 安装应用
+4. 之后点桌面图标即进，不用再输地址
+
+### 8.4 编辑 → 上线 的完整链路
+
+```
+手机后台改菜品
+   ↓ 点「保存」（写进后台数据库，前台还没变）
+   ↓ 点「发布」
+服务端写回 src/data/*.json、src/i18n/*.json
+   ↓ GITHUB_TOKEN 存在时
+通过 GitHub API 提交到 main 分支（1 个 commit）
+   ↓ GitHub 推送触发
+Vercel 自动重新构建（Astro）
+   ↓ 1~2 分钟
+官网更新，手机刷新即可看到
+```
+
+没有配 `GITHUB_TOKEN` 时，「发布」只写本地文件，返回里会显示 `github: {skipped: "..."}`；配好之后返回 `github: {ok: true, commit: "..."}`，那一串就是 GitHub 上的提交号，可以直接去仓库里核对。
