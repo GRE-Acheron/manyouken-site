@@ -42,7 +42,7 @@ const { lang, route = '/' } = Astro.props;
   .topbar {
     position: sticky;
     top: 0;
-    z-index: 70;
+    z-index: 70; /* 低于 .rail(90)：顶栏不能盖住侧栏 */
     background: color-mix(in srgb, var(--paper-100) 88%, transparent);
     backdrop-filter: blur(8px);
     border-bottom: 1px solid color-mix(in srgb, var(--line) 70%, transparent);

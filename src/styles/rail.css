@@ -19,7 +19,7 @@
   position: fixed;
   inset: 0 auto 0 0;
   width: var(--rail-w);
-  z-index: 60;
+  z-index: 90; /* 必须高于 .topbar（70），否则顶栏会盖住侧栏最上方的「ホーム」 */
   display: flex;
   flex-direction: column;
   background:
