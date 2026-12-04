@@ -20,7 +20,7 @@ import {
 } from './db.mjs';
 import { roleForPhrase, login, logout, currentUser, ROLES } from './auth.mjs';
 import { translateJa, autoFillDish } from './translate.mjs';
-import { publish, triggerDeploy } from './publish.mjs';
+import { publishAll } from './publish.mjs';
 
 const PORT = Number(process.env.PORT ?? 8080);
 const HOST = process.env.HOST ?? '0.0.0.0';
@@ -245,9 +245,8 @@ app.get('/api/revisions', async () => ({ revisions: listRevisions() }));
 /* 公開 */
 app.post('/api/publish', async (request, reply) => {
   if (!requireAdmin(request, reply)) return;
-  const result = publish({ user: request.user });
-  const deploy = await triggerDeploy();
-  return { ok: true, ...result, deploy };
+  const result = await publishAll({ user: request.user });
+  return result;
 });
 
 /* ------------------------------ 静的配信 ------------------------------ */
