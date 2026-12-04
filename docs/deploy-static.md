@@ -1,10 +1,10 @@
-# 官网静态站部署到 Cloudflare Pages
+# 官网静态站部署到 Cloudflare（Workers 静态资源）
 
 > 目标：顾客扫码时**永远不经过会休眠的 Node 进程**。官网走 CDN，后台留在 Render。
 
 ## 已经准备好的东西（不需要你动）
 
-- `wrangler.toml`：项目名 `manyouken`，输出目录 `./dist`
+- `wrangler.jsonc`：Worker 名 `manyouken-site`，静态资源目录 `./dist`
 - `public/_headers`：HTML 走边缘缓存、`_assets` 长缓存、全站 `noindex` 响应头
 - `.nvmrc`：`22`（Cloudflare 构建镜像据此选 Node 版本）
 - `package.json`：`pages:deploy` / `pages:preview` 两个脚本
@@ -18,14 +18,14 @@ https://dash.cloudflare.com/sign-up → 邮箱 + 密码即可，**不需要信�
 
 ### 2. 连 Git 建 Pages 项目
 
-Dashboard → 左侧 **Workers & Pages** → **Create** → **Pages** → **Connect to Git**
+Dashboard → 左侧 **Workers & Pages** → **Create** → **Connect to Git**（新版控制台的 Workers 流程即可，静态资源由 `wrangler.jsonc` 声明）
 
 - 授权 GitHub，选择仓库 `GRE-Acheron/manyouken-site`
-- 项目名：`manyouken`（地址会是 `manyouken.pages.dev`）
+- 项目名（Worker 名）：`manyouken-site`（地址形如 `manyouken-site.<账号>.workers.dev`）
 - 分支：`main`
 - 框架预设：**Astro**
-- 构建命令：`pnpm build`
-- 输出目录：`dist`
+- 构建命令：`pnpm run build`
+- 部署命令：`npx wrangler deploy`（静态资源目录由 `wrangler.jsonc` 指定，无需手填输出目录）
 - 环境变量：先不用填
 
 点 **Save and Deploy**，等 1~2 分钟。
@@ -51,7 +51,7 @@ Render 后台也会自动重部署（如有开启）
 
 ```powershell
 pnpm build
-npx wrangler pages deploy dist --project-name manyouken
+npx wrangler deploy
 ```
 
 缺点：每次都要手动跑，不适合日常。
@@ -65,7 +65,7 @@ npx wrangler pages deploy dist --project-name manyouken
 
 ## 常见坑
 
-- **构建失败 `pnpm: command not found`**：在 Pages 项目 Settings → Environment variables 加 `NPM_FLAGS` 不用动，改在 build 命令前加 `corepack enable &&`，即 `corepack enable && pnpm build`
+- **构建失败 `pnpm: command not found`**：构建命令改成 `corepack enable && pnpm run build`
 - **404 全是 `/`**：输出目录填错，必须是 `dist`
 - **中文页 404**：路径是小写 `/zh-cn/`，大写 `zh-CN` 会 404
 - **改完发现页面没变**：Cloudflare 缓存了 HTML 30 秒到几分钟，属正常；强刷即知

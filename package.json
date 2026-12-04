@@ -15,8 +15,8 @@
     "verify": "npm run data:validate && npm run build",
     "serve": "node server/index.mjs",
     "publish": "node server/publish.mjs",
-    "pages:preview": "npx wrangler pages dev dist",
-    "pages:deploy": "npx wrangler pages deploy dist --project-name manyouken"
+    "deploy": "npx wrangler deploy",
+    "deploy:dev": "npx wrangler dev"
   },
   "dependencies": {
     "astro": "^7.4.14",
