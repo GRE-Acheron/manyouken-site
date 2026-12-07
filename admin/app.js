@@ -140,7 +140,6 @@ function renderShell() {
       render();
     }));
 
-  if (state.tab === 'dishes') bindQuickStatus();
   if (state.tab === 'shifts') bindShifts();
   if (state.tab === 'members') bindMembers();
   if (state.tab === 'handbook') bindHandbook();
@@ -161,7 +160,6 @@ function render() {
     return;
   }
   renderShell();
-  if (state.tab === 'dishes') bindQuickStatus();
 }
 
 /* ---------------------------------- 菜品列表 ---------------------------------- */
@@ -1218,6 +1216,24 @@ async function openDish(id) {
   state.editLang = 'ja';
   render();
 }
+
+document.addEventListener('click', async (event) => {
+  const btn = event.target?.closest?.('[data-quick-status]');
+  if (!btn) return;
+  event.stopPropagation();
+  if (btn.dataset.busy === '1') return;
+  btn.dataset.busy = '1';
+  const dish = state.dishes.find((d) => d.id === btn.dataset.quickStatus);
+  const next = dish?.status === 'sold_out' ? 'available' : 'sold_out';
+  try {
+    await api('/dishes/' + btn.dataset.quickStatus, { method: 'PATCH', body: JSON.stringify({ status: next }) });
+    await refreshDishes();
+    toast(next === 'sold_out' ? '已标为售罄（发布后前台立即生效）' : '已恢复在售');
+  } catch (error) {
+    toast(error.message);
+    btn.dataset.busy = '';
+  }
+});
 
 async function bootstrap() {
   const [cats, store, services] = await Promise.all([
