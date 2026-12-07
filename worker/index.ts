@@ -437,6 +437,15 @@ async function handle(req: Request, env: Env): Promise<Response> {
         if (r.status !== 404) return r;
       }
       const asset = await env.ASSETS.fetch(req);
+      // 后台前端不进边缘缓存：否则新部署的 app.js 会被旧缓存顶住，
+      // 页面报 bindPublish is not defined 之类「代码明明在却找不到」的怪错
+      if (path.startsWith('/admin/')) {
+        const fresh = new Response(asset.body, asset);
+        fresh.headers.set('cache-control', 'no-store, must-revalidate');
+        fresh.headers.delete('etag');
+        fresh.headers.delete('last-modified');
+        return fresh;
+      }
       // 后台上传的照片先进 GitHub，构建没跟上时从 raw 兜底，避免裂图
       if (asset.status === 404 && path.startsWith('/images/dish/')) {
         try {
@@ -744,6 +753,58 @@ async function handle(req: Request, env: Env): Promise<Response> {
     }
 
     /* ---------------- 日程本 ---------------- */
+    // ---- 日历事件（一次性 / 每天 / 每周 / 每月）----
+    if (path === '/api/events' && method === 'GET') {
+      const from = url.searchParams.get('from') ?? '0000-01-01';
+      const to = url.searchParams.get('to') ?? '9999-12-31';
+      const rows = await env.DB.prepare(
+        `SELECT * FROM schedule_events
+          WHERE status = 'active'
+            AND (recurrence <> 'once' OR (start_date <= ? AND (end_date = '' OR end_date >= ?)))
+          ORDER BY start_date, id`
+      ).bind(to, from).all();
+      return json({ ok: true, items: rows.results ?? [] });
+    }
+
+    if (path === '/api/events' && method === 'POST') {
+      const body = (await req.json().catch(() => ({}))) as any;
+      if (!body.title || !body.start_date) return fail(422, 'EVENT_INVALID', '标题和开始日期必填');
+      const id = 'evt-' + Date.now().toString(36);
+      await env.DB.prepare(
+        `INSERT INTO schedule_events (id, title, note, start_date, end_date, recurrence, weekday, monthday, status, created_at)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, 'active', ?)`
+      ).bind(
+        id,
+        String(body.title),
+        String(body.note ?? ''),
+        String(body.start_date),
+        String(body.end_date ?? ''),
+        String(body.recurrence ?? 'once'),
+        Number(body.weekday ?? -1),
+        Number(body.monthday ?? 0),
+        new Date().toISOString()
+      ).run();
+      return json({ ok: true, id });
+    }
+
+    if (path.startsWith('/api/events/') && (method === 'PATCH' || method === 'DELETE')) {
+      const id = path.slice('/api/events/'.length);
+      if (method === 'DELETE') {
+        await env.DB.prepare(`DELETE FROM schedule_events WHERE id = ?`).bind(id).run();
+        return json({ ok: true });
+      }
+      const body = (await req.json().catch(() => ({}))) as any;
+      const fields: string[] = [];
+      const values: any[] = [];
+      for (const key of ['title', 'note', 'start_date', 'end_date', 'recurrence', 'weekday', 'monthday', 'status']) {
+        if (body[key] !== undefined) { fields.push(`${key} = ?`); values.push(body[key]); }
+      }
+      if (!fields.length) return fail(422, 'NOTHING_TO_UPDATE', '没有可更新的字段');
+      values.push(id);
+      await env.DB.prepare(`UPDATE schedule_events SET ${fields.join(', ')} WHERE id = ?`).bind(...values).run();
+      return json({ ok: true });
+    }
+
     if (path === '/api/schedule' && method === 'GET') {
       const from = url.searchParams.get('from') ?? new Date().toISOString().slice(0, 10);
       const tpl = await env.DB.prepare(

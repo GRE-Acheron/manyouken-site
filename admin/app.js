@@ -111,6 +111,7 @@ const TABS = [
   ['store', '店铺'],
   ['services', '服务'],
   ['i18n', '文案'],
+  ['calendar', '日历'],
   ['schedule', '日程本'],
   ['qr', '二维码'],
   ['publish', '发布'],
@@ -141,6 +142,7 @@ function renderShell() {
   if (state.tab === 'members') bindMembers();
   if (state.tab === 'handbook') bindHandbook();
   if (state.tab === 'schedule') bindSchedule();
+  if (state.tab === 'calendar') bindCalendar();
 
   document.getElementById('logout').addEventListener('click', async () => {
     await api('/logout', { method: 'POST' });
@@ -170,6 +172,7 @@ function renderTab() {
   if (state.tab === 'members') return renderMembers();
   if (state.tab === 'handbook') return renderHandbook();
   if (state.tab === 'schedule') return renderSchedule();
+  if (state.tab === 'calendar') return renderCalendar();
   if (state.tab === 'qr') return renderQr();
   if (state.tab === 'publish') return renderPublish();
   return '';
@@ -1175,4 +1178,349 @@ async function refreshDishes() {
   const qs = params.toString();
   const data = await api('/dishes' + (qs ? '?' + qs : ''));
   state.dishes = data.items ?? data.dishes ?? [];
+}
+
+/* ===== 以下四个 bind* 之前被误删，这里按各自 DOM 契约补回（模块顶层）===== */
+
+function setByPath(obj, path, value) {
+  const keys = path.split('.');
+  let cur = obj;
+  for (let i = 0; i < keys.length - 1; i += 1) {
+    cur[keys[i]] = cur[keys[i]] ?? {};
+    cur = cur[keys[i]];
+  }
+  cur[keys[keys.length - 1]] = value;
+}
+
+function bindStore() {
+  const btn = document.getElementById('save-store');
+  if (!btn) return;
+  btn.addEventListener('click', async () => {
+    const draft = structuredClone(state.store ?? {});
+    document.querySelectorAll('[data-store-path]').forEach((el) => setByPath(draft, el.dataset.storePath, el.value));
+    draft.links = draft.links ?? {};
+    document.querySelectorAll('[data-link]').forEach((el) => { draft.links[el.dataset.link] = el.value || null; });
+    try {
+      await api('/store', { method: 'PATCH', body: JSON.stringify(draft) });
+      state.store = draft;
+      toast('已保存');
+    } catch (error) { toast(error.message); }
+  });
+}
+
+function bindServices() {
+  const btn = document.getElementById('save-services');
+  if (!btn) return;
+  btn.addEventListener('click', async () => {
+    const draft = structuredClone(state.services ?? {});
+    draft.items = (draft.items ?? []).map((item) => {
+      const sel = document.querySelector(`[data-service="${item.id}"]`);
+      return sel ? { ...item, enabled: sel.value === 'true' } : item;
+    });
+    try {
+      await api('/services', { method: 'PATCH', body: JSON.stringify(draft) });
+      state.services = draft;
+      toast('已保存');
+    } catch (error) { toast(error.message); }
+  });
+}
+
+function bindCategories() {
+  const btn = document.getElementById('save-cats');
+  if (!btn) return;
+  btn.addEventListener('click', async () => {
+    const list = structuredClone(state.categories ?? []);
+    document.querySelectorAll('[data-cat-sort]').forEach((el) => {
+      list[Number(el.dataset.catSort)].sort = Number(el.value) || 999;
+    });
+    document.querySelectorAll('[data-cat-visible]').forEach((el) => {
+      list[Number(el.dataset.catVisible)].visible = el.value === 'true';
+    });
+    document.querySelectorAll('[data-cat-name]').forEach((el) => {
+      const [idx, lang] = el.dataset.catName.split('|');
+      const cat = list[Number(idx)];
+      cat.name = cat.name ?? {};
+      cat.name[lang] = el.value;
+    });
+    try {
+      await api('/categories', { method: 'PATCH', body: JSON.stringify({ categories: list }) });
+      state.categories = list;
+      toast('已保存');
+    } catch (error) { toast(error.message); }
+  });
+}
+
+function bindPublish() {
+  const btn = document.getElementById('publish');
+  if (!btn) return;
+  btn.addEventListener('click', async () => {
+    const out = document.getElementById('publish-result');
+    btn.disabled = true;
+    if (out) out.textContent = '发布中…';
+    try {
+      const r = await api('/publish', { method: 'POST', body: JSON.stringify({}) });
+      const gh = r.github?.ok ? `GitHub 已提交 ${String(r.github.commit ?? '').slice(0, 7)}（${r.github.files ?? 0} 个文件）` : `GitHub 未提交：${r.github?.error ?? r.github?.skipped ?? '未知'}`;
+      if (out) out.textContent = `已发布 ${r.applied ?? 0} 项；${gh}；站点约 1 分钟后更新`;
+      toast('已发布');
+    } catch (error) {
+      if (out) out.textContent = `失败：${error.message}`;
+      toast(error.message);
+    } finally { btn.disabled = false; }
+  });
+}
+
+
+/* ================= 飞书式日历 ================= */
+function ymd(d) {
+  return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+}
+
+function monthGrid(year, month) {
+  const first = new Date(year, month, 1);
+  const startPad = first.getDay();
+  const days = new Date(year, month + 1, 0).getDate();
+  const cells = [];
+  for (let i = 0; i < startPad; i += 1) cells.push(null);
+  for (let d = 1; d <= days; d += 1) cells.push(new Date(year, month, d));
+  while (cells.length % 7 !== 0) cells.push(null);
+  return cells;
+}
+
+function calendarMap(list, year, month) {
+  const out = new Map();
+  const monthStart = new Date(year, month, 1);
+  const monthEnd = new Date(year, month + 1, 0);
+  const add = (date, ev) => {
+    const key = ymd(date);
+    if (!out.has(key)) out.set(key, []);
+    out.get(key).push(ev);
+  };
+  for (const ev of list) {
+    const start = new Date(ev.start_date + 'T00:00:00');
+    const end = ev.end_date ? new Date(ev.end_date + 'T00:00:00') : null;
+    if (ev.recurrence === 'once') {
+      if (start >= monthStart && start <= monthEnd) add(start, ev);
+    } else if (ev.recurrence === 'daily' || ev.recurrence === 'weekly') {
+      for (let d = new Date(monthStart); d <= monthEnd; d.setDate(d.getDate() + 1)) {
+        const cur = new Date(d);
+        if (cur < start) continue;
+        if (end && cur > end) continue;
+        if (ev.recurrence === 'weekly' && cur.getDay() !== Number(ev.weekday)) continue;
+        add(cur, ev);
+      }
+    } else if (ev.recurrence === 'monthly') {
+      const md = Number(ev.monthday || start.getDate());
+      const cur = new Date(year, month, md);
+      if (cur.getMonth() === month && cur >= start && (!end || cur <= end)) add(cur, ev);
+    }
+  }
+  return out;
+}
+
+function renderCalendar() {
+  const cursor = state.calCursor ?? (state.calCursor = new Date());
+  const year = cursor.getFullYear();
+  const month = cursor.getMonth();
+  const map = calendarMap(state.events ?? [], year, month);
+  const cells = monthGrid(year, month);
+  const today = ymd(new Date());
+
+  return (
+    '<div class="card">' +
+    '<div class="row cal-nav" style="align-items:center;gap:10px">' +
+    '<button class="btn ghost" id="cal-prev">‹</button>' +
+    '<strong style="font-size:18px">' + year + ' 年 ' + (month + 1) + ' 月</strong>' +
+    '<button class="btn ghost" id="cal-next">›</button>' +
+    '<button class="btn ghost" id="cal-today">今天</button>' +
+    '<span class="muted" style="margin-left:auto">点日期加日程；可设一次性 / 每天 / 每周 / 每月</span>' +
+    '</div>' +
+    '<div class="cal"><div class="cal__head">' +
+    ['日', '一', '二', '三', '四', '五', '六'].map((d) => '<div class="cal__hd">' + d + '</div>').join('') +
+    '</div><div class="cal__grid">' +
+    cells.map((d) => {
+      if (!d) return '<div class="cal__cell cal__cell--pad"></div>';
+      const key = ymd(d);
+      const list = map.get(key) ?? [];
+      return (
+        '<div class="cal__cell" data-day="' + key + '">' +
+        '<div class="cal__date' + (key === today ? ' is-today' : '') + '">' + d.getDate() + '</div>' +
+        list.slice(0, 3).map((ev) => '<div class="cal__ev" data-ev="' + esc(ev.id) + '">' + esc(ev.title) + '</div>').join('') +
+        (list.length > 3 ? '<div class="cal__more">+' + (list.length - 3) + '</div>' : '') +
+        '</div>'
+      );
+    }).join('') +
+    '</div></div></div>' +
+    '<div class="card" id="cal-editor" style="display:none">' +
+    '<div class="row" style="align-items:center"><strong id="cal-ev-title">新增日程</strong>' +
+    '<button class="btn ghost" id="cal-cancel" style="margin-left:auto">取消</button></div>' +
+    '<div class="field"><label>标题</label><input class="input" id="ev-title" placeholder="例如：发传单 / 排休 / 供应商送货" /></div>' +
+    '<div class="field"><label>备注</label><input class="input" id="ev-note" placeholder="可留空" /></div>' +
+    '<div class="row"><div class="field"><label>开始</label><input class="input" type="date" id="ev-start" /></div>' +
+    '<div class="field"><label>截止（可空）</label><input class="input" type="date" id="ev-end" /></div></div>' +
+    '<div class="row"><div class="field"><label>重复</label><select class="select" id="ev-recurrence">' +
+    '<option value="once">一次性</option><option value="daily">每天</option>' +
+    '<option value="weekly">每周</option><option value="monthly">每月</option></select></div></div>' +
+    '<div class="sticky-actions"><button class="btn" id="ev-save" style="flex:1">保存日程</button>' +
+    '<button class="btn ghost" id="ev-del" style="display:none">删除</button></div></div>'
+  );
+}
+
+function bindCalendar() {
+  const cursor = () => (state.calCursor ?? (state.calCursor = new Date()));
+  const fetchEvents = async () => {
+    const year = cursor().getFullYear();
+    const res = await api('/events?from=' + year + '-01-01&to=' + year + '-12-31').catch(() => ({ items: [] }));
+    state.events = (res.items ?? []).filter((e) => e.start_date);
+    state.calLoaded = true;
+  };
+  const reload = async () => {
+    await fetchEvents();
+    render();
+  };
+
+  document.getElementById('cal-prev')?.addEventListener('click', () => {
+    const c = cursor();
+    state.calCursor = new Date(c.getFullYear(), c.getMonth() - 1, 1);
+    render();
+  });
+  document.getElementById('cal-next')?.addEventListener('click', () => {
+    const c = cursor();
+    state.calCursor = new Date(c.getFullYear(), c.getMonth() + 1, 1);
+    render();
+  });
+  document.getElementById('cal-today')?.addEventListener('click', () => {
+    state.calCursor = new Date();
+    render();
+  });
+  document.getElementById('cal-cancel')?.addEventListener('click', () => {
+    const box = document.getElementById('cal-editor');
+    if (box) box.style.display = 'none';
+  });
+
+  document.querySelectorAll('.cal__cell[data-day]').forEach((cell) => {
+    cell.addEventListener('click', (event) => {
+      const evEl = event.target.closest('.cal__ev');
+      const day = cell.dataset.day;
+      const box = document.getElementById('cal-editor');
+      const titleEl = document.getElementById('ev-title');
+      const noteEl = document.getElementById('ev-note');
+      const startEl = document.getElementById('ev-start');
+      const endEl = document.getElementById('ev-end');
+      const recEl = document.getElementById('ev-recurrence');
+      const delBtn = document.getElementById('ev-del');
+      const head = document.getElementById('cal-ev-title');
+      if (!box) return;
+      box.style.display = 'block';
+      box.dataset.id = '';
+      if (evEl) {
+        const ev = (state.events ?? []).find((e) => e.id === evEl.dataset.ev);
+        box.dataset.id = ev.id;
+        head.textContent = '编辑日程';
+        titleEl.value = ev.title ?? '';
+        noteEl.value = ev.note ?? '';
+        startEl.value = ev.start_date ?? day;
+        endEl.value = ev.end_date ?? '';
+        recEl.value = ev.recurrence ?? 'once';
+        delBtn.style.display = '';
+      } else {
+        head.textContent = '新增日程';
+        titleEl.value = '';
+        noteEl.value = '';
+        startEl.value = day;
+        endEl.value = '';
+        recEl.value = 'once';
+        delBtn.style.display = 'none';
+      }
+      titleEl.focus();
+    });
+  });
+
+  document.getElementById('ev-save')?.addEventListener('click', async () => {
+    const box = document.getElementById('cal-editor');
+    const title = document.getElementById('ev-title').value.trim();
+    const startDate = document.getElementById('ev-start').value;
+    if (!title || !startDate) {
+      toast('标题和开始日期必填');
+      return;
+    }
+    const payload = {
+      title,
+      note: document.getElementById('ev-note').value.trim(),
+      start_date: startDate,
+      end_date: document.getElementById('ev-end').value,
+      recurrence: document.getElementById('ev-recurrence').value,
+    };
+    if (payload.recurrence === 'weekly') payload.weekday = new Date(startDate + 'T00:00:00').getDay();
+    if (payload.recurrence === 'monthly') payload.monthday = Number(startDate.slice(8, 10));
+    try {
+      if (box.dataset.id) await api('/events/' + box.dataset.id, { method: 'PATCH', body: JSON.stringify(payload) });
+      else await api('/events', { method: 'POST', body: JSON.stringify(payload) });
+      toast('已保存');
+      box.style.display = 'none';
+      await reload();
+    } catch (error) {
+      toast(error.message);
+    }
+  });
+
+  document.getElementById('ev-del')?.addEventListener('click', async () => {
+    const box = document.getElementById('cal-editor');
+    if (!box.dataset.id) return;
+    try {
+      await api('/events/' + box.dataset.id, { method: 'DELETE' });
+      toast('已删除');
+      box.style.display = 'none';
+      await reload();
+    } catch (error) {
+      toast(error.message);
+    }
+  });
+
+  // 首次进入：先取数据再渲染（避免迟到的 render 把已经打开的编辑框冲掉）
+  if (!state.calLoaded) {
+    if (state.calLoading) return;
+    state.calLoading = true;
+    fetchEvents()
+      .catch(() => { state.events = []; state.calLoaded = true; })
+      .finally(() => {
+        state.calLoading = false;
+        if (state.tab === 'calendar') render();
+      });
+  }
+}
+
+
+function bindI18n() {
+  const langSel = document.getElementById('i18n-lang');
+  const qInput = document.getElementById('i18n-q');
+  const saveBtn = document.getElementById('save-i18n');
+  if (!langSel) return;
+
+  const load = async (lang) => {
+    state.lang = lang;
+    const res = await api('/i18n/' + lang).catch(() => ({ data: {} }));
+    state.i18n = { lang, data: res.data ?? res.value ?? {} };
+    render();
+  };
+
+  langSel.addEventListener('change', () => { load(langSel.value); });
+  qInput?.addEventListener('input', () => {
+    state.i18nQuery = qInput.value.trim();
+    // 只重画列表，不重新取数据
+    const box = qInput.closest('.row')?.nextElementSibling;
+    if (box) render();
+  });
+
+  saveBtn?.addEventListener('click', async () => {
+    const dict = { ...(state.i18n?.data ?? {}) };
+    document.querySelectorAll('[data-i18n-key]').forEach((el) => { dict[el.dataset.i18nKey] = el.value; });
+    try {
+      await api('/i18n/' + (state.lang ?? 'ja'), { method: 'PATCH', body: JSON.stringify({ dict }) });
+      state.i18n = { lang: state.lang ?? 'ja', data: dict };
+      toast('已保存（发布后前台生效）');
+    } catch (error) { toast(error.message); }
+  });
+
+  // 首次进入：还没有数据就先取当前语言
+  if (!state.i18n?.data || !Object.keys(state.i18n.data).length) load(state.lang ?? 'ja');
 }

@@ -365,3 +365,18 @@ INSERT OR IGNORE INTO settings (key, value) VALUES
   ('github_branch',     'main'),
   ('robots_enabled',    '0'),
   ('payroll_rounding',  '10');
+
+-- 飞书式日历：一次性 / 每天 / 每周 / 每月 的日程
+CREATE TABLE IF NOT EXISTS schedule_events (
+  id TEXT PRIMARY KEY,
+  title TEXT NOT NULL,
+  note TEXT DEFAULT '',
+  start_date TEXT NOT NULL,
+  end_date TEXT DEFAULT '',
+  recurrence TEXT DEFAULT 'once',
+  weekday INTEGER DEFAULT -1,
+  monthday INTEGER DEFAULT 0,
+  status TEXT DEFAULT 'active',
+  created_at TEXT DEFAULT ''
+);
+CREATE INDEX IF NOT EXISTS idx_events_start ON schedule_events (start_date);
