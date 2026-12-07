@@ -625,17 +625,16 @@ async function saveDish() {
 }
 
 async function createDish() {
-  const cat = state.filterCat || 'set';
-  const price = 0;
-  const res = await api('/dishes', {
-    method: 'POST',
-    body: JSON.stringify({ cat, price }),
-  });
-  if (!res || !res.ok) { toast(res?.message || '新增失败'); return; }
-  await loadDishes();
-  state.editing = null;
-  render();
-  toast('已新增 ' + res.id);
+  try {
+    const cat = state.filterCat || 'set';
+    const res = await api('/dishes', { method: 'POST', body: JSON.stringify({ cat, price: 0 }) });
+    await refreshDishes();
+    state.editing = null;
+    render();
+    toast('已新增 ' + res.id + '（尚未发布）');
+  } catch (error) {
+    toast('新增失败：' + error.message);
+  }
 }
 
 /* ---- 店铺 ---- */

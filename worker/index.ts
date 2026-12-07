@@ -130,12 +130,24 @@ async function listDishes(env: Env, url: URL): Promise<Response> {
       AND (?2 = '' OR p.id LIKE '%' || ?2 || '%' OR p.doc LIKE '%' || ?2 || '%')
     ORDER BY COALESCE(c.sort, 999), p.sort, p.id`;
   const { results } = await env.DB.prepare(sql).bind(cat, q).all<DishRow>();
+  // 新增但还没发布的菜，也要出现在列表里（带 pending 标记）
+  const extraSql = `
+    SELECT d.id, d.cat, d.subcat, d.sort, d.visible, d.price, d.old_price, d.status, d.status_note, d.doc, 1 AS pending
+    FROM dishes_draft d
+    WHERE d.deleted = 0
+      AND NOT EXISTS (SELECT 1 FROM dishes_published p WHERE p.id = d.id)
+      AND (?1 IS NULL OR d.cat = ?1)
+      AND (?2 = '' OR d.id LIKE '%' || ?2 || '%' OR d.doc LIKE '%' || ?2 || '%')
+    ORDER BY d.cat, d.sort, d.id`;
+  const extra = await env.DB.prepare(extraSql).bind(cat, q).all<DishRow>();
   // 兼容旧后台：把 doc 里的 name/desc/ingredients/images 直接摊平到顶层
   const items = results.map((r) => {
     const doc = JSON.parse(r.doc);
     return { ...r, ...doc, doc, visible: !!r.visible, pending: !!r.pending };
   });
-  return json({ ok: true, items, dishes: items });
+  const merged = [...(results ?? []), ...(extra.results ?? [])];
+  const out = merged.map((r: any) => ({ ...r, ...JSON.parse(r.doc), doc: JSON.parse(r.doc) }));
+  return json({ ok: true, items: out, dishes: out });
 }
 
 async function patchDish(req: Request, env: Env, id: string, role: Role): Promise<Response> {
@@ -230,7 +242,9 @@ export default {
       if (!ROLES[auth.role].canPublish) return fail(403, 'FORBIDDEN_EDIT', '只有店长可以新增');
       const body: any = await req.json().catch(() => ({}));
       const prefix = PREFIX[body.cat] || 'new';
-      const ids = await env.DB.prepare(`SELECT id FROM dishes_published WHERE id GLOB '${prefix}-*'`).all<{ id: string }>();
+      const ids = await env.DB.prepare(
+        `SELECT id FROM dishes_published WHERE id GLOB ?1 UNION SELECT id FROM dishes_draft WHERE id GLOB ?1`
+      ).bind(`${prefix}-*`).all<{ id: string }>();
       let max = 0;
       for (const r of ids.results ?? []) {
         const n = parseInt(String(r.id).split('-').pop() ?? '0', 10);
@@ -253,7 +267,7 @@ export default {
       const id = dishMatch[1];
       if (method === 'GET') {
         const row = await env.DB.prepare(
-          `SELECT p.*, d.doc AS draft_doc, d.updated_at AS draft_at FROM dishes_published p
+      `SELECT p.id, COALESCE(d.cat,p.cat) AS cat, COALESCE(d.subcat,p.subcat) AS subcat, COALESCE(d.sort,p.sort) AS sort, COALESCE(d.visible,p.visible) AS visible, COALESCE(d.price,p.price) AS price, COALESCE(d.old_price,p.old_price) AS old_price, COALESCE(d.status,p.status) AS status, COALESCE(d.status_note,p.status_note) AS status_note, p.doc AS doc, p.updated_at, d.doc AS draft_doc, d.updated_at AS draft_at FROM dishes_published p
            LEFT JOIN dishes_draft d ON d.id = p.id WHERE p.id = ?`
         ).bind(id).first<any>();
         if (!row) return fail(404, 'DISH_NOT_FOUND', `菜品 ${id} 不存在`);
