@@ -849,7 +849,7 @@ async function handle(req: Request, env: Env): Promise<Response> {
         const row = await env.DB.prepare('SELECT value FROM settings WHERE key = ?').bind(key).first<{ value: string }>();
         const value = row ? JSON.parse(row.value) : {};
         /* 旧后台读的是 res.store / res.services / res.site，这里两种形状都给 */
-        return json({ ok: true, value, [key]: value });
+        return json({ ok: true, data: value, value, [key]: value });
       }
       if (method === 'PATCH' || method === 'PUT') {
         if (!ROLES[auth.role].canPublish) return fail(403, 'FORBIDDEN_EDIT', '只有店长可以改这里');
