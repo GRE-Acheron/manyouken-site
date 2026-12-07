@@ -1011,7 +1011,7 @@ function collectDish() {
   d.desc[lang] = val('f-desc');
 
   d.ingredients = d.ingredients ?? {};
-  d.ingredients[lang] = val('f-ing').split(/[、,]/).map((s) => s.trim()).filter(Boolean);
+  d.ingredients[lang] = val('f-ing').split(/[、,]/).map((s) => s.trim()).filter(Boolean).join('、');
 
   d.allergens = val('f-allergen').split(/[、,]/).map((s) => s.trim()).filter(Boolean);
   d.tags = collectTags();

@@ -176,6 +176,12 @@ export function availabilityNote(dish: Dish, lang: Lang): string {
   return '';
 }
 
+function asText(value: unknown): string {
+  if (typeof value === 'string') return value;
+  if (Array.isArray(value)) return value.map((v) => String(v)).join('、');
+  return '';
+}
+
 export function dishLabel(dish: Dish, lang: Lang): string {
   return pickLang(dish.name, lang) || tx(dish.name, lang);
 }

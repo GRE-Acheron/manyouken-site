@@ -8,7 +8,7 @@
  * ・レイアウトは親側のグリッド次第：
  *     PC 横 → 1 行 2〜3 枚 / スマホ縦 → 1 枚（大きい文字）
  */
-import { t, formatNumber, type Lang } from '../lib/i18n';
+import { t, tx, formatNumber, type Lang } from '../lib/i18n';
 import {
   primaryImage,
   hasRealImage,
@@ -70,7 +70,7 @@ const currency = lang === 'ja' ? '円' : '¥';
     <figure class="dish-card__media">
       <img
         src={img.src}
-        alt={img.alt ?? name}
+        alt={typeof img.alt === "string" ? img.alt : tx(img.alt ?? {}, lang) || name}
         width={img.width}
         height={img.height}
         loading="lazy"

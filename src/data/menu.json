@@ -4384,7 +4384,15 @@
       "oldPrice": 550,
       "status": "available",
       "name": {
-        "zh-CN": "鲜虾蒸饺"
+        "zh-CN": "鲜虾蒸饺",
+        "ja": "海老の蒸し餃子",
+        "en": "Steamed Shrimp Dumplings",
+        "zh-TW": "鮮蝦蒸餃",
+        "ko": "새우 찐 교자",
+        "de": "Gedämpfte Teigtaschen mit Garnele",
+        "fr": "Raviolis vapeur aux crevettes",
+        "es": "Empanadillas al vapor de gambas",
+        "ru": "Паровые пельмени с креветками"
       },
       "desc": {
         "ja": "ぷりぷりの海老を閉じ込めた手作り蒸し餃子。薄い皮の中に海老の旨味がぎっしり詰まっています。",

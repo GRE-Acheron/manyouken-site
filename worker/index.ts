@@ -282,6 +282,17 @@ async function patchDish(req: Request, env: Env, id: string, role: Role): Promis
       if (body.doc && typeof body.doc === 'object') Object.assign(base, body.doc);
       for (const key of ['name', 'desc', 'ingredients', 'allergens', 'images', 'tags', 'count', 'availability', 'priceNote', 'statusNote', 'badges']) {
         if (body[key] !== undefined) base[key] = body[key];
+      // 防止把数组/对象写进文案字段（前端曾因此出现 [object Object]）
+      for (const field of ['name', 'desc', 'ingredients']) {
+        if (!base[field] || typeof base[field] !== 'object' || Array.isArray(base[field])) continue;
+        const cleaned: Record<string, string> = {};
+        for (const [lang, value] of Object.entries(base[field])) {
+          if (Array.isArray(value)) cleaned[lang] = value.map((v: any) => String(v)).join('、');
+          else if (typeof value === 'string') cleaned[lang] = value;
+          else if (value && typeof value === 'object') cleaned[lang] = Object.values(value as any).map((v) => String(v)).join(' / ');
+        }
+        base[field] = cleaned;
+      }
       }
       return base;
     })()),
@@ -431,10 +442,18 @@ async function handle(req: Request, env: Env): Promise<Response> {
     if (!path.startsWith('/api/')) {
       // 目录路径自己补 index.html（assets.html_handling 设为 none，避免 301 循环）
       if (path === '/admin') return Response.redirect(`${url.origin}/admin/`, 301);
-      if (path.endsWith('/')) {
-        const indexUrl = new URL(`${path}index.html`, url.origin).toString();
-        const r = await env.ASSETS.fetch(new Request(indexUrl, req));
-        if (r.status !== 404) return r;
+      // 页面 HTML 一律绕过边缘缓存：后台随时改内容，缓存会把旧页面钉住
+      if (path.endsWith('/') || path.endsWith('.html')) {
+        const target = new URL(path.endsWith('/') ? path + 'index.html' : path, url.origin);
+        target.searchParams.set('v', String(Date.now()));
+        const r = await env.ASSETS.fetch(new Request(target.toString(), req));
+        if (r.status !== 404) {
+          const out = new Response(r.body, r);
+          out.headers.set('cache-control', 'no-store, must-revalidate');
+          out.headers.delete('etag');
+          out.headers.delete('last-modified');
+          return out;
+        }
       }
       const asset = await env.ASSETS.fetch(req);
       // 后台前端不进边缘缓存：否则新部署的 app.js 会被旧缓存顶住，
