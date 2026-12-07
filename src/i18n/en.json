@@ -111,5 +111,6 @@
   "filter.clear": "Clear",
   "filter.done": "Show results",
   "filter.hint_all": "Showing all {n} dishes",
-  "filter.hint_filtered": "{n} dishes match"
+  "filter.hint_filtered": "{n} dishes match",
+  "dish.no_image": "Photo coming soon"
 }

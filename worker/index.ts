@@ -1,3 +1,4 @@
+import QRCode from 'qrcode';
 // 万葉軒 v3 · Worker（API + 静态资源）
 // 约定：所有失败都返回 {ok:false, code, message, hint?}，绝不静默
 
@@ -179,6 +180,7 @@ async function handleLogin(req: Request, env: Env): Promise<Response> {
   }
   const role = roleForPhrase(body.passphrase ?? '', env);
   if (!role) return fail(401, 'BAD_PASSPHRASE', '合言葉が違います', '大小文字と前後の空白は無視されます');
+  await env.DB.prepare('DELETE FROM sessions WHERE expires_at < ?').bind(new Date().toISOString()).run();
   const sid = randomId();
   const now = new Date();
   const exp = new Date(now.getTime() + SESSION_DAYS * 864e5).toISOString();
@@ -231,6 +233,7 @@ async function listDishes(env: Env, url: URL): Promise<Response> {
     LEFT JOIN dishes_draft d ON d.id = p.id
     LEFT JOIN categories c ON c.id = p.cat
     WHERE (?1 IS NULL OR p.cat = ?1)
+      AND (d.id IS NULL OR d.deleted = 0)
       AND (?2 = '' OR p.id LIKE '%' || ?2 || '%' OR p.doc LIKE '%' || ?2 || '%')
     ORDER BY COALESCE(c.sort, 999), p.sort, p.id`;
   const { results } = await env.DB.prepare(sql).bind(cat, q).all<DishRow>();
@@ -244,14 +247,32 @@ async function listDishes(env: Env, url: URL): Promise<Response> {
       AND (?2 = '' OR d.id LIKE '%' || ?2 || '%' OR d.doc LIKE '%' || ?2 || '%')
     ORDER BY d.cat, d.sort, d.id`;
   const extra = await env.DB.prepare(extraSql).bind(cat, q).all<DishRow>();
-  // 兼容旧后台：把 doc 里的 name/desc/ingredients/images 直接摊平到顶层
-  const items = results.map((r) => {
-    const doc = JSON.parse(r.doc);
+  const merged = [...(results ?? []), ...(extra.results ?? [])];
+  const out = merged.map((r: any) => {
+    const doc = JSON.parse(r.doc ?? '{}');
     return { ...r, ...doc, doc, visible: !!r.visible, pending: !!r.pending };
   });
-  const merged = [...(results ?? []), ...(extra.results ?? [])];
-  const out = merged.map((r: any) => ({ ...r, ...JSON.parse(r.doc), doc: JSON.parse(r.doc) }));
   return json({ ok: true, items: out, dishes: out });
+}
+
+
+/* 逻辑删除：只存在草稿里的新菜直接真删；已发布的打 deleted=1，发布时清除 */
+async function deleteDish(env: Env, id: string, role: Role): Promise<Response> {
+  const published = await env.DB.prepare('SELECT id FROM dishes_published WHERE id = ?').bind(id).first<{ id: string }>();
+  const draft = await env.DB.prepare('SELECT id FROM dishes_draft WHERE id = ? AND deleted = 0').bind(id).first<{ id: string }>();
+  if (!published && !draft) return fail(404, 'DISH_NOT_FOUND', `菜品 ${id} 不存在`);
+
+  if (!published) {
+    await env.DB.prepare('DELETE FROM dishes_draft WHERE id = ?').bind(id).run();
+    return json({ ok: true, id, hard: true });
+  }
+  const now = new Date().toISOString();
+  await env.DB.prepare(
+    `INSERT INTO dishes_draft (id,cat,subcat,sort,visible,price,old_price,status,status_note,doc,deleted,updated_by,updated_at)
+     SELECT id,cat,subcat,sort,visible,price,old_price,status,status_note,doc,1,?,? FROM dishes_published WHERE id = ?
+     ON CONFLICT(id) DO UPDATE SET deleted = 1, updated_by = excluded.updated_by, updated_at = excluded.updated_at`
+  ).bind(String(role), now, id).run();
+  return json({ ok: true, id, pending: true });
 }
 
 async function patchDish(req: Request, env: Env, id: string, role: Role): Promise<Response> {
@@ -426,6 +447,100 @@ async function publish(env: Env, role: Role): Promise<Response> {
   return json({ ok: true, applied, deleted: deleted.results?.length ?? 0, publishedAt: now, github });
 }
 
+
+/* ---------- 二维码（PNG，300dpi，按厘米出图） ---------- */
+const CRC_TABLE = (() => {
+  const t = new Uint32Array(256);
+  for (let n = 0; n < 256; n++) {
+    let c = n;
+    for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1;
+    t[n] = c >>> 0;
+  }
+  return t;
+})();
+
+const crc32 = (buf: Uint8Array): number => {
+  let c = 0xffffffff;
+  for (let i = 0; i < buf.length; i++) c = CRC_TABLE[(c ^ buf[i]) & 0xff] ^ (c >>> 8);
+  return (c ^ 0xffffffff) >>> 0;
+};
+
+const pngChunk = (type: string, data: Uint8Array): Uint8Array => {
+  const typeBytes = new TextEncoder().encode(type);
+  const body = new Uint8Array(typeBytes.length + data.length);
+  body.set(typeBytes, 0);
+  body.set(data, typeBytes.length);
+  const crc = crc32(body);
+  const out = new Uint8Array(4 + body.length + 4);
+  const dv = new DataView(out.buffer);
+  dv.setUint32(0, data.length);
+  out.set(body, 4);
+  dv.setUint32(4 + body.length, crc);
+  return out;
+};
+
+async function grayscalePng(width: number, height: number, pixels: Uint8Array): Promise<Uint8Array> {
+  const raw = new Uint8Array((width + 1) * height);
+  for (let y = 0; y < height; y++) {
+    raw[y * (width + 1)] = 0;
+    raw.set(pixels.subarray(y * width, (y + 1) * width), y * (width + 1) + 1);
+  }
+  const cs = new CompressionStream('deflate');
+  const writer = cs.writable.getWriter();
+  void writer.write(raw);
+  void writer.close();
+  const idat = new Uint8Array(await new Response(cs.readable).arrayBuffer());
+
+  const ihdr = new Uint8Array(13);
+  const dv = new DataView(ihdr.buffer);
+  dv.setUint32(0, width);
+  dv.setUint32(4, height);
+  ihdr[8] = 8;   // bit depth
+  ihdr[9] = 0;   // grayscale
+  const parts = [
+    new Uint8Array([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]),
+    pngChunk('IHDR', ihdr),
+    pngChunk('IDAT', idat),
+    pngChunk('IEND', new Uint8Array(0)),
+  ];
+  const total = parts.reduce((n, x) => n + x.length, 0);
+  const out = new Uint8Array(total);
+  let off = 0;
+  for (const part of parts) { out.set(part, off); off += part.length; }
+  return out;
+}
+
+async function handleQr(url: URL): Promise<Response> {
+  const target = (url.searchParams.get('url') ?? '').trim();
+  const cm = Number(url.searchParams.get('cm') ?? 10);
+  if (!/^https?:\/\//i.test(target)) return fail(400, 'BAD_URL', '请填写完整网址（https://…）');
+  if (!Number.isFinite(cm) || cm < 2 || cm > 40) return fail(400, 'BAD_SIZE', '尺寸需在 2–40cm 之间');
+
+  const qr = QRCode.create(target, { errorCorrectionLevel: 'M' });
+  const modules = qr.modules.size;
+  const quiet = 4;
+  const px = Math.round((cm / 2.54) * 300);          // 300dpi
+  const scale = Math.max(1, Math.floor(px / (modules + quiet * 2)));
+  const size = scale * (modules + quiet * 2);
+  const pixels = new Uint8Array(size * size).fill(255);
+  for (let my = 0; my < modules; my++) {
+    for (let mx = 0; mx < modules; mx++) {
+      if (!qr.modules.get(my, mx)) continue;
+      const x0 = (mx + quiet) * scale;
+      const y0 = (my + quiet) * scale;
+      for (let y = 0; y < scale; y++) pixels.fill(0, (y0 + y) * size + x0, (y0 + y) * size + x0 + scale);
+    }
+  }
+  const png = await grayscalePng(size, size, pixels);
+  return new Response(png, {
+    headers: {
+      'content-type': 'image/png',
+      'content-disposition': `inline; filename="qr-${Math.round(cm)}cm.png"`,
+      'cache-control': 'no-store',
+    },
+  });
+}
+
 /* ---------- 入口 ---------- */
 
 export default {
@@ -494,6 +609,7 @@ async function handle(req: Request, env: Env): Promise<Response> {
       return asset;
     }
 
+    if (path === '/api/qr' && method === 'GET') return handleQr(url);
     if (path === '/api/health') {
       const counts = await env.DB.prepare(
         `SELECT (SELECT COUNT(*) FROM dishes_published) AS dishes,
@@ -947,6 +1063,7 @@ async function handle(req: Request, env: Env): Promise<Response> {
         return json({ ok: true, ...dish, dish });
       }
       if (method === 'PATCH') return patchDish(req, env, id, auth.role);
+      if (method === 'DELETE') return deleteDish(env, id, auth.role);
     }
 
     // ---- 文案（i18n）：存 settings key = i18n:<lang> ----

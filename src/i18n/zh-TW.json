@@ -111,5 +111,6 @@
   "filter.clear": "清除條件",
   "filter.done": "看這些",
   "filter.hint_all": "目前顯示全部 {n} 道",
-  "filter.hint_filtered": "符合條件的 {n} 道"
+  "filter.hint_filtered": "符合條件的 {n} 道",
+  "dish.no_image": "照片整理中"
 }

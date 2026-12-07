@@ -111,5 +111,6 @@
   "filter.clear": "Réinitialiser",
   "filter.done": "Voir",
   "filter.hint_all": "Les {n} plats",
-  "filter.hint_filtered": "{n} plats correspondants"
+  "filter.hint_filtered": "{n} plats correspondants",
+  "dish.no_image": "Photo à venir"
 }

@@ -103,5 +103,14 @@
   "store.takeout": "テイクアウトはお電話にてご注文ください。",
   "store.tel": "電話",
   "store.title": "店舗情報",
-  "menu.featured": "まずはこの三品"
+  "menu.featured": "まずはこの三品",
+  "filter.open": "食べ方で探す",
+  "filter.eyebrow": "SEARCH",
+  "filter.title": "好みで絞り込む",
+  "filter.close": "閉じる",
+  "filter.clear": "条件をクリア",
+  "filter.done": "この条件で見る",
+  "filter.hint_all": "全 {n} 品を表示中",
+  "filter.hint_filtered": "条件に合う {n} 品",
+  "dish.no_image": "写真準備中"
 }

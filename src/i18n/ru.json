@@ -111,5 +111,6 @@
   "filter.clear": "Сбросить",
   "filter.done": "Показать",
   "filter.hint_all": "Все {n} блюд",
-  "filter.hint_filtered": "Подходит {n}"
+  "filter.hint_filtered": "Подходит {n}",
+  "dish.no_image": "Фото готовится"
 }

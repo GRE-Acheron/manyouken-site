@@ -111,5 +111,6 @@
   "filter.clear": "Limpiar",
   "filter.done": "Ver",
   "filter.hint_all": "Los {n} platos",
-  "filter.hint_filtered": "{n} coincidencias"
+  "filter.hint_filtered": "{n} coincidencias",
+  "dish.no_image": "Foto próximamente"
 }

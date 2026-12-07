@@ -111,5 +111,6 @@
   "filter.clear": "조건 지우기",
   "filter.done": "이 조건으로 보기",
   "filter.hint_all": "전체 {n}개 표시 중",
-  "filter.hint_filtered": "조건에 맞는 {n}개"
+  "filter.hint_filtered": "조건에 맞는 {n}개",
+  "dish.no_image": "사진 준비 중"
 }

@@ -111,5 +111,6 @@
   "filter.clear": "Zurücksetzen",
   "filter.done": "Anzeigen",
   "filter.hint_all": "Alle {n} Gerichte",
-  "filter.hint_filtered": "{n} Treffer"
+  "filter.hint_filtered": "{n} Treffer",
+  "dish.no_image": "Foto folgt"
 }
