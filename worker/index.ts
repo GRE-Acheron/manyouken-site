@@ -237,11 +237,13 @@ export default {
         ).bind(id).first<any>();
         if (!row) return fail(404, 'DISH_NOT_FOUND', `菜品 ${id} 不存在`);
         const doc = JSON.parse(row.doc);
+        const draftDoc = row.draft_doc ? JSON.parse(row.draft_doc) : null;
         const dish = {
           ...row,
           ...doc,
+          ...(draftDoc ?? {}),
           doc,
-          draftDoc: row.draft_doc ? JSON.parse(row.draft_doc) : null,
+          draftDoc,
           pending: !!(row.draft_at && row.draft_at > row.updated_at),
         };
         return json({ ok: true, ...dish, dish });
