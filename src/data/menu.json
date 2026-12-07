@@ -502,14 +502,13 @@
         "es": null,
         "ru": null
       },
-      "allergens": [],
+      "allergens": {},
       "images": [],
       "tags": [
         "ドリンク",
-        "中国茶",
-        "temp-cold",
-        "time-quick"
+        "中国茶"
       ],
+      "count": "",
       "updatedAt": "2026-12-07"
     },
     {
@@ -554,14 +553,13 @@
         "es": null,
         "ru": null
       },
-      "allergens": [],
+      "allergens": {},
       "images": [],
       "tags": [
         "ドリンク",
-        "日本茶",
-        "temp-cold",
-        "time-quick"
+        "日本茶"
       ],
+      "count": "",
       "updatedAt": "2026-12-07"
     },
     {
@@ -606,14 +604,13 @@
         "es": null,
         "ru": null
       },
-      "allergens": [],
+      "allergens": {},
       "images": [],
       "tags": [
         "ドリンク",
-        "自家製",
-        "temp-cold",
-        "time-quick"
+        "自家製"
       ],
+      "count": "",
       "updatedAt": "2026-12-07"
     },
     {
@@ -658,13 +655,12 @@
         "es": null,
         "ru": null
       },
-      "allergens": [],
+      "allergens": {},
       "images": [],
       "tags": [
-        "ドリンク",
-        "temp-cold",
-        "time-quick"
+        "ドリンク"
       ],
+      "count": "",
       "updatedAt": "2026-12-07"
     },
     {
@@ -709,13 +705,12 @@
         "es": null,
         "ru": null
       },
-      "allergens": [],
+      "allergens": {},
       "images": [],
       "tags": [
-        "ドリンク",
-        "temp-cold",
-        "time-quick"
+        "ドリンク"
       ],
+      "count": "",
       "updatedAt": "2026-12-07"
     },
     {
@@ -760,13 +755,12 @@
         "es": null,
         "ru": null
       },
-      "allergens": [],
+      "allergens": {},
       "images": [],
       "tags": [
-        "ドリンク",
-        "temp-cold",
-        "time-quick"
+        "ドリンク"
       ],
+      "count": "",
       "updatedAt": "2026-12-07"
     },
     {
@@ -811,14 +805,13 @@
         "es": null,
         "ru": null
       },
-      "allergens": [],
+      "allergens": {},
       "images": [],
       "tags": [
         "お酒",
-        "ビール",
-        "temp-cold",
-        "time-quick"
+        "ビール"
       ],
+      "count": "",
       "updatedAt": "2026-12-07"
     },
     {
@@ -863,14 +856,13 @@
         "es": null,
         "ru": null
       },
-      "allergens": [],
+      "allergens": {},
       "images": [],
       "tags": [
         "お酒",
-        "ビール",
-        "temp-cold",
-        "time-quick"
+        "ビール"
       ],
+      "count": "",
       "updatedAt": "2026-12-07"
     },
     {
@@ -915,14 +907,13 @@
         "es": null,
         "ru": null
       },
-      "allergens": [],
+      "allergens": {},
       "images": [],
       "tags": [
         "ドリンク",
-        "ノンアルコール",
-        "temp-cold",
-        "time-quick"
+        "ノンアルコール"
       ],
+      "count": "",
       "updatedAt": "2026-12-07"
     },
     {
@@ -967,14 +958,13 @@
         "es": null,
         "ru": null
       },
-      "allergens": [],
+      "allergens": {},
       "images": [],
       "tags": [
         "お酒",
-        "サワー",
-        "temp-cold",
-        "time-quick"
+        "サワー"
       ],
+      "count": "",
       "updatedAt": "2026-12-07"
     },
     {
@@ -1019,14 +1009,13 @@
         "es": null,
         "ru": null
       },
-      "allergens": [],
+      "allergens": {},
       "images": [],
       "tags": [
         "お酒",
-        "サワー",
-        "temp-cold",
-        "time-quick"
+        "サワー"
       ],
+      "count": "",
       "updatedAt": "2026-12-07"
     },
     {
@@ -1071,14 +1060,13 @@
         "es": null,
         "ru": null
       },
-      "allergens": [],
+      "allergens": {},
       "images": [],
       "tags": [
         "お酒",
-        "サワー",
-        "temp-cold",
-        "time-quick"
+        "サワー"
       ],
+      "count": "",
       "updatedAt": "2026-12-07"
     },
     {
@@ -1123,14 +1111,13 @@
         "es": null,
         "ru": null
       },
-      "allergens": [],
+      "allergens": {},
       "images": [],
       "tags": [
         "お酒",
-        "サワー",
-        "temp-cold",
-        "time-quick"
+        "サワー"
       ],
+      "count": "",
       "updatedAt": "2026-12-07"
     },
     {
@@ -1175,14 +1162,13 @@
         "es": null,
         "ru": null
       },
-      "allergens": [],
+      "allergens": {},
       "images": [],
       "tags": [
         "お酒",
-        "ハイボール",
-        "temp-cold",
-        "time-quick"
+        "ハイボール"
       ],
+      "count": "",
       "updatedAt": "2026-12-07"
     },
     {
@@ -1227,14 +1213,13 @@
         "es": null,
         "ru": null
       },
-      "allergens": [],
+      "allergens": {},
       "images": [],
       "tags": [
         "お酒",
-        "ハイボール",
-        "temp-cold",
-        "time-quick"
+        "ハイボール"
       ],
+      "count": "",
       "updatedAt": "2026-12-07"
     },
     {
@@ -1279,14 +1264,13 @@
         "es": null,
         "ru": null
       },
-      "allergens": [],
+      "allergens": {},
       "images": [],
       "tags": [
         "お酒",
-        "サワー",
-        "temp-cold",
-        "time-quick"
+        "サワー"
       ],
+      "count": "",
       "updatedAt": "2026-12-07"
     },
     {
@@ -1331,14 +1315,13 @@
         "es": null,
         "ru": null
       },
-      "allergens": [],
+      "allergens": {},
       "images": [],
       "tags": [
         "お酒",
-        "サワー",
-        "temp-cold",
-        "time-quick"
+        "サワー"
       ],
+      "count": "",
       "updatedAt": "2026-12-07"
     },
     {
@@ -1383,15 +1366,14 @@
         "es": null,
         "ru": null
       },
-      "allergens": [],
+      "allergens": {},
       "images": [],
       "tags": [
         "お酒",
         "サワー",
-        "自家製",
-        "temp-cold",
-        "time-quick"
+        "自家製"
       ],
+      "count": "",
       "updatedAt": "2026-12-07"
     },
     {
@@ -1436,14 +1418,13 @@
         "es": null,
         "ru": null
       },
-      "allergens": [],
+      "allergens": {},
       "images": [],
       "tags": [
         "お酒",
-        "サワー",
-        "temp-cold",
-        "time-quick"
+        "サワー"
       ],
+      "count": "",
       "updatedAt": "2026-12-07"
     },
     {
@@ -1488,14 +1469,13 @@
         "es": null,
         "ru": null
       },
-      "allergens": [],
+      "allergens": {},
       "images": [],
       "tags": [
         "お酒",
-        "ハイボール",
-        "temp-cold",
-        "time-quick"
+        "ハイボール"
       ],
+      "count": "",
       "updatedAt": "2026-12-07"
     },
     {
@@ -1540,14 +1520,13 @@
         "es": null,
         "ru": null
       },
-      "allergens": [],
+      "allergens": {},
       "images": [],
       "tags": [
         "お酒",
-        "ハイボール",
-        "temp-cold",
-        "time-quick"
+        "ハイボール"
       ],
+      "count": "",
       "updatedAt": "2026-12-07"
     },
     {
@@ -1592,14 +1571,13 @@
         "es": null,
         "ru": null
       },
-      "allergens": [],
+      "allergens": {},
       "images": [],
       "tags": [
         "お酒",
-        "ハイボール",
-        "temp-cold",
-        "time-quick"
+        "ハイボール"
       ],
+      "count": "",
       "updatedAt": "2026-12-07"
     },
     {
@@ -1644,14 +1622,13 @@
         "es": null,
         "ru": null
       },
-      "allergens": [],
+      "allergens": {},
       "images": [],
       "tags": [
         "お酒",
-        "ハイボール",
-        "temp-cold",
-        "time-quick"
+        "ハイボール"
       ],
+      "count": "",
       "updatedAt": "2026-12-07"
     },
     {
@@ -1696,14 +1673,13 @@
         "es": null,
         "ru": null
       },
-      "allergens": [],
+      "allergens": {},
       "images": [],
       "tags": [
         "お酒",
-        "ハイボール",
-        "temp-cold",
-        "time-quick"
+        "ハイボール"
       ],
+      "count": "",
       "updatedAt": "2026-12-07"
     },
     {
@@ -1748,15 +1724,14 @@
         "es": null,
         "ru": null
       },
-      "allergens": [],
+      "allergens": {},
       "images": [],
       "tags": [
         "お酒",
         "ハイボール",
-        "プレミアム",
-        "temp-cold",
-        "time-quick"
+        "プレミアム"
       ],
+      "count": "",
       "updatedAt": "2026-12-07"
     },
     {
@@ -1801,15 +1776,14 @@
         "es": null,
         "ru": null
       },
-      "allergens": [],
+      "allergens": {},
       "images": [],
       "tags": [
         "お酒",
         "ハイボール",
-        "プレミアム",
-        "temp-cold",
-        "time-quick"
+        "プレミアム"
       ],
+      "count": "",
       "updatedAt": "2026-12-07"
     },
     {
@@ -1854,15 +1828,14 @@
         "es": null,
         "ru": null
       },
-      "allergens": [],
+      "allergens": {},
       "images": [],
       "tags": [
         "お酒",
         "ハイボール",
-        "プレミアム",
-        "temp-cold",
-        "time-quick"
+        "プレミアム"
       ],
+      "count": "",
       "updatedAt": "2026-12-07"
     },
     {
@@ -1907,14 +1880,13 @@
         "es": null,
         "ru": null
       },
-      "allergens": [],
+      "allergens": {},
       "images": [],
       "tags": [
         "お酒",
-        "焼酎",
-        "temp-hot",
-        "time-quick"
+        "焼酎"
       ],
+      "count": "",
       "updatedAt": "2026-12-07"
     },
     {
@@ -1959,14 +1931,13 @@
         "es": null,
         "ru": null
       },
-      "allergens": [],
+      "allergens": {},
       "images": [],
       "tags": [
         "お酒",
-        "焼酎",
-        "temp-hot",
-        "time-quick"
+        "焼酎"
       ],
+      "count": "",
       "updatedAt": "2026-12-07"
     },
     {
@@ -2011,15 +1982,14 @@
         "es": null,
         "ru": null
       },
-      "allergens": [],
+      "allergens": {},
       "images": [],
       "tags": [
         "お酒",
         "焼酎",
-        "芋",
-        "temp-hot",
-        "time-quick"
+        "芋"
       ],
+      "count": "",
       "updatedAt": "2026-12-07"
     },
     {
@@ -2064,15 +2034,14 @@
         "es": null,
         "ru": null
       },
-      "allergens": [],
+      "allergens": {},
       "images": [],
       "tags": [
         "お酒",
         "焼酎",
-        "芋",
-        "temp-hot",
-        "time-quick"
+        "芋"
       ],
+      "count": "",
       "updatedAt": "2026-12-07"
     },
     {
@@ -2117,14 +2086,13 @@
         "es": null,
         "ru": null
       },
-      "allergens": [],
+      "allergens": {},
       "images": [],
       "tags": [
         "お酒",
-        "日本酒",
-        "temp-hot",
-        "time-quick"
+        "日本酒"
       ],
+      "count": "",
       "updatedAt": "2026-12-07"
     },
     {
@@ -2169,14 +2137,13 @@
         "es": null,
         "ru": null
       },
-      "allergens": [],
+      "allergens": {},
       "images": [],
       "tags": [
         "お酒",
-        "日本酒",
-        "temp-hot",
-        "time-quick"
+        "日本酒"
       ],
+      "count": "",
       "updatedAt": "2026-12-07"
     },
     {
@@ -2221,14 +2188,13 @@
         "es": null,
         "ru": null
       },
-      "allergens": [],
+      "allergens": {},
       "images": [],
       "tags": [
         "お酒",
-        "日本酒",
-        "temp-hot",
-        "time-quick"
+        "日本酒"
       ],
+      "count": "",
       "updatedAt": "2026-12-07"
     },
     {
@@ -2273,14 +2239,13 @@
         "es": null,
         "ru": null
       },
-      "allergens": [],
+      "allergens": {},
       "images": [],
       "tags": [
         "お酒",
-        "日本酒",
-        "temp-hot",
-        "time-quick"
+        "日本酒"
       ],
+      "count": "",
       "updatedAt": "2026-12-07"
     },
     {
@@ -2325,15 +2290,14 @@
         "es": null,
         "ru": null
       },
-      "allergens": [],
+      "allergens": {},
       "images": [],
       "tags": [
         "お酒",
         "ウィスキー",
-        "プレミアム",
-        "temp-hot",
-        "time-quick"
+        "プレミアム"
       ],
+      "count": "",
       "updatedAt": "2026-12-07"
     },
     {
@@ -2378,15 +2342,14 @@
         "es": null,
         "ru": null
       },
-      "allergens": [],
+      "allergens": {},
       "images": [],
       "tags": [
         "お酒",
         "ウィスキー",
-        "プレミアム",
-        "temp-hot",
-        "time-quick"
+        "プレミアム"
       ],
+      "count": "",
       "updatedAt": "2026-12-07"
     },
     {
@@ -2431,15 +2394,14 @@
         "es": null,
         "ru": null
       },
-      "allergens": [],
+      "allergens": {},
       "images": [],
       "tags": [
         "お酒",
         "ウィスキー",
-        "プレミアム",
-        "temp-hot",
-        "time-quick"
+        "プレミアム"
       ],
+      "count": "",
       "updatedAt": "2026-12-07"
     },
     {
@@ -2484,15 +2446,14 @@
         "es": null,
         "ru": null
       },
-      "allergens": [],
+      "allergens": {},
       "images": [],
       "tags": [
         "お酒",
         "ウィスキー",
-        "世界",
-        "temp-hot",
-        "time-quick"
+        "世界"
       ],
+      "count": "",
       "updatedAt": "2026-12-07"
     },
     {
@@ -2537,15 +2498,14 @@
         "es": null,
         "ru": null
       },
-      "allergens": [],
+      "allergens": {},
       "images": [],
       "tags": [
         "お酒",
         "ウィスキー",
-        "世界",
-        "temp-hot",
-        "time-quick"
+        "世界"
       ],
+      "count": "",
       "updatedAt": "2026-12-07"
     },
     {
@@ -2590,15 +2550,14 @@
         "es": null,
         "ru": null
       },
-      "allergens": [],
+      "allergens": {},
       "images": [],
       "tags": [
         "お酒",
         "ウィスキー",
-        "世界",
-        "temp-hot",
-        "time-quick"
+        "世界"
       ],
+      "count": "",
       "updatedAt": "2026-12-07"
     },
     {
@@ -2643,15 +2602,14 @@
         "es": null,
         "ru": null
       },
-      "allergens": [],
+      "allergens": {},
       "images": [],
       "tags": [
         "お酒",
         "ウィスキー",
-        "世界",
-        "temp-hot",
-        "time-quick"
+        "世界"
       ],
+      "count": "",
       "updatedAt": "2026-12-07"
     },
     {
@@ -2696,14 +2654,13 @@
         "es": null,
         "ru": null
       },
-      "allergens": [],
+      "allergens": {},
       "images": [],
       "tags": [
         "お酒",
-        "梅酒",
-        "temp-cold",
-        "time-quick"
+        "梅酒"
       ],
+      "count": "",
       "updatedAt": "2026-12-07"
     },
     {
@@ -2748,14 +2705,13 @@
         "es": null,
         "ru": null
       },
-      "allergens": [],
+      "allergens": {},
       "images": [],
       "tags": [
         "お酒",
-        "梅酒",
-        "temp-cold",
-        "time-quick"
+        "梅酒"
       ],
+      "count": "",
       "updatedAt": "2026-12-07"
     },
     {
@@ -2800,14 +2756,13 @@
         "es": null,
         "ru": null
       },
-      "allergens": [],
+      "allergens": {},
       "images": [],
       "tags": [
         "お酒",
-        "紹興酒",
-        "temp-hot",
-        "time-quick"
+        "紹興酒"
       ],
+      "count": "",
       "updatedAt": "2026-12-07"
     },
     {
@@ -2852,14 +2807,13 @@
         "es": null,
         "ru": null
       },
-      "allergens": [],
+      "allergens": {},
       "images": [],
       "tags": [
         "お酒",
-        "紹興酒",
-        "temp-hot",
-        "time-quick"
+        "紹興酒"
       ],
+      "count": "",
       "updatedAt": "2026-12-07"
     },
     {
@@ -2904,14 +2858,13 @@
         "es": null,
         "ru": null
       },
-      "allergens": [],
+      "allergens": {},
       "images": [],
       "tags": [
         "お酒",
-        "紹興酒",
-        "temp-hot",
-        "time-quick"
+        "紹興酒"
       ],
+      "count": "",
       "updatedAt": "2026-12-07"
     },
     {
@@ -2956,14 +2909,13 @@
         "es": null,
         "ru": null
       },
-      "allergens": [],
+      "allergens": {},
       "images": [],
       "tags": [
         "お酒",
-        "紹興酒",
-        "temp-hot",
-        "time-quick"
+        "紹興酒"
       ],
+      "count": "",
       "updatedAt": "2026-12-07"
     },
     {
@@ -3008,14 +2960,13 @@
         "es": null,
         "ru": null
       },
-      "allergens": [],
+      "allergens": {},
       "images": [],
       "tags": [
         "お酒",
-        "紹興酒",
-        "temp-hot",
-        "time-quick"
+        "紹興酒"
       ],
+      "count": "",
       "updatedAt": "2026-12-07"
     },
     {
@@ -3060,14 +3011,13 @@
         "es": null,
         "ru": null
       },
-      "allergens": [],
+      "allergens": {},
       "images": [],
       "tags": [
         "お酒",
-        "白酒",
-        "temp-hot",
-        "time-quick"
+        "白酒"
       ],
+      "count": "",
       "updatedAt": "2026-12-07"
     },
     {
@@ -3112,14 +3062,13 @@
         "es": null,
         "ru": null
       },
-      "allergens": [],
+      "allergens": {},
       "images": [],
       "tags": [
         "お酒",
-        "白酒",
-        "temp-hot",
-        "time-quick"
+        "白酒"
       ],
+      "count": "",
       "updatedAt": "2026-12-07"
     },
     {
@@ -3164,14 +3113,13 @@
         "es": null,
         "ru": null
       },
-      "allergens": [],
+      "allergens": {},
       "images": [],
       "tags": [
         "お酒",
-        "白酒",
-        "temp-hot",
-        "time-quick"
+        "白酒"
       ],
+      "count": "",
       "updatedAt": "2026-12-07"
     },
     {
@@ -3216,15 +3164,14 @@
         "es": null,
         "ru": null
       },
-      "allergens": [],
+      "allergens": {},
       "images": [],
       "tags": [
         "お酒",
         "ワイン",
-        "赤",
-        "temp-cold",
-        "time-quick"
+        "赤"
       ],
+      "count": "",
       "updatedAt": "2026-12-07"
     },
     {
@@ -3269,15 +3216,14 @@
         "es": null,
         "ru": null
       },
-      "allergens": [],
+      "allergens": {},
       "images": [],
       "tags": [
         "お酒",
         "ワイン",
-        "白",
-        "temp-cold",
-        "time-quick"
+        "白"
       ],
+      "count": "",
       "updatedAt": "2026-12-07"
     },
     {
@@ -3322,15 +3268,14 @@
         "es": null,
         "ru": null
       },
-      "allergens": [],
+      "allergens": {},
       "images": [],
       "tags": [
         "お酒",
         "ワイン",
-        "白",
-        "temp-cold",
-        "time-quick"
+        "白"
       ],
+      "count": "",
       "updatedAt": "2026-12-07"
     },
     {
@@ -3375,15 +3320,14 @@
         "es": null,
         "ru": null
       },
-      "allergens": [],
+      "allergens": {},
       "images": [],
       "tags": [
         "お酒",
         "ワイン",
-        "白",
-        "temp-cold",
-        "time-quick"
+        "白"
       ],
+      "count": "",
       "updatedAt": "2026-12-07"
     },
     {
@@ -3428,15 +3372,14 @@
         "es": null,
         "ru": null
       },
-      "allergens": [],
+      "allergens": {},
       "images": [],
       "tags": [
         "お酒",
         "ワイン",
-        "赤",
-        "temp-cold",
-        "time-quick"
+        "赤"
       ],
+      "count": "",
       "updatedAt": "2026-12-07"
     },
     {
@@ -3481,15 +3424,14 @@
         "es": null,
         "ru": null
       },
-      "allergens": [],
+      "allergens": {},
       "images": [],
       "tags": [
         "お酒",
         "ワイン",
-        "白",
-        "temp-cold",
-        "time-quick"
+        "白"
       ],
+      "count": "",
       "updatedAt": "2026-12-07"
     },
     {
@@ -3534,14 +3476,13 @@
         "es": null,
         "ru": null
       },
-      "allergens": [],
+      "allergens": {},
       "images": [],
       "tags": [
         "お酒",
-        "スパークリング",
-        "temp-cold",
-        "time-quick"
+        "スパークリング"
       ],
+      "count": "",
       "updatedAt": "2026-12-07"
     },
     {
@@ -3586,15 +3527,14 @@
         "es": null,
         "ru": null
       },
-      "allergens": [],
+      "allergens": {},
       "images": [],
       "tags": [
         "お酒",
         "シャンパン",
-        "高級",
-        "temp-cold",
-        "time-quick"
+        "高級"
       ],
+      "count": "",
       "updatedAt": "2026-12-07"
     },
     {
@@ -3639,15 +3579,14 @@
         "es": null,
         "ru": null
       },
-      "allergens": [],
+      "allergens": {},
       "images": [],
       "tags": [
         "お酒",
         "シャンパン",
-        "高級",
-        "temp-cold",
-        "time-quick"
+        "高級"
       ],
+      "count": "",
       "updatedAt": "2026-12-07"
     },
     {
@@ -3692,15 +3631,14 @@
         "es": null,
         "ru": null
       },
-      "allergens": [],
+      "allergens": {},
       "images": [],
       "tags": [
         "お酒",
         "ワイン",
-        "赤",
-        "temp-cold",
-        "time-quick"
+        "赤"
       ],
+      "count": "",
       "updatedAt": "2026-12-07"
     },
     {
@@ -3745,15 +3683,14 @@
         "es": null,
         "ru": null
       },
-      "allergens": [],
+      "allergens": {},
       "images": [],
       "tags": [
         "お酒",
         "ワイン",
-        "赤",
-        "temp-cold",
-        "time-quick"
+        "赤"
       ],
+      "count": "",
       "updatedAt": "2026-12-07"
     },
     {
@@ -3798,15 +3735,14 @@
         "es": null,
         "ru": null
       },
-      "allergens": [],
+      "allergens": {},
       "images": [],
       "tags": [
         "ドリンク",
         "中国茶",
-        "烏龍茶",
-        "temp-hot",
-        "time-quick"
+        "烏龍茶"
       ],
+      "count": "",
       "updatedAt": "2026-12-07"
     },
     {
@@ -3851,15 +3787,14 @@
         "es": null,
         "ru": null
       },
-      "allergens": [],
+      "allergens": {},
       "images": [],
       "tags": [
         "ドリンク",
         "中国茶",
-        "岩茶",
-        "temp-hot",
-        "time-quick"
+        "岩茶"
       ],
+      "count": "",
       "updatedAt": "2026-12-07"
     },
     {
@@ -3904,15 +3839,14 @@
         "es": null,
         "ru": null
       },
-      "allergens": [],
+      "allergens": {},
       "images": [],
       "tags": [
         "ドリンク",
         "中国茶",
-        "紅茶",
-        "temp-hot",
-        "time-quick"
+        "紅茶"
       ],
+      "count": "",
       "updatedAt": "2026-12-07"
     },
     {
@@ -3957,15 +3891,14 @@
         "es": null,
         "ru": null
       },
-      "allergens": [],
+      "allergens": {},
       "images": [],
       "tags": [
         "ドリンク",
         "中国茶",
-        "花茶",
-        "temp-hot",
-        "time-quick"
+        "花茶"
       ],
+      "count": "",
       "updatedAt": "2026-12-07"
     },
     {
@@ -4010,15 +3943,14 @@
         "es": null,
         "ru": null
       },
-      "allergens": [],
+      "allergens": {},
       "images": [],
       "tags": [
         "ドリンク",
         "中国茶",
-        "緑茶",
-        "temp-hot",
-        "time-quick"
+        "緑茶"
       ],
+      "count": "",
       "updatedAt": "2026-12-07"
     },
     {
@@ -4063,15 +3995,14 @@
         "es": null,
         "ru": null
       },
-      "allergens": [],
+      "allergens": {},
       "images": [],
       "tags": [
         "ドリンク",
         "中国茶",
-        "花茶",
-        "temp-hot",
-        "time-quick"
+        "花茶"
       ],
+      "count": "",
       "updatedAt": "2026-12-07"
     },
     {
@@ -4115,18 +4046,15 @@
         "es": null,
         "ru": "11 блюд: курица на пару с луком, креветочные клецки на пару, жареные пельмени, ролет весна, свинина в сычуаньском стиле, кальмар жареный, лапша с креветками"
       },
-      "allergens": [],
+      "allergens": {},
       "images": [],
       "tags": [
         "コース",
         "11品",
         "飲み放題追加可",
-        "予約専用",
-        "temp-hot",
-        "time-slow",
-        "alg-shrimp",
-        "alg-pork"
+        "予約専用"
       ],
+      "count": "",
       "updatedAt": "2026-12-07"
     },
     {
@@ -4170,18 +4098,15 @@
         "es": null,
         "ru": "ассорти изысканных закусок (паровая курица в луковом соусе, нарезанная гонконгская чарсю, элитные побеги бамбука), отборные паровые димсамы (паровые булочки с бульоном, паровые креветочные пельмени, сиумай со свининой и креветками), отборные жареные димсамы (жареные весенние рулеты, жареные креветочные пельмени), морепродукты в остром соусе из морепродуктов, жареные сезонные овощи, кисло-сладкая свинина японского производства, фирменная лапша с креветочными вонтонами, десерты"
       },
-      "allergens": [],
+      "allergens": {},
       "images": [],
       "tags": [
         "コース",
         "17品",
         "飲み放題追加可",
-        "予約専用",
-        "temp-hot",
-        "time-slow",
-        "alg-shrimp",
-        "alg-pork"
+        "予約専用"
       ],
+      "count": "",
       "updatedAt": "2026-12-07"
     },
     {
@@ -4225,7 +4150,7 @@
         "es": null,
         "ru": "14 блюд: суп из акульего плавника, ассортимент из 3 закусок, курица на пару с луком, гонконгский чар сю, бамбук с маринованной сливой, 3 вида паровых ручных тим-самов (сяолунбао, креветочные клецки, жареные пельмени), 2 вида жареных ручных тим-самов (рулет весна, жареные креветочные клецки), кальмар с солью, говядина Вагю с зеленым перцем, моллюски в белом соусе, фирменная лапша с креветками, десерт"
       },
-      "allergens": [],
+      "allergens": {},
       "images": [
         {
           "src": "/images/dish/hana-course.jpg",
@@ -4249,14 +4174,9 @@
         "19品",
         "高級",
         "飲み放題追加可",
-        "予約専用",
-        "temp-hot",
-        "time-slow",
-        "alg-shrimp",
-        "alg-pork",
-        "alg-beef",
-        "alg-fish"
+        "予約専用"
       ],
+      "count": "",
       "updatedAt": "2026-12-07"
     },
     {
@@ -4300,18 +4220,13 @@
         "es": null,
         "ru": "Миндальный экстракт, молоко, желатин"
       },
-      "allergens": [],
+      "allergens": {},
       "images": [],
       "tags": [
         "デザート",
-        "手作り",
-        "temp-cold",
-        "time-quick",
-        "alg-beef",
-        "alg-milk",
-        "alg-soy",
-        "alg-gelatin"
+        "手作り"
       ],
+      "count": "",
       "updatedAt": "2026-12-07"
     },
     {
@@ -4355,17 +4270,13 @@
         "es": null,
         "ru": "Манго, молоко, яйцо, сахар"
       },
-      "allergens": [],
+      "allergens": {},
       "images": [],
       "tags": [
         "デザート",
-        "マンゴー",
-        "temp-cold",
-        "time-quick",
-        "alg-beef",
-        "alg-egg",
-        "alg-milk"
+        "マンゴー"
       ],
+      "count": "",
       "updatedAt": "2026-12-07"
     },
     {
@@ -4409,16 +4320,13 @@
         "es": null,
         "ru": "Кокосовое молоко, тапиока"
       },
-      "allergens": [],
+      "allergens": {},
       "images": [],
       "tags": [
         "デザート",
-        "タピオカ",
-        "temp-cold",
-        "time-quick",
-        "alg-milk",
-        "alg-nuts"
+        "タピオカ"
       ],
+      "count": "",
       "updatedAt": "2026-12-07"
     },
     {
@@ -4462,14 +4370,11 @@
         "es": null,
         "ru": "Белый кунжут, чёрный кунжут, сахар, крахмал"
       },
-      "allergens": [],
+      "allergens": {},
       "images": [],
       "tags": [
         "デザート",
-        "ごま",
-        "temp-cold",
-        "time-quick",
-        "alg-sesame"
+        "ごま"
       ],
       "count": {
         "ja": "2個",
@@ -4525,15 +4430,11 @@
         "es": null,
         "ru": "Заварной крем, мука, масло для фритюра"
       },
-      "allergens": [],
+      "allergens": {},
       "images": [],
       "tags": [
         "デザート",
-        "揚げ",
-        "temp-cold",
-        "time-quick",
-        "alg-egg",
-        "alg-wheat"
+        "揚げ"
       ],
       "count": {
         "ja": "2個",
@@ -4590,7 +4491,7 @@
         "es": null,
         "ru": "Креветки, свинина, крахмал"
       },
-      "allergens": [],
+      "allergens": {},
       "images": [
         {
           "src": "/images/dish/ebi-mushi.jpg",
@@ -4612,13 +4513,7 @@
       "tags": [
         "蒸し点心",
         "手作り",
-        "海老",
-        "temp-hot",
-        "type-starter",
-        "time-quick",
-        "alg-shrimp",
-        "alg-pork",
-        "alg-wheat"
+        "海老"
       ],
       "count": {
         "ja": "2個",
@@ -4675,7 +4570,7 @@
         "es": null,
         "ru": "Свинина, креветки"
       },
-      "allergens": [],
+      "allergens": {},
       "images": [
         {
           "src": "/images/dish/buta-ebi-shumai.jpg",
@@ -4697,13 +4592,7 @@
       "tags": [
         "蒸し点心",
         "手作り",
-        "豚肉・海老",
-        "temp-hot",
-        "type-starter",
-        "time-quick",
-        "alg-shrimp",
-        "alg-pork",
-        "alg-wheat"
+        "豚肉・海老"
       ],
       "count": {
         "ja": "2個",
@@ -4764,7 +4653,7 @@
         "es": null,
         "ru": "Краб, свинина, крахмал"
       },
-      "allergens": [],
+      "allergens": {},
       "images": [
         {
           "src": "/images/dish/kani-mushi.png",
@@ -4785,13 +4674,7 @@
       ],
       "tags": [
         "蒸し点心",
-        "蟹",
-        "temp-hot",
-        "type-starter",
-        "time-quick",
-        "alg-crab",
-        "alg-pork",
-        "alg-wheat"
+        "蟹"
       ],
       "count": {
         "ja": "2個",
@@ -4842,13 +4725,11 @@
         "en": "Premium domestic pork, potato starch",
         "zh-CN": "日本产猪肉、淀粉",
         "zh-TW": "日本產豬肉、澱粉",
-        "ru": "Премиальная свинина, крахмал",
-        "ko": null,
-        "de": null,
-        "fr": null,
-        "es": null
+        "ru": "Премиальная свинина, крахмал"
       },
-      "allergens": [],
+      "allergens": [
+        "[object Object]"
+      ],
       "images": [
         {
           "src": "/images/dish/shoronpo.jpg",
@@ -4867,13 +4748,7 @@
           "height": 440
         }
       ],
-      "tags": [
-        "temp-hot",
-        "type-starter",
-        "time-quick",
-        "alg-pork",
-        "alg-wheat"
-      ],
+      "tags": [],
       "count": {
         "ja": "2個",
         "en": "2 pcs",
@@ -4929,18 +4804,12 @@
         "es": null,
         "ru": "Акульий плавник, свинина, бульон"
       },
-      "allergens": [],
+      "allergens": {},
       "images": [],
       "tags": [
         "蒸し点心",
         "高級",
-        "ふかひれ",
-        "temp-hot",
-        "type-starter",
-        "time-quick",
-        "alg-pork",
-        "alg-fish",
-        "alg-wheat"
+        "ふかひれ"
       ],
       "count": {
         "ja": "2個",
@@ -4997,16 +4866,11 @@
         "es": null,
         "ru": "Домашний ча сиу, мука, сахар"
       },
-      "allergens": [],
+      "allergens": {},
       "images": [],
       "tags": [
         "蒸し点心",
-        "チャーシュー",
-        "temp-hot",
-        "type-starter",
-        "time-quick",
-        "alg-pork",
-        "alg-wheat"
+        "チャーシュー"
       ],
       "count": {
         "ja": "2個",
@@ -5063,18 +4927,13 @@
         "es": null,
         "ru": "Свиные рёбра, чёрные бобы"
       },
-      "allergens": [],
+      "allergens": {},
       "images": [],
       "tags": [
         "蒸し点心",
-        "豆鼓",
-        "temp-hot",
-        "type-starter",
-        "time-quick",
-        "alg-pork",
-        "alg-soy",
-        "alg-wheat"
+        "豆鼓"
       ],
+      "count": "",
       "updatedAt": "2026-12-07"
     },
     {
@@ -5119,18 +4978,13 @@
         "es": null,
         "ru": "креветки, свинина, цветки кордицепса, корень даншэнь"
       },
-      "allergens": [],
+      "allergens": {},
       "images": [],
       "tags": [
         "蒸し点心",
-        "薬膳，林さんのおすすめ",
-        "temp-hot",
-        "type-starter",
-        "time-quick",
-        "alg-shrimp",
-        "alg-pork",
-        "alg-wheat"
+        "薬膳，林さんのおすすめ"
       ],
+      "count": "",
       "updatedAt": "2026-12-07"
     },
     {
@@ -5175,17 +5029,13 @@
         "es": null,
         "ru": "Липкий рис, курица, лист лотоса"
       },
-      "allergens": [],
+      "allergens": {},
       "images": [],
       "tags": [
         "蒸し点心",
-        "蓮の葉",
-        "temp-hot",
-        "type-starter",
-        "time-quick",
-        "alg-chicken",
-        "alg-wheat"
+        "蓮の葉"
       ],
+      "count": "",
       "updatedAt": "2026-12-07"
     },
     {
@@ -5230,7 +5080,7 @@
         "es": null,
         "ru": "Креветки, лук-батун, крахмал"
       },
-      "allergens": [],
+      "allergens": {},
       "images": [
         {
           "src": "/images/dish/nira-ebi-mushi.jpg",
@@ -5253,12 +5103,7 @@
         "蒸し点心",
         "手作り",
         "ニラ",
-        "海老",
-        "temp-hot",
-        "type-starter",
-        "time-quick",
-        "alg-shrimp",
-        "alg-wheat"
+        "海老"
       ],
       "count": {
         "ja": "2個",
@@ -5315,7 +5160,7 @@
         "es": null,
         "ru": "Дайкон, сушёные креветки, мука"
       },
-      "allergens": [],
+      "allergens": {},
       "images": [
         {
           "src": "/images/dish/daikon-mochi.jpg",
@@ -5336,12 +5181,7 @@
       ],
       "tags": [
         "焼き点心",
-        "大根",
-        "temp-hot",
-        "type-starter",
-        "time-quick",
-        "alg-shrimp",
-        "alg-wheat"
+        "大根"
       ],
       "count": {
         "ja": "2個",
@@ -5381,32 +5221,20 @@
         "en": "Pan-fried chives and shrimp dumplings.",
         "zh-CN": "煎韭菜虾饺。",
         "zh-TW": "煎韭菜蝦粿。",
-        "ru": "Жареные пельмени с луком и креветками.",
-        "ko": null,
-        "de": null,
-        "fr": null,
-        "es": null
+        "ru": "Жареные пельмени с луком и креветками."
       },
       "ingredients": {
         "ja": "海老、ニラ、餃子の皮",
         "en": "Shrimp, chives, gyoza wrappers",
         "zh-CN": "虾仁、韭菜、饺子皮",
         "zh-TW": "蝦仁、韭菜、餃子皮",
-        "ru": "Креветки, лук-батун, оболочки",
-        "ko": null,
-        "de": null,
-        "fr": null,
-        "es": null
+        "ru": "Креветки, лук-батун, оболочки"
       },
-      "allergens": [],
-      "images": [],
-      "tags": [
-        "temp-hot",
-        "type-starter",
-        "time-quick",
-        "alg-shrimp",
-        "alg-wheat"
+      "allergens": [
+        "[object Object]"
       ],
+      "images": [],
+      "tags": [],
       "count": {
         "ja": "2個",
         "en": "2 pcs",
@@ -5462,17 +5290,11 @@
         "es": null,
         "ru": "Свинина, креветки, оболочки"
       },
-      "allergens": [],
+      "allergens": {},
       "images": [],
       "tags": [
         "揚げ点心",
-        "手作り",
-        "temp-hot",
-        "type-starter",
-        "time-quick",
-        "alg-shrimp",
-        "alg-pork",
-        "alg-wheat"
+        "手作り"
       ],
       "count": {
         "ja": "2個",
@@ -5529,7 +5351,7 @@
         "es": null,
         "ru": "Креветки, тофу-супа, кинза, оболочки"
       },
-      "allergens": [],
+      "allergens": {},
       "images": [
         {
           "src": "/images/dish/ebi-age-harumaki.jpg",
@@ -5551,12 +5373,7 @@
       "tags": [
         "揚げ点心",
         "海老",
-        "湯葉",
-        "temp-hot",
-        "type-starter",
-        "time-quick",
-        "alg-shrimp",
-        "alg-wheat"
+        "湯葉"
       ],
       "count": {
         "ja": "2本",
@@ -5613,18 +5430,12 @@
         "es": null,
         "ru": "Креветки, свинина, оболочки"
       },
-      "allergens": [],
+      "allergens": {},
       "images": [],
       "tags": [
         "揚げ点心",
         "海老",
-        "名物",
-        "temp-hot",
-        "type-starter",
-        "time-quick",
-        "alg-shrimp",
-        "alg-pork",
-        "alg-wheat"
+        "名物"
       ],
       "count": {
         "ja": "2本",
@@ -5681,18 +5492,12 @@
         "es": null,
         "ru": "Клейкий рис, сахар, арахис"
       },
-      "allergens": [],
+      "allergens": {},
       "images": [],
       "tags": [
         "揚げ点心",
         "五目",
-        "もち",
-        "temp-hot",
-        "type-starter",
-        "time-quick",
-        "alg-peanut",
-        "alg-nuts",
-        "alg-wheat"
+        "もち"
       ],
       "count": {
         "ja": "2個",
@@ -5749,7 +5554,7 @@
         "es": null,
         "ru": "Свинина, креветки, шиитаке, стеклянная лапша, оболочки"
       },
-      "allergens": [],
+      "allergens": {},
       "images": [
         {
           "src": "/images/dish/harumaki.jpg",
@@ -5770,13 +5575,7 @@
       ],
       "tags": [
         "揚げ点心",
-        "五目",
-        "temp-hot",
-        "type-starter",
-        "time-quick",
-        "alg-shrimp",
-        "alg-pork",
-        "alg-wheat"
+        "五目"
       ],
       "count": {
         "ja": "2本",
@@ -5833,17 +5632,11 @@
         "es": null,
         "ru": "Свинина, креветки, оболочки вонтон"
       },
-      "allergens": [],
+      "allergens": {},
       "images": [],
       "tags": [
         "揚げ点心",
-        "名物",
-        "temp-hot",
-        "type-starter",
-        "time-quick",
-        "alg-shrimp",
-        "alg-pork",
-        "alg-wheat"
+        "名物"
       ],
       "count": {
         "ja": "5個",
@@ -5899,16 +5692,13 @@
         "es": null,
         "ru": "Куриная грудка, лук, имбирь, кунжутное масло"
       },
-      "allergens": [],
+      "allergens": {},
       "images": [],
       "tags": [
         "逸品料理",
-        "冷菜",
-        "temp-hot",
-        "time-slow",
-        "alg-chicken",
-        "alg-sesame"
+        "冷菜"
       ],
+      "count": "",
       "updatedAt": "2026-12-07"
     },
     {
@@ -5952,17 +5742,13 @@
         "es": null,
         "ru": "Куриная грудка, лук, имбирь, кунжутное масло"
       },
-      "allergens": [],
+      "allergens": {},
       "images": [],
       "tags": [
         "逸品料理",
-        "冷菜",
-        "temp-hot",
-        "time-slow",
-        "type-meat",
-        "alg-chicken",
-        "alg-sesame"
+        "冷菜"
       ],
+      "count": "",
       "updatedAt": "2026-12-07"
     },
     {
@@ -6006,18 +5792,13 @@
         "es": null,
         "ru": "Куриная грудка, лук, имбирь, кунжутное масло"
       },
-      "allergens": [],
+      "allergens": {},
       "images": [],
       "tags": [
         "逸品料理",
-        "四川料理",
-        "temp-hot",
-        "time-slow",
-        "type-meat",
-        "type-veg",
-        "alg-chicken",
-        "alg-sesame"
+        "四川料理"
       ],
+      "count": "",
       "updatedAt": "2026-12-07"
     },
     {
@@ -6061,16 +5842,13 @@
         "es": null,
         "ru": "Консервированное яйцо, кунжутное масло"
       },
-      "allergens": [],
+      "allergens": {},
       "images": [],
       "tags": [
         "逸品料理",
-        "冷菜",
-        "temp-hot",
-        "time-slow",
-        "alg-egg",
-        "alg-sesame"
+        "冷菜"
       ],
+      "count": "",
       "updatedAt": "2026-12-07"
     },
     {
@@ -6114,16 +5892,13 @@
         "es": null,
         "ru": "Свиная лопатка, соевый соус, устричный соус, мёд"
       },
-      "allergens": [],
+      "allergens": {},
       "images": [],
       "tags": [
         "逸品料理",
-        "自家製",
-        "temp-hot",
-        "time-slow",
-        "alg-pork",
-        "alg-soy"
+        "自家製"
       ],
+      "count": "",
       "updatedAt": "2026-12-07"
     },
     {
@@ -6167,13 +5942,12 @@
         "es": null,
         "ru": "Клубни горчицы, приправы"
       },
-      "allergens": [],
+      "allergens": {},
       "images": [],
       "tags": [
-        "逸品料理",
-        "temp-hot",
-        "time-slow"
+        "逸品料理"
       ],
+      "count": "",
       "updatedAt": "2026-12-07"
     },
     {
@@ -6217,15 +5991,13 @@
         "es": null,
         "ru": "Медуза, кунжутное масло"
       },
-      "allergens": [],
+      "allergens": {},
       "images": [],
       "tags": [
         "逸品料理",
-        "冷菜",
-        "temp-hot",
-        "time-slow",
-        "alg-sesame"
+        "冷菜"
       ],
+      "count": "",
       "updatedAt": "2026-12-07"
     },
     {
@@ -6269,17 +6041,12 @@
         "es": null,
         "ru": "Брокколи, крабовые яйца, соевый соус"
       },
-      "allergens": [],
+      "allergens": {},
       "images": [],
       "tags": [
-        "逸品料理",
-        "temp-hot",
-        "time-slow",
-        "type-meat",
-        "type-veg",
-        "alg-crab",
-        "alg-soy"
+        "逸品料理"
       ],
+      "count": "",
       "updatedAt": "2026-12-07"
     },
     {
@@ -6323,14 +6090,12 @@
         "es": null,
         "ru": "Сезонные овощи, масло, соль"
       },
-      "allergens": [],
+      "allergens": {},
       "images": [],
       "tags": [
-        "逸品料理",
-        "temp-hot",
-        "time-slow",
-        "type-veg"
+        "逸品料理"
       ],
+      "count": "",
       "updatedAt": "2026-12-07"
     },
     {
@@ -6374,7 +6139,7 @@
         "es": null,
         "ru": "Сезонные овощи, масло, соль"
       },
-      "allergens": [],
+      "allergens": {},
       "images": [
         {
           "src": "/images/dish/ikaitame.jpg",
@@ -6394,11 +6159,9 @@
         }
       ],
       "tags": [
-        "逸品料理",
-        "temp-hot",
-        "time-slow",
-        "type-veg"
+        "逸品料理"
       ],
+      "count": "",
       "updatedAt": "2026-12-07"
     },
     {
@@ -6442,17 +6205,14 @@
         "es": null,
         "ru": "Креветки, кальмар, сушёный гребешок, соус XO"
       },
-      "allergens": [],
+      "allergens": {},
       "images": [],
       "tags": [
         "逸品料理",
         "海鮮",
-        "XO醤",
-        "temp-hot",
-        "time-slow",
-        "alg-shrimp",
-        "alg-shell"
+        "XO醤"
       ],
+      "count": "",
       "updatedAt": "2026-12-07"
     },
     {
@@ -6496,17 +6256,14 @@
         "es": null,
         "ru": "Креветки, яйцо, лимон, майонез"
       },
-      "allergens": [],
+      "allergens": {},
       "images": [],
       "tags": [
         "逸品料理",
         "玉子",
-        "マヨネーズ",
-        "temp-hot",
-        "time-slow",
-        "alg-shrimp",
-        "alg-egg"
+        "マヨネーズ"
       ],
+      "count": "",
       "updatedAt": "2026-12-07"
     },
     {
@@ -6550,17 +6307,14 @@
         "es": null,
         "ru": "Креветки, чили соус, яйцо"
       },
-      "allergens": [],
+      "allergens": {},
       "images": [],
       "tags": [
         "逸品料理",
         "玉子",
-        "チリソース",
-        "temp-hot",
-        "time-slow",
-        "alg-shrimp",
-        "alg-egg"
+        "チリソース"
       ],
+      "count": "",
       "updatedAt": "2026-12-07"
     },
     {
@@ -6604,7 +6358,7 @@
         "es": null,
         "ru": "Креветки, яйцо, лук, соль, перец"
       },
-      "allergens": [],
+      "allergens": {},
       "images": [
         {
           "src": "/images/dish/ebi-tamago.jpg",
@@ -6625,12 +6379,9 @@
       ],
       "tags": [
         "逸品料理",
-        "海老",
-        "temp-hot",
-        "time-slow",
-        "alg-shrimp",
-        "alg-egg"
+        "海老"
       ],
+      "count": "",
       "updatedAt": "2026-12-07"
     },
     {
@@ -6674,17 +6425,13 @@
         "es": null,
         "ru": "Говяжья грудинка, дайкон, бадьян, соевый соус"
       },
-      "allergens": [],
+      "allergens": {},
       "images": [],
       "tags": [
         "逸品料理",
-        "香港伝統",
-        "temp-hot",
-        "time-slow",
-        "type-meat",
-        "alg-beef",
-        "alg-soy"
+        "香港伝統"
       ],
+      "count": "",
       "updatedAt": "2026-12-07"
     },
     {
@@ -6728,19 +6475,14 @@
         "es": null,
         "ru": "Премиальный вагю, спаржа, шиитаке, устричный соус"
       },
-      "allergens": [],
+      "allergens": {},
       "images": [],
       "tags": [
         "逸品料理",
         "和牛",
-        "高級",
-        "temp-hot",
-        "time-slow",
-        "type-meat",
-        "type-veg",
-        "alg-beef",
-        "alg-soy"
+        "高級"
       ],
+      "count": "",
       "updatedAt": "2026-12-07"
     },
     {
@@ -6784,17 +6526,13 @@
         "es": null,
         "ru": "Говядина, чёрный перец, лук, перец, устричный соус"
       },
-      "allergens": [],
+      "allergens": {},
       "images": [],
       "tags": [
         "逸品料理",
-        "牛肉",
-        "temp-hot",
-        "time-slow",
-        "type-meat",
-        "alg-beef",
-        "alg-soy"
+        "牛肉"
       ],
+      "count": "",
       "updatedAt": "2026-12-07"
     },
     {
@@ -6838,17 +6576,13 @@
         "es": null,
         "ru": "Свиная грудинка, соевый соус, мирин, саке, сахар"
       },
-      "allergens": [],
+      "allergens": {},
       "images": [],
       "tags": [
         "逸品料理",
-        "国産豚",
-        "temp-hot",
-        "time-slow",
-        "type-meat",
-        "alg-pork",
-        "alg-soy"
+        "国産豚"
       ],
+      "count": "",
       "updatedAt": "2026-12-07"
     },
     {
@@ -6892,17 +6626,13 @@
         "es": null,
         "ru": "Свиная грудинка, соевый соус, черный уксус/белый уксус, саке, сахар"
       },
-      "allergens": [],
+      "allergens": {},
       "images": [],
       "tags": [
         "逸品料理",
-        "国産豚",
-        "temp-hot",
-        "time-slow",
-        "type-meat",
-        "alg-pork",
-        "alg-soy"
+        "国産豚"
       ],
+      "count": "",
       "updatedAt": "2026-12-07"
     },
     {
@@ -6946,17 +6676,13 @@
         "es": null,
         "ru": "Креветки, яйцо, лук, соль, перец"
       },
-      "allergens": [],
+      "allergens": {},
       "images": [],
       "tags": [
         "逸品料理",
-        "ふかひれ",
-        "temp-hot",
-        "time-slow",
-        "alg-shrimp",
-        "alg-egg",
-        "alg-fish"
+        "ふかひれ"
       ],
+      "count": "",
       "updatedAt": "2026-12-07"
     },
     {
@@ -7000,15 +6726,13 @@
         "es": null,
         "ru": "Устрицы, грибы, соль"
       },
-      "allergens": [],
+      "allergens": {},
       "images": [],
       "tags": [
         "逸品料理",
-        "アワビ",
-        "temp-hot",
-        "time-slow",
-        "alg-shell"
+        "アワビ"
       ],
+      "count": "",
       "updatedAt": "2026-12-07"
     },
     {
@@ -7052,16 +6776,13 @@
         "es": null,
         "ru": "Рыбьи плавники"
       },
-      "allergens": [],
+      "allergens": {},
       "images": [],
       "tags": [
         "逸品料理",
-        "ふかひれ",
-        "temp-hot",
-        "time-slow",
-        "type-soup",
-        "alg-fish"
+        "ふかひれ"
       ],
+      "count": "",
       "updatedAt": "2026-12-07"
     },
     {
@@ -7105,15 +6826,13 @@
         "es": null,
         "ru": "Морепродукты"
       },
-      "allergens": [],
+      "allergens": {},
       "images": [],
       "tags": [
         "逸品料理",
-        "ふかひれ",
-        "temp-hot",
-        "time-slow",
-        "type-soup"
+        "ふかひれ"
       ],
+      "count": "",
       "updatedAt": "2026-12-07"
     },
     {
@@ -7156,16 +6875,13 @@
         "es": null,
         "ru": "Бамбуковые побеги, кунжутное масло, соевый соус"
       },
-      "allergens": [],
+      "allergens": {},
       "images": [],
       "tags": [
         "前菜",
-        "メンマ",
-        "temp-hot",
-        "time-slow",
-        "alg-soy",
-        "alg-sesame"
+        "メンマ"
       ],
+      "count": "",
       "updatedAt": "2026-12-07"
     },
     {
@@ -7208,15 +6924,13 @@
         "es": null,
         "ru": "Тофу, фарш, доубаньцзян, сычуаньский перец, лук"
       },
-      "allergens": [],
+      "allergens": {},
       "images": [],
       "tags": [
         "豆腐",
-        "辛味",
-        "temp-hot",
-        "time-slow",
-        "alg-soy"
+        "辛味"
       ],
+      "count": "",
       "updatedAt": "2026-12-07"
     },
     {
@@ -7259,16 +6973,13 @@
         "es": null,
         "ru": "Креветки, болгарский перец, брокколи, сычуаньские специи"
       },
-      "allergens": [],
+      "allergens": {},
       "images": [],
       "tags": [
         "海老",
-        "野菜",
-        "temp-hot",
-        "time-slow",
-        "type-veg",
-        "alg-shrimp"
+        "野菜"
       ],
+      "count": "",
       "updatedAt": "2026-12-07"
     },
     {
@@ -7306,13 +7017,9 @@
         "en": "Soy wonton noodles, shrimp wonton, bok choy, soup",
         "zh-CN": "酱油云吞面、虾仁云吞、小白菜、汤",
         "zh-TW": "醬油雲吞麵、蝦仁雲吞、小白菜、湯",
-        "ru": "Лапша вонтон, крокеты с креветками, пак-чой, суп",
-        "ko": null,
-        "de": null,
-        "fr": null,
-        "es": null
+        "ru": "Лапша вонтон, крокеты с креветками, пак-чой, суп"
       },
-      "allergens": [],
+      "allergens": {},
       "images": [
         {
           "src": "/images/dish/lunch-set-1.jpg",
@@ -7333,23 +7040,10 @@
       ],
       "tags": [
         "ランチセット",
-        "麺セット",
-        "temp-hot",
-        "time-quick",
-        "alg-shrimp",
-        "alg-soy",
-        "alg-wheat"
+        "麺セット"
       ],
       "count": {
-        "zh-CN": null,
-        "ja": null,
-        "en": null,
-        "zh-TW": null,
-        "ko": null,
-        "de": null,
-        "fr": null,
-        "es": null,
-        "ru": null
+        "zh-CN": null
       },
       "updatedAt": "2026-12-07"
     },
@@ -7394,7 +7088,7 @@
         "es": null,
         "ru": "Лапша с солью, крокеты с креветками, маринованная капуста, суп"
       },
-      "allergens": [],
+      "allergens": {},
       "images": [
         {
           "src": "/images/dish/lunch-set-2.png",
@@ -7416,12 +7110,9 @@
       "tags": [
         "ランチセット",
         "麺セット",
-        "塩",
-        "temp-hot",
-        "time-quick",
-        "alg-shrimp",
-        "alg-wheat"
+        "塩"
       ],
+      "count": "",
       "updatedAt": "2026-12-07"
     },
     {
@@ -7465,17 +7156,14 @@
         "es": null,
         "ru": "Японская свинина, лапша вонтон, зеленый лук, суп"
       },
-      "allergens": [],
+      "allergens": {},
       "images": [],
       "tags": [
         "ランチセット",
         "麺セット",
-        "豚",
-        "temp-hot",
-        "time-quick",
-        "alg-pork",
-        "alg-wheat"
+        "豚"
       ],
+      "count": "",
       "updatedAt": "2026-12-07"
     },
     {
@@ -7519,17 +7207,14 @@
         "es": null,
         "ru": "Говядина, лапша вонтон, ароматизированная анисом и корицей, суп"
       },
-      "allergens": [],
+      "allergens": {},
       "images": [],
       "tags": [
         "ランチセット",
         "麺セット",
-        "香港",
-        "temp-hot",
-        "time-quick",
-        "alg-beef",
-        "alg-wheat"
+        "香港"
       ],
+      "count": "",
       "updatedAt": "2026-12-07"
     },
     {
@@ -7573,19 +7258,14 @@
         "es": null,
         "ru": "Масло чили, кунжутное масло, фарш, арахисовое масло, лапша, суп"
       },
-      "allergens": [],
+      "allergens": {},
       "images": [],
       "tags": [
         "ランチセット",
         "麺セット",
-        "担々麺",
-        "temp-hot",
-        "time-quick",
-        "alg-sesame",
-        "alg-peanut",
-        "alg-nuts",
-        "alg-wheat"
+        "担々麺"
       ],
+      "count": "",
       "updatedAt": "2026-12-07"
     },
     {
@@ -7628,17 +7308,14 @@
         "es": null,
         "ru": "Курица на пару, тонкая лапша, пак-чой, куриный бульон, 2 димсама, десерт"
       },
-      "allergens": [],
+      "allergens": {},
       "images": [],
       "tags": [
         "ランチセット",
         "麺セット",
-        "鶏",
-        "temp-hot",
-        "time-quick",
-        "alg-chicken",
-        "alg-wheat"
+        "鶏"
       ],
+      "count": "",
       "updatedAt": "2026-12-07"
     },
     {
@@ -7681,17 +7358,14 @@
         "es": null,
         "ru": "Тушёная свинина, рис, зелень, 2 димсама, десерт"
       },
-      "allergens": [],
+      "allergens": {},
       "images": [],
       "tags": [
         "ランチセット",
         "ご飯もの",
-        "豚",
-        "temp-hot",
-        "time-quick",
-        "alg-pork",
-        "alg-wheat"
+        "豚"
       ],
+      "count": "",
       "updatedAt": "2026-12-07"
     },
     {
@@ -7734,17 +7408,14 @@
         "es": null,
         "ru": "Говяжья грудинка, рис, зелень, 2 димсама, десерт"
       },
-      "allergens": [],
+      "allergens": {},
       "images": [],
       "tags": [
         "ランチセット",
         "ご飯もの",
-        "牛",
-        "temp-hot",
-        "time-quick",
-        "alg-beef",
-        "alg-wheat"
+        "牛"
       ],
+      "count": "",
       "updatedAt": "2026-12-07"
     },
     {
@@ -7789,7 +7460,7 @@
         "es": null,
         "ru": "Вонтон с креветками, лапша, соевый бульон, ча сиу, лук"
       },
-      "allergens": [],
+      "allergens": {},
       "images": [
         {
           "src": "/images/dish/wantan-men-shoyu.jpg",
@@ -7811,15 +7482,9 @@
       "tags": [
         "看板商品",
         "麺類",
-        "醤油",
-        "temp-hot",
-        "type-soup",
-        "time-slow",
-        "alg-shrimp",
-        "alg-pork",
-        "alg-soy",
-        "alg-wheat"
+        "醤油"
       ],
+      "count": "",
       "updatedAt": "2026-12-07"
     },
     {
@@ -7864,7 +7529,7 @@
         "es": null,
         "ru": "Вонтон с креветками, лапша, солёный бульон, мицуба"
       },
-      "allergens": [],
+      "allergens": {},
       "images": [
         {
           "src": "/images/dish/wantan-men-shio.jpg",
@@ -7886,13 +7551,9 @@
       "tags": [
         "看板商品",
         "麺類",
-        "塩",
-        "temp-hot",
-        "type-soup",
-        "time-slow",
-        "alg-shrimp",
-        "alg-wheat"
+        "塩"
       ],
+      "count": "",
       "updatedAt": "2026-12-07"
     },
     {
@@ -7937,7 +7598,7 @@
         "es": null,
         "ru": "Томлёная свинина, лапша, соевый соус"
       },
-      "allergens": [],
+      "allergens": {},
       "images": [
         {
           "src": "/images/dish/buta-kakuni-men.jpg",
@@ -7958,14 +7619,9 @@
       ],
       "tags": [
         "麺類",
-        "国産豚",
-        "temp-hot",
-        "type-soup",
-        "time-slow",
-        "alg-pork",
-        "alg-soy",
-        "alg-wheat"
+        "国産豚"
       ],
+      "count": "",
       "updatedAt": "2026-12-07"
     },
     {
@@ -8010,7 +7666,7 @@
         "es": null,
         "ru": "Говяжья грудинка, лапша, ботва редиса, бульон"
       },
-      "allergens": [],
+      "allergens": {},
       "images": [
         {
           "src": "/images/dish/gyu-bara-men.jpg",
@@ -8031,13 +7687,9 @@
       ],
       "tags": [
         "麺類",
-        "香港伝統",
-        "temp-hot",
-        "type-soup",
-        "time-slow",
-        "alg-beef",
-        "alg-wheat"
+        "香港伝統"
       ],
+      "count": "",
       "updatedAt": "2026-12-07"
     },
     {
@@ -8082,7 +7734,7 @@
         "es": null,
         "ru": "Фарш, лапша, кунжутная паста, масло чили, ча сиу"
       },
-      "allergens": [],
+      "allergens": {},
       "images": [
         {
           "src": "/images/dish/tantan-men.jpg",
@@ -8103,14 +7755,9 @@
       ],
       "tags": [
         "麺類",
-        "胡麻",
-        "temp-hot",
-        "type-soup",
-        "time-slow",
-        "alg-pork",
-        "alg-sesame",
-        "alg-wheat"
+        "胡麻"
       ],
+      "count": "",
       "updatedAt": "2026-12-07"
     },
     {
@@ -8155,7 +7802,7 @@
         "es": null,
         "ru": "Томлёная говядина, рис, суп вонтон"
       },
-      "allergens": [],
+      "allergens": {},
       "images": [
         {
           "src": "/images/dish/gyu-bara-gohan.jpg",
@@ -8176,12 +7823,9 @@
       ],
       "tags": [
         "ご飯",
-        "ワンタンスープ付き",
-        "temp-hot",
-        "time-slow",
-        "alg-beef",
-        "alg-wheat"
+        "ワンタンスープ付き"
       ],
+      "count": "",
       "updatedAt": "2026-12-07"
     },
     {
@@ -8226,17 +7870,13 @@
         "es": null,
         "ru": "Домашний ча сиу, яйцо, лук, рис"
       },
-      "allergens": [],
+      "allergens": {},
       "images": [],
       "tags": [
         "ご飯",
-        "夕食のみ",
-        "temp-hot",
-        "time-slow",
-        "alg-pork",
-        "alg-egg",
-        "alg-wheat"
+        "夕食のみ"
       ],
+      "count": "",
       "updatedAt": "2026-12-07"
     },
     {
@@ -8281,18 +7921,13 @@
         "es": null,
         "ru": "Креветки, кальмар, яйцо, лук, рис"
       },
-      "allergens": [],
+      "allergens": {},
       "images": [],
       "tags": [
         "ご飯",
-        "夕食のみ",
-        "temp-hot",
-        "time-slow",
-        "alg-shrimp",
-        "alg-egg",
-        "alg-fish",
-        "alg-wheat"
+        "夕食のみ"
       ],
+      "count": "",
       "updatedAt": "2026-12-07"
     },
     {
@@ -8337,18 +7972,13 @@
         "es": null,
         "ru": "Креветки, кальмар, рисовая каша, имбирь"
       },
-      "allergens": [],
+      "allergens": {},
       "images": [],
       "tags": [
         "お粥",
-        "夕食のみ",
-        "temp-hot",
-        "type-soup",
-        "time-slow",
-        "alg-shrimp",
-        "alg-fish",
-        "alg-wheat"
+        "夕食のみ"
       ],
+      "count": "",
       "updatedAt": "2026-12-07"
     },
     {
@@ -8393,18 +8023,13 @@
         "es": null,
         "ru": "Свинина, столетнее яйцо, рисовая каша, лук"
       },
-      "allergens": [],
+      "allergens": {},
       "images": [],
       "tags": [
         "お粥",
-        "夕食のみ",
-        "temp-hot",
-        "type-soup",
-        "time-slow",
-        "alg-pork",
-        "alg-egg",
-        "alg-wheat"
+        "夕食のみ"
       ],
+      "count": "",
       "updatedAt": "2026-12-07"
     },
     {
@@ -8448,17 +8073,13 @@
         "es": null,
         "ru": "Курица на пару, тонкая лапша, пак-чой, куриный бульон"
       },
-      "allergens": [],
+      "allergens": {},
       "images": [],
       "tags": [
         "麺",
-        "鶏",
-        "temp-hot",
-        "type-soup",
-        "time-slow",
-        "alg-chicken",
-        "alg-wheat"
+        "鶏"
       ],
+      "count": "",
       "updatedAt": "2026-12-07"
     },
     {
@@ -8502,17 +8123,12 @@
         "es": null,
         "ru": "10 вонтонов с креветкой, бульон, пак-чой, зелёный лук"
       },
-      "allergens": [],
+      "allergens": {},
       "images": [],
       "tags": [
         "スープ",
         "ワンタン",
-        "名物",
-        "temp-hot",
-        "type-soup",
-        "time-quick",
-        "alg-shrimp",
-        "alg-wheat"
+        "名物"
       ],
       "count": {
         "ja": "10個",
@@ -8568,21 +8184,15 @@
         "es": null,
         "ru": "Паровые креветочные клецки, жареные пельмени, булочки с фаршем, жареный рисовый пирог, жареные рулеты + выбор одного: Лапша с креветочным вонтон (соль/соевый соус), японская лапша с беллем, гонконгская лапша с говядиной или лапша тантан"
       },
-      "allergens": [],
+      "allergens": {},
       "images": [],
       "tags": [
         "茶宴",
         "セット",
         "点心5品",
-        "麺6選1",
-        "temp-hot",
-        "time-slow",
-        "alg-shrimp",
-        "alg-pork",
-        "alg-beef",
-        "alg-soy",
-        "alg-wheat"
+        "麺6選1"
       ],
+      "count": "",
       "updatedAt": "2026-12-07"
     }
   ]
