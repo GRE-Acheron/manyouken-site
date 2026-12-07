@@ -7174,6 +7174,28 @@
       "updatedAt": "2026-12-07"
     },
     {
+      "id": "lunch-set-006",
+      "cat": "set",
+      "sort": 900,
+      "visible": true,
+      "price": 1,
+      "status": "available",
+      "name": {
+        "ja": {
+          "ja": "新しい料理",
+          "en": "New dish",
+          "zh-CN": "新菜品",
+          "zh-TW": "新菜品"
+        }
+      },
+      "desc": {},
+      "ingredients": {},
+      "allergens": [],
+      "images": [],
+      "tags": [],
+      "updatedAt": "2026-12-07"
+    },
+    {
       "id": "lunch-set-mushi-tori",
       "cat": "set",
       "sort": 1350,
