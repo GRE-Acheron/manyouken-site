@@ -420,3 +420,36 @@ a { color: var(--tea); }
 .tagpick input { margin: 0; accent-color: #6B4F35; }
 .tagpick:has(input:checked) { background: rgba(107,79,53,.10); border-color: #6B4F35; color: #46321F; }
 .tagpick--warn:has(input:checked) { background: rgba(184,74,57,.10); border-color: #B84A39; color: #8f3a2d; }
+
+
+/* ---------- 表格（排班 / 工薪） ---------- */
+table.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+}
+
+table.table th,
+table.table td {
+  padding: 9px 10px;
+  text-align: left;
+  vertical-align: middle;
+  border-bottom: 1px solid var(--line);
+  white-space: nowrap;
+}
+
+table.table th {
+  color: var(--ink-3);
+  font-weight: 500;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+}
+
+table.table tbody tr:hover {
+  background: rgba(107, 79, 53, 0.04);
+}
+
+table.table input[data-adjust] {
+  padding: 4px 8px;
+  font-size: 13px;
+}

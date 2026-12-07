@@ -502,6 +502,120 @@ async function handle(req: Request, env: Env): Promise<Response> {
       return json({ ok: true, id });
     }
     if (path === '/api/dishes' && method === 'GET') return listDishes(env, url);
+    /* ---------------- 排班 ---------------- */
+    if (path === '/api/staff' && method === 'GET') {
+      const rows = await env.DB.prepare('SELECT id, name, name_kana, role, hourly_wage, active FROM staff ORDER BY active DESC, name').all<any>();
+      const visible = (rows.results ?? []).map((r: any) => (
+        ROLES[auth.role]?.canWage ? r : { ...r, hourly_wage: null }
+      ));
+      return json({ ok: true, items: visible, canWage: !!ROLES[auth.role]?.canWage });
+    }
+
+    if (path === '/api/staff' && method === 'POST') {
+      if (!ROLES[auth.role]?.canWage) return fail(403, 'FORBIDDEN_MANAGER', '仅店长可加员工');
+      const body = (await req.json().catch(() => ({}))) as any;
+      const name = String(body.name ?? '').trim();
+      if (!name) return fail(400, 'NAME_REQUIRED', '请填姓名');
+      const id = 'st-' + crypto.randomUUID().slice(0, 8);
+      await env.DB.prepare(
+        "INSERT INTO staff (id, name, name_kana, role, hourly_wage, active, joined_at) VALUES (?,?,?,?,?,1,date('now'))"
+      ).bind(id, name, body.nameKana ?? null, body.role === 'manager' ? 'manager' : 'staff', Number(body.hourlyWage ?? 1200)).run();
+      return json({ ok: true, id });
+    }
+
+    if (path === '/api/shifts' && method === 'GET') {
+      const ym = url.searchParams.get('ym') ?? new Date().toISOString().slice(0, 7);
+      const rows = await env.DB.prepare(
+        'SELECT id, staff_id, date, start, end, break_min, actual_min, status, note FROM shifts WHERE date LIKE ? ORDER BY date, start'
+      ).bind(ym + '%').all<any>();
+      return json({ ok: true, ym, items: rows.results ?? [] });
+    }
+
+    if (path === '/api/shifts' && method === 'POST') {
+      if (auth.role !== 'manager') return fail(403, 'FORBIDDEN_MANAGER', '仅店长可排班');
+      const body = (await req.json().catch(() => ({}))) as any;
+      const { staffId, date, start, end } = body;
+      if (!staffId || !date || !start || !end) return fail(400, 'SHIFT_FIELDS', '员工、日期、起止时间都要填');
+      const id = 'sh-' + crypto.randomUUID().slice(0, 8);
+      await env.DB.prepare(
+        "INSERT INTO shifts (id, staff_id, date, start, end, break_min, actual_min, status, note) VALUES (?,?,?,?,?,?,NULL,'scheduled',?)"
+      ).bind(id, staffId, date, start, end, Number(body.breakMin ?? 0), body.note ?? null).run();
+      return json({ ok: true, id });
+    }
+
+    const sh = path.match(/^\/api\/shifts\/([\w-]+)$/);
+    if (sh) {
+      if (auth.role !== 'manager') return fail(403, 'FORBIDDEN_MANAGER', '仅店长可改排班');
+      if (method === 'DELETE') {
+        await env.DB.prepare('DELETE FROM shifts WHERE id = ?').bind(sh[1]).run();
+        return json({ ok: true, deleted: sh[1] });
+      }
+      if (method === 'PATCH') {
+        const body = (await req.json().catch(() => ({}))) as any;
+        await env.DB.prepare(
+          'UPDATE shifts SET start = COALESCE(?, start), end = COALESCE(?, end), break_min = COALESCE(?, break_min), actual_min = COALESCE(?, actual_min), status = COALESCE(?, status), note = COALESCE(?, note) WHERE id = ?'
+        ).bind(body.start ?? null, body.end ?? null, body.breakMin ?? null, body.actualMin ?? null, body.status ?? null, body.note ?? null, sh[1]).run();
+        return json({ ok: true, id: sh[1] });
+      }
+    }
+
+    /* ---------------- 工薪（时薪仅店长） ---------------- */
+    if (path === '/api/payroll' && method === 'GET') {
+      if (!ROLES[auth.role]?.canWage) return fail(403, 'FORBIDDEN_WAGE', '时薪与工资仅店长可看');
+      const ym = url.searchParams.get('ym') ?? new Date().toISOString().slice(0, 7);
+      const staff = await env.DB.prepare('SELECT id, name, hourly_wage, active FROM staff WHERE active = 1 ORDER BY name').all<any>();
+      const shifts = await env.DB.prepare('SELECT staff_id, start, end, break_min, actual_min, status FROM shifts WHERE date LIKE ?').bind(ym + '%').all<any>();
+      const lines = await env.DB.prepare('SELECT * FROM payroll_lines WHERE ym = ?').bind(ym).all<any>();
+      const toMin = (a: string, b: string) => {
+        const [h1, m1] = a.split(':').map(Number);
+        const [h2, m2] = b.split(':').map(Number);
+        return Math.max(0, (h2 * 60 + m2) - (h1 * 60 + m1));
+      };
+      const out = (staff.results ?? []).map((p: any) => {
+        const mine = (shifts.results ?? []).filter((x: any) => x.staff_id === p.id);
+        let normal = 0, work = 0, leave = 0, overtime = 0;
+        for (const x of mine) {
+          const planned = Math.max(0, toMin(x.start, x.end) - (x.break_min ?? 0));
+          normal += planned;
+          if (x.status === 'leave' || x.status === 'absent') leave += planned;
+          else if (x.actual_min != null) {
+            work += x.actual_min;
+            if (x.actual_min > planned) overtime += x.actual_min - planned;
+          } else work += planned;
+        }
+        const saved = (lines.results ?? []).find((l: any) => l.staff_id === p.id);
+        const hourly = saved?.hourly_wage || p.hourly_wage || 1200;
+        const gross = Math.round(((work + overtime) / 60) * hourly / 10) * 10;
+        const adjust = saved?.adjust ?? 0;
+        return {
+          staffId: p.id, name: p.name, hourlyWage: hourly,
+          normalMin: normal, workMin: work, leaveMin: leave, overtimeMin: overtime,
+          gross, adjust, net: gross + adjust, saved: !!saved,
+        };
+      });
+      return json({ ok: true, ym, lines: out });
+    }
+
+    if (path === '/api/payroll' && method === 'POST') {
+      if (!ROLES[auth.role]?.canWage) return fail(403, 'FORBIDDEN_WAGE', '仅店长可结算');
+      const body = (await req.json().catch(() => ({}))) as any;
+      const ym = String(body.ym ?? '');
+      if (!/^\d{4}-\d{2}$/.test(ym)) return fail(400, 'BAD_YM', '月份格式应为 2026-12');
+      const rows = Array.isArray(body.lines) ? body.lines : [];
+      for (const l of rows) {
+        await env.DB.prepare(
+          "INSERT INTO payroll_lines (id, ym, staff_id, normal_min, work_min, leave_min, overtime_min, hourly_wage, gross, adjust, net, computed_at) " +
+          "VALUES (?,?,?,?,?,?,?,?,?,?,?,datetime('now')) " +
+          "ON CONFLICT(id) DO UPDATE SET normal_min=excluded.normal_min, work_min=excluded.work_min, leave_min=excluded.leave_min, " +
+          "overtime_min=excluded.overtime_min, hourly_wage=excluded.hourly_wage, gross=excluded.gross, adjust=excluded.adjust, net=excluded.net, computed_at=datetime('now')"
+        ).bind(
+          `${ym}-${l.staffId}`, ym, l.staffId, l.normalMin ?? 0, l.workMin ?? 0, l.leaveMin ?? 0,
+          l.overtimeMin ?? 0, l.hourlyWage ?? 0, l.gross ?? 0, l.adjust ?? 0, l.net ?? 0
+        ).run();
+      }
+      return json({ ok: true, ym, saved: rows.length });
+    }
+
     /* ---------------- 记名会员 ---------------- */
     if (path === '/api/members' && method === 'GET') {
       const rows = await env.DB.prepare(

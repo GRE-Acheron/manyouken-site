@@ -8,6 +8,10 @@ const app = document.getElementById('app');
 
 const state = {
   user: null,
+  staff: [],
+  shifts: [],
+  payroll: [],
+  ym: new Date().toISOString().slice(0, 7),
   members: [],
   handbook: [],
   schedule: [],
@@ -107,6 +111,7 @@ const TABS = [
   ['store', '店铺'],
   ['services', '服务'],
   ['i18n', '文案'],
+  ['shifts', '排班·工薪'],
   ['members', '会员'],
   ['handbook', '员工手册'],
   ['schedule', '日程本'],
@@ -130,9 +135,12 @@ function renderShell() {
     el.addEventListener('click', () => {
       state.tab = el.dataset.tab;
       state.editing = null;
+      if (state.tab === 'shifts') { refreshShifts(); return; }
+      if (state.tab === 'members') { refreshMembers(); return; }
       render();
     }));
 
+  if (state.tab === 'shifts') bindShifts();
   if (state.tab === 'members') bindMembers();
   if (state.tab === 'handbook') bindHandbook();
   if (state.tab === 'schedule') bindSchedule();
@@ -161,6 +169,7 @@ function renderTab() {
   if (state.tab === 'store') return renderStore();
   if (state.tab === 'services') return renderServices();
   if (state.tab === 'i18n') return renderI18n();
+  if (state.tab === 'shifts') return renderShifts();
   if (state.tab === 'members') return renderMembers();
   if (state.tab === 'handbook') return renderHandbook();
   if (state.tab === 'schedule') return renderSchedule();
@@ -370,6 +379,140 @@ function mergeText(value, lang, text) {
 }
 
 
+
+/* ---------------------------------- 排班 / 工薪 ---------------------------------- */
+
+const hm = (min) => (min / 60).toFixed(min % 60 === 0 ? 0 : 1);
+
+function renderShifts() {
+  const can = state.user?.role === 'manager';
+  const staff = state.staff ?? [];
+  const shifts = state.shifts ?? [];
+  const pay = state.payroll ?? [];
+  const ym = state.ym ?? new Date().toISOString().slice(0, 7);
+
+  if (!can) {
+    return `<h2 class="h2">排班</h2><p class="muted">仅店长可查看与编辑排班、工资。</p>`;
+  }
+
+  const rows = shifts.map((x) => {
+    const name = staff.find((st) => st.id === x.staff_id)?.name ?? x.staff_id;
+    return `<tr>
+      <td>${esc(x.date)}</td>
+      <td>${esc(name)}</td>
+      <td>${esc(x.start)}–${esc(x.end)}</td>
+      <td>${x.break_min ?? 0} 分</td>
+      <td><button class="btn btn--ghost btn--sm" data-shift-del="${esc(x.id)}">删</button></td>
+    </tr>`;
+  }).join('');
+
+  const payRows = pay.map((l) => `<tr>
+      <td>${esc(l.name)}</td>
+      <td>${hm(l.normalMin)} h</td>
+      <td>${hm(l.workMin)} h</td>
+      <td>${hm(l.leaveMin)} h</td>
+      <td>${hm(l.overtimeMin)} h</td>
+      <td>¥${l.hourlyWage.toLocaleString('zh-CN')}</td>
+      <td>¥${l.gross.toLocaleString('zh-CN')}</td>
+      <td><input class="input" style="width:96px" data-adjust="${esc(l.staffId)}" value="${l.adjust ?? 0}" /></td>
+      <td><strong>¥${(l.net ?? 0).toLocaleString('zh-CN')}</strong></td>
+    </tr>`).join('');
+
+  return `
+    <h2 class="h2">排班 · 工薪</h2>
+    <p class="muted" style="margin-bottom:12px">先按日期排班，再看这个月的工时与工资。工资只给店长看。</p>
+
+    <div class="card">
+      <div class="row" style="gap:8px;flex-wrap:wrap;align-items:center">
+        <input class="input" id="sh-date" type="date" value="${esc(ym)}-01" style="width:150px" />
+        <select class="input" id="sh-staff" style="width:140px">${staff.map((st) => `<option value="${esc(st.id)}">${esc(st.name)}</option>`).join('')}</select>
+        <input class="input" id="sh-start" type="time" value="11:00" style="width:110px" />
+        <input class="input" id="sh-end" type="time" value="17:00" style="width:110px" />
+        <input class="input" id="sh-break" type="number" value="60" style="width:90px" title="休息分钟" />
+        <button class="btn btn--sm" id="sh-add">加排班</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <label class="muted">本月排班</label>
+      <table class="table" style="margin-top:8px">
+        <thead><tr><th>日期</th><th>员工</th><th>时间</th><th>休息</th><th></th></tr></thead>
+        <tbody>${rows || '<tr><td colspan="5" class="muted">这个月还没有排班</td></tr>'}</tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <div class="row" style="justify-content:space-between;align-items:center;margin-bottom:8px">
+        <label class="muted">工薪结算 · ${esc(ym)}</label>
+        <div class="row" style="gap:8px">
+          <input class="input" id="pay-ym" type="month" value="${esc(ym)}" style="width:150px" />
+          <button class="btn btn--sm" id="pay-save">保存结算</button>
+        </div>
+      </div>
+      <table class="table">
+        <thead><tr><th>员工</th><th>排班</th><th>实际</th><th>请假</th><th>加班</th><th>时薪</th><th>基本</th><th>微调</th><th>应付</th></tr></thead>
+        <tbody>${payRows || '<tr><td colspan="9" class="muted">没有可结算的员工</td></tr>'}</tbody>
+      </table>
+    </div>`;
+}
+
+function bindShifts() {
+  document.getElementById('sh-add')?.addEventListener('click', async () => {
+    const el = (id) => document.getElementById(id)?.value;
+    try {
+      await api('/shifts', {
+        method: 'POST',
+        body: JSON.stringify({
+          staffId: el('sh-staff'), date: el('sh-date'), start: el('sh-start'), end: el('sh-end'),
+          breakMin: Number(el('sh-break') || 0),
+        }),
+      });
+      await refreshShifts();
+      toast('已加排班');
+    } catch (error) { toast(error.message); }
+  });
+
+  document.querySelectorAll('[data-shift-del]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      try {
+        await api(`/shifts/${btn.dataset.shiftDel}`, { method: 'DELETE' });
+        await refreshShifts();
+      } catch (error) { toast(error.message); }
+    });
+  });
+
+  document.getElementById('pay-ym')?.addEventListener('change', async (e) => {
+    state.ym = e.target.value;
+    await refreshShifts();
+  });
+
+  document.getElementById('pay-save')?.addEventListener('click', async () => {
+    try {
+      state.payroll = (state.payroll ?? []).map((l) => {
+        const input = document.querySelector(`[data-adjust="${l.staffId}"]`);
+        const adjust = Number(input?.value || 0);
+        return { ...l, adjust, net: (l.gross ?? 0) + adjust };
+      });
+      await api('/payroll', { method: 'POST', body: JSON.stringify({ ym: state.ym, lines: state.payroll }) });
+      await refreshShifts();
+      toast('已保存结算');
+    } catch (error) { toast(error.message); }
+  });
+}
+
+async function refreshShifts() {
+  const ym = state.ym ?? new Date().toISOString().slice(0, 7);
+  const [staff, shifts, payroll] = await Promise.all([
+    api('/staff').catch(() => ({ items: [] })),
+    api(`/shifts?ym=${ym}`).catch(() => ({ items: [] })),
+    api(`/payroll?ym=${ym}`).catch(() => ({ lines: [] })),
+  ]);
+  state.staff = staff.items ?? [];
+  state.shifts = shifts.items ?? [];
+  state.payroll = payroll.lines ?? [];
+  render();
+}
+
 /* ---------------------------------- 记名会员 ---------------------------------- */
 
 function renderMembers() {
@@ -447,6 +590,9 @@ function bindMembers() {
 
 async function refreshMembers() {
   state.members = (await api('/members').catch(() => ({ items: [] }))).items;
+  state.staff = (await api('/staff').catch(() => ({ items: [] }))).items ?? [];
+  state.shifts = (await api(`/shifts?ym=${state.ym ?? new Date().toISOString().slice(0, 7)}`).catch(() => ({ items: [] }))).items ?? [];
+  state.payroll = (await api(`/payroll?ym=${state.ym ?? new Date().toISOString().slice(0, 7)}`).catch(() => ({ lines: [] }))).lines ?? [];
   render();
 }
 
