@@ -1029,11 +1029,26 @@ async function saveDish() {
 async function createDish() {
   try {
     const cat = state.filterCat || 'set';
-    const res = await api('/dishes', { method: 'POST', body: JSON.stringify({ cat, price: 0 }) });
-    await refreshDishes();
-    state.editing = null;
+    const res = await api('/dishes', {
+      method: 'POST',
+      body: JSON.stringify({
+        cat,
+        price: 1,
+        name: { ja: '新しい料理', en: 'New dish', 'zh-CN': '新菜品', 'zh-TW': '新菜品' },
+      }),
+    });
+    const created = {
+      id: res.id, cat, subcat: '', sort: 990, visible: true, price: 1, oldPrice: null,
+      status: 'available', statusNote: '',
+      name: { ja: '新しい料理', en: 'New dish', 'zh-CN': '新菜品', 'zh-TW': '新菜品' },
+      desc: {}, ingredients: {}, allergens: [], images: [], tags: [], count: null,
+      pending: true,
+    };
+    state.dishes = [created, ...(state.dishes ?? []).filter((d) => d.id !== res.id)];
+    state.editing = created;
+    state.editLang = 'ja';
     render();
-    toast('已新增 ' + res.id + '（尚未发布）');
+    toast('已新增 ' + res.id + '，填好后点最下面的「保存」');
   } catch (error) {
     toast('新增失败：' + error.message);
   }

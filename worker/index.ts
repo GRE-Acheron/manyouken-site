@@ -445,11 +445,38 @@ async function handle(req: Request, env: Env): Promise<Response> {
       return json({ ok: true, version: 'v3', ...counts });
     }
 
+    if (path === '/api/public/tags' && method === 'GET') {
+      const groups = await env.DB.prepare(
+        `SELECT id, sort, title, purpose, multi FROM tag_groups WHERE visible = 1 ORDER BY sort, id`
+      ).all<any>();
+      const tags = await env.DB.prepare(
+        `SELECT id, group_id, kind, name FROM tags ORDER BY group_id, id`
+      ).all<any>();
+      const list = (groups.results ?? []).map((g: any) => ({
+        id: g.id,
+        purpose: g.purpose ?? 'filter',
+        multi: !!g.multi,
+        title: safeJson(g.title),
+        tags: (tags.results ?? [])
+          .filter((t: any) => t.group_id === g.id)
+          .map((t: any) => ({ id: t.id, kind: t.kind ?? 'choose', name: safeJson(t.name) })),
+      }));
+      return json({ ok: true, groups: list }, 200, { 'cache-control': 'public, max-age=60' });
+    }
+
     if (path === '/api/public/menu' && method === 'GET') {
       const lang = (url.searchParams.get('lang') ?? 'ja').toLowerCase();
       const rows = await env.DB.prepare(
         'SELECT id, price, old_price, status, status_note, doc FROM dishes_published WHERE visible = 1'
       ).all<any>();
+      const links = await env.DB.prepare(`SELECT dish_id, tag_id FROM dish_tags`).all<any>();
+      const tagMap = new Map<string, string[]>();
+      for (const row of links.results ?? []) {
+        const key = (row as any).dish_id;
+        const arr = tagMap.get(key) ?? [];
+        arr.push((row as any).tag_id);
+        tagMap.set(key, arr);
+      }
       const STATUS_LABEL: Record<string, Record<string, string>> = {
         sold_out: { ja: '本日完売', en: 'Sold out', 'zh-cn': '今日售罄', 'zh-tw': '今日售罄', ko: '오늘 매진', de: 'Heute ausverkauft', fr: "Épuisé aujourd'hui", es: 'Agotado hoy', ru: 'Продано сегодня' },
         off_hours: { ja: '提供時間外', en: 'Outside hours', 'zh-cn': '非供应时段', 'zh-tw': '非供應時段', ko: '제공 시간 외', de: 'Außerhalb der Zeiten', fr: 'Hors horaires', es: 'Fuera de horario', ru: 'Вне часов' },
@@ -469,6 +496,7 @@ async function handle(req: Request, env: Env): Promise<Response> {
           count: doc.count ?? null,
           src: doc.images?.[0]?.src ?? null,
           tags: doc.tags ?? [],
+          tagIds: tagMap.get(r.id) ?? [],
         };
       });
       return json({ ok: true, lang, items }, 200, { 'cache-control': 'public, max-age=60' });
