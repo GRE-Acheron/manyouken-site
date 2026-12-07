@@ -1,8 +1,9 @@
 ---
 /**
  * 标签筛选入口（只出现在菜单页）
- * 数据全部来自运行时接口：/api/public/tags（标签组）+ /api/public/menu（每道菜的 tagIds）
- * 这样后台给菜打标签、发布之后，客人这边不用等构建就能筛。
+ * 两个入口：① 菜单分类条末尾的「筛选」按钮 ② 右下角吉祥物按钮
+ * 数据来自运行时接口：/api/public/tags（标签组）+ /api/public/menu（tagIds）
+ * 温度/菜型/出品时间 = 包含筛选；过敏原 = 排除筛选。
  */
 import { t, type Lang } from '../lib/i18n';
 import LeafMark from './LeafMark.astro';
@@ -14,47 +15,46 @@ interface Props {
 const { lang } = Astro.props;
 ---
 
-<div class="diet" data-diet data-lang={lang} hidden>
+<div class="diet" data-diet data-lang={lang}>
   <button class="diet__fab" type="button" data-diet-open aria-expanded="false" aria-controls="diet-panel">
-    <span class="diet__mark"><LeafMark size={22} /></span>
+    <span class="diet__mark"><LeafMark size={24} /></span>
     <span class="diet__fab-text">{t(lang, 'filter.open')}</span>
   </button>
 
   <div class="diet__scrim" data-diet-close hidden></div>
 
-  <aside class="diet__panel" id="diet-panel" role="dialog" aria-modal="true" aria-label={t(lang, 'filter.title')} hidden>
-    <header class="diet__head">
-      <p class="diet__eyebrow">{t(lang, 'filter.eyebrow')}</p>
-      <h2 class="diet__title">{t(lang, 'filter.title')}</h2>
-      <button class="diet__close" type="button" data-diet-close aria-label={t(lang, 'filter.close')}>×</button>
-    </header>
+  <div class="diet__dialog" id="diet-panel" role="dialog" aria-modal="true" aria-labelledby="diet-title" hidden>
+    <div class="diet__card">
+      <header class="diet__head">
+        <p class="diet__eyebrow">{t(lang, 'filter.eyebrow')}</p>
+        <h2 class="diet__title" id="diet-title">{t(lang, 'filter.title')}</h2>
+        <button class="diet__close" type="button" data-diet-close aria-label={t(lang, 'filter.close')}>×</button>
+      </header>
 
-    <div class="diet__groups" data-diet-groups></div>
+      <div class="diet__groups" data-diet-groups></div>
 
-    <footer class="diet__foot">
-      <p
-        class="diet__hint"
-        data-diet-hint
-        data-all={t(lang, 'filter.hint_all')}
-        data-filtered={t(lang, 'filter.hint_filtered')}
-      >{t(lang, 'filter.hint_all')}</p>
-      <div class="diet__actions">
-        <button class="btn btn--ghost btn--sm" type="button" data-diet-clear>{t(lang, 'filter.clear')}</button>
-        <button class="btn btn--tea btn--sm" type="button" data-diet-close>{t(lang, 'filter.done')}</button>
-      </div>
-    </footer>
-  </aside>
+      <footer class="diet__foot">
+        <p
+          class="diet__hint"
+          data-diet-hint
+          data-all={t(lang, 'filter.hint_all')}
+          data-filtered={t(lang, 'filter.hint_filtered')}
+        >{t(lang, 'filter.hint_all')}</p>
+        <div class="diet__actions">
+          <button class="btn btn--ghost btn--sm" type="button" data-diet-clear>{t(lang, 'filter.clear')}</button>
+          <button class="btn btn--tea btn--sm" type="button" data-diet-close>{t(lang, 'filter.done')}</button>
+        </div>
+      </footer>
+    </div>
+  </div>
 </div>
 
 <style is:global>
-  .diet {
+  .diet__fab {
     position: fixed;
     right: clamp(0.9rem, 2vw, 1.6rem);
     bottom: clamp(0.9rem, 2vw, 1.6rem);
     z-index: 78;
-  }
-
-  .diet__fab {
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
@@ -77,40 +77,77 @@ const { lang } = Astro.props;
   .diet__mark {
     display: grid;
     place-items: center;
-    width: 30px;
-    height: 30px;
+    width: 32px;
+    height: 32px;
     border-radius: 50%;
     background: var(--paper-50);
     color: var(--leaf-600);
   }
 
+  /* 分类条里的入口，长得像普通 tab */
+  .diet__nav-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.42rem 0.9rem;
+    border: 1px solid var(--tea-600);
+    border-radius: 999px;
+    background: var(--paper-50);
+    color: var(--tea-700);
+    font: inherit;
+    font-size: 0.86rem;
+    letter-spacing: 0.08em;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  .diet__nav-btn:hover {
+    background: var(--tea-tint);
+  }
+
+  html[data-diet-open] .rail__toggle {
+    visibility: hidden;
+  }
+
+  .diet.is-open .diet__fab {
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(6px);
+  }
+
   .diet__scrim {
     position: fixed;
     inset: 0;
-    background: rgba(28, 28, 27, 0.28);
-    backdrop-filter: blur(4px);
+    z-index: 80;
+    background: rgba(28, 28, 27, 0.34);
+    backdrop-filter: blur(5px);
   }
 
-  .diet__panel {
+  /* 中间的大窗口，不再贴右下角 */
+  .diet__dialog {
     position: fixed;
-    right: 0;
-    bottom: 0;
-    width: min(24rem, 100vw);
-    max-height: min(86vh, 44rem);
+    inset: 0;
+    z-index: 81;
+    display: grid;
+    place-items: center;
+    padding: clamp(1rem, 3vw, 2rem);
+  }
+
+  .diet__card {
+    width: min(52rem, 100%);
+    max-height: min(88vh, 46rem);
     display: flex;
     flex-direction: column;
     background: var(--paper-100);
-    border-left: 1px solid var(--line);
-    border-top: 1px solid var(--line);
-    border-radius: 10px 0 0 0;
-    box-shadow: -30px 0 80px -50px rgba(28, 28, 27, 0.8);
-    padding: 1.3rem 1.3rem 1rem;
-    z-index: 79;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    box-shadow: 0 60px 120px -70px rgba(28, 28, 27, 0.85);
   }
 
   .diet__head {
     position: relative;
-    padding-right: 2rem;
+    padding: clamp(1.2rem, 2.4vw, 1.8rem) clamp(1.2rem, 2.6vw, 2rem) 0.9rem;
+    border-bottom: 1px solid var(--line);
   }
 
   .diet__eyebrow {
@@ -118,24 +155,24 @@ const { lang } = Astro.props;
     font-family: var(--font-sans);
     font-size: 0.68rem;
     letter-spacing: 0.26em;
-    text-transform: uppercase;
     color: var(--leaf-600);
   }
 
   .diet__title {
-    margin: 0.25rem 0 0.9rem;
-    font-size: 1.32rem;
+    margin: 0.3rem 0 0;
+    font-size: clamp(1.15rem, 2.6vw, 1.5rem);
     letter-spacing: 0.08em;
   }
 
   .diet__close {
     position: absolute;
-    top: -0.2rem;
-    right: -0.2rem;
-    width: 2rem;
-    height: 2rem;
-    border: 0;
-    background: transparent;
+    top: 0.9rem;
+    right: 0.9rem;
+    width: 2.6rem;
+    height: 2.6rem;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    background: var(--paper-50);
     color: var(--ink-700);
     font-size: 1.4rem;
     line-height: 1;
@@ -143,36 +180,46 @@ const { lang } = Astro.props;
   }
 
   .diet__groups {
+    flex: 1 1 auto;
     overflow-y: auto;
-    padding-right: 0.3rem;
-    margin-bottom: 0.8rem;
-  }
-
-  .diet__group + .diet__group {
-    margin-top: 1rem;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    overflow-y: auto;
+    padding: clamp(1rem, 2vw, 1.4rem) clamp(1.2rem, 2.6vw, 2rem);
+    display: grid;
+    gap: 1.1rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+    align-content: start;
   }
 
   .diet__group-title {
-    margin: 0 0 0.45rem;
-    font-size: 0.74rem;
+    margin: 0 0 0.5rem;
+    font-size: 0.76rem;
     letter-spacing: 0.18em;
     color: var(--ink-700);
+  }
+
+  .diet__group-title span {
+    margin-left: 0.4rem;
+    font-size: 0.7rem;
+    letter-spacing: 0.04em;
+    color: var(--ink-500);
   }
 
   .diet__chips {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.4rem;
+    gap: 0.45rem;
   }
 
   .diet__chip {
-    padding: 0.36rem 0.7rem;
+    padding: 0.52rem 0.95rem;
     border: 1px solid var(--line);
     border-radius: 999px;
     background: var(--paper-50);
     color: var(--ink-800);
     font: inherit;
-    font-size: 0.82rem;
+    font-size: 0.9rem;
     cursor: pointer;
     transition: background 180ms, color 180ms, border-color 180ms;
   }
@@ -187,21 +234,30 @@ const { lang } = Astro.props;
     color: var(--paper-50);
   }
 
+  .diet__chip--avoid[aria-pressed='true'] {
+    background: var(--vermilion);
+    border-color: var(--vermilion);
+  }
+
   .diet__foot {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+    align-items: center;
+    justify-content: space-between;
     border-top: 1px solid var(--line);
-    padding-top: 0.8rem;
+    padding: 0.9rem clamp(1.2rem, 2.6vw, 2rem) clamp(1.1rem, 2.2vw, 1.5rem);
   }
 
   .diet__hint {
-    margin: 0 0 0.6rem;
-    font-size: 0.78rem;
+    margin: 0;
+    font-size: 0.8rem;
     color: var(--ink-500);
   }
 
   .diet__actions {
     display: flex;
-    gap: 0.5rem;
-    justify-content: flex-end;
+    gap: 0.55rem;
   }
 
   .dish-card[hidden] {
@@ -213,9 +269,18 @@ const { lang } = Astro.props;
       display: none;
     }
 
-    .diet__panel {
-      width: 100vw;
-      border-radius: 12px 12px 0 0;
+    .diet__card {
+      width: 100%;
+      max-height: 86vh;
+    }
+
+    .diet__chip {
+      padding: 0.72rem 1.05rem;
+      font-size: 0.94rem;
+    }
+
+    .diet__actions .btn {
+      flex: 1 1 auto;
     }
   }
 </style>
@@ -227,62 +292,81 @@ const { lang } = Astro.props;
 
     const lang = root.dataset.lang || 'ja';
     const fab = root.querySelector('[data-diet-open]');
-    const panel = root.querySelector('.diet__panel');
+    const dialog = root.querySelector('.diet__dialog');
     const scrim = root.querySelector('.diet__scrim');
     const groupsEl = root.querySelector('[data-diet-groups]');
     const hintEl = root.querySelector('[data-diet-hint]');
     const clearBtn = root.querySelector('[data-diet-clear]');
 
+    const AVOID = 'allergen';
     const pick = (map) => (map && (map[lang] || map.ja || map.en)) || '';
     const tagMap = {};
     const selected = new Map();
 
     const open = (state) => {
-      panel.hidden = !state;
+      dialog.hidden = !state;
       scrim.hidden = !state;
+      root.classList.toggle('is-open', !!state);
+      document.documentElement.toggleAttribute('data-diet-open', !!state);
       fab.setAttribute('aria-expanded', state ? 'true' : 'false');
       document.documentElement.style.overflow = state ? 'hidden' : '';
+      if (state) dialog.querySelector('.diet__chip')?.focus();
     };
 
     const applyFilter = () => {
       const cards = Array.from(document.querySelectorAll('.dish-card'));
-      const active = Array.from(selected.values()).filter((set) => set.size > 0);
+      const include = [];
+      const avoid = new Set();
+      for (const [group, set] of selected) {
+        if (!set.size) continue;
+        if (group === AVOID) set.forEach((t) => avoid.add(t));
+        else include.push(set);
+      }
       let shown = 0;
       for (const card of cards) {
         const hit = card.querySelector('[data-dish-id]');
         const id = (hit && hit.dataset.dishId) || '';
         const mine = tagMap[id] || [];
-        const ok = active.every((set) => Array.from(set).some((tag) => mine.indexOf(tag) !== -1));
+        const okInclude = include.every((set) => Array.from(set).some((t) => mine.indexOf(t) !== -1));
+        const okAvoid = !Array.from(avoid).some((t) => mine.indexOf(t) !== -1);
+        const ok = okInclude && okAvoid;
         card.hidden = !ok;
         if (ok) shown += 1;
       }
-      const total = cards.length;
-      const tpl = active.length ? hintEl.dataset.filtered : hintEl.dataset.all;
-      hintEl.textContent = (tpl || '{n}').replace('{n}', String(active.length ? shown : total));
+      const active = include.length > 0 || avoid.size > 0;
+      const tpl = active ? hintEl.dataset.filtered : hintEl.dataset.all;
+      hintEl.textContent = (tpl || '{n}').replace('{n}', String(active ? shown : cards.length));
     };
 
     const renderGroups = (groups) => {
       groupsEl.textContent = '';
       for (const g of groups) {
-        if (g.purpose && g.purpose !== 'filter') continue;
+        if (g.id === 'diet' || g.purpose === 'diet') continue; // 饮食需求不展示
+        const isAvoid = g.id === AVOID || g.purpose === AVOID;
         const wrap = document.createElement('section');
         wrap.className = 'diet__group';
         const title = document.createElement('p');
         title.className = 'diet__group-title';
         title.textContent = pick(g.title);
+        if (isAvoid) {
+          const hint = document.createElement('span');
+          hint.textContent = lang === 'ja' ? '（除外）' : lang === 'zh-CN' ? '（排除）' : lang === 'zh-TW' ? '（排除）' : '(avoid)';
+          title.appendChild(hint);
+        }
         const chips = document.createElement('div');
         chips.className = 'diet__chips';
         for (const tag of g.tags || []) {
           const btn = document.createElement('button');
           btn.type = 'button';
-          btn.className = 'diet__chip';
+          btn.className = isAvoid ? 'diet__chip diet__chip--avoid' : 'diet__chip';
           btn.textContent = pick(tag.name);
           btn.setAttribute('aria-pressed', 'false');
           btn.addEventListener('click', () => {
-            const set = selected.get(g.id) || new Set();
+            const groupKey = isAvoid ? AVOID : g.id;
+            const set = selected.get(groupKey) || new Set();
             if (set.has(tag.id)) set.delete(tag.id);
             else set.add(tag.id);
-            selected.set(g.id, set);
+            selected.set(groupKey, set);
             btn.setAttribute('aria-pressed', set.has(tag.id) ? 'true' : 'false');
             applyFilter();
           });
@@ -291,6 +375,26 @@ const { lang } = Astro.props;
         wrap.append(title, chips);
         groupsEl.appendChild(wrap);
       }
+    };
+
+    /** 在分类条末尾插一个入口按钮 */
+    const mountNavButton = () => {
+      const list = document.querySelector('.tabs__list');
+      if (!list || list.querySelector('.diet__nav-btn')) return;
+      const li = document.createElement('li');
+      li.className = 'tabs__item';
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'diet__nav-btn';
+      btn.textContent = t_filter_label();
+      btn.addEventListener('click', () => open(true));
+      li.appendChild(btn);
+      list.appendChild(li);
+    };
+
+    const t_filter_label = () => {
+      const el = document.querySelector('[data-diet-open] .diet__fab-text');
+      return el ? el.textContent : 'Filter';
     };
 
     const boot = async () => {
@@ -309,18 +413,17 @@ const { lang } = Astro.props;
         for (const item of menuJson.items || []) {
           tagMap[item.id] = Array.isArray(item.tagIds) ? item.tagIds : [];
         }
-        const hasAny = Object.keys(tagMap).some((k) => tagMap[k].length > 0);
-        if (!hasAny) return;
+        if (!Object.keys(tagMap).some((k) => tagMap[k].length > 0)) return;
 
         renderGroups(groups);
+        mountNavButton();
         applyFilter();
-        root.hidden = false;
       } catch (err) {
         /* 接口不可用时安静隐藏入口 */
       }
     };
 
-    fab.addEventListener('click', () => open(panel.hidden));
+    fab.addEventListener('click', () => open(true));
     Array.from(root.querySelectorAll('[data-diet-close]')).forEach((el) => {
       el.addEventListener('click', () => open(false));
     });
@@ -330,7 +433,7 @@ const { lang } = Astro.props;
       applyFilter();
     });
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && !panel.hidden) open(false);
+      if (e.key === 'Escape' && !dialog.hidden) open(false);
     });
     boot();
   })();
