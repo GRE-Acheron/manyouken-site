@@ -1165,3 +1165,12 @@ function bindQr() {
   draw();
 }
 
+/* 列表刷新（放在模块最外层，避免被块级作用域包住）*/
+async function refreshDishes() {
+  const params = new URLSearchParams();
+  if (state.q) params.set('q', state.q);
+  if (state.filterCat) params.set('cat', state.filterCat);
+  const qs = params.toString();
+  const data = await api('/dishes' + (qs ? '?' + qs : ''));
+  state.dishes = data.items ?? data.dishes ?? [];
+}
