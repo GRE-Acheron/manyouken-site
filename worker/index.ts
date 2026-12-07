@@ -85,7 +85,20 @@ async function handleLogin(req: Request, env: Env): Promise<Response> {
     .bind(sid, role, now.toISOString(), exp, req.headers.get('user-agent') ?? '')
     .run();
   const cookie = `${SESSION_COOKIE}=${sid}; Path=/; HttpOnly; SameSite=Lax; Max-Age=${SESSION_DAYS * 86400}; Secure`;
-  return json({ ok: true, role, label: ROLES[role].label, canPublish: ROLES[role].canPublish, canWage: ROLES[role].canWage }, 200, { 'set-cookie': cookie });
+  const r0 = ROLES[role];
+  return json(
+    {
+      ok: true,
+      role,
+      label: r0.label,
+      canPublish: r0.canPublish,
+      canWage: r0.canWage,
+      // 兼容旧后台的 user 结构
+      user: { role, name: r0.label, canPublish: r0.canPublish, canWage: r0.canWage },
+    },
+    200,
+    { 'set-cookie': cookie }
+  );
 }
 
 async function handleLogout(req: Request, env: Env): Promise<Response> {
@@ -114,8 +127,12 @@ async function listDishes(env: Env, url: URL): Promise<Response> {
       AND (?2 = '' OR p.id LIKE '%' || ?2 || '%' OR p.doc LIKE '%' || ?2 || '%')
     ORDER BY p.cat, p.sort, p.id`;
   const { results } = await env.DB.prepare(sql).bind(cat, q).all<DishRow>();
-  const items = results.map((r) => ({ ...r, doc: JSON.parse(r.doc), visible: !!r.visible, pending: !!r.pending }));
-  return json({ ok: true, items });
+  // 兼容旧后台：把 doc 里的 name/desc/ingredients/images 直接摊平到顶层
+  const items = results.map((r) => {
+    const doc = JSON.parse(r.doc);
+    return { ...r, ...doc, doc, visible: !!r.visible, pending: !!r.pending };
+  });
+  return json({ ok: true, items, dishes: items });
 }
 
 async function patchDish(req: Request, env: Env, id: string, role: Role): Promise<Response> {
@@ -272,7 +289,8 @@ export default {
       const { results } = await env.DB.prepare(
         'SELECT id,at,by_role,action,entity,entity_id FROM revisions ORDER BY at DESC LIMIT 100'
       ).all();
-      return json({ ok: true, items: results ?? [] });
+      const rv = results ?? [];
+      return json({ ok: true, items: rv, revisions: rv });
     }
 
     // ---- 分类 ----
