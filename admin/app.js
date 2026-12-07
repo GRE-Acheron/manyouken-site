@@ -40,7 +40,7 @@ async function api(path, options = {}) {
     throw new Error('登录が必要です');
   }
   const data = await res.json().catch(() => ({}));
-  if (!res.ok) throw new Error(data.error ?? '错误が発生しました');
+  if (!res.ok) throw new Error(data.message ?? data.error ?? `HTTP ${res.status}`);
   return data;
 }
 
@@ -105,7 +105,7 @@ const TABS = [
   ['i18n', '文案'],
   ['qr', '二维码'],
   ['publish', '发布'],
-].filter(([id]) => id !== 'publish' || state.user?.canPublish);
+];
 
 function renderShell() {
   const inner = state.editing ? renderEditor() : renderTab();
@@ -173,7 +173,7 @@ function renderDishes() {
         <option value="">全部分类 (${state.dishes.length})</option>
         ${cats.map((c) => `<option value="${c.id}" ${state.filterCat === c.id ? 'selected' : ''}>${esc(c.name?.['zh-CN'] ?? c.name?.ja ?? c.id)} (${state.dishes.filter((d) => d.cat === c.id).length})</option>`).join('')}
       </select>
-      <button class="btn" id="new-dish" style="flex:0 0 auto">＋ 新規</button>
+      <button class="btn" id="new-dish" style="flex:0 0 auto">＋ 新增</button>
     </div>
     <div class="list">
       ${list.map((d) => `
@@ -435,7 +435,7 @@ function renderUsers() {
       <div class="field"><label>権限</label>
         <select class="select" id="u-role">
           <option value="editor">編集者（内容だけ）</option>
-          <option value="admin">管理者（公開・账号も）</option>
+          <option value="admin">管理者（发布・账号）</option>
         </select>
       </div>
       <button class="btn" id="add-user">追加</button>
@@ -452,9 +452,9 @@ function renderUsers() {
 function renderPublish() {
   return `
     <div class="card">
-      <p>編集内容はまだ下書き状态です。「公開」で <code>src/data/*.json</code> に書き出し、站点の构建対象に反映します。</p>
+      <p>下面是尚未发布的改动。点「发布」会写入 <code>src/data/*.json</code> 并提交到 GitHub 仓库，站点随后自动重建。</p>
       <p class="muted">DEPLOY_HOOK_URL を設定していれば、書き出し後に自動で部署されます。</p>
-      <button class="btn" id="publish">公開する</button>
+      <button class="btn" id="publish">发布</button>
       <div id="publish-result" class="muted" style="margin-top:12px"></div>
     </div>
     <div class="card">
@@ -625,24 +625,17 @@ async function saveDish() {
 }
 
 async function createDish() {
-  const id = prompt('新しい品の id（例: ebimayo-2）');
-  if (!id) return;
-  try {
-    const data = await api('/dishes', {
-      method: 'POST',
-      body: JSON.stringify({
-        id: id.trim(),
-        cat: state.filterCat || state.categories[0]?.id || 'dish',
-        name: { ja: '新しい品' },
-        price: 0,
-        sort: 900,
-      }),
-    });
-    await refreshDishes();
-    state.editing = data.dish;
-    state.editLang = 'ja';
-    render();
-  } catch (error) { toast(error.message); }
+  const cat = state.filterCat || 'set';
+  const price = 0;
+  const res = await api('/dishes', {
+    method: 'POST',
+    body: JSON.stringify({ cat, price }),
+  });
+  if (!res || !res.ok) { toast(res?.message || '新增失败'); return; }
+  await loadDishes();
+  state.editing = null;
+  render();
+  toast('已新增 ' + res.id);
 }
 
 /* ---- 店铺 ---- */
@@ -771,13 +764,13 @@ function bindPublish() {
       document.getElementById('publish-result').innerHTML =
         `書き出し完了：菜品 ${data.items} 件 / 分類 ${data.categories} 件<br />` +
         (data.deploy?.triggered ? `部署を開始しました（HTTP ${data.deploy.status}）` : `部署钩子未設定：${esc(data.deploy?.reason ?? '')}`);
-      toast('公開しました');
+      toast('已发布');
       await refreshRevisions();
     } catch (error) {
       toast(error.message);
     } finally {
       btn.disabled = false;
-      btn.textContent = '公開する';
+      btn.textContent = '发布';
     }
   });
   refreshRevisions();

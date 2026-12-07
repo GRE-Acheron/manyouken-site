@@ -9,6 +9,8 @@ export interface Env {
   STAFF_PASSPHRASE: string;
 }
 
+const PREFIX: Record<string, string> = { set: 'lunch-set', 'tea-party': 'tea-party', staple: 'staple', dimsum: 'dimsum', dish: 'dish', dessert: 'dessert', beverage: 'drink', course: 'course' };
+
 const LANGS = ['ja', 'en', 'zh-CN', 'zh-TW', 'ko', 'de', 'fr', 'es', 'ru'] as const;
 const SESSION_COOKIE = 'mnk_sess';
 const SESSION_DAYS = 365;
@@ -223,6 +225,25 @@ export default {
 
     if (path === '/api/me') {
       return json({ ok: true, role: auth.role, ...ROLES[auth.role] });
+    }
+    if (path === '/api/dishes' && method === 'POST') {
+      if (!ROLES[auth.role].canPublish) return fail(403, 'FORBIDDEN_EDIT', '只有店长可以新增');
+      const body: any = await req.json().catch(() => ({}));
+      const prefix = PREFIX[body.cat] || 'new';
+      const ids = await env.DB.prepare(`SELECT id FROM dishes_published WHERE id GLOB '${prefix}-*'`).all<{ id: string }>();
+      let max = 0;
+      for (const r of ids.results ?? []) {
+        const n = parseInt(String(r.id).split('-').pop() ?? '0', 10);
+        if (!Number.isNaN(n) && n > max) max = n;
+      }
+      const id = `${prefix}-${String(max + 1).padStart(3, '0')}`;
+      const now = new Date().toISOString();
+      const doc = body.doc ?? { name: { ja: body.name ?? '新しい料理' }, desc: {}, ingredients: {}, allergens: [], images: [], tags: [] };
+      await env.DB.prepare(
+        `INSERT INTO dishes_draft (id,cat,subcat,sort,visible,price,old_price,status,status_note,doc,deleted,updated_by,updated_at)
+         VALUES (?1,?2,?3,?4,1,?5,NULL,'available',NULL,?6,0,?7,?8)`
+      ).bind(id, body.cat, body.subcat ?? null, body.sort ?? 900, body.price ?? 0, JSON.stringify(doc), auth.role, now).run();
+      return json({ ok: true, id });
     }
     if (path === '/api/dishes' && method === 'GET') return listDishes(env, url);
     if (path === '/api/publish' && method === 'POST') return publish(env, auth.role);
