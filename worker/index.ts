@@ -236,7 +236,15 @@ export default {
            LEFT JOIN dishes_draft d ON d.id = p.id WHERE p.id = ?`
         ).bind(id).first<any>();
         if (!row) return fail(404, 'DISH_NOT_FOUND', `菜品 ${id} 不存在`);
-        return json({ ok: true, dish: { ...row, doc: JSON.parse(row.doc), draftDoc: row.draft_doc ? JSON.parse(row.draft_doc) : null } });
+        const doc = JSON.parse(row.doc);
+        const dish = {
+          ...row,
+          ...doc,
+          doc,
+          draftDoc: row.draft_doc ? JSON.parse(row.draft_doc) : null,
+          pending: !!(row.draft_at && row.draft_at > row.updated_at),
+        };
+        return json({ ok: true, ...dish, dish });
       }
       if (method === 'PATCH') return patchDish(req, env, id, auth.role);
     }
