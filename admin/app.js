@@ -140,6 +140,7 @@ function renderShell() {
       render();
     }));
 
+  if (state.tab === 'dishes') bindQuickStatus();
   if (state.tab === 'shifts') bindShifts();
   if (state.tab === 'members') bindMembers();
   if (state.tab === 'handbook') bindHandbook();
@@ -160,6 +161,7 @@ function render() {
     return;
   }
   renderShell();
+  if (state.tab === 'dishes') bindQuickStatus();
 }
 
 /* ---------------------------------- 菜品列表 ---------------------------------- */
@@ -210,7 +212,10 @@ function renderDishes() {
               ${d.visible === false ? '<span class="pill pill--hidden">隐藏</span>' : ''}
             </div>
           </div>
-          <div class="dish__price">${money(d.price)}</div>
+          <div class="dish__right">
+        <div class="dish__price">${money(d.price)}</div>
+        <button class="btn btn--ghost btn--sm" data-quick-status="${esc(d.id)}">${d.status === 'sold_out' ? '恢复' : '售罄'}</button>
+      </div>
         </article>`).join('')}
     </div>
     <p class="muted" style="margin-top:14px">${list.length} 条</p>`;
@@ -379,6 +384,29 @@ function mergeText(value, lang, text) {
 }
 
 
+
+/* ---------------------------------- 一键售罄 ---------------------------------- */
+
+function bindQuickStatus() {
+  document.querySelectorAll('[data-quick-status]').forEach((btn) => {
+    btn.addEventListener('click', async (event) => {
+      event.stopPropagation();
+      const id = btn.dataset.quickStatus;
+      const dish = state.dishes.find((d) => d.id === id);
+      const next = dish?.status === 'sold_out' ? 'available' : 'sold_out';
+      if (btn.dataset.busy === '1') return;
+      btn.dataset.busy = '1';
+      try {
+        await api('/dishes/' + id, { method: 'PATCH', body: JSON.stringify({ status: next }) });
+        await refreshDishes();
+        toast(next === 'sold_out' ? '已标为售罄（发布后前台立即生效）' : '已恢复在售');
+      } catch (error) {
+        toast(error.message);
+        btn.dataset.busy = '';
+      }
+    });
+  });
+}
 
 /* ---------------------------------- 排班 / 工薪 ---------------------------------- */
 

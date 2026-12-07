@@ -220,7 +220,12 @@ async function listDishes(env: Env, url: URL): Promise<Response> {
   const cat = url.searchParams.get('cat');
   const q = (url.searchParams.get('q') ?? '').trim();
   const sql = `
-    SELECT p.id, p.cat, p.subcat, p.sort, p.visible, p.price, p.old_price, p.status, p.status_note, p.doc,
+    SELECT p.id, p.cat, p.subcat, p.sort, p.visible,
+           COALESCE(d.price, p.price) AS price,
+           COALESCE(d.old_price, p.old_price) AS old_price,
+           COALESCE(d.status, p.status) AS status,
+           COALESCE(d.status_note, p.status_note) AS status_note,
+           COALESCE(d.doc, p.doc) AS doc,
            CASE WHEN d.updated_at IS NOT NULL AND d.deleted = 0 AND d.updated_at > p.updated_at THEN 1 ELSE 0 END AS pending
     FROM dishes_published p
     LEFT JOIN dishes_draft d ON d.id = p.id
