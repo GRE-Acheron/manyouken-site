@@ -276,15 +276,15 @@ async function patchDish(req: Request, env: Env, id: string, role: Role): Promis
     old_price: body.old_price === undefined ? existing.old_price : body.old_price,
     status: body.status ?? existing.status,
     status_note: body.status_note ?? existing.status_note,
-    doc: JSON.stringify(
-      body.doc ?? (() => {
-        const base = JSON.parse(existing.doc ?? '{}');
-        for (const key of ['name', 'desc', 'ingredients', 'allergens', 'images', 'tags', 'count', 'availability', 'priceNote', 'statusNote', 'badges']) {
-          if (body[key] !== undefined) base[key] = body[key];
-        }
-        return base;
-      })()
-    ),
+    doc: JSON.stringify((() => {
+      /* 先拿库里现有的 doc，再叠前端整包 doc（保住图片等），最后用扁平字段覆盖（前端改的就是这些） */
+      const base = JSON.parse(existing.doc ?? '{}');
+      if (body.doc && typeof body.doc === 'object') Object.assign(base, body.doc);
+      for (const key of ['name', 'desc', 'ingredients', 'allergens', 'images', 'tags', 'count', 'availability', 'priceNote', 'statusNote', 'badges']) {
+        if (body[key] !== undefined) base[key] = body[key];
+      }
+      return base;
+    })()),
   };
   if (!Number.isInteger(merged.price) || merged.price <= 0) return fail(422, 'PRICE_INVALID', '价格必须是正整数（日元）');
   const now = new Date().toISOString();

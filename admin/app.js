@@ -1027,8 +1027,10 @@ async function saveDish() {
       const data = await api('/dishes/' + created.id);
       state.editing = data.dish;
     } else {
-      const data = await api(`/dishes/${payload.id}`, { method: 'PATCH', body: JSON.stringify(payload) });
-      state.editing = data.dish ?? data;
+      const res = await api(`/dishes/${payload.id}`, { method: 'PATCH', body: JSON.stringify(payload) });
+      /* PATCH 只回 {ok,id,pending,savedAt}，必须重新取一次详情，否则编辑页会被清空 */
+      const fresh = await api('/dishes/' + (res.id ?? payload.id));
+      state.editing = fresh.dish ?? fresh;
     }
     await refreshDishes();
     toast('已保存');
