@@ -12,13 +12,16 @@
 - **文案页空白**：Worker 里根本没有 `/api/i18n/:lang`；已新增 GET/PATCH（存 `settings` 的 `i18n:<lang>`），并在 `copy-admin.mjs` 里把 `src/i18n/*.json` 拷到 `dist/i18n/`，GET 时字典少于 50 键就从静态资源播种。实测 ja/zh-CN 各 105 键、值正确。发布时会把 ≥50 键的字典写回 `src/i18n/<lang>.json`。
 - **新增菜品不再先建号**：「＋ 新增」只渲染空表单，保存时才 `POST /api/dishes`；id 由所选分类前缀生成、价格必须正整数；未保存不占号；新建状态禁传/删照片。实测 POST 返回 `lunch-set-007`、详情 200（测试料理/990）。
 
-## 还没做完（按顺序）
+## 还没做完
 
-1. **草稿独有行的删除**：`DELETE /api/dishes/:id` 对「只存在于 dishes_draft」的新菜返回失败（publish 逻辑里已有清理语句，但 DELETE 路由没有 draft-only 分支）。需要加：
-   ```ts
-   const pub = ... WHERE id=?; if (!pub) { const d = ... dishes_draft ...; if (!d) return fail(404); await DELETE FROM dishes_draft WHERE id=?; return json({ok:true, removed:'draft-only'}); }
-   ```
-2. **日历（飞书式）**：见下面 §3 的 `schedule_events` 方案，尚未开工。
-3. 116 条菜品描述仍空；生成正式域名后重出二维码。
+1. **日历（飞书式）**：`schedule_events` 方案见下，尚未开工。
+2. 116 条菜品描述仍空；正式域名定了之后重出二维码。
+
+## 已验证通过的链路（2026-12-08 03:5x）
+
+- 菜品列表 142 条（测试残留已从 D1 与 menu.json 双向清除）
+- 文案 ja 105 键、服务 5 键、店铺 15 键、分类 8 条
+- 发布链路：publish → D1 落库 → GH commit `a3ef157`（3 文件）→ Actions 构建
+- 后台登录后列表正常渲染（`refreshDishes` 已提到模块顶层，之前被块作用域包住导致未定义）
 
 ---
