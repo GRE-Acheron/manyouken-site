@@ -383,11 +383,32 @@ async function publish(env: Env, role: Role): Promise<Response> {
 
 export default {
   async fetch(req: Request, env: Env): Promise<Response> {
+    try {
+      return await handle(req, env);
+    } catch (error) {
+      const message = error instanceof Error ? error.message : String(error);
+      const url0 = new URL(req.url);
+      if (url0.pathname.startsWith('/api/')) {
+        return json({ ok: false, code: 'WORKER_EXCEPTION', error: message, message }, 500);
+      }
+      return new Response(`Internal error: ${message}`, { status: 500 });
+    }
+  },
+};
+
+async function handle(req: Request, env: Env): Promise<Response> {
     const url = new URL(req.url);
     const path = url.pathname;
     const method = req.method;
 
     if (!path.startsWith('/api/')) {
+      // 目录路径自己补 index.html（assets.html_handling 设为 none，避免 301 循环）
+      if (path === '/admin') return Response.redirect(`${url.origin}/admin/`, 301);
+      if (path.endsWith('/')) {
+        const indexUrl = new URL(`${path}index.html`, url.origin).toString();
+        const r = await env.ASSETS.fetch(new Request(indexUrl, req));
+        if (r.status !== 404) return r;
+      }
       const asset = await env.ASSETS.fetch(req);
       // 后台上传的照片先进 GitHub，构建没跟上时从 raw 兜底，避免裂图
       if (asset.status === 404 && path.startsWith('/images/dish/')) {
@@ -481,6 +502,85 @@ export default {
       return json({ ok: true, id });
     }
     if (path === '/api/dishes' && method === 'GET') return listDishes(env, url);
+    /* ---------------- 员工手册 ---------------- */
+    if (path === '/api/handbook' && method === 'GET') {
+      const rows = await env.DB.prepare(
+        'SELECT id, sort, parent_id, title, body, visible, updated_at FROM handbook WHERE visible = 1 ORDER BY sort, id'
+      ).all<any>();
+      const media = await env.DB.prepare('SELECT id, handbook_id, r2_key, mime FROM handbook_media').all<any>();
+      const items = (rows.results ?? []).map((r: any) => ({
+        ...r,
+        media: (media.results ?? []).filter((m: any) => m.handbook_id === r.id),
+      }));
+      return json({ ok: true, items });
+    }
+
+    const hb = path.match(/^\/api\/handbook\/([\w-]+)$/);
+    if (hb && method === 'PATCH') {
+      if (auth.role !== 'manager') return fail(403, 'FORBIDDEN_MANAGER', '仅店长可编辑手册');
+      const body = (await req.json().catch(() => ({}))) as any;
+      const cur = await env.DB.prepare('SELECT * FROM handbook WHERE id = ?').bind(hb[1]).first<any>();
+      if (!cur) return fail(404, 'NOT_FOUND', '手册条目不存在');
+      const title = body.title ?? cur.title;
+      const text = body.body ?? cur.body;
+      const visible = body.visible === undefined ? cur.visible : body.visible ? 1 : 0;
+      const sort = body.sort ?? cur.sort;
+      await env.DB.prepare(
+        "UPDATE handbook SET title = ?, body = ?, visible = ?, sort = ?, updated_by = ?, updated_at = datetime('now') WHERE id = ?"
+      ).bind(title, text, visible, sort, auth.role, hb[1]).run();
+      await env.DB.prepare('INSERT INTO revisions (id,at,by_role,action,entity,entity_id,diff) VALUES (?,datetime(\'now\'),?,?,?,?,?)')
+        .bind(crypto.randomUUID(), auth.role, 'handbook.update', 'handbook', hb[1], JSON.stringify({ title, visible }))
+        .run();
+      return json({ ok: true, item: { ...cur, title, body: text, visible, sort } });
+    }
+
+    /* ---------------- 日程本 ---------------- */
+    if (path === '/api/schedule' && method === 'GET') {
+      const from = url.searchParams.get('from') ?? new Date().toISOString().slice(0, 10);
+      const tpl = await env.DB.prepare(
+        'SELECT id, sort, title, icon, default_time FROM schedule_templates WHERE active = 1 ORDER BY sort'
+      ).all<any>();
+      const rows = await env.DB.prepare(
+        'SELECT id, date, template_id, title, note, done, done_by, done_at FROM schedules WHERE date >= ? ORDER BY date, title'
+      ).bind(from).all<any>();
+      const existing = new Set((rows.results ?? []).map((r: any) => r.date + '|' + r.template_id));
+      // 店长默认看未来 14 天，缺的按模板补齐；店员只看已有
+      if (auth.role === 'manager') {
+        const days: string[] = [];
+        const base = new Date(from + 'T00:00:00Z');
+        for (let i = 0; i < 14; i += 1) {
+          const d = new Date(base.getTime() + i * 86400000);
+          days.push(d.toISOString().slice(0, 10));
+        }
+        for (const date of days) {
+          for (const t of tpl.results ?? []) {
+            if (existing.has(date + '|' + t.id)) continue;
+            await env.DB.prepare(
+              "INSERT OR IGNORE INTO schedules (id, date, template_id, title, note, done, created_at) VALUES (?, ?, ?, ?, NULL, 0, datetime('now'))"
+            ).bind(`${date}-${t.id}`, date, t.id, t.title).run();
+            existing.add(date + '|' + t.id);
+          }
+        }
+      }
+      const all = await env.DB.prepare(
+        'SELECT id, date, template_id, title, note, done, done_by, done_at FROM schedules WHERE date >= ? ORDER BY date, title'
+      ).bind(from).all<any>();
+      return json({ ok: true, templates: tpl.results ?? [], items: all.results ?? [] });
+    }
+
+    const sc = path.match(/^\/api\/schedule\/([\w-]+)$/);
+    if (sc && method === 'PATCH') {
+      const body = (await req.json().catch(() => ({}))) as any;
+      const done = body.done ? 1 : 0;
+      await env.DB.prepare(
+        "UPDATE schedules SET done = ?, done_by = ?, done_at = CASE WHEN ? = 1 THEN datetime('now') ELSE NULL END, note = COALESCE(?, note) WHERE id = ?"
+      ).bind(done, auth.role, done, body.note ?? null, sc[1]).run();
+      await env.DB.prepare('INSERT INTO revisions (id,at,by_role,action,entity,entity_id,diff) VALUES (?,datetime(\'now\'),?,?,?,?,?)')
+        .bind(crypto.randomUUID(), auth.role, done ? 'schedule.done' : 'schedule.undo', 'schedule', sc[1], null)
+        .run();
+      return json({ ok: true, id: sc[1], done });
+    }
+
     if (path === '/api/publish' && method === 'POST') return publish(env, auth.role);
 
     // ---- 图片上传 / 删除（写进 GitHub 的 public/images/dish）----
@@ -598,6 +698,19 @@ export default {
     }
 
     // ---- 分类 ----
+    if (path === '/api/tags' && method === 'GET') {
+      const groups = await env.DB.prepare('SELECT id, sort, title, purpose, multi FROM tag_groups ORDER BY sort').all<any>();
+      const tags = await env.DB.prepare('SELECT id, group_id, kind, name FROM tags ORDER BY group_id, id').all<any>();
+      const out = (groups.results ?? []).map((g: any) => ({
+        ...g,
+        title: safeJson(g.title),
+        tags: (tags.results ?? [])
+          .filter((t: any) => t.group_id === g.id)
+          .map((t: any) => ({ id: t.id, kind: t.kind, name: safeJson(t.name) })),
+      }));
+      return json({ ok: true, groups: out });
+    }
+
     if (path === '/api/categories') {
       if (method === 'GET') {
         const cats = await env.DB.prepare('SELECT id,sort,name,note,visible FROM categories ORDER BY sort, id').all<any>();
@@ -622,5 +735,4 @@ export default {
     }
 
     return fail(404, 'NOT_FOUND', `未实现的接口：${method} ${path}`);
-  },
-};
+}

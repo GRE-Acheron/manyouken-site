@@ -8,6 +8,9 @@ const app = document.getElementById('app');
 
 const state = {
   user: null,
+  handbook: [],
+  schedule: [],
+  tagGroups: [],
   tab: 'dishes',
   dishes: [],
   categories: [],
@@ -103,6 +106,8 @@ const TABS = [
   ['store', '店铺'],
   ['services', '服务'],
   ['i18n', '文案'],
+  ['handbook', '员工手册'],
+  ['schedule', '日程本'],
   ['qr', '二维码'],
   ['publish', '发布'],
 ];
@@ -125,6 +130,9 @@ function renderShell() {
       state.editing = null;
       render();
     }));
+
+  if (state.tab === 'handbook') bindHandbook();
+  if (state.tab === 'schedule') bindSchedule();
 
   document.getElementById('logout').addEventListener('click', async () => {
     await api('/logout', { method: 'POST' });
@@ -150,6 +158,8 @@ function renderTab() {
   if (state.tab === 'store') return renderStore();
   if (state.tab === 'services') return renderServices();
   if (state.tab === 'i18n') return renderI18n();
+  if (state.tab === 'handbook') return renderHandbook();
+  if (state.tab === 'schedule') return renderSchedule();
   if (state.tab === 'qr') return renderQr();
   if (state.tab === 'publish') return renderPublish();
   return '';
@@ -302,6 +312,11 @@ function renderEditor() {
     </div>
 
     <div class="card">
+      <label class="muted">标签（帮客人快速锁定想吃的，可多选）</label>
+      <div id="f-tags" class="tagpicks">${renderTagPicks(d)}</div>
+    </div>
+
+    <div class="card">
       <label class="muted">照片（第一张作为列表与卡片封面）</label>
       <div class="thumbs" style="margin-top:8px">
         ${(d.images ?? []).map((img, i) => `
@@ -320,6 +335,112 @@ function renderEditor() {
       <button class="btn" id="save" style="flex:1">保存</button>
       <button class="btn btn--danger btn--sm" id="del">删除</button>
     </div>`;
+}
+
+
+function pickText(value, lang = 'zh-CN') {
+  if (value == null) return '';
+  if (typeof value === 'string') {
+    const trimmed = value.trim();
+    if (trimmed.startsWith('{')) {
+      try {
+        const obj = JSON.parse(trimmed);
+        return obj[lang] ?? obj['zh-CN'] ?? obj.ja ?? obj.en ?? Object.values(obj)[0] ?? '';
+      } catch { return value; }
+    }
+    return value;
+  }
+  if (typeof value === 'object') return value[lang] ?? value['zh-CN'] ?? value.ja ?? '';
+  return String(value);
+}
+
+function mergeText(value, lang, text) {
+  let obj = {};
+  if (typeof value === 'string' && value.trim().startsWith('{')) {
+    try { obj = JSON.parse(value); } catch { obj = {}; }
+  } else if (value && typeof value === 'object') {
+    obj = { ...value };
+  }
+  obj[lang] = text;
+  return JSON.stringify(obj);
+}
+
+/* ---------------------------------- 员工手册 ---------------------------------- */
+
+function renderHandbook() {
+  const items = state.handbook ?? [];
+  if (!items.length) return '<p class="muted">还没有手册内容。</p>';
+  const can = state.user?.role === 'manager';
+  return `
+    <h2 class="h2">员工手册</h2>
+    <p class="muted" style="margin-bottom:14px">${can ? '直接在这里改，写完点保存。' : '仅店长可编辑。'}</p>
+    ${items.map((it) => `
+      <div class="card" data-hb="${esc(it.id)}">
+        <div class="row" style="align-items:center;gap:10px">
+          <input class="input" data-hb-title="${esc(it.id)}" value="${esc(pickText(it.title))}" ${can ? '' : 'disabled'} />
+        </div>
+        <textarea class="textarea" data-hb-body="${esc(it.id)}" style="margin-top:8px;min-height:120px" ${can ? '' : 'disabled'}>${esc(pickText(it.body))}</textarea>
+        ${can ? `<div class="row" style="justify-content:flex-end;margin-top:8px"><button class="btn btn--sm" data-hb-save="${esc(it.id)}">保存</button></div>` : ''}
+      </div>`).join('')}`;
+}
+
+/* ---------------------------------- 日程本 ---------------------------------- */
+
+function renderSchedule() {
+  const items = state.schedule ?? [];
+  if (!items.length) return '<p class="muted">还没有日程。</p>';
+  const byDate = new Map();
+  for (const it of items) {
+    if (!byDate.has(it.date)) byDate.set(it.date, []);
+    byDate.get(it.date).push(it);
+  }
+  const rows = [...byDate.entries()].map(([date, list]) => `
+    <div class="card">
+      <p class="muted" style="margin-bottom:8px">${esc(date)}</p>
+      ${list.map((it) => `
+        <label class="tanque" style="display:flex;align-items:center;gap:10px;padding:6px 0">
+          <input type="checkbox" data-sched="${esc(it.id)}" ${it.done ? 'checked' : ''} />
+          <span style="${it.done ? 'text-decoration:line-through;color:#8c8881' : ''}">${esc(it.title)}</span>
+        </label>`).join('')}
+    </div>`).join('');
+  return `<h2 class="h2">日程本</h2><p class="muted" style="margin-bottom:14px">开店前照着做，勾掉就行。</p>${rows}`;
+}
+
+async function refreshHandbook() {
+  state.handbook = (await api('/handbook').catch(() => ({ items: [] }))).items;
+  render();
+}
+
+function bindHandbook() {
+  document.querySelectorAll('[data-hb-save]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const id = btn.dataset.hbSave;
+      const title = document.querySelector(`[data-hb-title="${id}"]`).value;
+      const body = document.querySelector(`[data-hb-body="${id}"]`).value;
+      const cur = (state.handbook ?? []).find((x) => x.id === id) ?? {};
+      try {
+        await api(`/handbook/${id}`, {
+          method: 'PATCH',
+          body: JSON.stringify({
+            title: mergeText(cur.title, 'zh-CN', title),
+            body: mergeText(cur.body, 'zh-CN', body),
+          }),
+        });
+        await refreshHandbook();
+        toast('已保存');
+      } catch (error) { toast(error.message); }
+    });
+  });
+}
+
+function bindSchedule() {
+  document.querySelectorAll('[data-sched]').forEach((box) => {
+    box.addEventListener('change', async () => {
+      try {
+        await api(`/schedule/${box.dataset.sched}`, { method: 'PATCH', body: JSON.stringify({ done: box.checked }) });
+      } catch (error) { toast(error.message); }
+    });
+  });
 }
 
 /* ---------------------------------- 店铺 / 服务 / 文案 / 分类 / 账号 / 发布 ---------------------------------- */
@@ -583,6 +704,32 @@ function bindEditor() {
   });
 }
 
+
+/* ---- 标签勾选 ---- */
+function renderTagPicks(dish) {
+  const picked = new Set((dish.tags ?? []).map((t) => (typeof t === 'string' ? t : t.id)));
+  const groups = state.tagGroups ?? [];
+  if (!groups.length) return '<p class="muted">标签还没准备好</p>';
+  return groups
+    .map((g) => {
+      const title = g.title?.['zh-CN'] ?? g.title?.ja ?? g.id;
+      const chips = (g.tags ?? [])
+        .map((t) => {
+          const label = t.name?.['zh-CN'] ?? t.name?.ja ?? t.id;
+          const on = picked.has(t.id) ? ' checked' : '';
+          const cls = g.purpose === 'warn' ? 'tagpick tagpick--warn' : 'tagpick';
+          return `<label class="${cls}"><input type="checkbox" value="${esc(t.id)}"${on} /><span>${esc(label)}</span></label>`;
+        })
+        .join('');
+      return `<div class="taggroup"><div class="taggroup__title">${esc(title)}</div><div class="taggroup__chips">${chips}</div></div>`;
+    })
+    .join('');
+}
+
+function collectTags() {
+  return [...document.querySelectorAll('#f-tags input:checked')].map((el) => el.value);
+}
+
 function collectDish() {
   const d = state.editing;
   const lang = state.editLang;
@@ -610,6 +757,7 @@ function collectDish() {
   d.ingredients[lang] = val('f-ing').split(/[、,]/).map((s) => s.trim()).filter(Boolean);
 
   d.allergens = val('f-allergen').split(/[、,]/).map((s) => s.trim()).filter(Boolean);
+  d.tags = collectTags();
   return d;
 }
 
@@ -819,6 +967,9 @@ async function bootstrap() {
     api('/services'),
   ]);
   state.categories = cats.categories;
+  state.tagGroups = (await api('/tags').catch(() => ({ groups: [] }))).groups;
+  state.handbook = (await api('/handbook').catch(() => ({ items: [] }))).items ?? [];
+  state.schedule = (await api('/schedule').catch(() => ({ items: [] }))).items ?? [];
   state.store = store.data;
   state.services = services.data;
   await refreshDishes();
