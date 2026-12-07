@@ -5586,6 +5586,94 @@
       "updatedAt": "2026-12-07"
     },
     {
+      "id": "dimsum-001",
+      "cat": "dimsum",
+      "sort": 900,
+      "visible": true,
+      "price": 1,
+      "status": "available",
+      "name": {
+        "ja": {
+          "ja": "新しい料理",
+          "en": "New dish",
+          "zh-CN": "新菜品",
+          "zh-TW": "新菜品"
+        }
+      },
+      "desc": {},
+      "ingredients": {},
+      "allergens": [],
+      "images": [],
+      "tags": [],
+      "updatedAt": "2026-12-07"
+    },
+    {
+      "id": "dimsum-002",
+      "cat": "dimsum",
+      "sort": 900,
+      "visible": true,
+      "price": 1,
+      "status": "available",
+      "name": {
+        "ja": {
+          "ja": "新しい料理",
+          "en": "New dish",
+          "zh-CN": "新菜品",
+          "zh-TW": "新菜品"
+        }
+      },
+      "desc": {},
+      "ingredients": {},
+      "allergens": [],
+      "images": [],
+      "tags": [],
+      "updatedAt": "2026-12-07"
+    },
+    {
+      "id": "dimsum-003",
+      "cat": "dimsum",
+      "sort": 900,
+      "visible": true,
+      "price": 1,
+      "status": "available",
+      "name": {
+        "ja": {
+          "ja": "新しい料理",
+          "en": "New dish",
+          "zh-CN": "新菜品",
+          "zh-TW": "新菜品"
+        }
+      },
+      "desc": {},
+      "ingredients": {},
+      "allergens": [],
+      "images": [],
+      "tags": [],
+      "updatedAt": "2026-12-07"
+    },
+    {
+      "id": "dimsum-004",
+      "cat": "dimsum",
+      "sort": 900,
+      "visible": true,
+      "price": 1,
+      "status": "available",
+      "name": {
+        "ja": {
+          "ja": "新しい料理",
+          "en": "New dish",
+          "zh-CN": "新菜品",
+          "zh-TW": "新菜品"
+        }
+      },
+      "desc": {},
+      "ingredients": {},
+      "allergens": [],
+      "images": [],
+      "tags": [],
+      "updatedAt": "2026-12-07"
+    },
+    {
       "id": "zensai",
       "cat": "dish",
       "sort": 350,
