@@ -228,7 +228,12 @@ const subName = (dish) => {
 function renderEditor() {
   const d = state.editing;
   const lang = state.editLang;
-  const name = d.name?.[lang] ?? '';
+  // 历史脏数据里 name/desc/ingredients/count 可能是字符串，读之前先归一
+  d.name = mapOf(d.name);
+  d.desc = mapOf(d.desc);
+  d.ingredients = mapOf(d.ingredients);
+  d.count = mapOf(d.count);
+  const name = d.name[lang] ?? '';
   const desc = d.desc?.[lang] ?? '';
   const ingRaw = d.ingredients?.[lang];
   const ing = Array.isArray(ingRaw) ? ingRaw.join('、') : (ingRaw ?? '');
@@ -987,6 +992,12 @@ function collectTags() {
   return [...document.querySelectorAll('#f-tags input:checked')].map((el) => el.value);
 }
 
+function mapOf(value, seed) {
+  if (value && typeof value === "object" && !Array.isArray(value)) return { ...value };
+  if (typeof value === "string" && value) return { ...(seed || {}), ja: value };
+  return { ...(seed || {}) };
+}
+
 function collectDish() {
   const d = state.editing;
   const lang = state.editLang;
@@ -1001,17 +1012,17 @@ function collectDish() {
   d.sort = Number(val('f-sort') || 100);
   d.visible = val('f-visible') !== 'false';
 
-  d.count = d.count ?? {};
+  d.count = mapOf(d.count);
   d.count[lang] = val('f-count') || null;
 
-  d.name = d.name ?? {};
+  d.name = mapOf(d.name);
   d.name[lang] = val('f-name');
 
-  d.desc = d.desc ?? {};
+  d.desc = mapOf(d.desc);
   d.desc[lang] = val('f-desc');
 
-  d.ingredients = d.ingredients ?? {};
-  d.ingredients[lang] = val('f-ing').split(/[、,]/).map((s) => s.trim()).filter(Boolean).join('、');
+  d.ingredients = mapOf(d.ingredients);
+  d.ingredients[lang] = val('f-ing').split(/[、,]/).map((x) => x.trim()).filter(Boolean).join('、');
 
   d.allergens = val('f-allergen').split(/[、,]/).map((s) => s.trim()).filter(Boolean);
   d.tags = collectTags();
