@@ -1,0 +1,99 @@
+---
+/**
+ * 菜单页「即时内容」补丁
+ *
+ * 静态站点是构建产物，后台改完价要等一次构建才会变，
+ * 而构建又依赖 Cloudflare 的 Git 连动（那一步是控制台开关）。
+ * 这里绕开它：页面加载后用 D1 里的**已发布**数据就地更新卡片上的
+ * 价格 / 菜名 / 说明 / 售罄状态 / 照片。
+ *
+ * 也就是说：改价、改文案、换图、标售罄 —— 发布后刷新页面就生效，
+ * 不需要等构建。新增/删除菜品仍然要构建（版面结构会变）。
+ *
+ * 任何一步失败都静默放弃，绝不影响页面本身的可用性。
+ */
+interface Props {
+  lang: string;
+}
+
+const { lang } = Astro.props;
+---
+
+<script is:inline define:vars={{ lang }}>
+  (async () => {
+    try {
+      const res = await fetch(`/api/public/menu?lang=${encodeURIComponent(lang)}`, {
+        headers: { accept: 'application/json' },
+      });
+      if (!res.ok) return;
+      const data = await res.json();
+      const byId = new Map((data.items ?? []).map((it) => [it.id, it]));
+      if (!byId.size) return;
+
+      const yen = (n) => Number(n).toLocaleString('ja-JP');
+
+      const paint = (card, it) => {
+        // 菜名 + 数量
+        const nameEl = card.querySelector('.dish-card__name');
+        if (nameEl && typeof it.name === 'string' && it.name) {
+          nameEl.textContent = it.name;
+          if (it.count) {
+            const span = document.createElement('span');
+            span.className = 'dish-card__count';
+            span.textContent = it.count;
+            nameEl.appendChild(span);
+          }
+        }
+
+        // 价格
+        const priceEl = card.querySelector('.dish-card__price');
+        if (priceEl && Number.isFinite(it.price)) {
+          if (lang === 'ja') {
+            priceEl.innerHTML = `${yen(it.price)}<span class="dish-card__unit">円</span>`;
+          } else {
+            priceEl.innerHTML = `<span class="dish-card__unit">¥</span>${yen(it.price)}`;
+          }
+        }
+
+        // 售罄 / 时段外
+        let badge = card.querySelector('.badge--status');
+        const label = it.statusLabel;
+        if (label) {
+          if (!badge) {
+            badge = document.createElement('p');
+            badge.className = 'badge badge--status';
+            const anchor = card.querySelector('.dish-card__desc');
+            const body = card.querySelector('.dish-card__body');
+            if (body) body.insertBefore(badge, anchor ?? null);
+          }
+          badge.textContent = label;
+        } else if (badge) {
+          badge.remove();
+        }
+
+        // 说明
+        const descEl = card.querySelector('.dish-card__desc');
+        if (descEl && typeof it.desc === 'string') {
+          if (it.desc) descEl.textContent = it.desc;
+          else descEl.remove();
+        }
+
+        // 照片（只在两边都有 src 时替换，避免布局跳动）
+        const img = card.querySelector('.dish-card__media img');
+        if (img && it.src && img.getAttribute('src') !== it.src) {
+          img.setAttribute('src', it.src);
+        }
+      };
+
+      document.querySelectorAll('.dish-card').forEach((card) => {
+        const hit = card.querySelector('[data-dish-id]');
+        const id = hit?.getAttribute('data-dish-id');
+        if (!id) return;
+        const it = byId.get(id);
+        if (it) paint(card, it);
+      });
+    } catch {
+      /* 网络抖动、接口未就绪 —— 保持构建时的内容 */
+    }
+  })();
+</script>

@@ -6,6 +6,7 @@
 import Base from '../../../../layouts/Base.astro';
 import DishCard from '../../../../components/DishCard.astro';
 import DishDialog from '../../../../components/DishDialog.astro';
+import MenuLive from '../../../../components/MenuLive.astro';
 import { href, LANGUAGES, t, tx, type Lang } from '../../../../lib/i18n';
 import { MENU_CATEGORIES, countOfCat, dishesByCat, dishesBySub, visibleDishes } from '../../../../lib/menu';
 import { pageMeta } from '../../../../lib/seo';
@@ -123,6 +124,7 @@ const seo = pageMeta({
   </div>
 
   <DishDialog lang={lang} dishes={visibleDishes()} />
+  <MenuLive lang={lang} />
 </Base>
 
 <style>

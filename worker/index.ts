@@ -387,7 +387,27 @@ export default {
     const path = url.pathname;
     const method = req.method;
 
-    if (!path.startsWith('/api/')) return env.ASSETS.fetch(req);
+    if (!path.startsWith('/api/')) {
+      const asset = await env.ASSETS.fetch(req);
+      // 后台上传的照片先进 GitHub，构建没跟上时从 raw 兜底，避免裂图
+      if (asset.status === 404 && path.startsWith('/images/dish/')) {
+        try {
+          const { repo } = ghEnv(env);
+          if (repo) {
+            const raw = await fetch(`https://raw.githubusercontent.com/${repo}/main/public${path}`, { cf: { cacheTtl: 300 } } as any);
+            if (raw.ok) {
+              return new Response(raw.body, {
+                headers: {
+                  'content-type': raw.headers.get('content-type') ?? 'image/jpeg',
+                  'cache-control': 'public, max-age=300',
+                },
+              });
+            }
+          }
+        } catch { /* 忽略，返回原 404 */ }
+      }
+      return asset;
+    }
 
     if (path === '/api/health') {
       const counts = await env.DB.prepare(
@@ -397,6 +417,35 @@ export default {
                 (SELECT COUNT(*) FROM dishes_draft) AS drafts`
       ).first();
       return json({ ok: true, version: 'v3', ...counts });
+    }
+
+    if (path === '/api/public/menu' && method === 'GET') {
+      const lang = (url.searchParams.get('lang') ?? 'ja').toLowerCase();
+      const rows = await env.DB.prepare(
+        'SELECT id, price, old_price, status, status_note, doc FROM dishes_published WHERE visible = 1'
+      ).all<any>();
+      const STATUS_LABEL: Record<string, Record<string, string>> = {
+        sold_out: { ja: '本日完売', en: 'Sold out', 'zh-cn': '今日售罄', 'zh-tw': '今日售罄', ko: '오늘 매진', de: 'Heute ausverkauft', fr: "Épuisé aujourd'hui", es: 'Agotado hoy', ru: 'Продано сегодня' },
+        off_hours: { ja: '提供時間外', en: 'Outside hours', 'zh-cn': '非供应时段', 'zh-tw': '非供應時段', ko: '제공 시간 외', de: 'Außerhalb der Zeiten', fr: 'Hors horaires', es: 'Fuera de horario', ru: 'Вне часов' },
+      };
+      const pick = (obj: any) => (obj ? obj[lang] ?? obj['zh-cn'] ?? obj.en ?? obj.ja ?? '' : '');
+      const items = (rows.results ?? []).map((r: any) => {
+        const doc = JSON.parse(r.doc ?? '{}');
+        const label = r.status && r.status !== 'available' ? STATUS_LABEL[r.status]?.[lang] ?? STATUS_LABEL[r.status]?.ja ?? '' : '';
+        return {
+          id: r.id,
+          price: r.price,
+          oldPrice: r.old_price,
+          status: r.status,
+          statusLabel: label,
+          name: pick(doc.name),
+          desc: pick(doc.desc),
+          count: doc.count ?? null,
+          src: doc.images?.[0]?.src ?? null,
+          tags: doc.tags ?? [],
+        };
+      });
+      return json({ ok: true, lang, items }, 200, { 'cache-control': 'public, max-age=60' });
     }
 
     if (path === '/api/login' && method === 'POST') return handleLogin(req, env);
