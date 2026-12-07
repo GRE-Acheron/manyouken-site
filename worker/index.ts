@@ -420,13 +420,15 @@ export default {
         const n = parseInt(String(r.id).split('-').pop() ?? '0', 10);
         if (!Number.isNaN(n) && n > max) max = n;
       }
+      const price = Number(body.price ?? 0);
+      if (!Number.isInteger(price) || price <= 0) return fail(422, 'PRICE_INVALID', '价格必须是正整数（日元），先填个价再保存');
       const id = `${prefix}-${String(max + 1).padStart(3, '0')}`;
       const now = new Date().toISOString();
       const doc = body.doc ?? { name: { ja: body.name ?? '新しい料理' }, desc: {}, ingredients: {}, allergens: [], images: [], tags: [] };
       await env.DB.prepare(
         `INSERT INTO dishes_draft (id,cat,subcat,sort,visible,price,old_price,status,status_note,doc,deleted,updated_by,updated_at)
          VALUES (?1,?2,?3,?4,1,?5,NULL,'available',NULL,?6,0,?7,?8)`
-      ).bind(id, body.cat, body.subcat ?? null, body.sort ?? 900, body.price ?? 0, JSON.stringify(doc), auth.role, now).run();
+      ).bind(id, body.cat, body.subcat ?? null, body.sort ?? 900, price, JSON.stringify(doc), auth.role, now).run();
       return json({ ok: true, id });
     }
     if (path === '/api/dishes' && method === 'GET') return listDishes(env, url);
