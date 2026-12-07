@@ -123,9 +123,10 @@ async function listDishes(env: Env, url: URL): Promise<Response> {
            CASE WHEN d.updated_at IS NOT NULL AND d.deleted = 0 AND d.updated_at > p.updated_at THEN 1 ELSE 0 END AS pending
     FROM dishes_published p
     LEFT JOIN dishes_draft d ON d.id = p.id
+    LEFT JOIN categories c ON c.id = p.cat
     WHERE (?1 IS NULL OR p.cat = ?1)
       AND (?2 = '' OR p.id LIKE '%' || ?2 || '%' OR p.doc LIKE '%' || ?2 || '%')
-    ORDER BY p.cat, p.sort, p.id`;
+    ORDER BY COALESCE(c.sort, 999), p.sort, p.id`;
   const { results } = await env.DB.prepare(sql).bind(cat, q).all<DishRow>();
   // 兼容旧后台：把 doc 里的 name/desc/ingredients/images 直接摊平到顶层
   const items = results.map((r) => {
