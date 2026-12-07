@@ -1,4 +1,4 @@
-/* 万葉軒 管理画面（构建不要の素の JS） */
+/* 万葉軒 管理后台（无构建的原生 JS） */
 
 const LANGS = ['ja', 'en', 'zh-CN', 'zh-TW', 'ko', 'de', 'fr', 'es', 'ru'];
 const LANG_LABEL = { ja: '日本語', en: 'English', 'zh-CN': '简体中文', 'zh-TW': '繁體中文', ko: '한국어', de: 'Deutsch', fr: 'Français', es: 'Español', ru: 'Русский' };
@@ -37,7 +37,7 @@ async function api(path, options = {}) {
   if (res.status === 401) {
     state.user = null;
     render();
-    throw new Error('登录が必要です');
+    throw new Error('请先登录');
   }
   const data = await res.json().catch(() => ({}));
   if (!res.ok) throw new Error(data.message ?? data.error ?? `HTTP ${res.status}`);
@@ -57,7 +57,7 @@ function toast(message) {
   state.toastTimer = setTimeout(() => (el.dataset.show = 'false'), 2200);
 }
 
-const money = (n) => `¥${Number(n ?? 0).toLocaleString('ja-JP')}`;
+const money = (n) => `¥${Number(n ?? 0).toLocaleString('zh-CN')}`;
 
 /* ---------------------------------- 登录 ---------------------------------- */
 
@@ -190,7 +190,7 @@ function renderDishes() {
           <div class="dish__price">${money(d.price)}</div>
         </article>`).join('')}
     </div>
-    <p class="muted" style="margin-top:14px">${list.length} 件を表示</p>`;
+    <p class="muted" style="margin-top:14px">${list.length} 条</p>`;
 }
 
 const catName = (id) => state.categories.find((c) => c.id === id)?.name?.ja ?? id;
@@ -266,7 +266,7 @@ function renderEditor() {
           <label>表示</label>
           <select class="select" id="f-visible">
             <option value="true" ${d.visible !== false ? 'selected' : ''}>显示</option>
-            <option value="false" ${d.visible === false ? 'selected' : ''}>隐藏（站点から消す）</option>
+            <option value="false" ${d.visible === false ? 'selected' : ''}>隐藏（前台不显示）</option>
           </select>
         </div>
         <div class="field" style="flex:1 1 120px">
@@ -288,11 +288,11 @@ function renderEditor() {
         <input class="input" id="f-name" value="${esc(name)}" />
       </div>
       <div class="field">
-        <label>説明（${LANG_LABEL[lang]}）— 空欄なら站点に表示しません</label>
+        <label>説明（${LANG_LABEL[lang]}）— 留空则前台不显示</label>
         <textarea class="textarea" id="f-desc">${esc(desc)}</textarea>
       </div>
       <div class="field">
-        <label>材料（${LANG_LABEL[lang]}）— 「、」区切り</label>
+        <label>材料（${LANG_LABEL[lang]}）— 用「、」分隔</label>
         <input class="input" id="f-ing" value="${esc(ing)}" />
       </div>
       <div class="field">
@@ -349,7 +349,7 @@ function renderStore() {
           </div>`).join('')}
       </div>
       <div class="field" style="margin-top:14px">
-        <label>外部链接（Google 地图 / 食べ日志 / 予約）</label>
+        <label>外部链接（Google 地图 / 食べログ / 预约）</label>
         <div class="kv">
           ${['googleMaps', 'tabelog', 'reservation', 'instagram'].map((k) => `
             <div class="kv__row">
@@ -371,7 +371,7 @@ function renderServices() {
           <label class="muted">${esc(s.label?.ja ?? s.id)}</label>
           <select class="select" data-service="${s.id}">
             <option value="true" ${s.enabled ? 'selected' : ''}>显示</option>
-            <option value="false" ${!s.enabled ? 'selected' : ''}>隠す</option>
+            <option value="false" ${!s.enabled ? 'selected' : ''}>隐藏</option>
           </select>
         </div>`).join('')}
     </div>
@@ -387,7 +387,7 @@ function renderI18n() {
       <select class="select" id="i18n-lang">
         ${LANGS.map((l) => `<option value="${l}" ${state.lang === l ? 'selected' : ''}>${LANG_LABEL[l]}</option>`).join('')}
       </select>
-      <input class="input" id="i18n-q" placeholder="Key / 文言で絞り込み" value="${esc(state.i18nQuery)}" />
+      <input class="input" id="i18n-q" placeholder="按 key 或文案筛选" value="${esc(state.i18nQuery)}" />
     </div>
     <div class="card">
       ${entries.map(([k, v]) => `
@@ -402,7 +402,7 @@ function renderI18n() {
 function renderCategories() {
   return `
     <div class="card">
-      <p class="muted">分類名は 9 言語ぶんあります。ここでは日本語と中国語・英語だけ直せます（他言語は「文案」ではなく JSON の <code>name</code> に直接）。</p>
+      <p class="muted">分类名有 9 种语言。这里只改日语 / 中文 / 英语，其余语言请直接改 JSON 的 <code>name</code>。</p>
       ${state.categories.map((c, i) => `
         <div class="card" style="margin-top:12px">
           <div class="row">
@@ -411,7 +411,7 @@ function renderCategories() {
             <div class="field"><label>表示</label>
               <select class="select" data-cat-visible="${i}">
                 <option value="true" ${c.visible !== false ? 'selected' : ''}>表示</option>
-                <option value="false" ${c.visible === false ? 'selected' : ''}>隠す</option>
+                <option value="false" ${c.visible === false ? 'selected' : ''}>隐藏</option>
               </select>
             </div>
           </div>
@@ -428,23 +428,23 @@ function renderUsers() {
   return `
     ${canEdit ? `
     <div class="card">
-      <p class="muted">店長・员工の账号を追加します（手机からでも可）。</p>
+      <p class="muted">新增店长或员工账号（手机上也能操作）。</p>
       <div class="field"><label>名前</label><input class="input" id="u-name" /></div>
       <div class="field"><label>邮箱</label><input class="input" id="u-email" type="email" /></div>
       <div class="field"><label>密码</label><input class="input" id="u-password" type="text" /></div>
       <div class="field"><label>権限</label>
         <select class="select" id="u-role">
-          <option value="editor">編集者（内容だけ）</option>
-          <option value="admin">管理者（发布・账号）</option>
+          <option value="editor">编辑（只能改内容）</option>
+          <option value="admin">管理员（可发布・管账号）</option>
         </select>
       </div>
       <button class="btn" id="add-user">追加</button>
-    </div>` : '<p class="muted">账号管理は管理者のみです。</p>'}
+    </div>` : '<p class="muted">账号管理仅管理员可用。</p>'}
     <div class="list">
       ${state.users.map((u) => `
         <div class="card" style="margin:0">
           <strong>${esc(u.name)}</strong>
-          <div class="muted">${esc(u.email)} ・ ${u.role === 'admin' ? '管理者' : '編集者'}${u.last_login_at ? ' ・ 最終登录 ' + new Date(u.last_login_at).toLocaleString('ja-JP') : ''}</div>
+          <div class="muted">${esc(u.email)} ・ ${u.role === 'admin' ? '管理员' : '编辑'}${u.last_login_at ? ' ・ 最后登录 ' + new Date(u.last_login_at).toLocaleString('zh-CN') : ''}</div>
         </div>`).join('')}
     </div>`;
 }
@@ -453,13 +453,13 @@ function renderPublish() {
   return `
     <div class="card">
       <p>下面是尚未发布的改动。点「发布」会写入 <code>src/data/*.json</code> 并提交到 GitHub 仓库，站点随后自动重建。</p>
-      <p class="muted">DEPLOY_HOOK_URL を設定していれば、書き出し後に自動で部署されます。</p>
+      <p class="muted">配置 DEPLOY_HOOK_URL 后，发布会自动触发部署。</p>
       <button class="btn" id="publish">发布</button>
       <div id="publish-result" class="muted" style="margin-top:12px"></div>
     </div>
     <div class="card">
-      <p class="muted">最近の変更</p>
-      <div id="revisions" class="muted">読み込み中…</div>
+      <p class="muted">最近的改动</p>
+      <div id="revisions" class="muted">加载中…</div>
     </div>`;
 }
 
@@ -512,11 +512,11 @@ function bindEditor() {
   app.querySelectorAll('[data-del-img]').forEach((el) =>
     el.addEventListener('click', async () => {
       const index = Number(el.dataset.delImg);
-      if (!confirm('この写真を删除しますか？')) return;
+      if (!confirm('确定删除这张照片？')) return;
       try {
         const data = await api(`/dishes/${state.editing.id}/image/${index}`, { method: 'DELETE' });
         state.editing = data.dish;
-        toast('删除しました');
+        toast('已删除');
         render();
       } catch (error) { toast(error.message); }
     }));
@@ -531,7 +531,7 @@ function bindEditor() {
     try {
       const data = await api(`/dishes/${state.editing.id}/image`, { method: 'POST', body: form });
       state.editing = data.dish;
-      toast('追加しました');
+      toast('已添加');
       render();
     } catch (error) { toast(error.message); }
   });
@@ -577,7 +577,7 @@ function bindEditor() {
       await api(`/dishes/${state.editing.id}`, { method: 'DELETE' });
       await refreshDishes();
       state.editing = null;
-      toast('删除しました');
+      toast('已删除');
       render();
     } catch (error) { toast(error.message); }
   });
@@ -745,7 +745,7 @@ function bindUsers() {
         }),
       });
       await refreshUsers();
-      toast('追加しました');
+      toast('已添加');
       render();
     } catch (error) { toast(error.message); }
   });
@@ -782,7 +782,7 @@ async function refreshRevisions() {
     const data = await api('/revisions');
     box.innerHTML = data.revisions.length
       ? data.revisions.slice(0, 12).map((r) =>
-        `${new Date(r.at).toLocaleString('ja-JP')} ・ ${esc(r.user_name ?? '—')} ・ ${esc(r.kind)} ${esc(r.ref)}`).join('<br />')
+        `${new Date(r.at).toLocaleString('zh-CN')} ・ ${esc(r.user_name ?? '—')} ・ ${esc(r.kind)} ${esc(r.ref)}`).join('<br />')
       : 'まだ変更はありません';
   } catch {
     box.textContent = '取得できませんでした';
