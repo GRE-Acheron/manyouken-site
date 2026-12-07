@@ -400,7 +400,7 @@ function renderSchedule() {
       ${list.map((it) => `
         <label class="tanque" style="display:flex;align-items:center;gap:10px;padding:6px 0">
           <input type="checkbox" data-sched="${esc(it.id)}" ${it.done ? 'checked' : ''} />
-          <span style="${it.done ? 'text-decoration:line-through;color:#8c8881' : ''}">${esc(it.title)}</span>
+          <span style="${it.done ? 'text-decoration:line-through;color:#8c8881' : ''}">${esc(pickText(it.title))}</span>
         </label>`).join('')}
     </div>`).join('');
   return `<h2 class="h2">日程本</h2><p class="muted" style="margin-bottom:14px">开店前照着做，勾掉就行。</p>${rows}`;
