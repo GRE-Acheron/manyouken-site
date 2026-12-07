@@ -193,11 +193,11 @@ function renderDishes() {
     <p class="muted" style="margin-top:14px">${list.length} 条</p>`;
 }
 
-const catName = (id) => state.categories.find((c) => c.id === id)?.name?.ja ?? id;
+const catName = (id) => { const c = state.categories.find((x) => x.id === id); return c?.name?.['zh-CN'] ?? c?.name?.ja ?? id; };
 const subName = (dish) => {
   const cat = state.categories.find((c) => c.id === dish.cat);
   const sub = cat?.subs?.find((s) => s.id === dish.subcat);
-  return sub?.name?.ja ?? dish.subcat;
+  return sub?.name?.['zh-CN'] ?? sub?.name?.ja ?? dish.subcat;
 };
 
 /* ---------------------------------- 菜品编辑 ---------------------------------- */
