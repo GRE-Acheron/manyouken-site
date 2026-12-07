@@ -103,5 +103,13 @@
   "store.takeout": "Para llevar, pida por teléfono.",
   "store.tel": "Teléfono",
   "store.title": "Información",
-  "menu.featured": "Estos tres primero"
+  "menu.featured": "Estos tres primero",
+  "filter.open": "Filtrar",
+  "filter.eyebrow": "SEARCH",
+  "filter.title": "Filtrar por preferencia",
+  "filter.close": "Cerrar",
+  "filter.clear": "Limpiar",
+  "filter.done": "Ver",
+  "filter.hint_all": "Los {n} platos",
+  "filter.hint_filtered": "{n} coincidencias"
 }

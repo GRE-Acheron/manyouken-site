@@ -103,5 +103,13 @@
   "store.takeout": "Zum Mitnehmen bitte telefonisch bestellen.",
   "store.tel": "Telefon",
   "store.title": "Geschäftsinfo",
-  "menu.featured": "Diese drei zuerst"
+  "menu.featured": "Diese drei zuerst",
+  "filter.open": "Filtern",
+  "filter.eyebrow": "SEARCH",
+  "filter.title": "Nach Vorliebe filtern",
+  "filter.close": "Schließen",
+  "filter.clear": "Zurücksetzen",
+  "filter.done": "Anzeigen",
+  "filter.hint_all": "Alle {n} Gerichte",
+  "filter.hint_filtered": "{n} Treffer"
 }

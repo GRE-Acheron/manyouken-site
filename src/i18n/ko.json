@@ -103,5 +103,13 @@
   "store.takeout": "포장은 전화로 주문해 주세요.",
   "store.tel": "전화",
   "store.title": "매장 정보",
-  "menu.featured": "먼저 이 세 가지"
+  "menu.featured": "먼저 이 세 가지",
+  "filter.open": "취향으로 찾기",
+  "filter.eyebrow": "SEARCH",
+  "filter.title": "기호로 좁히기",
+  "filter.close": "닫기",
+  "filter.clear": "조건 지우기",
+  "filter.done": "이 조건으로 보기",
+  "filter.hint_all": "전체 {n}개 표시 중",
+  "filter.hint_filtered": "조건에 맞는 {n}개"
 }

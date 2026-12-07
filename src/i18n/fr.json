@@ -103,5 +103,13 @@
   "store.takeout": "Pour emporter, commandez par téléphone.",
   "store.tel": "Téléphone",
   "store.title": "Informations",
-  "menu.featured": "Ces trois d'abord"
+  "menu.featured": "Ces trois d'abord",
+  "filter.open": "Filtrer",
+  "filter.eyebrow": "SEARCH",
+  "filter.title": "Affiner selon vos goûts",
+  "filter.close": "Fermer",
+  "filter.clear": "Réinitialiser",
+  "filter.done": "Voir",
+  "filter.hint_all": "Les {n} plats",
+  "filter.hint_filtered": "{n} plats correspondants"
 }

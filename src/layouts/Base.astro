@@ -4,6 +4,7 @@ import '../styles/base.css';
 import '../styles/rail.css';
 import SideRail from '../components/SideRail.astro';
 import SiteTopbar from '../components/SiteTopbar.astro';
+import MenuFilter from '../components/MenuFilter.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import { alternates, DEFAULT_LANG, href, metaOf, t, type Lang } from '../lib/i18n';
 import { pageMeta, restaurantJsonLd } from '../lib/seo';
@@ -110,6 +111,7 @@ const restaurantLd = restaurantJsonLd(lang);
       <SiteTopbar lang={lang} route={route} />
       <main id="main">
         <slot />
+      {route.startsWith('/menu') && <MenuFilter lang={lang} />}
       </main>
       <SiteFooter lang={lang} route={route} />
     </div>
@@ -119,7 +121,7 @@ const restaurantLd = restaurantJsonLd(lang);
       if (location.search.includes('diag')) {
         addEventListener('load', () => {
           const w = document.documentElement.clientWidth;
-          const out: string[] = [];
+          const out = [];
           for (const el of Array.from(document.querySelectorAll('body *'))) {
             const r = el.getBoundingClientRect();
             if (r.width > 0 && (r.right > w + 0.5 || r.left < -0.5)) {
@@ -132,10 +134,10 @@ const restaurantLd = restaurantJsonLd(lang);
       }
     </script>
 
-    <script>
+    <script is:inline>
       // 极轻的入场：仅对 .reveal 生效；无 JS 或减弱动效时默认可见
       const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      const els = document.querySelectorAll<HTMLElement>('.reveal');
+      const els = Array.from(document.querySelectorAll('.reveal'));
       if (reduce || !('IntersectionObserver' in window)) {
         els.forEach((el) => el.classList.add('is-visible'));
       } else {

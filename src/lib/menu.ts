@@ -67,7 +67,41 @@ export interface CategoryMeta {
 }
 
 export const MENU_CATEGORIES = menuData.categories as Category[];
-export const DISHES = menuData.items as Dish[];
+const asTextMap = (value: unknown): I18nText => {
+  if (value && typeof value === 'object' && !Array.isArray(value)) return value as I18nText;
+  if (typeof value === 'string' && value) return { ja: value } as I18nText;
+  return {} as I18nText;
+};
+
+const asStringList = (value: unknown): string[] => {
+  if (Array.isArray(value)) return value.map((v) => String(v)).filter(Boolean);
+  if (value && typeof value === 'object') {
+    return Object.values(value as Record<string, unknown>)
+      .flatMap((v) => String(v).split(/[、,，]/))
+      .map((v) => v.trim())
+      .filter(Boolean);
+  }
+  if (typeof value === 'string' && value) {
+    return value.split(/[、,，]/).map((v) => v.trim()).filter(Boolean);
+  }
+  return [];
+};
+
+/** 数据里可能混入字符串/对象形式的旧字段，这里统一成前端能用的形状 */
+function normalizeDish(raw: Record<string, unknown>): Dish {
+  return {
+    ...(raw as unknown as Dish),
+    name: asTextMap(raw.name),
+    desc: asTextMap(raw.desc),
+    ingredients: asTextMap(raw.ingredients),
+    count: raw.count ? asTextMap(raw.count) : undefined,
+    allergens: asStringList(raw.allergens),
+    tags: asStringList(raw.tags),
+    images: Array.isArray(raw.images) ? (raw.images as MenuImage[]) : [],
+  };
+}
+
+export const DISHES = (menuData.items as unknown as Record<string, unknown>[]).map(normalizeDish);
 export const MENU_META = {
   updatedAt: menuData.updatedAt,
   taxIncluded: menuData.taxIncluded,

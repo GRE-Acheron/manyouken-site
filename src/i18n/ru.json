@@ -103,5 +103,13 @@
   "store.takeout": "На вынос — заказ по телефону.",
   "store.tel": "Телефон",
   "store.title": "Информация",
-  "menu.featured": "Начните с этих трёх"
+  "menu.featured": "Начните с этих трёх",
+  "filter.open": "Фильтр",
+  "filter.eyebrow": "SEARCH",
+  "filter.title": "Подобрать по вкусу",
+  "filter.close": "Закрыть",
+  "filter.clear": "Сбросить",
+  "filter.done": "Показать",
+  "filter.hint_all": "Все {n} блюд",
+  "filter.hint_filtered": "Подходит {n}"
 }

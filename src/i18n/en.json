@@ -103,5 +103,13 @@
   "store.takeout": "For takeaway, please order by phone.",
   "store.tel": "Phone",
   "store.title": "Store Information",
-  "menu.featured": "Start with these"
+  "menu.featured": "Start with these",
+  "filter.open": "Filter",
+  "filter.eyebrow": "SEARCH",
+  "filter.title": "Narrow by preference",
+  "filter.close": "Close",
+  "filter.clear": "Clear",
+  "filter.done": "Show results",
+  "filter.hint_all": "Showing all {n} dishes",
+  "filter.hint_filtered": "{n} dishes match"
 }
