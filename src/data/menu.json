@@ -4384,15 +4384,7 @@
       "oldPrice": 550,
       "status": "available",
       "name": {
-        "ja": "海老の蒸し餃子",
-        "en": "Steamed Shrimp Dumplings",
-        "zh-CN": "鲜虾蒸饺",
-        "zh-TW": "鮮蝦蒸餃",
-        "ko": "새우 찐 교자",
-        "de": "Gedämpfte Teigtaschen mit Garnele",
-        "fr": "Raviolis vapeur aux crevettes",
-        "es": "Empanadillas al vapor de gambas",
-        "ru": "Паровые пельмени с креветками"
+        "zh-CN": "鲜虾蒸饺"
       },
       "desc": {
         "ja": "ぷりぷりの海老を閉じ込めた手作り蒸し餃子。薄い皮の中に海老の旨味がぎっしり詰まっています。",
@@ -4544,7 +4536,7 @@
       "name": {
         "ja": "蟹蒸し餃子",
         "en": "Crab Dumplings",
-        "zh-CN": "蟹肉蒸饺",
+        "zh-CN": "凤眼饺",
         "zh-TW": "蟹肉蒸餃",
         "ko": "게 찐 교자",
         "de": "Gedämpfte Teigtaschen mit Krabbenfleisch",
@@ -4566,7 +4558,11 @@
       "ingredients": {
         "ja": "蟹肉、豚肉、片栗粉",
         "en": "Crab meat, pork, potato starch",
-        "zh-CN": "蟹肉、猪肉、淀粉",
+        "zh-CN": [
+          "蟹肉",
+          "猪肉",
+          "淀粉"
+        ],
         "zh-TW": "蟹肉、豬肉、澱粉",
         "ko": null,
         "de": null,
@@ -4593,10 +4589,7 @@
           "height": 2364
         }
       ],
-      "tags": [
-        "蒸し点心",
-        "蟹"
-      ],
+      "tags": [],
       "count": {
         "ja": "2個",
         "en": "2 pcs",
@@ -6923,7 +6916,12 @@
       "ingredients": {
         "ja": "醤油ワンタン麺、海老ワンタン、チンゲン菜、スープ",
         "en": "Soy wonton noodles, shrimp wonton, bok choy, soup",
-        "zh-CN": "酱油云吞面、虾仁云吞、小白菜、汤",
+        "zh-CN": [
+          "酱油云吞面",
+          "虾仁云吞",
+          "小白菜",
+          "汤"
+        ],
         "zh-TW": "醬油雲吞麵、蝦仁雲吞、小白菜、湯",
         "ko": null,
         "de": null,
@@ -6950,10 +6948,10 @@
           "height": 1280
         }
       ],
-      "tags": [
-        "ランチセット",
-        "麺セット"
-      ],
+      "tags": [],
+      "count": {
+        "zh-CN": null
+      },
       "updatedAt": "2026-12-07"
     },
     {
