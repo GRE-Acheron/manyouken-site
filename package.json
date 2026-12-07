@@ -6,7 +6,7 @@
   "description": "万葉軒（MANYOKEN）官方網站 — Astro 多語系靜態站",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "astro build && node scripts/copy-admin.mjs",
     "preview": "astro preview",
     "check": "astro check",
     "data:migrate": "node scripts/migrate-menu.mjs && node scripts/migrate-i18n.mjs",
@@ -30,6 +30,8 @@
     "@fastify/multipart": "^10.1.9",
     "@fastify/static": "^11.0.0",
     "fastify": "^5.12.8",
-    "puppeteer-core": "^26.0.0"
+    "puppeteer-core": "^26.0.0",
+    "wrangler": "^4.171.0"
   }
 }
+

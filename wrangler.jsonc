@@ -1,12 +1,24 @@
 {
-  // Cloudflare Workers（静态资源）配置
-  // 部署命令：npx wrangler deploy
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "manyouken-site",
   "compatibility_date": "2026-12-01",
+  "main": "worker/index.ts",
   "assets": {
     "directory": "./dist",
     "html_handling": "auto-trailing-slash",
-    "not_found_handling": "404-page"
-  }
+    "not_found_handling": "404-page",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*", "/admin/*"]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "manyouken",
+      "database_id": "a77f904e-b4c0-42dc-991f-40fdc92cff99"
+    }
+  ],
+  // R2 未开通（无可用信用卡），图片改走 GitHub 仓库：
+  // 上传时 commit 到 public/images/dish/，随静态资源一起发布
+  "observability": { "enabled": true }
 }
+

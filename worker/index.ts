@@ -1,0 +1,228 @@
+// 万葉軒 v3 · Worker（API + 静态资源）
+// 约定：所有失败都返回 {ok:false, code, message, hint?}，绝不静默
+
+export interface Env {
+  DB: D1Database;
+  BUCKET: R2Bucket;
+  ASSETS: Fetcher;
+  ADMIN_PASSPHRASE: string;
+  STAFF_PASSPHRASE: string;
+}
+
+const LANGS = ['ja', 'en', 'zh-CN', 'zh-TW', 'ko', 'de', 'fr', 'es', 'ru'] as const;
+const SESSION_COOKIE = 'mnk_sess';
+const SESSION_DAYS = 365;
+
+type Role = 'manager' | 'staff';
+
+const ROLES: Record<Role, { label: string; canPublish: boolean; canWage: boolean }> = {
+  manager: { label: '店長', canPublish: true, canWage: true },
+  staff: { label: '店員', canPublish: false, canWage: false },
+};
+
+/* ---------- 小工具 ---------- */
+
+const json = (data: unknown, status = 200, headers: HeadersInit = {}) =>
+  new Response(JSON.stringify(data), {
+    status,
+    headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', ...headers },
+  });
+
+const fail = (status: number, code: string, message: string, hint?: string) =>
+  json({ ok: false, code, message, ...(hint ? { hint } : {}) }, status);
+
+const roleForPhrase = (input: string, env: Env): Role | null => {
+  const v = String(input ?? '').trim().toUpperCase();
+  if (!v) return null;
+  const admin = String(env.ADMIN_PASSPHRASE ?? '').trim().toUpperCase();
+  const staff = String(env.STAFF_PASSPHRASE ?? '').trim().toUpperCase();
+  if (admin && v === admin) return 'manager';
+  if (staff && v === staff) return 'staff';
+  return null;
+};
+
+const readCookie = (req: Request, name: string): string | null => {
+  const raw = req.headers.get('cookie') ?? '';
+  for (const part of raw.split(';')) {
+    const [k, ...rest] = part.trim().split('=');
+    if (k === name) return decodeURIComponent(rest.join('='));
+  }
+  return null;
+};
+
+const randomId = (n = 32) => {
+  const bytes = crypto.getRandomValues(new Uint8Array(n));
+  return [...bytes].map((b) => b.toString(16).padStart(2, '0')).join('');
+};
+
+async function currentRole(req: Request, env: Env): Promise<{ role: Role; sid: string } | null> {
+  const sid = readCookie(req, SESSION_COOKIE);
+  if (!sid) return null;
+  const row = await env.DB.prepare('SELECT role, expires_at FROM sessions WHERE id = ?').bind(sid).first<{ role: string; expires_at: string }>();
+  if (!row) return null;
+  if (Date.parse(row.expires_at) < Date.now()) {
+    await env.DB.prepare('DELETE FROM sessions WHERE id = ?').bind(sid).run();
+    return null;
+  }
+  return { role: row.role as Role, sid };
+}
+
+/* ---------- 会话 ---------- */
+
+async function handleLogin(req: Request, env: Env): Promise<Response> {
+  let body: { passphrase?: string };
+  try {
+    body = await req.json();
+  } catch {
+    return fail(400, 'BAD_JSON', '请求体不是合法 JSON');
+  }
+  const role = roleForPhrase(body.passphrase ?? '', env);
+  if (!role) return fail(401, 'BAD_PASSPHRASE', '合言葉が違います', '大小文字と前後の空白は無視されます');
+  const sid = randomId();
+  const now = new Date();
+  const exp = new Date(now.getTime() + SESSION_DAYS * 864e5).toISOString();
+  await env.DB.prepare('INSERT INTO sessions (id, role, created_at, expires_at, ua) VALUES (?,?,?,?,?)')
+    .bind(sid, role, now.toISOString(), exp, req.headers.get('user-agent') ?? '')
+    .run();
+  const cookie = `${SESSION_COOKIE}=${sid}; Path=/; HttpOnly; SameSite=Lax; Max-Age=${SESSION_DAYS * 86400}; Secure`;
+  return json({ ok: true, role, label: ROLES[role].label, canPublish: ROLES[role].canPublish, canWage: ROLES[role].canWage }, 200, { 'set-cookie': cookie });
+}
+
+async function handleLogout(req: Request, env: Env): Promise<Response> {
+  const sid = readCookie(req, SESSION_COOKIE);
+  if (sid) await env.DB.prepare('DELETE FROM sessions WHERE id = ?').bind(sid).run();
+  return json({ ok: true }, 200, { 'set-cookie': `${SESSION_COOKIE}=; Path=/; Max-Age=0; HttpOnly; SameSite=Lax; Secure` });
+}
+
+/* ---------- 菜品 ---------- */
+
+type DishRow = {
+  id: string; cat: string; subcat: string | null; sort: number; visible: number;
+  price: number; old_price: number | null; status: string; status_note: string | null;
+  doc: string; pending: number | null;
+};
+
+async function listDishes(env: Env, url: URL): Promise<Response> {
+  const cat = url.searchParams.get('cat');
+  const q = (url.searchParams.get('q') ?? '').trim();
+  const sql = `
+    SELECT p.id, p.cat, p.subcat, p.sort, p.visible, p.price, p.old_price, p.status, p.status_note, p.doc,
+           CASE WHEN d.updated_at IS NOT NULL AND d.deleted = 0 AND d.updated_at > p.updated_at THEN 1 ELSE 0 END AS pending
+    FROM dishes_published p
+    LEFT JOIN dishes_draft d ON d.id = p.id
+    WHERE (?1 IS NULL OR p.cat = ?1)
+      AND (?2 = '' OR p.id LIKE '%' || ?2 || '%' OR p.doc LIKE '%' || ?2 || '%')
+    ORDER BY p.cat, p.sort, p.id`;
+  const { results } = await env.DB.prepare(sql).bind(cat, q).all<DishRow>();
+  const items = results.map((r) => ({ ...r, doc: JSON.parse(r.doc), visible: !!r.visible, pending: !!r.pending }));
+  return json({ ok: true, items });
+}
+
+async function patchDish(req: Request, env: Env, id: string, role: Role): Promise<Response> {
+  const existing = await env.DB.prepare('SELECT * FROM dishes_published WHERE id = ?').bind(id).first<any>();
+  if (!existing) return fail(404, 'DISH_NOT_FOUND', `菜品 ${id} 不存在`);
+  let body: any;
+  try {
+    body = await req.json();
+  } catch {
+    return fail(400, 'BAD_JSON', '请求体不是合法 JSON');
+  }
+  const merged = {
+    cat: body.cat ?? existing.cat,
+    subcat: body.subcat ?? existing.subcat,
+    sort: body.sort ?? existing.sort,
+    visible: body.visible === undefined ? existing.visible : body.visible ? 1 : 0,
+    price: body.price ?? existing.price,
+    old_price: body.old_price === undefined ? existing.old_price : body.old_price,
+    status: body.status ?? existing.status,
+    status_note: body.status_note ?? existing.status_note,
+    doc: body.doc ? JSON.stringify(body.doc) : existing.doc,
+  };
+  if (!Number.isInteger(merged.price) || merged.price <= 0) return fail(422, 'PRICE_INVALID', '价格必须是正整数（日元）');
+  const now = new Date().toISOString();
+  await env.DB.prepare(
+    `INSERT INTO dishes_draft (id,cat,subcat,sort,visible,price,old_price,status,status_note,doc,deleted,updated_by,updated_at)
+     VALUES (?,?,?,?,?,?,?,?,?,?,0,?,?)
+     ON CONFLICT(id) DO UPDATE SET cat=excluded.cat, subcat=excluded.subcat, sort=excluded.sort, visible=excluded.visible,
+       price=excluded.price, old_price=excluded.old_price, status=excluded.status, status_note=excluded.status_note,
+       doc=excluded.doc, deleted=0, updated_by=excluded.updated_by, updated_at=excluded.updated_at`
+  ).bind(id, merged.cat, merged.subcat, merged.sort, merged.visible, merged.price, merged.old_price, merged.status, merged.status_note, merged.doc, role, now).run();
+  await env.DB.prepare('INSERT INTO revisions (id,at,by_role,action,entity,entity_id,diff) VALUES (?,?,?,?,?,?,?)')
+    .bind(randomId(16), now, role, 'draft.save', 'dish', id, JSON.stringify(body)).run();
+  return json({ ok: true, id, pending: true, savedAt: now });
+}
+
+async function publish(env: Env, role: Role): Promise<Response> {
+  if (!ROLES[role].canPublish) return fail(403, 'FORBIDDEN_PUBLISH', '只有店长可以发布');
+  const now = new Date().toISOString();
+  const pending = await env.DB.prepare(
+    `SELECT d.* FROM dishes_draft d JOIN dishes_published p ON p.id = d.id
+     WHERE d.updated_at > p.updated_at OR d.deleted = 1`
+  ).all<any>();
+  const deleted = await env.DB.prepare('SELECT id FROM dishes_draft WHERE deleted = 1').all<{ id: string }>();
+  let applied = 0;
+  for (const row of pending.results ?? []) {
+    if (row.deleted === 1) {
+      await env.DB.prepare('DELETE FROM dishes_published WHERE id = ?').bind(row.id).run();
+      await env.DB.prepare('DELETE FROM dishes_draft WHERE id = ?').bind(row.id).run();
+    } else {
+      await env.DB.prepare(
+        `UPDATE dishes_published SET cat=?, subcat=?, sort=?, visible=?, price=?, old_price=?, status=?, status_note=?, doc=?, updated_at=? WHERE id=?`
+      ).bind(row.cat, row.subcat, row.sort, row.visible, row.price, row.old_price, row.status, row.status_note, row.doc, now, row.id).run();
+    }
+    applied++;
+  }
+  await env.DB.prepare('INSERT INTO revisions (id,at,by_role,action,entity,diff) VALUES (?,?,?,?,?,?)')
+    .bind(randomId(16), now, role, 'publish', 'content', JSON.stringify({ applied, deleted: deleted.results?.length ?? 0 })).run();
+  return json({ ok: true, applied, deleted: deleted.results?.length ?? 0, publishedAt: now });
+}
+
+/* ---------- 入口 ---------- */
+
+export default {
+  async fetch(req: Request, env: Env): Promise<Response> {
+    const url = new URL(req.url);
+    const path = url.pathname;
+    const method = req.method;
+
+    if (!path.startsWith('/api/')) return env.ASSETS.fetch(req);
+
+    if (path === '/api/health') {
+      const counts = await env.DB.prepare(
+        `SELECT (SELECT COUNT(*) FROM dishes_published) AS dishes,
+                (SELECT COUNT(*) FROM categories) AS cats,
+                (SELECT COUNT(*) FROM tags) AS tags,
+                (SELECT COUNT(*) FROM dishes_draft) AS drafts`
+      ).first();
+      return json({ ok: true, version: 'v3', ...counts });
+    }
+
+    if (path === '/api/login' && method === 'POST') return handleLogin(req, env);
+    if (path === '/api/logout' && method === 'POST') return handleLogout(req, env);
+
+    const auth = await currentRole(req, env);
+    if (!auth) return fail(401, 'UNAUTHENTICATED', '请先登录');
+
+    if (path === '/api/me') {
+      return json({ ok: true, role: auth.role, ...ROLES[auth.role] });
+    }
+    if (path === '/api/dishes' && method === 'GET') return listDishes(env, url);
+    if (path === '/api/publish' && method === 'POST') return publish(env, auth.role);
+
+    const dishMatch = path.match(/^\/api\/dishes\/([\w-]+)$/);
+    if (dishMatch) {
+      const id = dishMatch[1];
+      if (method === 'GET') {
+        const row = await env.DB.prepare(
+          `SELECT p.*, d.doc AS draft_doc, d.updated_at AS draft_at FROM dishes_published p
+           LEFT JOIN dishes_draft d ON d.id = p.id WHERE p.id = ?`
+        ).bind(id).first<any>();
+        if (!row) return fail(404, 'DISH_NOT_FOUND', `菜品 ${id} 不存在`);
+        return json({ ok: true, dish: { ...row, doc: JSON.parse(row.doc), draftDoc: row.draft_doc ? JSON.parse(row.draft_doc) : null } });
+      }
+      if (method === 'PATCH') return patchDish(req, env, id, auth.role);
+    }
+
+    return fail(404, 'NOT_FOUND', `未实现的接口：${method} ${path}`);
+  },
+};
