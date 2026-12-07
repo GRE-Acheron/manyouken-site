@@ -69,6 +69,12 @@ async function ghCommit(env: Env, files: Record<string, string>, message: string
   }
 }
 
+function safeJson(v: any) {
+  if (v == null) return undefined;
+  if (typeof v !== 'string') return v;
+  try { return JSON.parse(v); } catch { return v; }
+}
+
 async function menuJsonFromD1(env: Env): Promise<string> {
   const cats = await env.DB.prepare('SELECT id,sort,name,note,visible FROM categories ORDER BY sort,id').all<any>();
   const subs = await env.DB.prepare('SELECT id,cat,sort,name FROM subcategories ORDER BY cat,sort,id').all<any>();
@@ -77,7 +83,7 @@ async function menuJsonFromD1(env: Env): Promise<string> {
   ).all<any>();
   const categories = (cats.results ?? []).map((c) => ({
     id: c.id, sort: c.sort, name: JSON.parse(c.name),
-    ...(c.note ? { note: JSON.parse(c.note) } : {}), visible: !!c.visible,
+    ...(c.note ? { note: safeJson(c.note) } : {}), visible: !!c.visible,
     subs: (subs.results ?? []).filter((x) => x.cat === c.id)
       .map((x) => ({ id: x.id, sort: x.sort, name: JSON.parse(x.name) })),
   }));
@@ -303,7 +309,8 @@ async function publish(env: Env, role: Role): Promise<Response> {
   }
   await env.DB.prepare('INSERT INTO revisions (id,at,by_role,action,entity,diff) VALUES (?,?,?,?,?,?)')
     .bind(randomId(16), now, role, 'publish', 'content', JSON.stringify({ applied, deleted: deleted.results?.length ?? 0 })).run();
-  const github = await ghCommit(env, { 'src/data/menu.json': await menuJsonFromD1(env) }, 'content: 管理画面から更新');
+  let github: any = { ok: false, error: 'SKIPPED' };
+  try { github = await ghCommit(env, { 'src/data/menu.json': await menuJsonFromD1(env) }, 'content: 管理画面から更新'); } catch (e: any) { github = { ok: false, error: 'GITHUB_THROW', hint: String(e?.message ?? e) }; }
   return json({ ok: true, applied, deleted: deleted.results?.length ?? 0, publishedAt: now, github });
 }
 
