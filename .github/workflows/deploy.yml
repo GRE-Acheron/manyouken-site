@@ -1,0 +1,87 @@
+name: Deploy site to Cloudflare Workers
+
+# 后台「发布」会把内容 commit 到 main，这里负责「构建 → 部署」，
+# 让线上 1~2 分钟内跟着变，不依赖任何人的电脑。
+#
+# 两种启用方式（任选其一，都只做一次）：
+#  1) 仓库 Settings → Secrets → Actions 里加 CLOUDFLARE_API_TOKEN 与 CLOUDFLARE_ACCOUNT_ID；
+#  2) 或者在 Cloudflare 后台 Worker 的 Settings → Build 里直接「Connect Git」，
+#     让 Cloudflare 自己构建（这种情况下本文件不会生效，也不会报错）。
+#
+# 没配密钥时本工作流会安静跳过（绿色），不会给每次发布留下红色失败记录。
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'src/**'
+      - 'public/**'
+      - 'admin/**'
+      - 'scripts/copy-admin.mjs'
+      - 'astro.config.mjs'
+      - 'wrangler.jsonc'
+      - 'package.json'
+      - 'pnpm-lock.yaml'
+      - 'worker/**'
+      - '.github/workflows/deploy.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-main
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check secrets
+        id: check
+        env:
+          TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          ACCOUNT: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          if [ -z "$TOKEN" ] || [ -z "$ACCOUNT" ]; then
+            echo "skip=1" >> "$GITHUB_OUTPUT"
+            echo "::notice title=跳过部署::未配置 CLOUDFLARE_API_TOKEN / CLOUDFLARE_ACCOUNT_ID，本次不部署。"
+          else
+            echo "skip=0" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/checkout@v4
+        if: steps.check.outputs.skip == '0'
+
+      - uses: pnpm/action-setup@v4
+        if: steps.check.outputs.skip == '0'
+        with:
+          version: 9
+
+      - uses: actions/setup-node@v4
+        if: steps.check.outputs.skip == '0'
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install
+        if: steps.check.outputs.skip == '0'
+        run: pnpm install --frozen-lockfile
+
+      - name: Validate content
+        if: steps.check.outputs.skip == '0'
+        run: node scripts/validate-data.mjs
+
+      - name: Build
+        if: steps.check.outputs.skip == '0'
+        run: pnpm run build
+        env:
+          ASTRO_TELEMETRY_DISABLED: '1'
+
+      - name: Deploy worker + assets
+        if: steps.check.outputs.skip == '0'
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: deploy
+          wranglerVersion: '4'
+          packageManager: pnpm

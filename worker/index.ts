@@ -283,6 +283,68 @@ async function patchDish(req: Request, env: Env, id: string, role: Role): Promis
   return json({ ok: true, id, pending: true, savedAt: now });
 }
 
+
+/* ---------- 图片：直接提交到 GitHub 的 public/images/dish ---------- */
+
+function toBase64(bytes: Uint8Array): string {
+  let bin = '';
+  const chunk = 0x8000;
+  for (let i = 0; i < bytes.length; i += chunk) {
+    bin += String.fromCharCode(...bytes.subarray(i, Math.min(i + chunk, bytes.length)));
+  }
+  return btoa(bin);
+}
+
+function ghEnv(env: Env) {
+  const clean = (v: any) => String(v ?? '').replace(/^\uFEFF/, '').replace(/[\s\uFEFF]+$/g, '').trim();
+  return { token: clean(env.GITHUB_TOKEN), repo: clean(env.GITHUB_REPO), branch: 'main' };
+}
+
+async function ghPutFile(env: Env, filePath: string, bytes: Uint8Array, message: string) {
+  const { token, repo } = ghEnv(env);
+  if (!token || !repo) return { ok: false, error: 'GITHUB_NOT_CONFIGURED', hint: '在 Cloudflare 里配置 GITHUB_TOKEN 与 GITHUB_REPO' };
+  try {
+    const r = await fetch(`https://api.github.com/repos/${repo}/contents/${filePath}`, {
+      method: 'PUT',
+      headers: { authorization: `Bearer ${token}`, accept: 'application/vnd.github+json', 'content-type': 'application/json', 'user-agent': 'manyoken-worker' },
+      body: JSON.stringify({ message, content: toBase64(bytes), branch: 'main' }),
+    });
+    const j: any = await r.json().catch(() => ({}));
+    if (!r.ok) {
+      return {
+        ok: false,
+        error: r.status === 401 ? 'GITHUB_401' : r.status === 403 ? 'GITHUB_403' : r.status === 409 ? 'GITHUB_CONFLICT' : 'GITHUB_PUT_FAILED',
+        hint: `${r.status} ${j?.message ?? ''}`.trim(),
+      };
+    }
+    return { ok: true, commit: j?.commit?.sha, path: filePath };
+  } catch (e: any) {
+    return { ok: false, error: 'GITHUB_THROW', hint: String(e?.message ?? e) };
+  }
+}
+
+/** 把 doc 写进草稿表（不动价格等列，只合并 doc） */
+async function saveDraftDoc(env: Env, id: string, doc: any, role: Role) {
+  const pub = await env.DB.prepare('SELECT cat, subcat, sort, visible, price, old_price, status, status_note FROM dishes_published WHERE id = ?').bind(id).first<any>();
+  const draft = await env.DB.prepare('SELECT cat, subcat, sort, visible, price, old_price, status, status_note FROM dishes_draft WHERE id = ?').bind(id).first<any>();
+  const base = draft ?? pub;
+  if (!base) return false;
+  const now = new Date().toISOString();
+  await env.DB.prepare(
+    `INSERT INTO dishes_draft (id,cat,subcat,sort,visible,price,old_price,status,status_note,doc,deleted,updated_by,updated_at)
+     VALUES (?,?,?,?,?,?,?,?,?,?,0,?,?)
+     ON CONFLICT(id) DO UPDATE SET doc=excluded.doc, deleted=0, updated_by=excluded.updated_by, updated_at=excluded.updated_at`
+  ).bind(id, base.cat, base.subcat, base.sort, base.visible, base.price, base.old_price, base.status, base.status_note, JSON.stringify(doc), role, now).run();
+  return true;
+}
+
+async function loadDoc(env: Env, id: string): Promise<any | null> {
+  const draft = await env.DB.prepare('SELECT doc FROM dishes_draft WHERE id = ? AND deleted = 0').bind(id).first<{ doc: string }>();
+  if (draft?.doc) return JSON.parse(draft.doc);
+  const pub = await env.DB.prepare('SELECT doc FROM dishes_published WHERE id = ?').bind(id).first<{ doc: string }>();
+  return pub?.doc ? JSON.parse(pub.doc) : null;
+}
+
 async function publish(env: Env, role: Role): Promise<Response> {
   if (!ROLES[role].canPublish) return fail(403, 'FORBIDDEN_PUBLISH', '只有店长可以发布');
   const now = new Date().toISOString();
@@ -369,6 +431,43 @@ export default {
     }
     if (path === '/api/dishes' && method === 'GET') return listDishes(env, url);
     if (path === '/api/publish' && method === 'POST') return publish(env, auth.role);
+
+    // ---- 图片上传 / 删除（写进 GitHub 的 public/images/dish）----
+    const imgUp = path.match(/^\/api\/dishes\/([\w-]+)\/image$/);
+    if (imgUp && method === 'POST') {
+      if (!ROLES[auth.role].canPublish) return fail(403, 'FORBIDDEN_EDIT', '只有店长可以上传照片');
+      const id = imgUp[1];
+      const form = await req.formData().catch(() => null);
+      const file: any = form?.get('file');
+      if (!file || typeof file === 'string') return fail(422, 'FILE_EMPTY', '没有收到图片文件');
+      if (file.size > 8 * 1024 * 1024) return fail(413, 'FILE_TOO_LARGE', '照片请小于 8MB');
+      const bytes = new Uint8Array(await file.arrayBuffer());
+      const rawExt = String(file.name ?? '').split('.').pop() ?? '';
+      const ext = /^(jpe?g|png|webp|avif)$/i.test(rawExt) ? rawExt.toLowerCase().replace('jpeg', 'jpg') : 'jpg';
+      const fname = `${id}-${randomId(8)}.${ext}`;
+      const up = await ghPutFile(env, `public/images/dish/${fname}`, bytes, `media: ${id} 写真追加`);
+      if (!up.ok) return fail(502, up.error!, `照片没能提交到仓库：${up.error}`, up.hint);
+      const doc = (await loadDoc(env, id)) ?? { name: {}, desc: {}, ingredients: {}, allergens: [], images: [] };
+      const images = Array.isArray(doc.images) ? doc.images : [];
+      const src = `/images/dish/${fname}`;
+      images.push({ src });
+      doc.images = images;
+      await saveDraftDoc(env, id, doc, auth.role);
+      await env.DB.prepare('INSERT INTO revisions (id,at,by_role,action,entity,entity_id,diff) VALUES (?,?,?,?,?,?,?)')
+        .bind(randomId(16), new Date().toISOString(), auth.role, 'dish.image.add', 'dish', id, JSON.stringify({ src })).run();
+      return json({ ok: true, src, images, commit: up.commit });
+    }
+    const imgDel = path.match(/^\/api\/dishes\/([\w-]+)\/image\/(\d+)$/);
+    if (imgDel && method === 'DELETE') {
+      if (!ROLES[auth.role].canPublish) return fail(403, 'FORBIDDEN_EDIT', '只有店长可以删除照片');
+      const id = imgDel[1];
+      const index = parseInt(imgDel[2], 10);
+      const doc = await loadDoc(env, id);
+      if (!doc || !Array.isArray(doc.images)) return fail(404, 'IMAGE_NOT_FOUND', '这张照片不存在');
+      const removed = doc.images.splice(index, 1)[0];
+      await saveDraftDoc(env, id, doc, auth.role);
+      return json({ ok: true, removed: removed?.src ?? null, images: doc.images });
+    }
 
     const dishMatch = path.match(/^\/api\/dishes\/([\w-]+)$/);
     if (dishMatch) {
