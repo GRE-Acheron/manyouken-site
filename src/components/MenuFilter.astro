@@ -105,7 +105,7 @@ const { lang } = Astro.props;
     background: var(--tea-tint);
   }
 
-  html[data-diet-open] .rail__toggle {
+  :global(html[data-diet-open]) :global(.rail__toggle) {
     visibility: hidden;
   }
 
@@ -308,6 +308,8 @@ const { lang } = Astro.props;
       scrim.hidden = !state;
       root.classList.toggle('is-open', !!state);
       document.documentElement.toggleAttribute('data-diet-open', !!state);
+      const railToggle = document.querySelector('.rail__toggle');
+      if (railToggle) railToggle.style.visibility = state ? 'hidden' : '';
       fab.setAttribute('aria-expanded', state ? 'true' : 'false');
       document.documentElement.style.overflow = state ? 'hidden' : '';
       if (state) dialog.querySelector('.diet__chip')?.focus();
