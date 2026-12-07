@@ -210,10 +210,7 @@ function renderDishes() {
               ${d.visible === false ? '<span class="pill pill--hidden">隐藏</span>' : ''}
             </div>
           </div>
-          <div class="dish__right">
-        <div class="dish__price">${money(d.price)}</div>
-        <button class="btn btn--ghost btn--sm" data-quick-status="${esc(d.id)}">${d.status === 'sold_out' ? '恢复' : '售罄'}</button>
-      </div>
+          <div class="dish__price">${money(d.price)}</div>
         </article>`).join('')}
     </div>
     <p class="muted" style="margin-top:14px">${list.length} 条</p>`;
