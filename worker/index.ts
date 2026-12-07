@@ -383,6 +383,15 @@ async function publish(env: Env, role: Role): Promise<Response> {
   for (const row of pending.results ?? []) {
     if (row.deleted === 1) {
       await env.DB.prepare('DELETE FROM dishes_published WHERE id = ?').bind(row.id).run();
+      // 同步标签关系到 dish_tags（前台筛选读这张表）
+      try {
+        const syncDoc = JSON.parse(row.doc ?? '{}');
+        const syncTags = Array.isArray(syncDoc.tags) ? (syncDoc.tags as string[]) : [];
+        await env.DB.prepare('DELETE FROM dish_tags WHERE dish_id = ?').bind(row.id).run();
+        for (const tagId of syncTags) {
+          await env.DB.prepare('INSERT OR REPLACE INTO dish_tags (dish_id, tag_id) VALUES (?,?)').bind(row.id, tagId).run();
+        }
+      } catch {}
       await env.DB.prepare('DELETE FROM dishes_draft WHERE id = ?').bind(row.id).run();
     } else {
       const exist = await env.DB.prepare('SELECT id FROM dishes_published WHERE id = ?').bind(row.id).first<any>();

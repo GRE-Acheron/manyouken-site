@@ -506,7 +506,9 @@
       "images": [],
       "tags": [
         "ドリンク",
-        "中国茶"
+        "中国茶",
+        "temp-cold",
+        "time-quick"
       ],
       "updatedAt": "2026-12-07"
     },
@@ -556,7 +558,9 @@
       "images": [],
       "tags": [
         "ドリンク",
-        "日本茶"
+        "日本茶",
+        "temp-cold",
+        "time-quick"
       ],
       "updatedAt": "2026-12-07"
     },
@@ -606,7 +610,9 @@
       "images": [],
       "tags": [
         "ドリンク",
-        "自家製"
+        "自家製",
+        "temp-cold",
+        "time-quick"
       ],
       "updatedAt": "2026-12-07"
     },
@@ -655,7 +661,9 @@
       "allergens": [],
       "images": [],
       "tags": [
-        "ドリンク"
+        "ドリンク",
+        "temp-cold",
+        "time-quick"
       ],
       "updatedAt": "2026-12-07"
     },
@@ -704,7 +712,9 @@
       "allergens": [],
       "images": [],
       "tags": [
-        "ドリンク"
+        "ドリンク",
+        "temp-cold",
+        "time-quick"
       ],
       "updatedAt": "2026-12-07"
     },
@@ -753,7 +763,9 @@
       "allergens": [],
       "images": [],
       "tags": [
-        "ドリンク"
+        "ドリンク",
+        "temp-cold",
+        "time-quick"
       ],
       "updatedAt": "2026-12-07"
     },
@@ -803,7 +815,9 @@
       "images": [],
       "tags": [
         "お酒",
-        "ビール"
+        "ビール",
+        "temp-cold",
+        "time-quick"
       ],
       "updatedAt": "2026-12-07"
     },
@@ -853,7 +867,9 @@
       "images": [],
       "tags": [
         "お酒",
-        "ビール"
+        "ビール",
+        "temp-cold",
+        "time-quick"
       ],
       "updatedAt": "2026-12-07"
     },
@@ -903,7 +919,9 @@
       "images": [],
       "tags": [
         "ドリンク",
-        "ノンアルコール"
+        "ノンアルコール",
+        "temp-cold",
+        "time-quick"
       ],
       "updatedAt": "2026-12-07"
     },
@@ -953,7 +971,9 @@
       "images": [],
       "tags": [
         "お酒",
-        "サワー"
+        "サワー",
+        "temp-cold",
+        "time-quick"
       ],
       "updatedAt": "2026-12-07"
     },
@@ -1003,7 +1023,9 @@
       "images": [],
       "tags": [
         "お酒",
-        "サワー"
+        "サワー",
+        "temp-cold",
+        "time-quick"
       ],
       "updatedAt": "2026-12-07"
     },
@@ -1053,7 +1075,9 @@
       "images": [],
       "tags": [
         "お酒",
-        "サワー"
+        "サワー",
+        "temp-cold",
+        "time-quick"
       ],
       "updatedAt": "2026-12-07"
     },
@@ -1103,7 +1127,9 @@
       "images": [],
       "tags": [
         "お酒",
-        "サワー"
+        "サワー",
+        "temp-cold",
+        "time-quick"
       ],
       "updatedAt": "2026-12-07"
     },
@@ -1153,7 +1179,9 @@
       "images": [],
       "tags": [
         "お酒",
-        "ハイボール"
+        "ハイボール",
+        "temp-cold",
+        "time-quick"
       ],
       "updatedAt": "2026-12-07"
     },
@@ -1203,7 +1231,9 @@
       "images": [],
       "tags": [
         "お酒",
-        "ハイボール"
+        "ハイボール",
+        "temp-cold",
+        "time-quick"
       ],
       "updatedAt": "2026-12-07"
     },
@@ -1253,7 +1283,9 @@
       "images": [],
       "tags": [
         "お酒",
-        "サワー"
+        "サワー",
+        "temp-cold",
+        "time-quick"
       ],
       "updatedAt": "2026-12-07"
     },
@@ -1303,7 +1335,9 @@
       "images": [],
       "tags": [
         "お酒",
-        "サワー"
+        "サワー",
+        "temp-cold",
+        "time-quick"
       ],
       "updatedAt": "2026-12-07"
     },
@@ -1354,7 +1388,9 @@
       "tags": [
         "お酒",
         "サワー",
-        "自家製"
+        "自家製",
+        "temp-cold",
+        "time-quick"
       ],
       "updatedAt": "2026-12-07"
     },
@@ -1404,7 +1440,9 @@
       "images": [],
       "tags": [
         "お酒",
-        "サワー"
+        "サワー",
+        "temp-cold",
+        "time-quick"
       ],
       "updatedAt": "2026-12-07"
     },
@@ -1454,7 +1492,9 @@
       "images": [],
       "tags": [
         "お酒",
-        "ハイボール"
+        "ハイボール",
+        "temp-cold",
+        "time-quick"
       ],
       "updatedAt": "2026-12-07"
     },
@@ -1504,7 +1544,9 @@
       "images": [],
       "tags": [
         "お酒",
-        "ハイボール"
+        "ハイボール",
+        "temp-cold",
+        "time-quick"
       ],
       "updatedAt": "2026-12-07"
     },
@@ -1554,7 +1596,9 @@
       "images": [],
       "tags": [
         "お酒",
-        "ハイボール"
+        "ハイボール",
+        "temp-cold",
+        "time-quick"
       ],
       "updatedAt": "2026-12-07"
     },
@@ -1604,7 +1648,9 @@
       "images": [],
       "tags": [
         "お酒",
-        "ハイボール"
+        "ハイボール",
+        "temp-cold",
+        "time-quick"
       ],
       "updatedAt": "2026-12-07"
     },
@@ -1654,7 +1700,9 @@
       "images": [],
       "tags": [
         "お酒",
-        "ハイボール"
+        "ハイボール",
+        "temp-cold",
+        "time-quick"
       ],
       "updatedAt": "2026-12-07"
     },
@@ -1705,7 +1753,9 @@
       "tags": [
         "お酒",
         "ハイボール",
-        "プレミアム"
+        "プレミアム",
+        "temp-cold",
+        "time-quick"
       ],
       "updatedAt": "2026-12-07"
     },
@@ -1756,7 +1806,9 @@
       "tags": [
         "お酒",
         "ハイボール",
-        "プレミアム"
+        "プレミアム",
+        "temp-cold",
+        "time-quick"
       ],
       "updatedAt": "2026-12-07"
     },
@@ -1807,7 +1859,9 @@
       "tags": [
         "お酒",
         "ハイボール",
-        "プレミアム"
+        "プレミアム",
+        "temp-cold",
+        "time-quick"
       ],
       "updatedAt": "2026-12-07"
     },
@@ -1857,7 +1911,9 @@
       "images": [],
       "tags": [
         "お酒",
-        "焼酎"
+        "焼酎",
+        "temp-hot",
+        "time-quick"
       ],
       "updatedAt": "2026-12-07"
     },
@@ -1907,7 +1963,9 @@
       "images": [],
       "tags": [
         "お酒",
-        "焼酎"
+        "焼酎",
+        "temp-hot",
+        "time-quick"
       ],
       "updatedAt": "2026-12-07"
     },
@@ -1958,7 +2016,9 @@
       "tags": [
         "お酒",
         "焼酎",
-        "芋"
+        "芋",
+        "temp-hot",
+        "time-quick"
       ],
       "updatedAt": "2026-12-07"
     },
@@ -2009,7 +2069,9 @@
       "tags": [
         "お酒",
         "焼酎",
-        "芋"
+        "芋",
+        "temp-hot",
+        "time-quick"
       ],
       "updatedAt": "2026-12-07"
     },
@@ -2059,7 +2121,9 @@
       "images": [],
       "tags": [
         "お酒",
-        "日本酒"
+        "日本酒",
+        "temp-hot",
+        "time-quick"
       ],
       "updatedAt": "2026-12-07"
     },
@@ -2109,7 +2173,9 @@
       "images": [],
       "tags": [
         "お酒",
-        "日本酒"
+        "日本酒",
+        "temp-hot",
+        "time-quick"
       ],
       "updatedAt": "2026-12-07"
     },
@@ -2159,7 +2225,9 @@
       "images": [],
       "tags": [
         "お酒",
-        "日本酒"
+        "日本酒",
+        "temp-hot",
+        "time-quick"
       ],
       "updatedAt": "2026-12-07"
     },
@@ -2209,7 +2277,9 @@
       "images": [],
       "tags": [
         "お酒",
-        "日本酒"
+        "日本酒",
+        "temp-hot",
+        "time-quick"
       ],
       "updatedAt": "2026-12-07"
     },
@@ -2260,7 +2330,9 @@
       "tags": [
         "お酒",
         "ウィスキー",
-        "プレミアム"
+        "プレミアム",
+        "temp-hot",
+        "time-quick"
       ],
       "updatedAt": "2026-12-07"
     },
@@ -2311,7 +2383,9 @@
       "tags": [
         "お酒",
         "ウィスキー",
-        "プレミアム"
+        "プレミアム",
+        "temp-hot",
+        "time-quick"
       ],
       "updatedAt": "2026-12-07"
     },
@@ -2362,7 +2436,9 @@
       "tags": [
         "お酒",
         "ウィスキー",
-        "プレミアム"
+        "プレミアム",
+        "temp-hot",
+        "time-quick"
       ],
       "updatedAt": "2026-12-07"
     },
@@ -2413,7 +2489,9 @@
       "tags": [
         "お酒",
         "ウィスキー",
-        "世界"
+        "世界",
+        "temp-hot",
+        "time-quick"
       ],
       "updatedAt": "2026-12-07"
     },
@@ -2464,7 +2542,9 @@
       "tags": [
         "お酒",
         "ウィスキー",
-        "世界"
+        "世界",
+        "temp-hot",
+        "time-quick"
       ],
       "updatedAt": "2026-12-07"
     },
@@ -2515,7 +2595,9 @@
       "tags": [
         "お酒",
         "ウィスキー",
-        "世界"
+        "世界",
+        "temp-hot",
+        "time-quick"
       ],
       "updatedAt": "2026-12-07"
     },
@@ -2566,7 +2648,9 @@
       "tags": [
         "お酒",
         "ウィスキー",
-        "世界"
+        "世界",
+        "temp-hot",
+        "time-quick"
       ],
       "updatedAt": "2026-12-07"
     },
@@ -2616,7 +2700,9 @@
       "images": [],
       "tags": [
         "お酒",
-        "梅酒"
+        "梅酒",
+        "temp-cold",
+        "time-quick"
       ],
       "updatedAt": "2026-12-07"
     },
@@ -2666,7 +2752,9 @@
       "images": [],
       "tags": [
         "お酒",
-        "梅酒"
+        "梅酒",
+        "temp-cold",
+        "time-quick"
       ],
       "updatedAt": "2026-12-07"
     },
@@ -2716,7 +2804,9 @@
       "images": [],
       "tags": [
         "お酒",
-        "紹興酒"
+        "紹興酒",
+        "temp-hot",
+        "time-quick"
       ],
       "updatedAt": "2026-12-07"
     },
@@ -2766,7 +2856,9 @@
       "images": [],
       "tags": [
         "お酒",
-        "紹興酒"
+        "紹興酒",
+        "temp-hot",
+        "time-quick"
       ],
       "updatedAt": "2026-12-07"
     },
@@ -2816,7 +2908,9 @@
       "images": [],
       "tags": [
         "お酒",
-        "紹興酒"
+        "紹興酒",
+        "temp-hot",
+        "time-quick"
       ],
       "updatedAt": "2026-12-07"
     },
@@ -2866,7 +2960,9 @@
       "images": [],
       "tags": [
         "お酒",
-        "紹興酒"
+        "紹興酒",
+        "temp-hot",
+        "time-quick"
       ],
       "updatedAt": "2026-12-07"
     },
@@ -2916,7 +3012,9 @@
       "images": [],
       "tags": [
         "お酒",
-        "紹興酒"
+        "紹興酒",
+        "temp-hot",
+        "time-quick"
       ],
       "updatedAt": "2026-12-07"
     },
@@ -2966,7 +3064,9 @@
       "images": [],
       "tags": [
         "お酒",
-        "白酒"
+        "白酒",
+        "temp-hot",
+        "time-quick"
       ],
       "updatedAt": "2026-12-07"
     },
@@ -3016,7 +3116,9 @@
       "images": [],
       "tags": [
         "お酒",
-        "白酒"
+        "白酒",
+        "temp-hot",
+        "time-quick"
       ],
       "updatedAt": "2026-12-07"
     },
@@ -3066,7 +3168,9 @@
       "images": [],
       "tags": [
         "お酒",
-        "白酒"
+        "白酒",
+        "temp-hot",
+        "time-quick"
       ],
       "updatedAt": "2026-12-07"
     },
@@ -3117,7 +3221,9 @@
       "tags": [
         "お酒",
         "ワイン",
-        "赤"
+        "赤",
+        "temp-cold",
+        "time-quick"
       ],
       "updatedAt": "2026-12-07"
     },
@@ -3168,7 +3274,9 @@
       "tags": [
         "お酒",
         "ワイン",
-        "白"
+        "白",
+        "temp-cold",
+        "time-quick"
       ],
       "updatedAt": "2026-12-07"
     },
@@ -3219,7 +3327,9 @@
       "tags": [
         "お酒",
         "ワイン",
-        "白"
+        "白",
+        "temp-cold",
+        "time-quick"
       ],
       "updatedAt": "2026-12-07"
     },
@@ -3270,7 +3380,9 @@
       "tags": [
         "お酒",
         "ワイン",
-        "白"
+        "白",
+        "temp-cold",
+        "time-quick"
       ],
       "updatedAt": "2026-12-07"
     },
@@ -3321,7 +3433,9 @@
       "tags": [
         "お酒",
         "ワイン",
-        "赤"
+        "赤",
+        "temp-cold",
+        "time-quick"
       ],
       "updatedAt": "2026-12-07"
     },
@@ -3372,7 +3486,9 @@
       "tags": [
         "お酒",
         "ワイン",
-        "白"
+        "白",
+        "temp-cold",
+        "time-quick"
       ],
       "updatedAt": "2026-12-07"
     },
@@ -3422,7 +3538,9 @@
       "images": [],
       "tags": [
         "お酒",
-        "スパークリング"
+        "スパークリング",
+        "temp-cold",
+        "time-quick"
       ],
       "updatedAt": "2026-12-07"
     },
@@ -3473,7 +3591,9 @@
       "tags": [
         "お酒",
         "シャンパン",
-        "高級"
+        "高級",
+        "temp-cold",
+        "time-quick"
       ],
       "updatedAt": "2026-12-07"
     },
@@ -3524,7 +3644,9 @@
       "tags": [
         "お酒",
         "シャンパン",
-        "高級"
+        "高級",
+        "temp-cold",
+        "time-quick"
       ],
       "updatedAt": "2026-12-07"
     },
@@ -3575,7 +3697,9 @@
       "tags": [
         "お酒",
         "ワイン",
-        "赤"
+        "赤",
+        "temp-cold",
+        "time-quick"
       ],
       "updatedAt": "2026-12-07"
     },
@@ -3626,7 +3750,9 @@
       "tags": [
         "お酒",
         "ワイン",
-        "赤"
+        "赤",
+        "temp-cold",
+        "time-quick"
       ],
       "updatedAt": "2026-12-07"
     },
@@ -3677,7 +3803,9 @@
       "tags": [
         "ドリンク",
         "中国茶",
-        "烏龍茶"
+        "烏龍茶",
+        "temp-hot",
+        "time-quick"
       ],
       "updatedAt": "2026-12-07"
     },
@@ -3728,7 +3856,9 @@
       "tags": [
         "ドリンク",
         "中国茶",
-        "岩茶"
+        "岩茶",
+        "temp-hot",
+        "time-quick"
       ],
       "updatedAt": "2026-12-07"
     },
@@ -3779,7 +3909,9 @@
       "tags": [
         "ドリンク",
         "中国茶",
-        "紅茶"
+        "紅茶",
+        "temp-hot",
+        "time-quick"
       ],
       "updatedAt": "2026-12-07"
     },
@@ -3830,7 +3962,9 @@
       "tags": [
         "ドリンク",
         "中国茶",
-        "花茶"
+        "花茶",
+        "temp-hot",
+        "time-quick"
       ],
       "updatedAt": "2026-12-07"
     },
@@ -3881,7 +4015,9 @@
       "tags": [
         "ドリンク",
         "中国茶",
-        "緑茶"
+        "緑茶",
+        "temp-hot",
+        "time-quick"
       ],
       "updatedAt": "2026-12-07"
     },
@@ -3932,7 +4068,9 @@
       "tags": [
         "ドリンク",
         "中国茶",
-        "花茶"
+        "花茶",
+        "temp-hot",
+        "time-quick"
       ],
       "updatedAt": "2026-12-07"
     },
@@ -3983,7 +4121,9 @@
         "コース",
         "11品",
         "飲み放題追加可",
-        "予約専用"
+        "予約専用",
+        "temp-hot",
+        "time-slow"
       ],
       "updatedAt": "2026-12-07"
     },
@@ -4034,7 +4174,9 @@
         "コース",
         "17品",
         "飲み放題追加可",
-        "予約専用"
+        "予約専用",
+        "temp-hot",
+        "time-slow"
       ],
       "updatedAt": "2026-12-07"
     },
@@ -4103,7 +4245,9 @@
         "19品",
         "高級",
         "飲み放題追加可",
-        "予約専用"
+        "予約専用",
+        "temp-hot",
+        "time-slow"
       ],
       "updatedAt": "2026-12-07"
     },
@@ -4152,7 +4296,9 @@
       "images": [],
       "tags": [
         "デザート",
-        "手作り"
+        "手作り",
+        "temp-cold",
+        "time-quick"
       ],
       "updatedAt": "2026-12-07"
     },
@@ -4201,7 +4347,9 @@
       "images": [],
       "tags": [
         "デザート",
-        "マンゴー"
+        "マンゴー",
+        "temp-cold",
+        "time-quick"
       ],
       "updatedAt": "2026-12-07"
     },
@@ -4250,7 +4398,9 @@
       "images": [],
       "tags": [
         "デザート",
-        "タピオカ"
+        "タピオカ",
+        "temp-cold",
+        "time-quick"
       ],
       "updatedAt": "2026-12-07"
     },
@@ -4299,7 +4449,9 @@
       "images": [],
       "tags": [
         "デザート",
-        "ごま"
+        "ごま",
+        "temp-cold",
+        "time-quick"
       ],
       "count": {
         "ja": "2個",
@@ -4359,7 +4511,9 @@
       "images": [],
       "tags": [
         "デザート",
-        "揚げ"
+        "揚げ",
+        "temp-cold",
+        "time-quick"
       ],
       "count": {
         "ja": "2個",
@@ -4438,7 +4592,10 @@
       "tags": [
         "蒸し点心",
         "手作り",
-        "海老"
+        "海老",
+        "temp-hot",
+        "type-starter",
+        "time-quick"
       ],
       "count": {
         "ja": "2個",
@@ -4517,7 +4674,10 @@
       "tags": [
         "蒸し点心",
         "手作り",
-        "豚肉・海老"
+        "豚肉・海老",
+        "temp-hot",
+        "type-starter",
+        "time-quick"
       ],
       "count": {
         "ja": "2個",
@@ -4599,7 +4759,10 @@
       ],
       "tags": [
         "蒸し点心",
-        "蟹"
+        "蟹",
+        "temp-hot",
+        "type-starter",
+        "time-quick"
       ],
       "count": {
         "ja": "2個",
@@ -4677,7 +4840,11 @@
           "height": 440
         }
       ],
-      "tags": [],
+      "tags": [
+        "temp-hot",
+        "type-starter",
+        "time-quick"
+      ],
       "count": {
         "ja": "2個",
         "en": "2 pcs",
@@ -4738,7 +4905,10 @@
       "tags": [
         "蒸し点心",
         "高級",
-        "ふかひれ"
+        "ふかひれ",
+        "temp-hot",
+        "type-starter",
+        "time-quick"
       ],
       "count": {
         "ja": "2個",
@@ -4799,7 +4969,10 @@
       "images": [],
       "tags": [
         "蒸し点心",
-        "チャーシュー"
+        "チャーシュー",
+        "temp-hot",
+        "type-starter",
+        "time-quick"
       ],
       "count": {
         "ja": "2個",
@@ -4860,7 +5033,10 @@
       "images": [],
       "tags": [
         "蒸し点心",
-        "豆鼓"
+        "豆鼓",
+        "temp-hot",
+        "type-starter",
+        "time-quick"
       ],
       "updatedAt": "2026-12-07"
     },
@@ -4910,7 +5086,10 @@
       "images": [],
       "tags": [
         "蒸し点心",
-        "薬膳，林さんのおすすめ"
+        "薬膳，林さんのおすすめ",
+        "temp-hot",
+        "type-starter",
+        "time-quick"
       ],
       "updatedAt": "2026-12-07"
     },
@@ -4960,7 +5139,10 @@
       "images": [],
       "tags": [
         "蒸し点心",
-        "蓮の葉"
+        "蓮の葉",
+        "temp-hot",
+        "type-starter",
+        "time-quick"
       ],
       "updatedAt": "2026-12-07"
     },
@@ -5029,7 +5211,10 @@
         "蒸し点心",
         "手作り",
         "ニラ",
-        "海老"
+        "海老",
+        "temp-hot",
+        "type-starter",
+        "time-quick"
       ],
       "count": {
         "ja": "2個",
@@ -5107,7 +5292,10 @@
       ],
       "tags": [
         "焼き点心",
-        "大根"
+        "大根",
+        "temp-hot",
+        "type-starter",
+        "time-quick"
       ],
       "count": {
         "ja": "2個",
@@ -5168,7 +5356,11 @@
         "[object Object]"
       ],
       "images": [],
-      "tags": [],
+      "tags": [
+        "temp-hot",
+        "type-starter",
+        "time-quick"
+      ],
       "count": {
         "ja": "2個",
         "en": "2 pcs",
@@ -5228,7 +5420,10 @@
       "images": [],
       "tags": [
         "揚げ点心",
-        "手作り"
+        "手作り",
+        "temp-hot",
+        "type-starter",
+        "time-quick"
       ],
       "count": {
         "ja": "2個",
@@ -5307,7 +5502,10 @@
       "tags": [
         "揚げ点心",
         "海老",
-        "湯葉"
+        "湯葉",
+        "temp-hot",
+        "type-starter",
+        "time-quick"
       ],
       "count": {
         "ja": "2本",
@@ -5369,7 +5567,10 @@
       "tags": [
         "揚げ点心",
         "海老",
-        "名物"
+        "名物",
+        "temp-hot",
+        "type-starter",
+        "time-quick"
       ],
       "count": {
         "ja": "2本",
@@ -5431,7 +5632,10 @@
       "tags": [
         "揚げ点心",
         "五目",
-        "もち"
+        "もち",
+        "temp-hot",
+        "type-starter",
+        "time-quick"
       ],
       "count": {
         "ja": "2個",
@@ -5509,7 +5713,10 @@
       ],
       "tags": [
         "揚げ点心",
-        "五目"
+        "五目",
+        "temp-hot",
+        "type-starter",
+        "time-quick"
       ],
       "count": {
         "ja": "2本",
@@ -5570,7 +5777,10 @@
       "images": [],
       "tags": [
         "揚げ点心",
-        "名物"
+        "名物",
+        "temp-hot",
+        "type-starter",
+        "time-quick"
       ],
       "count": {
         "ja": "5個",
@@ -5630,7 +5840,9 @@
       "images": [],
       "tags": [
         "逸品料理",
-        "冷菜"
+        "冷菜",
+        "temp-hot",
+        "time-slow"
       ],
       "updatedAt": "2026-12-07"
     },
@@ -5679,7 +5891,10 @@
       "images": [],
       "tags": [
         "逸品料理",
-        "冷菜"
+        "冷菜",
+        "temp-hot",
+        "time-slow",
+        "type-meat"
       ],
       "updatedAt": "2026-12-07"
     },
@@ -5728,7 +5943,11 @@
       "images": [],
       "tags": [
         "逸品料理",
-        "四川料理"
+        "四川料理",
+        "temp-hot",
+        "time-slow",
+        "type-meat",
+        "type-veg"
       ],
       "updatedAt": "2026-12-07"
     },
@@ -5777,7 +5996,9 @@
       "images": [],
       "tags": [
         "逸品料理",
-        "冷菜"
+        "冷菜",
+        "temp-hot",
+        "time-slow"
       ],
       "updatedAt": "2026-12-07"
     },
@@ -5826,7 +6047,9 @@
       "images": [],
       "tags": [
         "逸品料理",
-        "自家製"
+        "自家製",
+        "temp-hot",
+        "time-slow"
       ],
       "updatedAt": "2026-12-07"
     },
@@ -5874,7 +6097,9 @@
       "allergens": [],
       "images": [],
       "tags": [
-        "逸品料理"
+        "逸品料理",
+        "temp-hot",
+        "time-slow"
       ],
       "updatedAt": "2026-12-07"
     },
@@ -5923,7 +6148,9 @@
       "images": [],
       "tags": [
         "逸品料理",
-        "冷菜"
+        "冷菜",
+        "temp-hot",
+        "time-slow"
       ],
       "updatedAt": "2026-12-07"
     },
@@ -5971,7 +6198,11 @@
       "allergens": [],
       "images": [],
       "tags": [
-        "逸品料理"
+        "逸品料理",
+        "temp-hot",
+        "time-slow",
+        "type-meat",
+        "type-veg"
       ],
       "updatedAt": "2026-12-07"
     },
@@ -6019,7 +6250,10 @@
       "allergens": [],
       "images": [],
       "tags": [
-        "逸品料理"
+        "逸品料理",
+        "temp-hot",
+        "time-slow",
+        "type-veg"
       ],
       "updatedAt": "2026-12-07"
     },
@@ -6084,7 +6318,10 @@
         }
       ],
       "tags": [
-        "逸品料理"
+        "逸品料理",
+        "temp-hot",
+        "time-slow",
+        "type-veg"
       ],
       "updatedAt": "2026-12-07"
     },
@@ -6134,7 +6371,9 @@
       "tags": [
         "逸品料理",
         "海鮮",
-        "XO醤"
+        "XO醤",
+        "temp-hot",
+        "time-slow"
       ],
       "updatedAt": "2026-12-07"
     },
@@ -6184,7 +6423,9 @@
       "tags": [
         "逸品料理",
         "玉子",
-        "マヨネーズ"
+        "マヨネーズ",
+        "temp-hot",
+        "time-slow"
       ],
       "updatedAt": "2026-12-07"
     },
@@ -6234,7 +6475,9 @@
       "tags": [
         "逸品料理",
         "玉子",
-        "チリソース"
+        "チリソース",
+        "temp-hot",
+        "time-slow"
       ],
       "updatedAt": "2026-12-07"
     },
@@ -6300,7 +6543,9 @@
       ],
       "tags": [
         "逸品料理",
-        "海老"
+        "海老",
+        "temp-hot",
+        "time-slow"
       ],
       "updatedAt": "2026-12-07"
     },
@@ -6349,7 +6594,10 @@
       "images": [],
       "tags": [
         "逸品料理",
-        "香港伝統"
+        "香港伝統",
+        "temp-hot",
+        "time-slow",
+        "type-meat"
       ],
       "updatedAt": "2026-12-07"
     },
@@ -6399,7 +6647,11 @@
       "tags": [
         "逸品料理",
         "和牛",
-        "高級"
+        "高級",
+        "temp-hot",
+        "time-slow",
+        "type-meat",
+        "type-veg"
       ],
       "updatedAt": "2026-12-07"
     },
@@ -6448,7 +6700,10 @@
       "images": [],
       "tags": [
         "逸品料理",
-        "牛肉"
+        "牛肉",
+        "temp-hot",
+        "time-slow",
+        "type-meat"
       ],
       "updatedAt": "2026-12-07"
     },
@@ -6497,7 +6752,10 @@
       "images": [],
       "tags": [
         "逸品料理",
-        "国産豚"
+        "国産豚",
+        "temp-hot",
+        "time-slow",
+        "type-meat"
       ],
       "updatedAt": "2026-12-07"
     },
@@ -6546,7 +6804,10 @@
       "images": [],
       "tags": [
         "逸品料理",
-        "国産豚"
+        "国産豚",
+        "temp-hot",
+        "time-slow",
+        "type-meat"
       ],
       "updatedAt": "2026-12-07"
     },
@@ -6595,7 +6856,9 @@
       "images": [],
       "tags": [
         "逸品料理",
-        "ふかひれ"
+        "ふかひれ",
+        "temp-hot",
+        "time-slow"
       ],
       "updatedAt": "2026-12-07"
     },
@@ -6644,7 +6907,9 @@
       "images": [],
       "tags": [
         "逸品料理",
-        "アワビ"
+        "アワビ",
+        "temp-hot",
+        "time-slow"
       ],
       "updatedAt": "2026-12-07"
     },
@@ -6693,7 +6958,10 @@
       "images": [],
       "tags": [
         "逸品料理",
-        "ふかひれ"
+        "ふかひれ",
+        "temp-hot",
+        "time-slow",
+        "type-soup"
       ],
       "updatedAt": "2026-12-07"
     },
@@ -6742,7 +7010,10 @@
       "images": [],
       "tags": [
         "逸品料理",
-        "ふかひれ"
+        "ふかひれ",
+        "temp-hot",
+        "time-slow",
+        "type-soup"
       ],
       "updatedAt": "2026-12-07"
     },
@@ -6790,7 +7061,9 @@
       "images": [],
       "tags": [
         "前菜",
-        "メンマ"
+        "メンマ",
+        "temp-hot",
+        "time-slow"
       ],
       "updatedAt": "2026-12-07"
     },
@@ -6838,7 +7111,9 @@
       "images": [],
       "tags": [
         "豆腐",
-        "辛味"
+        "辛味",
+        "temp-hot",
+        "time-slow"
       ],
       "updatedAt": "2026-12-07"
     },
@@ -6886,7 +7161,10 @@
       "images": [],
       "tags": [
         "海老",
-        "野菜"
+        "野菜",
+        "temp-hot",
+        "time-slow",
+        "type-veg"
       ],
       "updatedAt": "2026-12-07"
     },
@@ -6952,7 +7230,9 @@
       ],
       "tags": [
         "ランチセット",
-        "麺セット"
+        "麺セット",
+        "temp-hot",
+        "time-quick"
       ],
       "count": {
         "zh-CN": null,
@@ -7030,7 +7310,9 @@
       "tags": [
         "ランチセット",
         "麺セット",
-        "塩"
+        "塩",
+        "temp-hot",
+        "time-quick"
       ],
       "updatedAt": "2026-12-07"
     },
@@ -7080,7 +7362,9 @@
       "tags": [
         "ランチセット",
         "麺セット",
-        "豚"
+        "豚",
+        "temp-hot",
+        "time-quick"
       ],
       "updatedAt": "2026-12-07"
     },
@@ -7130,7 +7414,9 @@
       "tags": [
         "ランチセット",
         "麺セット",
-        "香港"
+        "香港",
+        "temp-hot",
+        "time-quick"
       ],
       "updatedAt": "2026-12-07"
     },
@@ -7180,7 +7466,9 @@
       "tags": [
         "ランチセット",
         "麺セット",
-        "担々麺"
+        "担々麺",
+        "temp-hot",
+        "time-quick"
       ],
       "updatedAt": "2026-12-07"
     },
@@ -7229,7 +7517,9 @@
       "tags": [
         "ランチセット",
         "麺セット",
-        "鶏"
+        "鶏",
+        "temp-hot",
+        "time-quick"
       ],
       "updatedAt": "2026-12-07"
     },
@@ -7278,7 +7568,9 @@
       "tags": [
         "ランチセット",
         "ご飯もの",
-        "豚"
+        "豚",
+        "temp-hot",
+        "time-quick"
       ],
       "updatedAt": "2026-12-07"
     },
@@ -7327,7 +7619,9 @@
       "tags": [
         "ランチセット",
         "ご飯もの",
-        "牛"
+        "牛",
+        "temp-hot",
+        "time-quick"
       ],
       "updatedAt": "2026-12-07"
     },
@@ -7395,7 +7689,10 @@
       "tags": [
         "看板商品",
         "麺類",
-        "醤油"
+        "醤油",
+        "temp-hot",
+        "type-soup",
+        "time-slow"
       ],
       "updatedAt": "2026-12-07"
     },
@@ -7463,7 +7760,10 @@
       "tags": [
         "看板商品",
         "麺類",
-        "塩"
+        "塩",
+        "temp-hot",
+        "type-soup",
+        "time-slow"
       ],
       "updatedAt": "2026-12-07"
     },
@@ -7530,7 +7830,10 @@
       ],
       "tags": [
         "麺類",
-        "国産豚"
+        "国産豚",
+        "temp-hot",
+        "type-soup",
+        "time-slow"
       ],
       "updatedAt": "2026-12-07"
     },
@@ -7597,7 +7900,10 @@
       ],
       "tags": [
         "麺類",
-        "香港伝統"
+        "香港伝統",
+        "temp-hot",
+        "type-soup",
+        "time-slow"
       ],
       "updatedAt": "2026-12-07"
     },
@@ -7664,7 +7970,10 @@
       ],
       "tags": [
         "麺類",
-        "胡麻"
+        "胡麻",
+        "temp-hot",
+        "type-soup",
+        "time-slow"
       ],
       "updatedAt": "2026-12-07"
     },
@@ -7731,7 +8040,9 @@
       ],
       "tags": [
         "ご飯",
-        "ワンタンスープ付き"
+        "ワンタンスープ付き",
+        "temp-hot",
+        "time-slow"
       ],
       "updatedAt": "2026-12-07"
     },
@@ -7781,7 +8092,9 @@
       "images": [],
       "tags": [
         "ご飯",
-        "夕食のみ"
+        "夕食のみ",
+        "temp-hot",
+        "time-slow"
       ],
       "updatedAt": "2026-12-07"
     },
@@ -7831,7 +8144,9 @@
       "images": [],
       "tags": [
         "ご飯",
-        "夕食のみ"
+        "夕食のみ",
+        "temp-hot",
+        "time-slow"
       ],
       "updatedAt": "2026-12-07"
     },
@@ -7881,7 +8196,10 @@
       "images": [],
       "tags": [
         "お粥",
-        "夕食のみ"
+        "夕食のみ",
+        "temp-hot",
+        "type-soup",
+        "time-slow"
       ],
       "updatedAt": "2026-12-07"
     },
@@ -7931,7 +8249,10 @@
       "images": [],
       "tags": [
         "お粥",
-        "夕食のみ"
+        "夕食のみ",
+        "temp-hot",
+        "type-soup",
+        "time-slow"
       ],
       "updatedAt": "2026-12-07"
     },
@@ -7980,7 +8301,10 @@
       "images": [],
       "tags": [
         "麺",
-        "鶏"
+        "鶏",
+        "temp-hot",
+        "type-soup",
+        "time-slow"
       ],
       "updatedAt": "2026-12-07"
     },
@@ -8030,7 +8354,10 @@
       "tags": [
         "スープ",
         "ワンタン",
-        "名物"
+        "名物",
+        "temp-hot",
+        "type-soup",
+        "time-quick"
       ],
       "count": {
         "ja": "10個",
@@ -8092,7 +8419,9 @@
         "茶宴",
         "セット",
         "点心5品",
-        "麺6選1"
+        "麺6選1",
+        "temp-hot",
+        "time-slow"
       ],
       "updatedAt": "2026-12-07"
     }
