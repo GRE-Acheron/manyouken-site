@@ -30,10 +30,10 @@ node server\index.mjs
 
 | 合言葉 | 权限 |
 | --- | --- |
-| `MANYOKEN` | 店长：可发布、可改全部内容 |
+| `LIN` | 店长：可发布、可改全部内容 |
 | `MYK` | 店员：可改内容，但看不到「发布」 |
 
-合言葉可用环境变量 `ADMIN_PHRASE` / `STAFF_PHRASE` 改。会话保存在 Cookie 里，手机上一次登录一年有效。
+合言葉存在 Workers Secret（`ADMIN_PASSPHRASE` / `STAFF_PASSPHRASE`），改完即时生效；会话在 Cookie 里，手机上一次登录一年有效。
 
 > 机翻：菜品以日语为基准。其他语言留空时，保存后服务端会自动用 Google 机翻补上；也可以在编辑页点「机翻日语 → xx」手动生成再微调。
 
@@ -160,7 +160,7 @@ robocopy public\images\dish D:\backup\manyoken\images /E
 | `GITHUB_REPO` | `GRE-Acheron/manyouken-site` |
 | `GITHUB_BRANCH` | `main` |
 | `DEPLOY_HOOK_URL` | Vercel 项目的 Deploy Hook（可留空，GitHub 提交本身就会触发 Vercel） |
-| `ADMIN_PHRASE` / `STAFF_PHRASE` | 可选，默认 `MANYOKEN` / `MYK` |
+| `ADMIN_PASSPHRASE` / `STAFF_PASSPHRASE` | 当前线上为 `LIN` / `MYK`（Workers Secret，改后即时生效） |
 
 5. 部署完成后得到 `https://manyoken-admin.onrender.com` 之类的地址
 
@@ -169,7 +169,7 @@ robocopy public\images\dish D:\backup\manyoken\images /E
 ### 8.3 手机安装
 
 1. 手机打开 `https://<后端地址>/admin/`
-2. 输入 `MANYOKEN`（店长）或 `MYK`（店员）
+2. 输入 `LIN`（店长）或 `MYK`（店员）
 3. iOS：分享 → 添加到主屏幕；Android：菜单 → 安装应用
 4. 之后点桌面图标即进，不用再输地址
 
