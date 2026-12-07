@@ -13,13 +13,16 @@ const PREFIX: Record<string, string> = { set: 'lunch-set', 'tea-party': 'tea-par
 
 
 async function ghCommit(env: Env, files: Record<string, string>, message: string) {
-  if (!env.GITHUB_TOKEN || !env.GITHUB_REPO) {
+  const clean = (v: any) => String(v ?? '').replace(/^\uFEFF/, '').replace(/[\s\uFEFF]+$/g, '').trim();
+  const token = clean(env.GITHUB_TOKEN);
+  const repo = clean(env.GITHUB_REPO);
+  if (!token || !repo) {
     return { ok: false, error: 'GITHUB_NOT_CONFIGURED', hint: '在 Cloudflare 里配置 GITHUB_TOKEN 与 GITHUB_REPO' };
   }
   const branch = env.GITHUB_BRANCH || 'main';
-  const base = `https://api.github.com/repos/${env.GITHUB_REPO}/git`;
+  const base = `https://api.github.com/repos/${repo}/git`;
   const h: Record<string, string> = {
-    authorization: `Bearer ${env.GITHUB_TOKEN}`,
+    authorization: `Bearer ${token}`,
     accept: 'application/vnd.github+json',
     'user-agent': 'manyoken-admin',
     'content-type': 'application/json',
