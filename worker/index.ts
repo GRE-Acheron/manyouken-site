@@ -816,8 +816,10 @@ async function handle(req: Request, env: Env): Promise<Response> {
            LEFT JOIN dishes_draft d ON d.id = p.id WHERE p.id = ?`
         ).bind(id).first<any>();
         if (!row) return fail(404, 'DISH_NOT_FOUND', `菜品 ${id} 不存在`);
-        const doc = JSON.parse(row.doc);
+        const publishedDoc = JSON.parse(row.doc ?? '{}');
         const draftDoc = row.draft_doc ? JSON.parse(row.draft_doc) : null;
+        /* 草稿覆盖已发布，否则改完再打开会回到旧值 */
+        const doc = { ...publishedDoc, ...(draftDoc ?? {}) };
         const dish = {
           ...row,
           ...doc,
