@@ -8,6 +8,7 @@ const app = document.getElementById('app');
 
 const state = {
   user: null,
+  members: [],
   handbook: [],
   schedule: [],
   tagGroups: [],
@@ -106,6 +107,7 @@ const TABS = [
   ['store', '店铺'],
   ['services', '服务'],
   ['i18n', '文案'],
+  ['members', '会员'],
   ['handbook', '员工手册'],
   ['schedule', '日程本'],
   ['qr', '二维码'],
@@ -131,6 +133,7 @@ function renderShell() {
       render();
     }));
 
+  if (state.tab === 'members') bindMembers();
   if (state.tab === 'handbook') bindHandbook();
   if (state.tab === 'schedule') bindSchedule();
 
@@ -158,6 +161,7 @@ function renderTab() {
   if (state.tab === 'store') return renderStore();
   if (state.tab === 'services') return renderServices();
   if (state.tab === 'i18n') return renderI18n();
+  if (state.tab === 'members') return renderMembers();
   if (state.tab === 'handbook') return renderHandbook();
   if (state.tab === 'schedule') return renderSchedule();
   if (state.tab === 'qr') return renderQr();
@@ -363,6 +367,87 @@ function mergeText(value, lang, text) {
   }
   obj[lang] = text;
   return JSON.stringify(obj);
+}
+
+
+/* ---------------------------------- 记名会员 ---------------------------------- */
+
+function renderMembers() {
+  const items = state.members ?? [];
+  const can = state.user?.role === 'manager';
+  return `
+    <h2 class="h2">记名会员</h2>
+    <p class="muted" style="margin-bottom:14px">常客记一下：口味、忌口、上次点了什么。${can ? '' : '（仅店长可编辑）'}</p>
+    ${can ? `
+    <div class="card">
+      <div class="row" style="gap:8px;flex-wrap:wrap">
+        <input class="input" id="m-name" placeholder="姓名（必填）" style="flex:1;min-width:120px" />
+        <input class="input" id="m-kana" placeholder="读音" style="flex:1;min-width:100px" />
+        <input class="input" id="m-phone" placeholder="电话" style="flex:1;min-width:120px" />
+      </div>
+      <input class="input" id="m-note" placeholder="备注（口味 / 忌口 / 常点）" style="margin-top:8px" />
+      <div class="row" style="justify-content:flex-end;margin-top:8px"><button class="btn btn--sm" id="m-add">登记</button></div>
+    </div>` : ''}
+    ${items.length ? items.map((m) => `
+      <div class="card" data-member="${esc(m.id)}">
+        <div class="row" style="align-items:baseline;gap:10px">
+          <strong>${esc(m.name)}</strong>
+          ${m.name_kana ? `<span class="muted">${esc(m.name_kana)}</span>` : ''}
+          ${m.phone ? `<span class="muted">${esc(m.phone)}</span>` : ''}
+          <span class="muted" style="margin-left:auto">来店 ${m.visit_count ?? 0} 次${m.last_visit ? ` · 最近 ${esc(m.last_visit)}` : ''}</span>
+        </div>
+        ${m.note ? `<p class="muted" style="margin-top:6px">${esc(m.note)}</p>` : ''}
+        ${can ? `<div class="row" style="justify-content:flex-end;gap:8px;margin-top:8px">
+          <button class="btn btn--ghost btn--sm" data-member-visit="${esc(m.id)}">+1 来店</button>
+          <button class="btn btn--sm" data-member-save="${esc(m.id)}">保存备注</button>
+        </div>` : ''}
+      </div>`).join('') : '<p class="muted">还没有登记会员。</p>'}`;
+}
+
+function bindMembers() {
+  const add = document.getElementById('m-add');
+  if (add) {
+    add.addEventListener('click', async () => {
+      const name = document.getElementById('m-name').value.trim();
+      if (!name) return toast('请填姓名');
+      try {
+        await api('/members', {
+          method: 'POST',
+          body: JSON.stringify({
+            name,
+            nameKana: document.getElementById('m-kana').value.trim() || null,
+            phone: document.getElementById('m-phone').value.trim() || null,
+            note: document.getElementById('m-note').value.trim() || null,
+          }),
+        });
+        await refreshMembers();
+        toast('已登记');
+      } catch (error) { toast(error.message); }
+    });
+  }
+  document.querySelectorAll('[data-member-visit]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      try {
+        await api(`/members/${btn.dataset.memberVisit}`, { method: 'PATCH', body: JSON.stringify({ visit: true }) });
+        await refreshMembers();
+      } catch (error) { toast(error.message); }
+    });
+  });
+  document.querySelectorAll('[data-member-save]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const id = btn.dataset.memberSave;
+      const note = document.querySelector(`[data-member="${id}"] .muted:last-of-type`)?.textContent ?? '';
+      try {
+        await api(`/members/${id}`, { method: 'PATCH', body: JSON.stringify({ note }) });
+        toast('已保存');
+      } catch (error) { toast(error.message); }
+    });
+  });
+}
+
+async function refreshMembers() {
+  state.members = (await api('/members').catch(() => ({ items: [] }))).items;
+  render();
 }
 
 /* ---------------------------------- 员工手册 ---------------------------------- */

@@ -502,6 +502,46 @@ async function handle(req: Request, env: Env): Promise<Response> {
       return json({ ok: true, id });
     }
     if (path === '/api/dishes' && method === 'GET') return listDishes(env, url);
+    /* ---------------- 记名会员 ---------------- */
+    if (path === '/api/members' && method === 'GET') {
+      const rows = await env.DB.prepare(
+        'SELECT id, name, name_kana, phone, note, tags, visit_count, last_visit, created_at FROM members ORDER BY COALESCE(last_visit, created_at) DESC'
+      ).all<any>();
+      return json({ ok: true, items: rows.results ?? [] });
+    }
+
+    if (path === '/api/members' && method === 'POST') {
+      if (auth.role !== 'manager') return fail(403, 'FORBIDDEN_MANAGER', '仅店长可登记会员');
+      const body = (await req.json().catch(() => ({}))) as any;
+      const name = String(body.name ?? '').trim();
+      if (!name) return fail(400, 'NAME_REQUIRED', '请填姓名');
+      const id = 'm-' + crypto.randomUUID().slice(0, 8);
+      await env.DB.prepare(
+        "INSERT INTO members (id, name, name_kana, phone, note, tags, visit_count, last_visit, created_at, created_by) VALUES (?,?,?,?,?,?,0,NULL,datetime('now'),?)"
+      ).bind(id, name, body.nameKana ?? null, body.phone ?? null, body.note ?? null, body.tags ?? null, auth.role).run();
+      return json({ ok: true, id });
+    }
+
+    const mb = path.match(/^\/api\/members\/([\w-]+)$/);
+    if (mb && method === 'PATCH') {
+      if (auth.role !== 'manager') return fail(403, 'FORBIDDEN_MANAGER', '仅店长可改会员');
+      const body = (await req.json().catch(() => ({}))) as any;
+      const cur = await env.DB.prepare('SELECT * FROM members WHERE id = ?').bind(mb[1]).first<any>();
+      if (!cur) return fail(404, 'NOT_FOUND', '会员不存在');
+      const bump = body.visit ? 1 : 0;
+      await env.DB.prepare(
+        "UPDATE members SET name=?, name_kana=?, phone=?, note=?, tags=?, visit_count=visit_count+?, last_visit=CASE WHEN ?=1 THEN date('now') ELSE last_visit END WHERE id=?"
+      ).bind(
+        body.name ?? cur.name,
+        body.nameKana ?? cur.name_kana,
+        body.phone ?? cur.phone,
+        body.note ?? cur.note,
+        body.tags ?? cur.tags,
+        bump, bump, mb[1]
+      ).run();
+      return json({ ok: true, id: mb[1] });
+    }
+
     /* ---------------- 员工手册 ---------------- */
     if (path === '/api/handbook' && method === 'GET') {
       const rows = await env.DB.prepare(
