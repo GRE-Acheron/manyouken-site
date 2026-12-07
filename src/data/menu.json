@@ -4725,7 +4725,11 @@
         "en": "Premium domestic pork, potato starch",
         "zh-CN": "日本产猪肉、淀粉",
         "zh-TW": "日本產豬肉、澱粉",
-        "ru": "Премиальная свинина, крахмал"
+        "ru": "Премиальная свинина, крахмал",
+        "ko": "국산 명품돼지고기, 전분",
+        "de": "Heimisches Markenschweinefleisch, Kartoffelstärke",
+        "fr": "Porc de race locale, fécule de pomme de terre",
+        "es": "Cerdo nacional de raza selecta, fécula de patata"
       },
       "allergens": [
         "小麦",
@@ -5210,7 +5214,7 @@
         "ja": "焼きニラ海老餃子",
         "en": "Pan-fried Chive Shrimp Gyoza",
         "zh-CN": "韭菜虾煎饺",
-        "zh-TW": "煎韭菜蝦粿",
+        "zh-TW": "煎韭菜蝦餃",
         "ko": "군 부추 새우 교자",
         "de": "Gebratene Teigtaschen mit Garnele und Schnittlauch",
         "fr": "Raviolis poêlés aux crevettes et ciboule",
@@ -5222,7 +5226,11 @@
         "en": "Pan-fried chives and shrimp dumplings.",
         "zh-CN": "煎韭菜虾饺。",
         "zh-TW": "煎韭菜蝦粿。",
-        "ru": "Жареные пельмени с луком и креветками."
+        "ru": "Жареные пельмени с луком и креветками.",
+        "ko": "부추와 새우로 만든 향긋한 군만두.",
+        "de": "Knusprig gebratene Teigtaschen mit Schnittlauch und Garnele.",
+        "fr": "Raviolis poêlés aux crevettes et à la ciboule, bien croustillants.",
+        "es": "Empanadillas a la plancha con gambas y cebollino."
       },
       "ingredients": {
         "ja": "海老、ニラ、餃子の皮",
