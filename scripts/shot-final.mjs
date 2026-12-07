@@ -1,0 +1,11 @@
+﻿import puppeteer from 'puppeteer-core';
+const b='https://manyouken-site.zmy2118673613.workers.dev';
+const br=await puppeteer.launch({executablePath:'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe',headless:'new',args:['--disable-gpu']});
+const p=await br.newPage(); await p.setViewport({width:1440,height:1000});
+await p.goto(b+'/admin/',{waitUntil:'networkidle2'});
+await p.type('#passphrase','MANYOUKEN2026'); await p.click('button[type=submit]');
+await p.waitForSelector('.dish',{timeout:20000});
+await p.screenshot({path:'docs/shots/v3-admin-final.png'});
+const t=await p.$$eval('.dish',e=>e.length);
+console.log('list rows:', t);
+await br.close();

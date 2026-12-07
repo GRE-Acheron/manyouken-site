@@ -11,6 +11,96 @@ export interface Env {
 
 const PREFIX: Record<string, string> = { set: 'lunch-set', 'tea-party': 'tea-party', staple: 'staple', dimsum: 'dimsum', dish: 'dish', dessert: 'dessert', beverage: 'drink', course: 'course' };
 
+
+async function ghCommit(env: Env, files: Record<string, string>, message: string) {
+  if (!env.GITHUB_TOKEN || !env.GITHUB_REPO) {
+    return { ok: false, error: 'GITHUB_NOT_CONFIGURED', hint: '在 Cloudflare 里配置 GITHUB_TOKEN 与 GITHUB_REPO' };
+  }
+  const branch = env.GITHUB_BRANCH || 'main';
+  const base = `https://api.github.com/repos/${env.GITHUB_REPO}/git`;
+  const h: Record<string, string> = {
+    authorization: `Bearer ${env.GITHUB_TOKEN}`,
+    accept: 'application/vnd.github+json',
+    'user-agent': 'manyoken-admin',
+    'content-type': 'application/json',
+  };
+  const b64 = (str: string) => {
+    const bytes = new TextEncoder().encode(str);
+    let bin = '';
+    for (const b of bytes) bin += String.fromCharCode(b);
+    return btoa(bin);
+  };
+  try {
+    const refRes = await fetch(`${base}/ref/heads/${branch}`, { headers: h });
+    if (!refRes.ok) return { ok: false, error: `GITHUB_REF_${refRes.status}` };
+    const head = (await refRes.json()) as any;
+    const headSha = head.object.sha;
+    const commitRes0 = await fetch(`${base}/commits/${headSha}`, { headers: h });
+    const headCommit = (await commitRes0.json()) as any;
+    const tree: any[] = [];
+    for (const [path, content] of Object.entries(files)) {
+      const br = await fetch(`${base}/blobs`, {
+        method: 'POST', headers: h,
+        body: JSON.stringify({ content: b64(content), encoding: 'base64' }),
+      });
+      if (!br.ok) return { ok: false, error: `GITHUB_BLOB_${br.status}` };
+      const blob = (await br.json()) as any;
+      tree.push({ path, mode: '100644', type: 'blob', sha: blob.sha });
+    }
+    const tr = await fetch(`${base}/trees`, {
+      method: 'POST', headers: h,
+      body: JSON.stringify({ base_tree: headCommit.tree.sha, tree }),
+    });
+    if (!tr.ok) return { ok: false, error: `GITHUB_TREE_${tr.status}` };
+    const treeOut = (await tr.json()) as any;
+    const cr = await fetch(`${base}/commits`, {
+      method: 'POST', headers: h,
+      body: JSON.stringify({ message, tree: treeOut.sha, parents: [headSha] }),
+    });
+    if (!cr.ok) return { ok: false, error: `GITHUB_COMMIT_${cr.status}` };
+    const commit = (await cr.json()) as any;
+    const ur = await fetch(`${base}/refs/heads/${branch}`, {
+      method: 'PATCH', headers: h, body: JSON.stringify({ sha: commit.sha }),
+    });
+    if (!ur.ok) return { ok: false, error: `GITHUB_REF_UPDATE_${ur.status}` };
+    return { ok: true, commit: commit.sha, files: tree.length };
+  } catch (e: any) {
+    return { ok: false, error: 'GITHUB_NETWORK', hint: String(e?.message ?? e) };
+  }
+}
+
+async function menuJsonFromD1(env: Env): Promise<string> {
+  const cats = await env.DB.prepare('SELECT id,sort,name,note,visible FROM categories ORDER BY sort,id').all<any>();
+  const subs = await env.DB.prepare('SELECT id,cat,sort,name FROM subcategories ORDER BY cat,sort,id').all<any>();
+  const rows = await env.DB.prepare(
+    'SELECT id,cat,subcat,sort,visible,price,old_price,status,status_note,doc FROM dishes_published ORDER BY cat,sort,id'
+  ).all<any>();
+  const categories = (cats.results ?? []).map((c) => ({
+    id: c.id, sort: c.sort, name: JSON.parse(c.name),
+    ...(c.note ? { note: JSON.parse(c.note) } : {}), visible: !!c.visible,
+    subs: (subs.results ?? []).filter((x) => x.cat === c.id)
+      .map((x) => ({ id: x.id, sort: x.sort, name: JSON.parse(x.name) })),
+  }));
+  const items = (rows.results ?? []).map((r) => {
+    const d = JSON.parse(r.doc);
+    return {
+      id: r.id, cat: r.cat, subcat: r.subcat || undefined, sort: r.sort,
+      visible: !!r.visible, price: r.price, oldPrice: r.old_price ?? undefined,
+      status: r.status, statusNote: r.status_note ?? undefined,
+      name: d.name ?? {}, desc: d.desc ?? {}, ingredients: d.ingredients ?? {},
+      allergens: d.allergens ?? [], images: d.images ?? [], tags: d.tags ?? [],
+      count: d.count ?? undefined, availability: d.availability ?? undefined,
+      updatedAt: new Date().toISOString().slice(0, 10),
+    };
+  });
+  return JSON.stringify({
+    schemaVersion: 3,
+    updatedAt: new Date().toISOString().slice(0, 10),
+    languages: ['ja', 'en', 'zh-CN', 'zh-TW', 'ko', 'de', 'fr', 'es', 'ru'],
+    currency: 'JPY', taxIncluded: true, categories, items,
+  }, null, 2) + '\n';
+}
+
 const LANGS = ['ja', 'en', 'zh-CN', 'zh-TW', 'ko', 'de', 'fr', 'es', 'ru'] as const;
 const SESSION_COOKIE = 'mnk_sess';
 const SESSION_DAYS = 365;
@@ -187,10 +277,8 @@ async function patchDish(req: Request, env: Env, id: string, role: Role): Promis
 async function publish(env: Env, role: Role): Promise<Response> {
   if (!ROLES[role].canPublish) return fail(403, 'FORBIDDEN_PUBLISH', '只有店长可以发布');
   const now = new Date().toISOString();
-  const pending = await env.DB.prepare(
-    `SELECT d.* FROM dishes_draft d JOIN dishes_published p ON p.id = d.id
-     WHERE d.updated_at > p.updated_at OR d.deleted = 1`
-  ).all<any>();
+  // 所有草稿都要处理：已发布行不存在的新菜也要 INSERT
+  const pending = await env.DB.prepare('SELECT * FROM dishes_draft').all<any>();
   const deleted = await env.DB.prepare('SELECT id FROM dishes_draft WHERE deleted = 1').all<{ id: string }>();
   let applied = 0;
   for (const row of pending.results ?? []) {
@@ -198,15 +286,25 @@ async function publish(env: Env, role: Role): Promise<Response> {
       await env.DB.prepare('DELETE FROM dishes_published WHERE id = ?').bind(row.id).run();
       await env.DB.prepare('DELETE FROM dishes_draft WHERE id = ?').bind(row.id).run();
     } else {
-      await env.DB.prepare(
-        `UPDATE dishes_published SET cat=?, subcat=?, sort=?, visible=?, price=?, old_price=?, status=?, status_note=?, doc=?, updated_at=? WHERE id=?`
-      ).bind(row.cat, row.subcat, row.sort, row.visible, row.price, row.old_price, row.status, row.status_note, row.doc, now, row.id).run();
+      const exist = await env.DB.prepare('SELECT id FROM dishes_published WHERE id = ?').bind(row.id).first<any>();
+      if (exist) {
+        await env.DB.prepare(
+          `UPDATE dishes_published SET cat=?, subcat=?, sort=?, visible=?, price=?, old_price=?, status=?, status_note=?, doc=?, updated_at=? WHERE id=?`
+        ).bind(row.cat, row.subcat, row.sort, row.visible, row.price, row.old_price, row.status, row.status_note, row.doc, now, row.id).run();
+      } else {
+        await env.DB.prepare(
+          `INSERT INTO dishes_published (id,cat,subcat,sort,visible,price,old_price,status,status_note,doc,updated_at)
+           VALUES (?,?,?,?,?,?,?,?,?,?,?)`
+        ).bind(row.id, row.cat, row.subcat, row.sort, row.visible, row.price, row.old_price, row.status, row.status_note, row.doc, now).run();
+      }
+      await env.DB.prepare('DELETE FROM dishes_draft WHERE id = ?').bind(row.id).run();
     }
     applied++;
   }
   await env.DB.prepare('INSERT INTO revisions (id,at,by_role,action,entity,diff) VALUES (?,?,?,?,?,?)')
     .bind(randomId(16), now, role, 'publish', 'content', JSON.stringify({ applied, deleted: deleted.results?.length ?? 0 })).run();
-  return json({ ok: true, applied, deleted: deleted.results?.length ?? 0, publishedAt: now });
+  const github = await ghCommit(env, { 'src/data/menu.json': await menuJsonFromD1(env) }, 'content: 管理画面から更新');
+  return json({ ok: true, applied, deleted: deleted.results?.length ?? 0, publishedAt: now, github });
 }
 
 /* ---------- 入口 ---------- */
