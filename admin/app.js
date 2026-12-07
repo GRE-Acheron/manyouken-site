@@ -883,6 +883,7 @@ function bindEditor() {
 
   app.querySelectorAll('[data-del-img]').forEach((el) =>
     el.addEventListener('click', async () => {
+      if (isNewDish) { toast('先保存一次，再删照片'); return; }
       const index = Number(el.dataset.delImg);
       if (!confirm('确定删除这张照片？')) return;
       try {
@@ -894,7 +895,9 @@ function bindEditor() {
     }));
 
   const file = document.getElementById('f-file');
+  const isNewDish = Boolean(state.editing?.isNew);
   file?.addEventListener('change', async () => {
+    if (isNewDish) { toast('先保存一次，再传照片'); return; }
     const picked = file.files?.[0];
     if (!picked) return;
     const form = new FormData();
@@ -1015,8 +1018,18 @@ function collectDish() {
 async function saveDish() {
   try {
     const payload = collectDish();
-    const data = await api(`/dishes/${payload.id}`, { method: 'PATCH', body: JSON.stringify(payload) });
-    state.editing = data.dish;
+    const isNew = Boolean(state.editing?.isNew);
+    if (isNew) {
+      if (!payload.cat) return toast('请先选择分类');
+      if (!Number(payload.price)) return toast('请先填写价格');
+      const body = { cat: payload.cat, subcat: payload.subcat || null, price: payload.price, doc: payload };
+      const created = await api('/dishes', { method: 'POST', body: JSON.stringify(body) });
+      const data = await api('/dishes/' + created.id);
+      state.editing = data.dish;
+    } else {
+      const data = await api(`/dishes/${payload.id}`, { method: 'PATCH', body: JSON.stringify(payload) });
+      state.editing = data.dish ?? data;
+    }
     await refreshDishes();
     toast('已保存');
     render();
@@ -1024,199 +1037,16 @@ async function saveDish() {
 }
 
 async function createDish() {
-  try {
-    const cat = state.filterCat || 'set';
-    const res = await api('/dishes', {
-      method: 'POST',
-      body: JSON.stringify({
-        cat,
-        price: 1,
-        name: { ja: '新しい料理', en: 'New dish', 'zh-CN': '新菜品', 'zh-TW': '新菜品' },
-      }),
-    });
-    const created = {
-      id: res.id, cat, subcat: '', sort: 990, visible: true, price: 1, oldPrice: null,
-      status: 'available', statusNote: '',
-      name: { ja: '新しい料理', en: 'New dish', 'zh-CN': '新菜品', 'zh-TW': '新菜品' },
-      desc: {}, ingredients: {}, allergens: [], images: [], tags: [], count: null,
-      pending: true,
-    };
-    state.dishes = [created, ...(state.dishes ?? []).filter((d) => d.id !== res.id)];
-    state.editing = created;
-    state.editLang = 'ja';
-    render();
-    toast('已新增 ' + res.id + '，填好后点最下面的「保存」');
-  } catch (error) {
-    toast('新增失败：' + error.message);
-  }
-}
-
-/* ---- 店铺 ---- */
-
-function bindStore() {
-  document.getElementById('save-store').addEventListener('click', async () => {
-    const store = structuredClone(state.store ?? {});
-    const setPath = (path, value) => {
-      const parts = path.split('.');
-      let target = store;
-      for (const part of parts.slice(0, -1)) target = target[part] = target[part] ?? {};
-      target[parts.at(-1)] = value;
-    };
-    app.querySelectorAll('[data-store-path]').forEach((el) => setPath(el.dataset.storePath, el.value));
-    app.querySelectorAll('[data-link]').forEach((el) => {
-      store.links = store.links ?? {};
-      store.links[el.dataset.link] = el.value || null;
-    });
-    try {
-      const data = await api('/store', { method: 'PATCH', body: JSON.stringify(store) });
-      state.store = data.data;
-      toast('已保存');
-    } catch (error) { toast(error.message); }
-  });
-}
-
-/* ---- 服务 ---- */
-
-function bindServices() {
-  document.getElementById('save-services').addEventListener('click', async () => {
-    const services = structuredClone(state.services ?? {});
-    app.querySelectorAll('[data-service]').forEach((el) => {
-      const item = services.items.find((s) => s.id === el.dataset.service);
-      if (item) item.enabled = el.value === 'true';
-    });
-    try {
-      const data = await api('/services', { method: 'PATCH', body: JSON.stringify(services) });
-      state.services = data.data;
-      toast('已保存');
-    } catch (error) { toast(error.message); }
-  });
-}
-
-/* ---- 文案 ---- */
-
-function bindI18n() {
-  document.getElementById('i18n-lang').addEventListener('change', async (event) => {
-    state.lang = event.target.value;
-    state.i18n = await api(`/i18n/${state.lang}`);
-    render();
-  });
-
-  document.getElementById('i18n-q').addEventListener('input', (event) => {
-    state.i18nQuery = event.target.value;
-    render();
-    const el = document.getElementById('i18n-q');
-    el.focus();
-    el.setSelectionRange(el.value.length, el.value.length);
-  });
-
-  document.getElementById('save-i18n').addEventListener('click', async () => {
-    const data = structuredClone(state.i18n.data);
-    app.querySelectorAll('[data-i18n-key]').forEach((el) => {
-      data[el.dataset.i18nKey] = el.value;
-    });
-    try {
-      await api(`/i18n/${state.lang}`, { method: 'PATCH', body: JSON.stringify(data) });
-      state.i18n.data = data;
-      toast('已保存');
-    } catch (error) { toast(error.message); }
-  });
-}
-
-/* ---- 分类 ---- */
-
-function bindCategories() {
-  document.getElementById('save-cats').addEventListener('click', async () => {
-    const cats = structuredClone(state.categories);
-    app.querySelectorAll('[data-cat-sort]').forEach((el) => { cats[Number(el.dataset.catSort)].sort = Number(el.value); });
-    app.querySelectorAll('[data-cat-visible]').forEach((el) => { cats[Number(el.dataset.catVisible)].visible = el.value === 'true'; });
-    app.querySelectorAll('[data-cat-name]').forEach((el) => {
-      const [i, lang] = el.dataset.catName.split('|');
-      cats[Number(i)].name = cats[Number(i)].name ?? {};
-      cats[Number(i)].name[lang] = el.value;
-    });
-    try {
-      const data = await api('/categories', { method: 'PATCH', body: JSON.stringify({ categories: cats }) });
-      state.categories = data.categories;
-      toast('已保存');
-      render();
-    } catch (error) { toast(error.message); }
-  });
-}
-
-/* ---- 账号 ---- */
-
-function bindUsers() {
-  const add = document.getElementById('add-user');
-  add?.addEventListener('click', async () => {
-    try {
-      await api('/users', {
-        method: 'POST',
-        body: JSON.stringify({
-          name: document.getElementById('u-name').value,
-          email: document.getElementById('u-email').value,
-          password: document.getElementById('u-password').value,
-          role: document.getElementById('u-role').value,
-        }),
-      });
-      await refreshUsers();
-      toast('已添加');
-      render();
-    } catch (error) { toast(error.message); }
-  });
-}
-
-/* ---- 发布 ---- */
-
-function bindPublish() {
-  const btn = document.getElementById('publish');
-  btn.addEventListener('click', async () => {
-    btn.disabled = true;
-    btn.textContent = '書き出し中…';
-    try {
-      const data = await api('/publish', { method: 'POST' });
-      document.getElementById('publish-result').innerHTML =
-        `書き出し完了：菜品 ${data.items} 件 / 分類 ${data.categories} 件<br />` +
-        (data.deploy?.triggered ? `部署を開始しました（HTTP ${data.deploy.status}）` : `部署钩子未設定：${esc(data.deploy?.reason ?? '')}`);
-      toast('已发布');
-      await refreshRevisions();
-    } catch (error) {
-      toast(error.message);
-    } finally {
-      btn.disabled = false;
-      btn.textContent = '发布';
-    }
-  });
-  refreshRevisions();
-}
-
-async function refreshRevisions() {
-  const box = document.getElementById('revisions');
-  if (!box) return;
-  try {
-    const data = await api('/revisions');
-    box.innerHTML = data.revisions.length
-      ? data.revisions.slice(0, 12).map((r) =>
-        `${new Date(r.at).toLocaleString('zh-CN')} ・ ${esc(r.user_name ?? '—')} ・ ${esc(r.kind)} ${esc(r.ref)}`).join('<br />')
-      : 'まだ変更はありません';
-  } catch {
-    box.textContent = '取得できませんでした';
-  }
-}
-
-/* ---------------------------------- 数据加载 ---------------------------------- */
-
-async function refreshDishes() {
-  const data = await api('/dishes');
-  state.dishes = data.dishes;
-}
-
-async function refreshUsers() {
-  try {
-    const data = await api('/users');
-    state.users = data.users;
-  } catch {
-    state.users = [];
-  }
+  state.editing = {
+    id: '', isNew: true,
+    cat: state.filterCat || '',
+    subcat: '', sort: 999, visible: true,
+    price: 0, oldPrice: null, status: 'available', statusNote: '',
+    name: {}, desc: {}, ingredients: {}, allergens: [], images: [], tags: [], count: null,
+    pending: true,
+  };
+  state.editLang = 'ja';
+  render();
 }
 
 async function openDish(id) {

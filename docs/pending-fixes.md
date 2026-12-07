@@ -4,72 +4,21 @@
 
 ---
 
-## 1. 店铺 / 服务 / 文案 保存不生效 ✅ 待修
+## 本轮已完成（2026-12-08）
 
-**症状**：改了保存，再进去还是旧值。
+- **菜品名称/说明/材料/过敏原/图片/标签 保存丢失**：`patchDish` 只认 `body.doc`；已改为接受扁平字段合并。实测 蟹肉蒸饺→凤眼饺→读回→改回 全对。
+- **店铺页回填空白**：settings GET 缺 `data` 信封；已返回 `{ok,data,value,[key]}`。实测 9/9 输入框回填。
+- **服务页空白**：同一信封问题，实测 items=7。
+- **文案页空白**：Worker 里根本没有 `/api/i18n/:lang`；已新增 GET/PATCH（存 `settings` 的 `i18n:<lang>`），并在 `copy-admin.mjs` 里把 `src/i18n/*.json` 拷到 `dist/i18n/`，GET 时字典少于 50 键就从静态资源播种。实测 ja/zh-CN 各 105 键、值正确。发布时会把 ≥50 键的字典写回 `src/i18n/<lang>.json`。
+- **新增菜品不再先建号**：「＋ 新增」只渲染空表单，保存时才 `POST /api/dishes`；id 由所选分类前缀生成、价格必须正整数；未保存不占号；新建状态禁传/删照片。实测 POST 返回 `lunch-set-007`、详情 200（测试料理/990）。
 
-**根因（与菜品同一个坑）**：`admin/app.js` 提交的是扁平字段（`address`、`hours.weekday.open`、`key` 等），
-而 `worker/index.ts` 的 settings 路由大概率只接受 `{ doc: {...} }` 形式，且读回时取旧 doc。
+## 还没做完（按顺序）
 
-**修法**：
-1. `worker/index.ts` 里 store/services/site/i18n 的 PATCH：若 `body.doc` 不存在，就按白名单把扁平字段合并进已存 doc
-   （与 `patchDish` 里那段 `for (const key of [...]) if (body[key] !== undefined) base[key] = body[key]` 同款）。
-2. i18n 的保存按 `key → value` 逐条合并，不要整包覆盖。
-3. 改完用真实验证：改店铺电话 → 保存 → 重新 GET 一致；改一条文案 → 保存 → GET 一致。
-
-## 2. 新增菜品：先表单、保存才建号 ✅ 待修
-
-**现状**：点「＋ 新增」立刻 `POST /api/dishes`，用 `price: 1` 建占位行。
-- id 立刻被占用（退出不保存也占号，下次自动顺延）
-- 分类没选就按 `state.filterCat || 'set'` 生成，所以会出现所有品类都用同一个前缀
-- 空壳只在 `dishes_draft` 里，`GET /api/dishes/:id` 从 `dishes_published` 出发 → 404「菜品不存在」
-
-**修法**：
-- `createDish()` 不再发 POST。改为 `state.editing = { id: '', isNew: true, cat: '', ...空模板 }`，直接渲染编辑页。
-- 编辑页里 `id` 一栏在 `isNew` 时显示为「保存后自动生成」灰字，不可编辑。
-- `bindEditor()` 的保存分支：`isNew` → `POST /api/dishes`（body 带上已填的 cat/price），成功后用返回 id 继续；非 `isNew` → `PATCH`。
-- `POST /api/dishes` 的 id 生成必须按 `body.cat` 决定前缀（`CAT_PREFIX`），且只统计已发布+草稿里**真实存在过的**号，避免空壳占号。
-- 顺手清掉历史遗留空壳：`DELETE FROM dishes_draft WHERE id GLOB 'dish-0*'`（已清理 `lunch-set-00*`）。
-
-## 3. 日程改成日历（参考飞书） ✅ 待做
-
-**目标**：月视图为底板的日历，点格子直接在格里加日程；支持「一次性 / 每天 / 每周 / 每月」重复 + 截止日期。
-
-**表结构**：现有 `schedule_templates`（日常任务）+ `schedules`（某天某模板）不够。
-建议加一张 `schedule_events`：
-
-```sql
-CREATE TABLE IF NOT EXISTS schedule_events (
-  id TEXT PRIMARY KEY,
-  title TEXT NOT NULL,          -- 多语言 JSON
-  note TEXT,
-  start_date TEXT NOT NULL,     -- YYYY-MM-DD
-  end_date TEXT,                -- 截止日期，可空
-  recurrence TEXT NOT NULL DEFAULT 'once',  -- once|daily|weekly|monthly
-  weekday INTEGER,              -- weekly 时用 0-6
-  monthday INTEGER,             -- monthly 时用 1-31
-  staff_id TEXT,
-  status TEXT NOT NULL DEFAULT 'open',      -- open|done
-  created_by TEXT, created_at TEXT NOT NULL
-);
-```
-
-**接口**：`GET /api/events?from=&to=`（按重复规则展开成区间内的日期）、`POST /api/events`、`PATCH /api/events/:id`、`DELETE /api/events/:id`。
-
-**前端**（`admin/app.js`）：
-- 7 列月历，`<div class="cal">` + `.cal__cell`，每格显示日期数字 + 当日事件小条（超过 3 条显示「+N」）。
-- 点格子 → 弹出表单（标题 / 开始日 / 截止日 / 重复 / 员工 / 备注）→ 保存后刷新当月。
-- 顶部「‹ 2026年12月 ›」切换月份；今天高亮；事件按 status 区分（open 暖色、done 划掉）。
-- 样式沿用现有纸色 + 茶色 token（`--paper-100`、`--line`、`--tea-600`）。
+1. **草稿独有行的删除**：`DELETE /api/dishes/:id` 对「只存在于 dishes_draft」的新菜返回失败（publish 逻辑里已有清理语句，但 DELETE 路由没有 draft-only 分支）。需要加：
+   ```ts
+   const pub = ... WHERE id=?; if (!pub) { const d = ... dishes_draft ...; if (!d) return fail(404); await DELETE FROM dishes_draft WHERE id=?; return json({ok:true, removed:'draft-only'}); }
+   ```
+2. **日历（飞书式）**：见下面 §3 的 `schedule_events` 方案，尚未开工。
+3. 116 条菜品描述仍空；生成正式域名后重出二维码。
 
 ---
-
-## 验收清单（改完逐条打勾）
-
-- [ ] 蒸蟹饺改中文名「凤眼饺」→ 保存 → 重进仍在 → 发布 → 线上中文站显示凤眼饺
-- [ ] 店铺电话改一位数字 → 保存 → 重进一致
-- [ ] 一条文案（如 `hero.slogan`）改字 → 保存 → 重进一致
-- [ ] 点「新增」不建号，选好分类填完保存后 id 才生成且前缀正确
-- [ ] 新建中途退出，id 不被占用
-- [ ] 日历：点 12 月某天加「每周 / 周三」事件，切到下一月同星期几仍出现；设截止日后不再出现
-- [ ] 三个页签（排班/会员/员工手册）确实不在界面上，接口仍可访问

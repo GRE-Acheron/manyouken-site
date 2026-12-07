@@ -255,7 +255,11 @@ async function listDishes(env: Env, url: URL): Promise<Response> {
 }
 
 async function patchDish(req: Request, env: Env, id: string, role: Role): Promise<Response> {
-  const existing = await env.DB.prepare('SELECT * FROM dishes_published WHERE id = ?').bind(id).first<any>();
+  let existing = await env.DB.prepare('SELECT * FROM dishes_published WHERE id = ?').bind(id).first<any>();
+  if (!existing) {
+    const draftRow = await env.DB.prepare('SELECT * FROM dishes_draft WHERE id = ?').bind(id).first<any>();
+    if (draftRow) existing = { ...draftRow, doc: draftRow.doc };
+  }
   if (!existing) return fail(404, 'DISH_NOT_FOUND', `菜品 ${id} 不存在`);
   let body: any;
   try {
@@ -388,7 +392,17 @@ async function publish(env: Env, role: Role): Promise<Response> {
   await env.DB.prepare('INSERT INTO revisions (id,at,by_role,action,entity,diff) VALUES (?,?,?,?,?,?)')
     .bind(randomId(16), now, role, 'publish', 'content', JSON.stringify({ applied, deleted: deleted.results?.length ?? 0 })).run();
   let github: any = { ok: false, error: 'SKIPPED' };
-  try { github = await ghCommit(env, { 'src/data/menu.json': await menuJsonFromD1(env) }, 'content: 管理画面から更新'); } catch (e: any) { github = { ok: false, error: 'GITHUB_THROW', hint: String(e?.message ?? e) }; }
+  try {
+    const files: Record<string, string> = { 'src/data/menu.json': await menuJsonFromD1(env) };
+    const i18nRows = await env.DB.prepare("SELECT key,value FROM settings WHERE key LIKE 'i18n:%'").all<{ key: string; value: string }>();
+    for (const r of (i18nRows.results ?? [])) {
+      const dict = JSON.parse(r.value);
+      if (Object.keys(dict).length >= 50) {
+        files['src/i18n/' + r.key.slice(5) + '.json'] = JSON.stringify(dict, null, 2) + '\n';
+      }
+    }
+    github = await ghCommit(env, files, 'content: 管理画面から更新');
+  } catch (e: any) { github = { ok: false, error: 'GITHUB_THROW', hint: String(e?.message ?? e) }; }
   return json({ ok: true, applied, deleted: deleted.results?.length ?? 0, publishedAt: now, github });
 }
 
@@ -823,7 +837,12 @@ async function handle(req: Request, env: Env): Promise<Response> {
       `SELECT p.id, COALESCE(d.cat,p.cat) AS cat, COALESCE(d.subcat,p.subcat) AS subcat, COALESCE(d.sort,p.sort) AS sort, COALESCE(d.visible,p.visible) AS visible, COALESCE(d.price,p.price) AS price, COALESCE(d.old_price,p.old_price) AS old_price, COALESCE(d.status,p.status) AS status, COALESCE(d.status_note,p.status_note) AS status_note, p.doc AS doc, p.updated_at, d.doc AS draft_doc, d.updated_at AS draft_at FROM dishes_published p
            LEFT JOIN dishes_draft d ON d.id = p.id WHERE p.id = ?`
         ).bind(id).first<any>();
-        if (!row) return fail(404, 'DISH_NOT_FOUND', `菜品 ${id} 不存在`);
+        if (!row) {
+          const draftRow = await env.DB.prepare('SELECT * FROM dishes_draft WHERE id = ? AND deleted = 0').bind(id).first<any>();
+          if (!draftRow) return fail(404, 'DISH_NOT_FOUND', `菜品 ${id} 不存在`);
+          const draftOnlyDoc = JSON.parse(draftRow.doc ?? '{}');
+          return json({ ok: true, dish: { ...draftRow, ...draftOnlyDoc, doc: draftOnlyDoc, pending: true } });
+        }
         const publishedDoc = JSON.parse(row.doc ?? '{}');
         const draftDoc = row.draft_doc ? JSON.parse(row.draft_doc) : null;
         /* 草稿覆盖已发布，否则改完再打开会回到旧值 */
@@ -839,6 +858,41 @@ async function handle(req: Request, env: Env): Promise<Response> {
         return json({ ok: true, ...dish, dish });
       }
       if (method === 'PATCH') return patchDish(req, env, id, auth.role);
+    }
+
+    // ---- 文案（i18n）：存 settings key = i18n:<lang> ----
+    const i18nMatch = path.match(/^\/api\/i18n\/([A-Za-z-]+)$/);
+    if (i18nMatch) {
+      const lang = i18nMatch[1];
+      const key = `i18n:${lang}`;
+      if (method === 'GET') {
+        const row = await env.DB.prepare('SELECT value FROM settings WHERE key = ?').bind(key).first<{ value: string }>();
+        let value: Record<string, unknown> = row ? JSON.parse(row.value) : {};
+        /* 字典不完整（首次或历史残留）时，从静态资源里的 src/i18n 副本播种 */
+        if (Object.keys(value).length < 50) {
+          try {
+            const asset = await env.ASSETS.fetch(new URL('/i18n/' + lang + '.json', req.url));
+            if (asset.ok) {
+              value = await asset.json() as Record<string, unknown>;
+              await env.DB.prepare('INSERT INTO settings (key,value) VALUES (?,?) ON CONFLICT(key) DO UPDATE SET value=excluded.value')
+                .bind(key, JSON.stringify(value)).run();
+            }
+          } catch { /* 播种失败就用现有内容 */ }
+        }
+        return json({ ok: true, lang, data: value, value });
+      }
+      if (method === 'PATCH' || method === 'PUT') {
+        if (!ROLES[auth.role].canPublish) return fail(403, 'FORBIDDEN_EDIT', '只有店长可以改这里');
+        const body = await req.json() as Record<string, unknown>;
+        const patch = (body && typeof body === 'object' && 'doc' in body) ? (body as any).doc : body;
+        const row = await env.DB.prepare('SELECT value FROM settings WHERE key = ?').bind(key).first<{ value: string }>();
+        const merged = { ...(row ? JSON.parse(row.value) : {}), ...patch };
+        await env.DB.prepare('INSERT INTO settings (key,value) VALUES (?,?) ON CONFLICT(key) DO UPDATE SET value=excluded.value')
+          .bind(key, JSON.stringify(merged)).run();
+        await env.DB.prepare('INSERT INTO revisions (id,at,by_role,action,entity,diff) VALUES (?,?,?,?,?,?)')
+          .bind(randomId(16), new Date().toISOString(), auth.role, 'i18n.save', lang, JSON.stringify(patch)).run();
+        return json({ ok: true, lang, pending: true, count: Object.keys(merged).length });
+      }
     }
 
     // ---- 设置类（store / services / site），旧后台可直接复用 ----
