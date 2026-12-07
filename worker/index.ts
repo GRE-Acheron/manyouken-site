@@ -223,6 +223,82 @@ export default {
       if (method === 'PATCH') return patchDish(req, env, id, auth.role);
     }
 
+    // ---- 设置类（store / services / site），旧后台可直接复用 ----
+    const settingMatch = path.match(/^\/api\/(store|services|site)$/);
+    if (settingMatch) {
+      const key = settingMatch[1];
+      if (method === 'GET') {
+        const row = await env.DB.prepare('SELECT value FROM settings WHERE key = ?').bind(key).first<{ value: string }>();
+        return json({ ok: true, value: row ? JSON.parse(row.value) : {} });
+      }
+      if (method === 'PATCH' || method === 'PUT') {
+        if (!ROLES[auth.role].canPublish) return fail(403, 'FORBIDDEN_EDIT', '只有店长可以改这里');
+        const body = await req.json();
+        await env.DB.prepare('INSERT INTO settings (key,value) VALUES (?,?) ON CONFLICT(key) DO UPDATE SET value=excluded.value')
+          .bind(key, JSON.stringify(body)).run();
+        await env.DB.prepare('INSERT INTO revisions (id,at,by_role,action,entity,diff) VALUES (?,?,?,?,?,?)')
+          .bind(randomId(16), new Date().toISOString(), auth.role, 'settings.save', key, JSON.stringify(body)).run();
+        return json({ ok: true, key, pending: true });
+      }
+    }
+
+    // ---- 机翻（日语 → 目标语言）----
+    if (path === '/api/translate' && method === 'POST') {
+      const body = (await req.json().catch(() => ({}))) as { text?: string; to?: string };
+      const text = (body.text ?? '').trim();
+      const to = body.to ?? '';
+      if (!text) return fail(422, 'TEXT_EMPTY', '没有需要翻译的原文');
+      if (!/^[a-z]{2}(-[A-Z]{2})?$/.test(to)) return fail(422, 'LANG_INVALID', `目标语言不合法：${to}`);
+      const cached = await env.DB.prepare('SELECT translated FROM copies WHERE key = ? AND lang = ?')
+        .bind(`mt:${to}:${text.slice(0, 180)}`, to).first<{ translated: string }>().catch(() => null);
+      if (cached?.translated) return json({ ok: true, text: cached.translated, cached: true });
+      const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=ja&dt=t&tl=${encodeURIComponent(to)}&q=${encodeURIComponent(text)}`;
+      try {
+        const r = await fetch(url, { headers: { 'user-agent': 'manyoken-admin/1.0' } });
+        if (!r.ok) return fail(502, 'MT_UPSTREAM', `翻译服务返回 ${r.status}`, '稍后再试，或手动填写');
+        const data = (await r.json()) as any[];
+        const out = (data?.[0] ?? []).map((seg: any[]) => seg?.[0] ?? '').join('').trim();
+        if (!out) return fail(502, 'MT_EMPTY', '翻译服务没有返回内容');
+        await env.DB.prepare('INSERT INTO copies (key,lang,value,updated_at) VALUES (?,?,?,?) ON CONFLICT(key,lang) DO UPDATE SET value=excluded.value')
+          .bind(`mt:${to}:${text.slice(0, 180)}`, to, out, new Date().toISOString()).run();
+        return json({ ok: true, text: out, cached: false });
+      } catch (e) {
+        return fail(502, 'MT_FAILED', `翻译请求失败：${(e as Error).message}`);
+      }
+    }
+
+    // ---- 修改记录 ----
+    if (path === '/api/revisions' && method === 'GET') {
+      const { results } = await env.DB.prepare(
+        'SELECT id,at,by_role,action,entity,entity_id FROM revisions ORDER BY at DESC LIMIT 100'
+      ).all();
+      return json({ ok: true, items: results ?? [] });
+    }
+
+    // ---- 分类 ----
+    if (path === '/api/categories') {
+      if (method === 'GET') {
+        const cats = await env.DB.prepare('SELECT id,sort,name,note,visible FROM categories ORDER BY sort, id').all<any>();
+        const subs = await env.DB.prepare('SELECT id,cat,sort,name FROM subcategories ORDER BY cat, sort, id').all<any>();
+        return json({
+          ok: true,
+          categories: (cats.results ?? []).map((c) => ({
+            ...c, name: JSON.parse(c.name),
+            subs: (subs.results ?? []).filter((x) => x.cat === c.id).map((x) => ({ ...x, name: JSON.parse(x.name) })),
+          })),
+        });
+      }
+      if (method === 'PATCH') {
+        if (!ROLES[auth.role].canPublish) return fail(403, 'FORBIDDEN_EDIT', '只有店长可以改分类');
+        const body = (await req.json()) as { categories?: any[] };
+        for (const c of body.categories ?? []) {
+          await env.DB.prepare('UPDATE categories SET sort=?, name=?, note=?, visible=? WHERE id=?')
+            .bind(c.sort ?? 100, JSON.stringify(c.name ?? {}), c.note ?? '', c.visible === false ? 0 : 1, c.id).run();
+        }
+        return json({ ok: true, updated: (body.categories ?? []).length, pending: true });
+      }
+    }
+
     return fail(404, 'NOT_FOUND', `未实现的接口：${method} ${path}`);
   },
 };
