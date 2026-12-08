@@ -5790,12 +5790,15 @@
         "ru": "Куриная грудка, лук, имбирь, кунжутное масло"
       },
       "allergens": [],
-      "images": [],
-      "tags": [
-        "逸品料理",
-        "冷菜"
+      "images": [
+        {
+          "src": "/images/dish/zensai-548d13a54e6f2316.png"
+        }
       ],
-      "count": "",
+      "tags": [],
+      "count": {
+        "ja": null
+      },
       "updatedAt": "2026-12-08"
     },
     {
@@ -5840,12 +5843,15 @@
         "ru": "Куриная грудка, лук, имбирь, кунжутное масло"
       },
       "allergens": [],
-      "images": [],
-      "tags": [
-        "逸品料理",
-        "冷菜"
+      "images": [
+        {
+          "src": "/images/dish/mushi-tori-eb63cbffa480d3df.png"
+        }
       ],
-      "count": "",
+      "tags": [],
+      "count": {
+        "ja": null
+      },
       "updatedAt": "2026-12-08"
     },
     {
@@ -5890,12 +5896,15 @@
         "ru": "Куриная грудка, лук, имбирь, кунжутное масло"
       },
       "allergens": [],
-      "images": [],
-      "tags": [
-        "逸品料理",
-        "四川料理"
+      "images": [
+        {
+          "src": "/images/dish/shisentori-243b2dbcd09072f9.png"
+        }
       ],
-      "count": "",
+      "tags": [],
+      "count": {
+        "ja": null
+      },
       "updatedAt": "2026-12-08"
     },
     {
@@ -5940,12 +5949,17 @@
         "ru": "Консервированное яйцо, кунжутное масло"
       },
       "allergens": [],
-      "images": [],
-      "tags": [
-        "逸品料理",
-        "冷菜"
+      "images": [
+        {
+          "src": "/images/dish/piitan-626d855ab761c72d.png"
+        }
       ],
-      "count": "",
+      "tags": [
+        "temp-cold"
+      ],
+      "count": {
+        "ja": null
+      },
       "updatedAt": "2026-12-08"
     },
     {
@@ -5990,12 +6004,15 @@
         "ru": "Свиная лопатка, соевый соус, устричный соус, мёд"
       },
       "allergens": [],
-      "images": [],
-      "tags": [
-        "逸品料理",
-        "自家製"
+      "images": [
+        {
+          "src": "/images/dish/chashu-5d1449fe59b96688.png"
+        }
       ],
-      "count": "",
+      "tags": [],
+      "count": {
+        "ja": null
+      },
       "updatedAt": "2026-12-08"
     },
     {
@@ -6041,10 +6058,10 @@
       },
       "allergens": [],
       "images": [],
-      "tags": [
-        "逸品料理"
-      ],
-      "count": "",
+      "tags": [],
+      "count": {
+        "ja": null
+      },
       "updatedAt": "2026-12-08"
     },
     {
