@@ -1592,7 +1592,11 @@
         "en": "Barley and sweet potato shochu. On the rocks / mizuwari / soda / oyuwari. 900ml ¥3,900.",
         "zh-CN": "麦芋混合烧酎。直饮/水割/碳酸/热水割。900ml¥3,900。",
         "zh-TW": "麥芋混合燒酎。直飲/水割/碳酸/熱水割。900ml¥3,900。",
-        "ru": "Сётю из ячменя и батата. Рокс / мидзувари / содовая / горячая вода. 900мл ¥3,900."
+        "ru": "Сётю из ячменя и батата. Рокс / мидзувари / содовая / горячая вода. 900мл ¥3,900.",
+        "ko": "麦과 쌀의.blended 소주. 록을 뽑은 소주, 카라다스, 카페, 오湯을 뽑은 소주. 900ml¥3,900.",
+        "de": "Reis und Kartoffel-Mischung in Schuss. Rock, Wasser, Kohlensäure, Tee. 900ml 3.900 ¥",
+        "fr": "Riz et pommes de terre en pâte, avec un mélange de sake et un service à la carte. Assaisonné avec du sel, du poivre et du thé. 900ml 3 900 ¥",
+        "es": "Harina de maíz y patatas con sake. Rock tea, agua con gas, té de té y agua caliente. 900ml ¥3,900."
       },
       "ingredients": {},
       "allergens": [],
@@ -1629,7 +1633,11 @@
         "en": "Premium barley shochu. On the rocks / mizuwari / soda / oyuwari. 720ml ¥4,200.",
         "zh-CN": "优质麦烧酎。直饮/水割/碳酸/热水割。720ml¥4,200。",
         "zh-TW": "優質麥燒酎。直飲/水割/碳酸/熱水割。720ml¥4,200。",
-        "ru": "Премиальный ячменный сётю. Рокс / мидзувари / содовая / горячая вода. 720мл ¥4,200."
+        "ru": "Премиальный ячменный сётю. Рокс / мидзувари / содовая / горячая вода. 720мл ¥4,200.",
+        "ko": "고무스프링의 매력적인 종자. 로ック 오리거・수割리・炭산도・湯割리. 720ml ¥4,200",
+        "de": "Ein Meisterwerk des Gersten-Shochu. On the rocks, mit Wasser, mit Kohlensäure, mit heißem Wasser. 720 ml 4.200 Yen.",
+        "fr": "Un chef-d'œuvre du shochu d'orge. Sur glace, avec de l'eau, gazeuse, avec de l'eau chaude. 720 ml 4 200 ¥.",
+        "es": "Una obra maestra del shochu de cebada. Con hielo, con agua, carbonatada, con agua caliente. 720 ml 4.200 yenes."
       },
       "ingredients": {},
       "allergens": [],
@@ -1666,7 +1674,11 @@
         "en": "Satsuma sweet potato shochu. On the rocks / mizuwari / soda / oyuwari. 900ml ¥4,500.",
         "zh-CN": "萨摩芋烧酎。直饮/水割/碳酸/热水割。900ml¥4,500。",
         "zh-TW": "薩摩芋燒酎。直飲/水割/碳酸/熱水割。900ml¥4,500。",
-        "ru": "Бататовый сётю Сацума. Рокс / мидзувари / содовая / горячая вода. 900мл ¥4,500."
+        "ru": "Бататовый сётю Сацума. Рокс / мидзувари / содовая / горячая вода. 900мл ¥4,500.",
+        "ko": "사츠마의 고구마 소주. 락·물 분할·탄산·온수 분할. 900ml ¥ 4,500.",
+        "de": "Satsuma-Kartoffel-Shochu. On the rocks, mit Wasser, mit Kohlensäure, mit heißem Wasser. 900 ml ¥4.500.",
+        "fr": "Shochu aux pommes de terre Satsuma. Sur glace, avec de l'eau, gazeuse, avec de l'eau chaude. 900 ml 4 500 ¥.",
+        "es": "Shochu de patata satsuma. Con hielo, con agua, carbonatada, con agua caliente. 900ml 4.500 yenes."
       },
       "ingredients": {},
       "allergens": [],
@@ -1704,7 +1716,11 @@
         "en": "Kagoshima sweet potato shochu. On the rocks / mizuwari / soda / oyuwari. 720ml ¥5,500.",
         "zh-CN": "鹿儿岛芋烧酎。直饮/水割/碳酸/热水割。720ml¥5,500。",
         "zh-TW": "鹿兒島芋燒酎。直飲/水割/碳酸/熱水割。720ml¥5,500。",
-        "ru": "Бататовый сётю Кагосима. Рокс / мидзувари / содовая / горячая вода. 720мл ¥5,500."
+        "ru": "Бататовый сётю Кагосима. Рокс / мидзувари / содовая / горячая вода. 720мл ¥5,500.",
+        "ko": "鹿児島の芋焼酎, 로ック, 水割り,炭酸,お湯割り. 720ml ¥5,500.",
+        "de": "Süßkartoffel-Shochu aus Kagoshima. On the rocks, mit Wasser, mit Kohlensäure, mit heißem Wasser. 720 ml ¥ 5.500.",
+        "fr": "Shochu à la patate douce de Kagoshima. Sur glace, avec de l'eau, gazeuse, avec de l'eau chaude. 720 ml 5 500 ¥.",
+        "es": "Shochu de boniato de Kagoshima. Con hielo, con agua, carbonatada, con agua caliente. 720 ml ¥ 5.500."
       },
       "ingredients": {},
       "allergens": [],
@@ -1742,7 +1758,11 @@
         "en": "Selected dry sake. (1 go)",
         "zh-CN": "严选日本清酒。",
         "zh-TW": "嚴選日本清酒。",
-        "ru": "Отборное сухое саке. (1 го)"
+        "ru": "Отборное сухое саке. (1 го)",
+        "ko": "고소한 일본주를 고별로 선택한 alcoholic beverage.(1/4)",
+        "de": "Sorgfältig ausgewählter trockener Sake. (ein Mal)",
+        "fr": "Saké sec soigneusement sélectionné. (une seule fois)",
+        "es": "Sake seco cuidadosamente seleccionado. (una vez)"
       },
       "ingredients": {},
       "allergens": [],
@@ -1779,7 +1799,11 @@
         "en": "Urasaka junmai sake. (1 go)",
         "zh-CN": "浦霞纯米酒。",
         "zh-TW": "浦霞純米酒。",
-        "ru": "Саке Урасака дзюммай. (1 го)"
+        "ru": "Саке Урасака дзюммай. (1 го)",
+        "ko": "浦霞의纯미酒 (1조)",
+        "de": "Reiner Reissake aus Urakasumi. (ein Mal)",
+        "fr": "Saké de riz pur d'Urakasumi. (une seule fois)",
+        "es": "Sake de arroz puro de Urakasumi. (una vez)"
       },
       "ingredients": {},
       "allergens": [],
@@ -1816,7 +1840,11 @@
         "en": "Kokuryu junmai ginjo sake. (1 go)",
         "zh-CN": "黑龙纯米吟酿酒。",
         "zh-TW": "黑龍純米吟釀酒。",
-        "ru": "Саке Кокурю дзюммай гиндзё. (1 го)"
+        "ru": "Саке Кокурю дзюммай гиндзё. (1 го)",
+        "ko": "-black dragon rice wine (1 cup)-",
+        "de": "Schwarzer Drache Junmai Ginjo. (ein Mal)",
+        "fr": "Dragon Noir Junmai Ginjo. (une seule fois)",
+        "es": "Dragón Negro Junmai Ginjo. (una vez)"
       },
       "ingredients": {},
       "allergens": [],
@@ -1853,7 +1881,11 @@
         "en": "Hakkaisan daiginjo sake. (1 go)",
         "zh-CN": "八海山大吟酿酒。",
         "zh-TW": "八海山大吟釀酒。",
-        "ru": "Саке Хаккайсан дайгиндзё. (1 го)"
+        "ru": "Саке Хаккайсан дайгиндзё. (1 го)",
+        "ko": "八산의 고장소。（일합）",
+        "de": "Daiginjo aus Hakkaisan. (ein Mal)",
+        "fr": "Daiginjo de Hakkaisan. (une seule fois)",
+        "es": "Daiginjo de Hakkaisan. (una vez)"
       },
       "ingredients": {},
       "allergens": [],
@@ -1890,7 +1922,11 @@
         "en": "Suntory Hakushu. Glass ¥1,100 / Bottle ¥19,800.",
         "zh-CN": "三得利白州。杯¥1,100 / 整瓶¥19,800。",
         "zh-TW": "三得利白州。杯¥1,100 / 整瓶¥19,800。",
-        "ru": "Сантори Хакусю. Стакан ¥1,100 / Бутылка ¥19,800."
+        "ru": "Сантори Хакусю. Стакан ¥1,100 / Бутылка ¥19,800.",
+        "ko": "산토리 백주. 컵 ¥1,100 / 보틀 ¥19,800",
+        "de": "Suntory Hakushu. Glas ¥ 1.100 / Flasche ¥ 19.800.",
+        "fr": "Suntory Hakushu. Verre 1 100 ¥ / Bouteille 19 800 ¥.",
+        "es": "Suntory Hakushu. Vidrio ¥1.100 / Botella ¥19.800."
       },
       "ingredients": {},
       "allergens": [],
@@ -1928,7 +1964,11 @@
         "en": "Suntory Yamazaki. Glass ¥1,100 / Bottle ¥19,800.",
         "zh-CN": "三得利山崎。杯¥1,100 / 整瓶¥19,800。",
         "zh-TW": "三得利山崎。杯¥1,100 / 整瓶¥19,800。",
-        "ru": "Сантори Ямадзаки. Стакан ¥1,100 / Бутылка ¥19,800."
+        "ru": "Сантори Ямадзаки. Стакан ¥1,100 / Бутылка ¥19,800.",
+        "ko": "산토리 야마자키. 유리 ¥ 1,100 / 병 ¥ 19,800.",
+        "de": "Suntory Yamazaki. Glas ¥ 1.100 / Flasche ¥ 19.800.",
+        "fr": "Suntory Yamazaki. Verre 1 100 ¥ / Bouteille 19 800 ¥.",
+        "es": "Suntory Yamazaki. Vidrio ¥1.100 / Botella ¥19.800."
       },
       "ingredients": {},
       "allergens": [],
@@ -1966,7 +2006,11 @@
         "en": "Suntory Hibiki. Glass ¥1,200 / Bottle ¥22,500.",
         "zh-CN": "三得利响。杯¥1,200 / 整瓶¥22,500。",
         "zh-TW": "三得利響。杯¥1,200 / 整瓶¥22,500。",
-        "ru": "Сантори Хибики. Стакан ¥1,200 / Бутылка ¥22,500."
+        "ru": "Сантори Хибики. Стакан ¥1,200 / Бутылка ¥22,500.",
+        "ko": "산토리 히비키. 유리 ¥ 1,200 / 병 ¥ 22,500.",
+        "de": "Suntory Hibiki. Glas ¥ 1.200 / Flasche ¥ 22.500.",
+        "fr": "Suntory Hibiki. Verre 1 200 ¥ / Bouteille 22 500 ¥.",
+        "es": "Suntory Hibiki. Vidrio ¥1.200 / Botella ¥22.500."
       },
       "ingredients": {},
       "allergens": [],
@@ -2004,7 +2048,11 @@
         "en": "Aged in Japanese Mizunara oak. Glass ¥880 / Bottle ¥17,000. Neat / on the rocks / soda available.",
         "zh-CN": "日本水楢橡木桶熟成。杯¥880 / 整瓶¥17,000。可直饮/冰饮/苏打割。",
         "zh-TW": "日本水楢橡木桶熟成。杯¥880 / 整瓶¥17,000。可直飲/冰飲/蘇打割。",
-        "ru": "Выдержка в японском дубе мизунара. Стакан ¥880 / Бутылка ¥17,000. Пьюр / рокс / содовая."
+        "ru": "Выдержка в японском дубе мизунара. Стакан ¥880 / Бутылка ¥17,000. Пьюр / рокс / содовая.",
+        "ko": "일본의 미즈나라 통에서 숙성. 유리 ¥ 880 / 병 ¥ 17,000. 스트레이트・락・소다할 대응.",
+        "de": "In japanischen Eichenfässern gereift. Glas ¥ 880 / Flasche ¥ 17.000. Ermäßigung auf reines Mineralwasser möglich.",
+        "fr": "Vieilli en fûts de chêne japonais. Verre 880 ¥ / Bouteille 17 000 ¥. Remise sur les sodas directement disponibles.",
+        "es": "Envejecido en barricas de roble japonés. Vidrio ¥880 / Botella ¥17.000. Descuento en refresco de roca puro disponible."
       },
       "ingredients": {},
       "allergens": [],
@@ -2042,7 +2090,11 @@
         "en": "Glass ¥880 / Bottle ¥17,000. Neat / on the rocks / soda available.",
         "zh-CN": "杯¥880 / 整瓶¥17,000。可直饮/冰饮/苏打割。",
         "zh-TW": "杯¥880 / 整瓶¥17,000。可直飲/冰飲/蘇打割。",
-        "ru": "Стакан ¥880 / Бутылка ¥17,000. Пьюр / рокс / содовая."
+        "ru": "Стакан ¥880 / Бутылка ¥17,000. Пьюр / рокс / содовая.",
+        "ko": "유리 ¥ 880 / 병 ¥ 17,000. 스트레이트・락・소다할 대응.",
+        "de": "Glas ¥ 880 / Flasche ¥ 17.000. Ermäßigung auf reines Mineralwasser möglich.",
+        "fr": "Verre 880 ¥ / Bouteille 17 000 ¥. Remise sur les sodas directement disponibles.",
+        "es": "Vidrio ¥880 / Botella ¥17.000. Descuento en refresco de roca puro disponible."
       },
       "ingredients": {},
       "allergens": [],
@@ -2080,7 +2132,11 @@
         "en": "Glass ¥1,200 / Bottle ¥19,800. Neat / on the rocks / soda available.",
         "zh-CN": "杯¥1,200 / 整瓶¥19,800。可直饮/冰饮/苏打割。",
         "zh-TW": "杯¥1,200 / 整瓶¥19,800。可直飲/冰飲/蘇打割。",
-        "ru": "Стакан ¥1,200 / Бутылка ¥19,800. Пьюр / рокс / содовая."
+        "ru": "Стакан ¥1,200 / Бутылка ¥19,800. Пьюр / рокс / содовая.",
+        "ko": "유리 ¥ 1,200 / 병 ¥ 19,800. 스트레이트・락・소다할 대응.",
+        "de": "Glas ¥ 1.200 / Flasche ¥ 19.800. Ermäßigung auf reines Mineralwasser möglich.",
+        "fr": "Verre 1 200 ¥ / Bouteille 19 800 ¥. Remise sur les sodas directement disponibles.",
+        "es": "Vidrio ¥1.200 / Botella ¥19.800. Descuento en refresco de roca puro disponible."
       },
       "ingredients": {},
       "allergens": [],
