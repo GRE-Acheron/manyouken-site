@@ -5586,12 +5586,12 @@
         "ru": "Клейкий рис, сахар, арахис"
       },
       "allergens": [],
-      "images": [],
-      "tags": [
-        "揚げ点心",
-        "五目",
-        "もち"
+      "images": [
+        {
+          "src": "/images/dish/ensui-gyoza-426df2f0a9ba1275.png"
+        }
       ],
+      "tags": [],
       "count": {
         "ja": "2個",
         "en": "2 pcs",
