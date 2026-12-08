@@ -1384,7 +1384,11 @@
         "en": "Chita single grain highball with elegant aroma.",
         "zh-CN": "知多单一谷物威士忌嗨棒，香气优雅。",
         "zh-TW": "知多單一穀物威士忌嗨棒，香氣優雅。",
-        "ru": "Хайболл из однозернового виски Чита."
+        "ru": "Хайболл из однозернового виски Чита.",
+        "ko": "고무 单กรained 고무 고추장 파이",
+        "de": "Ein Singlegrains-Hai-Bouillabaisse mit knusprigen Winden.",
+        "fr": "Bois de Riz Single Grain de Hong Kong, Highball",
+        "es": "Harina de arroz single grain de Hokkaido con un toque de vainilla."
       },
       "ingredients": {},
       "allergens": [],
@@ -1421,7 +1425,11 @@
         "en": "Ao highball.",
         "zh-CN": "碧嗨棒。",
         "zh-TW": "碧嗨棒。",
-        "ru": "Хайболл Ао."
+        "ru": "Хайболл Ао.",
+        "ko": "푸른 하이볼.",
+        "de": "Blauer Highball",
+        "fr": "Boisson verte aux fruits.",
+        "es": "Bola de coctel de color azul."
       },
       "ingredients": {},
       "allergens": [],
@@ -1458,7 +1466,11 @@
         "en": "Suntory Hakushu highball. Bottle ¥19,800.",
         "zh-CN": "三得利白州嗨棒。整瓶¥19,800。",
         "zh-TW": "三得利白州嗨棒。整瓶¥19,800。",
-        "ru": "Хайболл Сантори Хакусю. Бутылка ¥19,800."
+        "ru": "Хайболл Сантори Хакусю. Бутылка ¥19,800.",
+        "ko": "산토리 백주의 하이볼, 19,800엔",
+        "de": "Sandtory Weißbier-Halbeschuss. Flasche 19.800 Yen.",
+        "fr": "San Pellegrino blanc de Chine. Bouteille 19800 ¥",
+        "es": "Santory blanco de Nueve y medio. Botella de 198."
       },
       "ingredients": {},
       "allergens": [],
@@ -1496,7 +1508,11 @@
         "en": "Suntory Yamazaki highball. Bottle ¥19,800.",
         "zh-CN": "三得利山崎嗨棒。整瓶¥19,800。",
         "zh-TW": "三得利山崎嗨棒。整瓶¥19,800。",
-        "ru": "Хайболл Сантори Ямадзаки. Бутылка ¥19,800."
+        "ru": "Хайболл Сантори Ямадзаки. Бутылка ¥19,800.",
+        "ko": "산토리山崎의 하이볼, 19,800엔",
+        "de": "Santory YamaZaki-Hi-Ball. Flasche 19.800 Yen.",
+        "fr": "Santory Yamazaki Highball. Verre 19 800 ¥.",
+        "es": "Highball de San-to-ree yama-saki. Botella ¥19,800."
       },
       "ingredients": {},
       "allergens": [],
@@ -1534,7 +1550,11 @@
         "en": "Suntory Hibiki highball. Bottle ¥22,500.",
         "zh-CN": "三得利响嗨棒。整瓶¥22,500。",
         "zh-TW": "三得利響嗨棒。整瓶¥22,500。",
-        "ru": "Хайболл Сантори Хибики. Бутылка ¥22,500."
+        "ru": "Хайболл Сантори Хибики. Бутылка ¥22,500.",
+        "ko": "サントリー響의 하이볼, 22,500엔",
+        "de": "Santory Rhapsody Highball. Flasche 22.500 Yen.",
+        "fr": "Sandorré Résponse Highball. Verre 22 500 ¥",
+        "es": "Sandía de San Pellegrino con gas. Botella ¥22,500."
       },
       "ingredients": {},
       "allergens": [],
