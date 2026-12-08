@@ -335,7 +335,7 @@ function renderEditor() {
     </div>
 
     <div class="card">
-      <label class="muted">照片（第一张作为列表与卡片封面）</label>
+      <label class="muted">照片（一道菜只保留一张，重新上传会替换旧的）</label>
       <div class="thumbs" style="margin-top:8px">
         ${(d.images ?? []).map((img, i) => `
           <div class="thumb">
@@ -343,7 +343,7 @@ function renderEditor() {
             <button class="thumb__del" data-del-img="${i}" title="删除">✕</button>
           </div>`).join('')}
         <label class="upload">
-          ＋ 添加照片
+          ${(d.images ?? []).length ? '↻ 替换照片' : '＋ 上传照片'}
           <input type="file" id="f-file" accept="image/*" hidden />
         </label>
       </div>
@@ -896,7 +896,7 @@ function bindEditor() {
       if (!confirm('确定删除这张照片？')) return;
       try {
         const data = await api(`/dishes/${state.editing.id}/image/${index}`, { method: 'DELETE' });
-        state.editing = data.dish;
+        state.editing = data.dish ?? { ...state.editing, images: data.images ?? [] };
         toast('已删除');
         render();
       } catch (error) { toast(error.message); }
@@ -913,8 +913,8 @@ function bindEditor() {
     toast('上传中…');
     try {
       const data = await api(`/dishes/${state.editing.id}/image`, { method: 'POST', body: form });
-      state.editing = data.dish;
-      toast('已添加');
+      state.editing = data.dish ?? { ...state.editing, images: data.images ?? [] };
+      toast('照片已替换');
       render();
     } catch (error) { toast(error.message); }
   });

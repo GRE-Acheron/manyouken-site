@@ -1019,14 +1019,14 @@ async function handle(req: Request, env: Env): Promise<Response> {
       const up = await ghPutFile(env, `public/images/dish/${fname}`, bytes, `media: ${id} 写真追加`);
       if (!up.ok) return fail(502, up.error!, `照片没能提交到仓库：${up.error}`, up.hint);
       const doc = (await loadDoc(env, id)) ?? { name: {}, desc: {}, ingredients: {}, allergens: [], images: [] };
-      const images = Array.isArray(doc.images) ? doc.images : [];
+      const previous = Array.isArray(doc.images) ? doc.images : [];
       const src = `/images/dish/${fname}`;
-      images.push({ src });
-      doc.images = images;
+      // 每道菜只留一张：上传即替换
+      doc.images = [{ src }];
       await saveDraftDoc(env, id, doc, auth.role);
       await env.DB.prepare('INSERT INTO revisions (id,at,by_role,action,entity,entity_id,diff) VALUES (?,?,?,?,?,?,?)')
-        .bind(randomId(16), new Date().toISOString(), auth.role, 'dish.image.add', 'dish', id, JSON.stringify({ src })).run();
-      return json({ ok: true, src, images, commit: up.commit });
+        .bind(randomId(16), new Date().toISOString(), auth.role, 'dish.image.replace', 'dish', id, JSON.stringify({ src, replaced: previous.map((x: any) => x?.src).filter(Boolean) })).run();
+      return json({ ok: true, src, images: doc.images, replaced: previous.length, commit: up.commit, dish: { ...doc, id, images: doc.images } });
     }
     const imgDel = path.match(/^\/api\/dishes\/([\w-]+)\/image\/(\d+)$/);
     if (imgDel && method === 'DELETE') {
@@ -1035,9 +1035,13 @@ async function handle(req: Request, env: Env): Promise<Response> {
       const index = parseInt(imgDel[2], 10);
       const doc = await loadDoc(env, id);
       if (!doc || !Array.isArray(doc.images)) return fail(404, 'IMAGE_NOT_FOUND', '这张照片不存在');
+      if (!doc.images[index]) return fail(404, 'IMAGE_NOT_FOUND', '这张照片不存在');
       const removed = doc.images.splice(index, 1)[0];
+      doc.images = doc.images.filter(Boolean);
       await saveDraftDoc(env, id, doc, auth.role);
-      return json({ ok: true, removed: removed?.src ?? null, images: doc.images });
+      await env.DB.prepare('INSERT INTO revisions (id,at,by_role,action,entity,entity_id,diff) VALUES (?,?,?,?,?,?,?)')
+        .bind(randomId(16), new Date().toISOString(), auth.role, 'dish.image.delete', 'dish', id, JSON.stringify({ src: removed?.src ?? null })).run();
+      return json({ ok: true, removed: removed?.src ?? null, images: doc.images, dish: { ...doc, id, images: doc.images } });
     }
 
     const dishMatch = path.match(/^\/api\/dishes\/([\w-]+)$/);
