@@ -352,7 +352,18 @@ const { lang } = Astro.props;
         title.textContent = pick(g.title);
         if (isAvoid) {
           const hint = document.createElement('span');
-          hint.textContent = lang === 'ja' ? '（除外）' : lang === 'zh-CN' ? '（排除）' : lang === 'zh-TW' ? '（排除）' : '(avoid)';
+          const avoidLabel: Record<string, string> = {
+            ja: '（除外）',
+            en: '(exclude)',
+            'zh-CN': '（排除）',
+            'zh-TW': '（排除）',
+            ko: '(제외)',
+            de: '(ausschließen)',
+            fr: '(exclure)',
+            es: '(excluir)',
+            ru: '(исключить)',
+          };
+          hint.textContent = avoidLabel[lang] ?? '(exclude)';
           title.appendChild(hint);
         }
         const chips = document.createElement('div');
