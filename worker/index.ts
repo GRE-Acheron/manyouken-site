@@ -1122,29 +1122,69 @@ async function handle(req: Request, env: Env): Promise<Response> {
       }
     }
 
-    // ---- 机翻（日语 → 目标语言）----
+    // ---- 机翻（日语 → 目标语言）：Workers AI 优先，Google gtx 兜底 ----
     if (path === '/api/translate' && method === 'POST') {
       const body = (await req.json().catch(() => ({}))) as { text?: string; to?: string };
       const text = (body.text ?? '').trim();
       const to = body.to ?? '';
       if (!text) return fail(422, 'TEXT_EMPTY', '没有需要翻译的原文');
-      if (!/^[a-z]{2}(-[A-Z]{2})?$/.test(to)) return fail(422, 'LANG_INVALID', `目标语言不合法：${to}`);
-      const cached = await env.DB.prepare('SELECT translated FROM copies WHERE key = ? AND lang = ?')
-        .bind(`mt:${to}:${text.slice(0, 180)}`, to).first<{ translated: string }>().catch(() => null);
-      if (cached?.translated) return json({ ok: true, text: cached.translated, cached: true });
-      const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=ja&dt=t&tl=${encodeURIComponent(to)}&q=${encodeURIComponent(text)}`;
-      try {
-        const r = await fetch(url, { headers: { 'user-agent': 'manyoken-admin/1.0' } });
-        if (!r.ok) return fail(502, 'MT_UPSTREAM', `翻译服务返回 ${r.status}`, '稍后再试，或手动填写');
-        const data = (await r.json()) as any[];
-        const out = (data?.[0] ?? []).map((seg: any[]) => seg?.[0] ?? '').join('').trim();
-        if (!out) return fail(502, 'MT_EMPTY', '翻译服务没有返回内容');
-        await env.DB.prepare('INSERT INTO copies (key,lang,value,updated_at) VALUES (?,?,?,?) ON CONFLICT(key,lang) DO UPDATE SET value=excluded.value')
-          .bind(`mt:${to}:${text.slice(0, 180)}`, to, out, new Date().toISOString()).run();
-        return json({ ok: true, text: out, cached: false });
-      } catch (e) {
-        return fail(502, 'MT_FAILED', `翻译请求失败：${(e as Error).message}`);
+      if (!/^[a-z]{2}(-[A-Za-z]{2,4})?$/.test(to)) return fail(422, 'LANG_INVALID', `目标语言不合法：${to}`);
+
+      const cacheKey = `mt:${to}:${text.slice(0, 180)}`;
+      const cached = await env.DB.prepare('SELECT value FROM copies WHERE key = ? AND lang = ?')
+        .bind(cacheKey, to).first<{ value: string }>().catch(() => null);
+      if (cached?.value) return json({ ok: true, text: cached.value, cached: true });
+
+      const remember = async (out: string) => {
+        await env.DB.prepare('INSERT INTO copies (key,lang,value,updated_at) VALUES (?,?,?,?) ON CONFLICT(key,lang) DO UPDATE SET value=excluded.value, updated_at=excluded.updated_at')
+          .bind(cacheKey, to, out, new Date().toISOString()).run().catch(() => null);
+      };
+
+      // 首选：Google gtx（质量明显更好，带重试与退避）
+      let lastErr = '';
+      for (let attempt = 0; attempt < 3; attempt++) {
+        if (attempt) await new Promise((r) => setTimeout(r, 600 * attempt));
+        try {
+          const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=ja&dt=t&tl=${encodeURIComponent(to)}&q=${encodeURIComponent(text)}`;
+          const r = await fetch(url, { headers: { 'user-agent': 'manyoken-admin/1.0' } });
+          if (r.status === 429 || r.status >= 500) { lastErr = `翻译服务返回 ${r.status}`; continue; }
+          if (!r.ok) return fail(502, 'MT_UPSTREAM', `翻译服务返回 ${r.status}`, '稍后再试，或手动填写');
+          const data = (await r.json()) as any[];
+          const out = (data?.[0] ?? []).map((seg: any[]) => seg?.[0] ?? '').join('').trim();
+          if (!out) return fail(502, 'MT_EMPTY', '翻译服务没有返回内容');
+          await remember(out);
+          return json({ ok: true, text: out, via: 'google' });
+        } catch (e) {
+          lastErr = (e as Error).message;
+        }
       }
+      // 兜底：Workers AI（Llama 3.1 8B 指令模型，按语种出译文）
+      const LANG_NAME: Record<string, string> = {
+        en: 'English', ko: 'Korean', 'zh-CN': 'Simplified Chinese', 'zh-TW': 'Traditional Chinese',
+        de: 'German', fr: 'French', es: 'Spanish', ru: 'Russian', ja: 'Japanese',
+      };
+      const langName = LANG_NAME[to] ?? to;
+      let aiErr = '';
+      if (env.AI && LANG_NAME[to]) {
+        try {
+          const res = (await env.AI.run('@cf/meta/llama-3.1-8b-instruct', {
+            messages: [
+              { role: 'system', content: `You are a professional menu translator for a Hong Kong dim sum restaurant in Tokyo. Translate the Japanese text into ${langName}. Keep dish names appetizing and natural, keep numerals and units as they are. Output ONLY the translation, no quotes, no explanation.` },
+              { role: 'user', content: text },
+            ],
+            max_tokens: 400,
+          })) as { response?: string };
+          const out = (res?.response ?? '').trim().replace(/^["“]|["”]$/g, '');
+          if (out) {
+            await remember(out);
+            return json({ ok: true, text: out, via: 'ai-llama' });
+          }
+        } catch (e) {
+          aiErr = (e as Error).message;
+          lastErr = lastErr || aiErr;
+        }
+      }
+      return fail(502, 'MT_UPSTREAM', lastErr || '翻译服务无响应', aiErr ? 'AI: ' + aiErr.slice(0, 120) : '稍后再试，或手动填写');
     }
 
     // ---- 修改记录 ----

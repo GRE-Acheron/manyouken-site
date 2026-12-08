@@ -19,6 +19,7 @@
   ],
   // R2 未开通（无可用信用卡），图片改走 GitHub 仓库：
   // 上传时 commit 到 public/images/dish/，随静态资源一起发布
+  "ai": { "binding": "AI" },
   "observability": { "enabled": true }
 }
 
