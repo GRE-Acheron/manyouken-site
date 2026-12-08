@@ -4368,7 +4368,18 @@
       "allergens": [],
       "images": [
         {
-          "src": "/images/dish/goma-dango-cb2f45ce930cb305.png"
+          "src": "/images/dish/goma-dango-cb2f45ce930cb305.png",
+          "alt": {
+            "ja": "黒ゴマ餡白ごま団子",
+            "en": "Sesame Dumplings",
+            "zh-CN": "黑芝麻馅白芝麻团子",
+            "zh-TW": "黑芝麻餡白芝麻團子",
+            "ko": "흑임자 앙금 참깨 경단",
+            "de": "Sesambällchen mit schwarzer Sesamfüllung",
+            "fr": "Boulettes de sésame fourrées",
+            "es": "Bolitas de sésamo rellenas",
+            "ru": "Клецки с кунжутом"
+          }
         }
       ],
       "tags": [],
@@ -5275,7 +5286,18 @@
       ],
       "images": [
         {
-          "src": "/images/dish/yaki-gyoza-a6b1d7aebe5269c7.png"
+          "src": "/images/dish/yaki-gyoza-a6b1d7aebe5269c7.png",
+          "alt": {
+            "ja": "焼きニラ海老餃子",
+            "en": "Pan-fried Chive Shrimp Gyoza",
+            "zh-CN": "韭菜虾煎饺",
+            "zh-TW": "煎韭菜蝦餃",
+            "ko": "군 부추 새우 교자",
+            "de": "Gebratene Teigtaschen mit Garnele und Schnittlauch",
+            "fr": "Raviolis poêlés aux crevettes et ciboule",
+            "es": "Empanadillas a la plancha de gambas y cebollino",
+            "ru": "Жареные пельмени с луком и креветками"
+          }
         }
       ],
       "tags": [],
