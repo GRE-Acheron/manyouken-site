@@ -1006,6 +1006,94 @@ async function handle(req: Request, env: Env): Promise<Response> {
       return json({ ok: true, id: sc[1], done });
     }
 
+    // ---- 日程审计：开店前 / 营业中 / 闭店前（每天零点自然归零，因为按日期存勾选）----
+    if (path === '/api/audit' && method === 'GET') {
+      const date = url.searchParams.get('date') ?? new Date().toISOString().slice(0, 10);
+      const tpl = await env.DB.prepare(
+        "SELECT id, phase, sort, title FROM schedule_templates WHERE active = 1 ORDER BY CASE phase WHEN 'open' THEN 0 WHEN 'busy' THEN 1 ELSE 2 END, sort, id"
+      ).all<any>();
+      const doneRows = await env.DB.prepare(
+        'SELECT template_id FROM schedules WHERE date = ? AND done = 1'
+      ).bind(date).all<any>();
+      const done = new Set((doneRows.results ?? []).map((r: any) => r.template_id));
+      return json({
+        ok: true,
+        date,
+        items: (tpl.results ?? []).map((t: any) => ({
+          id: t.id,
+          phase: t.phase ?? 'open',
+          title: t.title,
+          done: done.has(t.id),
+        })),
+      });
+    }
+
+    if (path === '/api/audit' && method === 'PATCH') {
+      const body = (await req.json().catch(() => ({}))) as any;
+      const date = String(body.date ?? '').slice(0, 10);
+      const itemId = String(body.itemId ?? '');
+      if (!date || !itemId) return fail(400, 'BAD_INPUT', '需要 date 与 itemId');
+      const done = body.done ? 1 : 0;
+      const row = await env.DB.prepare(
+        'SELECT id, title FROM schedule_templates WHERE id = ?'
+      ).bind(itemId).first<any>();
+      if (!row) return fail(404, 'ITEM_NOT_FOUND', '事项不存在');
+      await env.DB.prepare(
+        "INSERT INTO schedules (id, date, template_id, title, note, done, done_by, done_at, created_at) VALUES (?,?,?,?,NULL,?,?,CASE WHEN ? = 1 THEN datetime('now') ELSE NULL END, datetime('now')) ON CONFLICT(id) DO UPDATE SET done = excluded.done, done_by = excluded.done_by, done_at = excluded.done_at"
+      ).bind(`${date}-${itemId}`, date, itemId, row.title, done, auth.role, done).run();
+      return json({ ok: true, date, itemId, done: !!done });
+    }
+
+    if (path === '/api/audit/items' && method === 'POST') {
+      if (!ROLES[auth.role].canPublish) return fail(403, 'FORBIDDEN_EDIT', '只有店长可以维护事项');
+      const body = (await req.json().catch(() => ({}))) as any;
+      const phase = ['open', 'busy', 'close'].includes(body.phase) ? body.phase : 'open';
+      const title = String(body.title ?? '').trim();
+      if (!title) return fail(400, 'TITLE_REQUIRED', '请填写事项名称');
+      const maxRow = await env.DB.prepare(
+        'SELECT COALESCE(MAX(sort), 0) AS m FROM schedule_templates WHERE phase = ?'
+      ).bind(phase).first<{ m: number }>();
+      const id = 'aud-' + randomId(8);
+      await env.DB.prepare(
+        'INSERT INTO schedule_templates (id, sort, title, icon, default_time, active, phase) VALUES (?,?,?,NULL,NULL,1,?)'
+      ).bind(id, (maxRow?.m ?? 0) + 10, title, phase).run();
+      return json({ ok: true, id, phase, title });
+    }
+
+    const auditItem = path.match(/^\/api\/audit\/items\/([\w-]+)$/);
+    if (auditItem && method === 'DELETE') {
+      if (!ROLES[auth.role].canPublish) return fail(403, 'FORBIDDEN_EDIT', '只有店长可以维护事项');
+      await env.DB.prepare('UPDATE schedule_templates SET active = 0 WHERE id = ?').bind(auditItem[1]).run();
+      return json({ ok: true, id: auditItem[1], deleted: true });
+    }
+
+    // ---- 日程模板（快捷添加常用事项）----
+    if (path === '/api/event-templates' && method === 'GET') {
+      const rows = await env.DB.prepare(
+        'SELECT id, title, recurrence, note, sort FROM event_templates WHERE active = 1 ORDER BY sort, id'
+      ).all<any>();
+      return json({ ok: true, items: rows.results ?? [] });
+    }
+
+    if (path === '/api/event-templates' && method === 'POST') {
+      if (!ROLES[auth.role].canPublish) return fail(403, 'FORBIDDEN_EDIT', '只有店长可以维护模板');
+      const body = (await req.json().catch(() => ({}))) as any;
+      const title = String(body.title ?? '').trim();
+      if (!title) return fail(400, 'TITLE_REQUIRED', '请填写模板名称');
+      const id = 'etpl-' + randomId(8);
+      await env.DB.prepare(
+        'INSERT INTO event_templates (id, title, recurrence, note, sort, active, created_at) VALUES (?,?,?,?,?,1,datetime(\'now\'))'
+      ).bind(id, title, body.recurrence ?? 'once', body.note ?? null, Number(body.sort ?? 100)).run();
+      return json({ ok: true, id, title });
+    }
+
+    const evtTpl = path.match(/^\/api\/event-templates\/([\w-]+)$/);
+    if (evtTpl && method === 'DELETE') {
+      if (!ROLES[auth.role].canPublish) return fail(403, 'FORBIDDEN_EDIT', '只有店长可以维护模板');
+      await env.DB.prepare('UPDATE event_templates SET active = 0 WHERE id = ?').bind(evtTpl[1]).run();
+      return json({ ok: true, id: evtTpl[1], deleted: true });
+    }
+
     if (path === '/api/publish' && method === 'POST') return publish(env, auth.role);
 
     // ---- 图片上传 / 删除（写进 GitHub 的 public/images/dish）----

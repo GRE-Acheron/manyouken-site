@@ -112,7 +112,7 @@ const TABS = [
   ['services', '服务'],
   ['i18n', '文案'],
   ['calendar', '日历'],
-  ['schedule', '日程本'],
+  ['schedule', '日程审计'],
   ['qr', '二维码'],
   ['publish', '发布'],
 ];
@@ -645,24 +645,65 @@ function renderHandbook() {
 
 /* ---------------------------------- 日程本 ---------------------------------- */
 
+const AUDIT_PHASES = [
+  { id: 'open', label: '开店前', hint: '开门之前照着做' },
+  { id: 'busy', label: '营业中', hint: '营业过程中要做的事' },
+  { id: 'close', label: '闭店前', hint: '打烊前逐项确认' },
+];
+
+function auditDate() {
+  const d = new Date();
+  const tz = d.getTimezoneOffset() * 60000;
+  return new Date(d.getTime() - tz).toISOString().slice(0, 10);
+}
+
 function renderSchedule() {
-  const items = state.schedule ?? [];
-  if (!items.length) return '<p class="muted">还没有日程。</p>';
-  const byDate = new Map();
-  for (const it of items) {
-    if (!byDate.has(it.date)) byDate.set(it.date, []);
-    byDate.get(it.date).push(it);
-  }
-  const rows = [...byDate.entries()].map(([date, list]) => `
-    <div class="card">
-      <p class="muted" style="margin-bottom:8px">${esc(date)}</p>
-      ${list.map((it) => `
-        <label class="tanque" style="display:flex;align-items:center;gap:10px;padding:6px 0">
-          <input type="checkbox" data-sched="${esc(it.id)}" ${it.done ? 'checked' : ''} />
-          <span style="${it.done ? 'text-decoration:line-through;color:#8c8881' : ''}">${esc(pickText(it.title))}</span>
-        </label>`).join('')}
-    </div>`).join('');
-  return `<h2 class="h2">日程本</h2><p class="muted" style="margin-bottom:14px">开店前照着做，勾掉就行。</p>${rows}`;
+  const items = state.audit ?? [];
+  const date = state.auditDate ?? auditDate();
+  const canEdit = !!state.user?.canPublish;
+  const total = items.length;
+  const doneCount = items.filter((it) => it.done).length;
+
+  const columns = AUDIT_PHASES.map((phase) => {
+    const list = items.filter((it) => (it.phase ?? 'open') === phase.id);
+    const done = list.filter((it) => it.done).length;
+    return `
+      <div class="card audit__col">
+        <div class="row" style="align-items:baseline">
+          <strong>${esc(phase.label)}</strong>
+          <span class="muted" style="margin-left:auto">${done}/${list.length}</span>
+        </div>
+        <p class="muted" style="margin:4px 0 10px">${esc(phase.hint)}</p>
+        ${list.length
+          ? list.map((it) => `
+            <label class="audit__item${it.done ? ' is-done' : ''}">
+              <input type="checkbox" data-audit="${esc(it.id)}" ${it.done ? 'checked' : ''} />
+              <span class="audit__label">${esc(it.title)}</span>
+              ${canEdit ? `<button class="audit__del" type="button" data-audit-del="${esc(it.id)}" title="删除事项">✕</button>` : ''}
+            </label>`).join('')
+          : '<p class="muted">暂无事项</p>'}
+        ${canEdit
+          ? `<div class="audit__add"><input class="input" data-audit-new="${esc(phase.id)}" placeholder="新增事项…" />
+             <button class="btn ghost btn--sm" data-audit-add="${esc(phase.id)}">添加</button></div>`
+          : ''}
+      </div>`;
+  }).join('');
+
+  return `<h2 class="h2">日程审计</h2>
+    <p class="muted" style="margin-bottom:6px">每天零点自动全部归零；勾上的就是当天已完成，只对当天有效。</p>
+    <div class="row" style="align-items:center;margin-bottom:14px">
+      <input class="input" type="date" id="audit-date" value="${esc(date)}" style="max-width:190px" />
+      <span class="muted" style="margin-left:auto">完成 ${doneCount} / ${total}</span>
+    </div>
+    <div class="audit">${columns}</div>
+    ${canEdit ? '<p class="muted" style="margin-top:10px">只有店长能新增或删减事项；店员只能勾选。</p>' : ''}`;
+}
+
+async function refreshAudit() {
+  const date = state.auditDate ?? auditDate();
+  const res = await api('/audit?date=' + date).catch(() => ({ items: [] }));
+  state.audit = res.items ?? [];
+  render();
 }
 
 async function refreshHandbook() {
@@ -693,10 +734,54 @@ function bindHandbook() {
 }
 
 function bindSchedule() {
-  document.querySelectorAll('[data-sched]').forEach((box) => {
+  document.getElementById('audit-date')?.addEventListener('change', (event) => {
+    state.auditDate = event.target.value;
+    refreshAudit();
+  });
+
+  document.querySelectorAll('[data-audit]').forEach((box) => {
     box.addEventListener('change', async () => {
+      const itemId = box.dataset.audit;
+      const done = box.checked;
+      box.closest('.audit__item')?.classList.toggle('is-done', done);
       try {
-        await api(`/schedule/${box.dataset.sched}`, { method: 'PATCH', body: JSON.stringify({ done: box.checked }) });
+        await api('/audit', {
+          method: 'PATCH',
+          body: JSON.stringify({ date: state.auditDate ?? auditDate(), itemId, done }),
+        });
+        const row = (state.audit ?? []).find((it) => it.id === itemId);
+        if (row) row.done = done;
+        render();
+      } catch (error) {
+        box.checked = !done;
+        toast(error.message);
+      }
+    });
+  });
+
+  document.querySelectorAll('[data-audit-add]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const phase = btn.dataset.auditAdd;
+      const input = document.querySelector(`[data-audit-new="${phase}"]`);
+      const title = (input?.value ?? '').trim();
+      if (!title) return toast('请填写事项名称');
+      try {
+        await api('/audit/items', { method: 'POST', body: JSON.stringify({ phase, title }) });
+        input.value = '';
+        await refreshAudit();
+        toast('已添加');
+      } catch (error) { toast(error.message); }
+    });
+  });
+
+  document.querySelectorAll('[data-audit-del]').forEach((btn) => {
+    btn.addEventListener('click', async (event) => {
+      event.preventDefault();
+      if (!window.confirm('删除这条事项？历史记录会保留。')) return;
+      try {
+        await api('/audit/items/' + encodeURIComponent(btn.dataset.auditDel), { method: 'DELETE' });
+        await refreshAudit();
+        toast('已删除');
       } catch (error) { toast(error.message); }
     });
   });
@@ -1100,7 +1185,9 @@ async function bootstrap() {
   state.categories = cats.categories;
   state.tagGroups = (await api('/tags').catch(() => ({ groups: [] }))).groups;
   state.handbook = (await api('/handbook').catch(() => ({ items: [] }))).items ?? [];
-  state.schedule = (await api('/schedule').catch(() => ({ items: [] }))).items ?? [];
+  state.auditDate = state.auditDate ?? auditDate();
+    state.audit = (await api('/audit?date=' + state.auditDate).catch(() => ({ items: [] }))).items ?? [];
+    state.eventTemplates = (await api('/event-templates').catch(() => ({ items: [] }))).items ?? [];
   state.store = store.data;
   state.services = services.data;
   await refreshDishes();
@@ -1121,7 +1208,7 @@ async function bootstrap() {
 /* ---------------------------------- 二维码 ---------------------------------- */
 
 function renderQr() {
-  const url = state.qrUrl ?? 'https://manyoken.jp/ja/';
+  const url = state.qrUrl ?? location.origin + '/ja/';
   const sizes = [
     [5, '桌上立牌 / 小贴纸'],
     [10, '收银台立牌'],
@@ -1138,7 +1225,7 @@ function renderQr() {
       </p>
       <label class="field">
         <span>网址</span>
-        <input id="qr-url" value="${esc(url)}" placeholder="https://manyoken.jp/ja/" />
+        <input id="qr-url" value="${esc(url)}" placeholder="https://…/ja/" />
       </label>
       <div class="qr-grid">
         ${sizes
@@ -1366,6 +1453,11 @@ function renderCalendar() {
     '<div class="row" style="align-items:center"><strong id="cal-ev-title">新增日程</strong>' +
     '<button class="btn ghost" id="cal-cancel" style="margin-left:auto">取消</button></div>' +
     '<div class="field"><label>标题</label><input class="input" id="ev-title" placeholder="例如：发传单 / 排休 / 供应商送货" /></div>' +
+    '<div class="field"><label>常用模板</label><div class="tpl-chips" id="ev-templates">' +
+    ((state.eventTemplates ?? []).length
+      ? (state.eventTemplates ?? []).map((t) => `<button type="button" class="tpl-chip" data-tpl="${esc(t.id)}">${esc(t.title)}</button>`).join('')
+      : '<span class="muted">还没有模板</span>') +
+    '</div></div>' +
     '<div class="field"><label>备注</label><input class="input" id="ev-note" placeholder="可留空" /></div>' +
     '<div class="row"><div class="field"><label>开始</label><input class="input" type="date" id="ev-start" /></div>' +
     '<div class="field"><label>截止（可空）</label><input class="input" type="date" id="ev-end" /></div></div>' +
@@ -1379,6 +1471,13 @@ function renderCalendar() {
 
 function bindCalendar() {
   const cursor = () => (state.calCursor ?? (state.calCursor = new Date()));
+  api('/event-templates')
+    .then((res) => {
+      state.eventTemplates = res.items ?? [];
+      const editor = document.getElementById('cal-editor');
+      if (state.tab === 'calendar' && (!editor || editor.style.display !== 'block')) render();
+    })
+    .catch(() => {});
   const fetchEvents = async () => {
     const year = cursor().getFullYear();
     const res = await api('/events?from=' + year + '-01-01&to=' + year + '-12-31').catch(() => ({ items: [] }));
@@ -1404,6 +1503,18 @@ function bindCalendar() {
     state.calCursor = new Date();
     render();
   });
+  document.querySelectorAll('[data-tpl]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const tpl = (state.eventTemplates ?? []).find((t) => t.id === btn.dataset.tpl);
+      if (!tpl) return;
+      const titleEl = document.getElementById('ev-title');
+      const recEl = document.getElementById('ev-recurrence');
+      if (titleEl) titleEl.value = tpl.title;
+      if (recEl && tpl.recurrence) recEl.value = tpl.recurrence;
+      document.querySelectorAll('.tpl-chip').forEach((el) => el.classList.toggle('is-active', el === btn));
+    });
+  });
+
   document.getElementById('cal-cancel')?.addEventListener('click', () => {
     const box = document.getElementById('cal-editor');
     if (box) box.style.display = 'none';

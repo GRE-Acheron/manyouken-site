@@ -481,3 +481,120 @@ table.table input[data-adjust] {
 .cal__more { font-size: 10px; color: var(--muted); padding-left: 4px; }
 /* 顶栏按钮在 .row 里被拉满，日历头部要收窄 */
 .cal-nav .btn { flex: 0 0 auto; width: auto; padding: 7px 14px; }
+/* ------------------------------ 日程审计 ------------------------------ */
+.audit {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  gap: 14px;
+}
+
+.audit__col {
+  min-height: 160px;
+}
+
+.audit__item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 4px;
+  border-bottom: 1px solid var(--line);
+  cursor: pointer;
+}
+
+.audit__item:last-of-type {
+  border-bottom: 0;
+}
+
+.audit__item input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--wa-600, #6b4f35);
+  flex: 0 0 auto;
+}
+
+.audit__label {
+  flex: 1 1 auto;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.audit__item.is-done .audit__label {
+  color: var(--ink-400, #8c8881);
+  text-decoration: line-through;
+}
+
+.audit__del {
+  flex: 0 0 auto;
+  border: 0;
+  background: transparent;
+  color: var(--ink-400, #8c8881);
+  cursor: pointer;
+  font-size: 0.9rem;
+  padding: 2px 4px;
+}
+
+.audit__del:hover {
+  color: #b84a39;
+}
+
+.audit__add {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.audit__add .input {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+/* ------------------------------ 日历模板 ------------------------------ */
+.tpl-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tpl-chip {
+  border: 1px solid var(--line);
+  background: var(--paper-100, #f7f5f0);
+  border-radius: 999px;
+  padding: 7px 13px;
+  font-size: 0.9rem;
+  cursor: pointer;
+  color: var(--ink-700, #575550);
+}
+
+.tpl-chip:hover {
+  border-color: var(--wa-600, #6b4f35);
+  color: var(--wa-700, #573f2a);
+}
+
+.tpl-chip.is-active {
+  background: var(--wa-600, #6b4f35);
+  border-color: var(--wa-600, #6b4f35);
+  color: #fff;
+}
+
+.audit__add {
+  align-items: center;
+}
+
+.audit__add .btn {
+  flex: 0 0 auto;
+  height: 42px;
+  padding: 0 14px;
+  white-space: nowrap;
+}
+
+/* 「ghost」旧写法的兼容（代码里大量 class="btn ghost"） */
+.btn.ghost {
+  background: transparent;
+  color: var(--tea);
+  border: 1px solid var(--line);
+}
+
+.btn.ghost:hover {
+  background: rgba(107, 79, 53, 0.08);
+  color: var(--tea-dark);
+}
