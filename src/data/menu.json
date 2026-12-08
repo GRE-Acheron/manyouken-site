@@ -2174,7 +2174,11 @@
         "en": "Glass ¥1,100 / Bottle ¥19,800. Neat / on the rocks / soda available.",
         "zh-CN": "杯¥1,100 / 整瓶¥19,800。可直饮/冰饮/苏打割。",
         "zh-TW": "杯¥1,100 / 整瓶¥19,800。可直飲/冰飲/蘇打割。",
-        "ru": "Стакан ¥1,100 / Бутылка ¥19,800. Пьюр / рокс / содовая."
+        "ru": "Стакан ¥1,100 / Бутылка ¥19,800. Пьюр / рокс / содовая.",
+        "ko": "그라스 ¥1,100 / 보틀 ¥19,800। 스트레ート 로ック 소다 맞춤.",
+        "de": "Gläser für 1.100 HKD / Flasche für 19.800 HKD. Straße Rock Soda mit passendem Eis.",
+        "fr": "Verre 1 100 ¥ / Bouteille 19 800 ¥. Soda straight rock avec option soda.",
+        "es": "Vaso ¥1,100 / Botella ¥19,800. Soda de fresa y rock alternas."
       },
       "ingredients": {},
       "allergens": [],
@@ -2212,7 +2216,11 @@
         "en": "Plum wine from Kishu Nanko plums.",
         "zh-CN": "纪州产南高梅酒。",
         "zh-TW": "紀州產南高梅酒。",
-        "ru": "Сливовое вино из Нанко."
+        "ru": "Сливовое вино из Нанко.",
+        "ko": "기슈산 미나미타카메의 향기로운 매실주.",
+        "de": "Süßes Meersch Wein aus Kyushu",
+        "fr": "Bois de Meiji, un délicieux saké de Meiji",
+        "es": "Jugo de sake con aroma a naranja de Kyushu."
       },
       "ingredients": {},
       "allergens": [],
@@ -2249,7 +2257,11 @@
         "en": "Plum wine aged at Yamazaki distillery.",
         "zh-CN": "山崎蒸馏所贮藏梅酒混合版。",
         "zh-TW": "山崎蒸餾所貯藏梅酒混合版。",
-        "ru": "Сливовое вино, выдержанное на дистиллерии Ямадзаки."
+        "ru": "Сливовое вино, выдержанное на дистиллерии Ямадзаки.",
+        "ko": "山崎蒸溜所에서 보관한 메주 브렌드",
+        "de": "Eine Mischung aus Weißwein aus der Speicherung bei Yamazaki, getrunken mit Dim Sum",
+        "fr": "Une délicieuse blendée de sake de mûre conservée au Mountain Sasaki, préparée à la perfection.",
+        "es": "Bebida de soja de la casa de dim sum Sankaku, con una mezcla de sake almacenada en el almacén."
       },
       "ingredients": {},
       "allergens": [],
@@ -2286,7 +2298,11 @@
         "en": "500ml glass ¥650 / bottle ¥3,200. Neat / on the rocks / soda available.",
         "zh-CN": "500ml杯¥650 / 整瓶¥3,200。可直饮/冰饮/苏打割。",
         "zh-TW": "500ml杯¥650 / 整瓶¥3,200。可直飲/冰飲/蘇打割。",
-        "ru": "500мл стакан ¥650 / бутылка ¥3,200. Пьюр / рокс / содовая."
+        "ru": "500мл стакан ¥650 / бутылка ¥3,200. Пьюр / рокс / содовая.",
+        "ko": "500ml 그라스 ¥650 /ottle ¥3,200。스트레ート 로ック 소다 맞춤.",
+        "de": "500ml Glas ¥650 / Flasche ¥3.200. Straße Rock Soda passend.",
+        "fr": "500ml de verre ¥650 / Bouteille ¥3 200. Bois sec, soda à la montagne.",
+        "es": "500ml de vino ¥650 / Botella ¥3,200. Con soda de rock straight."
       },
       "ingredients": {},
       "allergens": [],
@@ -3807,9 +3823,6 @@
           },
           "width": 1773,
           "height": 2364
-        },
-        {
-          "src": "/images/dish/kani-mushi-96239ec994304bbe.png"
         }
       ],
       "tags": [],
