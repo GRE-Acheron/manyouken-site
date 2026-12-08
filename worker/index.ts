@@ -1134,16 +1134,18 @@ async function handle(req: Request, env: Env): Promise<Response> {
 
     // ---- 机翻（日语 → 目标语言）：Workers AI 优先，Google gtx 兜底 ----
     if (path === '/api/translate' && method === 'POST') {
-      const body = (await req.json().catch(() => ({}))) as { text?: string; to?: string };
+      const body = (await req.json().catch(() => ({}))) as { text?: string; to?: string; force?: boolean; googleOnly?: boolean };
       const text = (body.text ?? '').trim();
       const to = body.to ?? '';
       if (!text) return fail(422, 'TEXT_EMPTY', '没有需要翻译的原文');
       if (!/^[a-z]{2}(-[A-Za-z]{2,4})?$/.test(to)) return fail(422, 'LANG_INVALID', `目标语言不合法：${to}`);
 
       const cacheKey = `mt:${to}:${text.slice(0, 180)}`;
-      const cached = await env.DB.prepare('SELECT value FROM copies WHERE key = ? AND lang = ?')
-        .bind(cacheKey, to).first<{ value: string }>().catch(() => null);
-      if (cached?.value) return json({ ok: true, text: cached.value, cached: true });
+      if (!body.force) {
+        const cached = await env.DB.prepare('SELECT value FROM copies WHERE key = ? AND lang = ?')
+          .bind(cacheKey, to).first<{ value: string }>().catch(() => null);
+        if (cached?.value) return json({ ok: true, text: cached.value, cached: true });
+      }
 
       const remember = async (out: string) => {
         await env.DB.prepare('INSERT INTO copies (key,lang,value,updated_at) VALUES (?,?,?,?) ON CONFLICT(key,lang) DO UPDATE SET value=excluded.value, updated_at=excluded.updated_at')
@@ -1152,8 +1154,9 @@ async function handle(req: Request, env: Env): Promise<Response> {
 
       // 首选：Google gtx（质量明显更好，带重试与退避）
       let lastErr = '';
-      for (let attempt = 0; attempt < 3; attempt++) {
-        if (attempt) await new Promise((r) => setTimeout(r, 600 * attempt));
+      const tries = body.googleOnly ? 6 : 3;
+      for (let attempt = 0; attempt < tries; attempt++) {
+        if (attempt) await new Promise((r) => setTimeout(r, (body.googleOnly ? 1200 : 600) * attempt));
         try {
           const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=ja&dt=t&tl=${encodeURIComponent(to)}&q=${encodeURIComponent(text)}`;
           const r = await fetch(url, { headers: { 'user-agent': 'manyoken-admin/1.0' } });
@@ -1168,7 +1171,10 @@ async function handle(req: Request, env: Env): Promise<Response> {
           lastErr = (e as Error).message;
         }
       }
-      // 兜底：Workers AI（Llama 3.1 8B 指令模型，按语种出译文）
+      if (body.googleOnly) {
+        return fail(502, 'MT_UPSTREAM', lastErr || '翻译服务暂时不可用', '过一会儿再试，或手动填写');
+      }
+      // 兜底：Workers AI（按语种出译文）
       const LANG_NAME: Record<string, string> = {
         en: 'English', ko: 'Korean', 'zh-CN': 'Simplified Chinese', 'zh-TW': 'Traditional Chinese',
         de: 'German', fr: 'French', es: 'Spanish', ru: 'Russian', ja: 'Japanese',
