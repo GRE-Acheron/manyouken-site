@@ -62,6 +62,12 @@ jobs:
           node-version: 22
           cache: pnpm
 
+      - name: Show versions
+        if: steps.check.outputs.skip == '0'
+        run: |
+          node -v
+          pnpm -v
+
       - name: Install
         if: steps.check.outputs.skip == '0'
         run: pnpm install --frozen-lockfile
