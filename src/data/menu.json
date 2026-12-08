@@ -5023,12 +5023,15 @@
         "ru": "креветки, свинина, цветки кордицепса, корень даншэнь"
       },
       "allergens": [],
-      "images": [],
-      "tags": [
-        "蒸し点心",
-        "薬膳，林さんのおすすめ"
+      "images": [
+        {
+          "src": "/images/dish/yakusho-mushi-3e5487f119a66cfc.png"
+        }
       ],
-      "count": "",
+      "tags": [],
+      "count": {
+        "ja": null
+      },
       "updatedAt": "2026-12-08"
     },
     {
@@ -5726,11 +5729,12 @@
         "ru": "Свинина, креветки, оболочки вонтон"
       },
       "allergens": [],
-      "images": [],
-      "tags": [
-        "揚げ点心",
-        "名物"
+      "images": [
+        {
+          "src": "/images/dish/age-wonton-ae6eff019303ee8d.png"
+        }
       ],
+      "tags": [],
       "count": {
         "ja": "5個",
         "en": "5 pcs",
