@@ -4887,7 +4887,18 @@
       "allergens": [],
       "images": [
         {
-          "src": "/images/dish/char-siu-man-5834362b03d8c986.png"
+          "src": "/images/dish/char-siu-man-5834362b03d8c986.png",
+          "alt": {
+            "ja": "チャーシューまん",
+            "en": "Char Siu Bao",
+            "zh-CN": "叉烧包",
+            "zh-TW": "叉燒包",
+            "ko": "차슈 만두",
+            "de": "Char-Siu-Bao (Brötchen mit Schweinefleisch)",
+            "fr": "Bao au porc laqué",
+            "es": "Bao de cerdo asado",
+            "ru": "Паровая булочка с ча сиу"
+          }
         }
       ],
       "tags": [],
