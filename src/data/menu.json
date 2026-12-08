@@ -4651,7 +4651,18 @@
       "allergens": [],
       "images": [
         {
-          "src": "/images/dish/kani-mushi-1e6533c948baeb6f.png"
+          "src": "/images/dish/kani-mushi-1e6533c948baeb6f.png",
+          "alt": {
+            "ja": "蟹蒸し餃子",
+            "en": "Crab Dumplings",
+            "zh-CN": "凤眼饺",
+            "zh-TW": "蟹肉蒸餃",
+            "ko": "게 찐 교자",
+            "de": "Gedämpfte Teigtaschen mit Krabbenfleisch",
+            "fr": "Raviolis vapeur au crabe",
+            "es": "Empanadillas al vapor de cangrejo",
+            "ru": "Паровые пельмени с крабом"
+          }
         }
       ],
       "tags": [],
@@ -4791,7 +4802,18 @@
       "allergens": [],
       "images": [
         {
-          "src": "/images/dish/fukahire-shoronpo-45ad1371d347aaaf.png"
+          "src": "/images/dish/fukahire-shoronpo-45ad1371d347aaaf.png",
+          "alt": {
+            "ja": "ふかひれ入り小籠包",
+            "en": "Shark's Fin Xiaolongbao",
+            "zh-CN": "鱼翅汤小笼包",
+            "zh-TW": "魚翅湯小籠包",
+            "ko": "상어지느러미 샤오롱바오",
+            "de": "Xiao-Long-Bao mit Haifischflosse",
+            "fr": "Xiao Long Bao à l’aileron de requin",
+            "es": "Xiao Long Bao con aleta de tiburón",
+            "ru": "Сяолунбао с акульим плавником"
+          }
         }
       ],
       "tags": [],
@@ -4914,7 +4936,18 @@
       "allergens": [],
       "images": [
         {
-          "src": "/images/dish/spareribs-fa27c39e0e5572c7.png"
+          "src": "/images/dish/spareribs-fa27c39e0e5572c7.png",
+          "alt": {
+            "ja": "骨付きスペアリブの豆鼓蒸し",
+            "en": "Black Bean Spareribs",
+            "zh-CN": "豉汁蒸排骨",
+            "zh-TW": "豉汁蒸排骨",
+            "ko": "갈비 뼈 콩고추 찜",
+            "de": "Rippchen gedämpft mit fermentierten Bohnen",
+            "fr": "Travers de porc vapeur aux haricots fermentés",
+            "es": "Costillas al vapor con alubias fermentadas",
+            "ru": "Рёбрышки на пару с чёрными бобами"
+          }
         }
       ],
       "tags": [],
@@ -5019,7 +5052,18 @@
       "allergens": [],
       "images": [
         {
-          "src": "/images/dish/chimaki-f426d9992d9b0cc8.png"
+          "src": "/images/dish/chimaki-f426d9992d9b0cc8.png",
+          "alt": {
+            "ja": "蓮の葉ちまき",
+            "en": "Lotus Leaf Rice",
+            "zh-CN": "荷叶糯米鸡",
+            "zh-TW": "荷葉糯米雞",
+            "ko": "연잎 찹쌀 쪼개기",
+            "de": "Klebreis im Lotusblatt gedämpft",
+            "fr": "Riz gluant vapeur en feuille de lotus",
+            "es": "Arroz glutinoso al vapor en hoja de loto",
+            "ru": "Липкий рис в листе лотоса"
+          }
         }
       ],
       "tags": [],
@@ -5432,7 +5476,18 @@
       "allergens": [],
       "images": [
         {
-          "src": "/images/dish/ebi-puri-harumaki-20f50c0b9109e8c0.png"
+          "src": "/images/dish/ebi-puri-harumaki-20f50c0b9109e8c0.png",
+          "alt": {
+            "ja": "エビぷりぷり春巻",
+            "en": "Plump Shrimp Spring Rolls",
+            "zh-CN": "弹牙虾春卷",
+            "zh-TW": "彈牙蝦春卷",
+            "ko": "쫀득 새우 봄롤",
+            "de": "Knackige Frühlingsrollen mit Garnele",
+            "fr": "Rouleaux croustillants aux crevettes",
+            "es": "Rollitos crujientes de gambas",
+            "ru": "Спринг-роллы с упругими креветками"
+          }
         }
       ],
       "tags": [],
