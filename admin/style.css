@@ -598,3 +598,7 @@ table.table input[data-adjust] {
   background: rgba(107, 79, 53, 0.08);
   color: var(--tea-dark);
 }
+
+#qr-url {
+  width: min(560px, 100%);
+}
