@@ -1,4 +1,4 @@
-name: Deploy site to Cloudflare Workers
+﻿name: Deploy site to Cloudflare Workers
 
 # 后台「发布」会把内容 commit 到 main，这里负责「构建 → 部署」，
 # 让线上 1~2 分钟内跟着变，不依赖任何人的电脑。
@@ -60,7 +60,6 @@ jobs:
         if: steps.check.outputs.skip == '0'
         with:
           node-version: 22
-          cache: pnpm
 
       - name: Show versions
         if: steps.check.outputs.skip == '0'
