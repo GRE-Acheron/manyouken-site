@@ -935,7 +935,7 @@
         "ru": "Плавный томатный вкус, приносящий освежающий эффект.",
         "ko": "부드러운 토마토 맛, 새로운 마시는 느낌",
         "de": "einfache Tomatensorte mit frischer Kräuter note",
-        "fr": "Tomate légère et fraîche, nouveau goût \n\nバナナプリン - 300g",
+        "fr": "Saveur de tomate douce et fraîche, une nouvelle sensation en bouche.",
         "es": "Delicioso sabor a tomate, nueva textura"
       },
       "ingredients": {},
@@ -3959,7 +3959,7 @@
         "en": "Handmade xiaolongbao bursting with savory soup inside thin wrappers.",
         "zh-CN": "日本产猪肉小笼包，肉汁四溢。",
         "zh-TW": "日本產豬肉小籠包，肉汁四溢。",
-        "ko": "국산 유명 돼지의 육즙이 넘치는 수제 小籠包. 얇은 피부에 듬뿍 스프가 담겨 있습니다.",
+        "ko": "국산 명품 돼지고기의 육즙이 넘치는 수제 샤오롱바오. 얇은 피 안에 국물이 듬뿍 들어 있습니다.",
         "de": "Saftige Teigtaschen mit Brühe gefüllt.",
         "fr": "Teigtaschen mit Fleischbrühe gefüllt.",
         "es": "Empanadillas rellenas de caldo.",
@@ -4166,12 +4166,15 @@
         "ru": "Свиные рёбра, чёрные бобы"
       },
       "allergens": [],
-      "images": [],
-      "tags": [
-        "蒸し点心",
-        "豆鼓"
+      "images": [
+        {
+          "src": "/images/dish/spareribs-fa27c39e0e5572c7.png"
+        }
       ],
-      "count": "",
+      "tags": [],
+      "count": {
+        "ja": null
+      },
       "updatedAt": "2026-12-08"
     },
     {
@@ -4260,12 +4263,15 @@
         "ru": "Липкий рис, курица, лист лотоса"
       },
       "allergens": [],
-      "images": [],
-      "tags": [
-        "蒸し点心",
-        "蓮の葉"
+      "images": [
+        {
+          "src": "/images/dish/chimaki-f426d9992d9b0cc8.png"
+        }
       ],
-      "count": "",
+      "tags": [],
+      "count": {
+        "ja": null
+      },
       "updatedAt": "2026-12-08"
     },
     {
@@ -4650,12 +4656,12 @@
         "ru": "Креветки, свинина, оболочки"
       },
       "allergens": [],
-      "images": [],
-      "tags": [
-        "揚げ点心",
-        "海老",
-        "名物"
+      "images": [
+        {
+          "src": "/images/dish/ebi-puri-harumaki-20f50c0b9109e8c0.png"
+        }
       ],
+      "tags": [],
       "count": {
         "ja": "2本",
         "en": "2 pcs",
@@ -4929,7 +4935,7 @@
         "zh-CN": "嫩滑不腻，葱油浸润，品尝粤菜经典。",
         "zh-TW": "嫩滑不膩，蔥油浸潤，品嚐粵菜經典。",
         "ru": "Нежное и нежирное, пропитано луковым маслом, вкусите классику кантонской кухни",
-        "ko": "부드럽고 기름진 없고, 葱油이 스며들어 광동 요리의 스테디셀러를 맛본다",
+        "ko": "부드럽고 기름기 없이 파기름 향이 배어든 광둥 요리의 스테디셀러.",
         "de": "Zart, nicht fettend und mit Frühlingszwiebelöl getränkt, ist dies ein klassisches kantonesisches Gericht.",
         "fr": "Tendre, non gras et imbibé d’huile d’oignon vert, c’est un plat cantonais classique.",
         "es": "Tierno, no grasoso y empapado con aceite de cebolla verde, este es un plato cantonés clásico."
@@ -6111,8 +6117,8 @@
         "zh-TW": "招牌醬油雲吞麵加新鮮蝦仁，清淡而層次感十足。",
         "ko": "명물 간장 베이스 원탕면에 신선한 새우를 더한 일품. 담백하면서 깊은 맛.",
         "de": "Mittagsmenü: Nudeln, zwei Dim Sum und ein Dessert.",
-        "fr": "Menu du midi : nouilles, deux dim sum et un dessert.",
-        "es": "Menú del mediodía: fideos, dos dim sum y postre.",
+        "fr": "Un plat à base de crevettes fraîches ajoutées aux fameuses nouilles wonton à base de sauce soja. Une saveur légère mais profonde.",
+        "es": "Un plato con camarones frescos añadidos a los famosos fideos wonton a base de salsa de soja. Un sabor ligero pero profundo.",
         "ru": "Фирменная лапша с вонтоном и свежими креветками. Легкий, но глубокий вкус."
       },
       "ingredients": {
@@ -6247,9 +6253,9 @@
         "zh-CN": "采用日本产猪角煮的讲究一品。入口即化的柔软感和深厚的味道是特色。",
         "zh-TW": "採用日本產豬角煮的講究一品。入口即化的柔軟感和深厚的味道是特色。",
         "ko": "국산 돼지의 각 익혀를 사용한 엄선한 일품. 녹는 부드러움과 깊은 맛이 특징.",
-        "de": "Nudeln mit lange geschmortem Schweinebauch.",
-        "fr": "Nouilles au porc longuement braisé.",
-        "es": "Fideos con panceta estofada a fuego lento.",
+        "de": "Ein besonderes Gericht aus geschmortem heimischem Schweinefleisch. Es zeichnet sich durch seine zartschmelzende Weichheit und seinen tiefen Geschmack aus.",
+        "fr": "Un plat spécial à base de porc domestique braisé. Il se caractérise par sa douceur fondante et sa saveur profonde.",
+        "es": "Plato especial elaborado con cerdo doméstico estofado. Se caracteriza por su suavidad que se derrite en la boca y su sabor profundo.",
         "ru": "Качественное блюдо с японской свининой. Характеризуется нежностью и глубоким вкусом."
       },
       "ingredients": {
@@ -6295,8 +6301,8 @@
         "zh-TW": "採用香港傳統烹飪方法製作的牛腩麵。煮製牛肉的香氣和深厚味道是特色。",
         "ko": "홍콩의 전통 조리법으로 만드는 소 장미 국수. 끓인 쇠고기의 향기와 깊은 맛이 특징.",
         "de": "Nudeln mit Rinderbrust nach Hongkong-Art.",
-        "fr": "Nouilles et poitrine de bœuf hongkongaise.",
-        "es": "Fideos con falda de ternera al estilo de Hong Kong.",
+        "fr": "Nouilles de poitrine de bœuf préparées selon la méthode de cuisson traditionnelle de Hong Kong. Il se caractérise par l'arôme et la saveur profonde du ragoût de bœuf.",
+        "es": "Fideos de panza de res elaborados con el método de cocción tradicional de Hong Kong. Se caracteriza por el aroma y sabor profundo de la ternera guisada.",
         "ru": "Лапша с говядиной, приготовленная в традиционном гонконгском стиле. Богатый аромат и глубокий вкус."
       },
       "ingredients": {
@@ -6341,9 +6347,9 @@
         "zh-CN": "具有芝麻油和辣油香气的四川麻辣担担面。辣味中蕴含深厚的味道。",
         "zh-TW": "具有芝麻油和辣油香氣的四川麻辣擔擔麵。辣味中蘊含深厚的味道。",
         "ko": "참기름과 라유의 향기가 특징인 사천 마질 담요면. 매운 맛에도 깊은 맛이 있습니다.",
-        "de": "Tantanmen mit Sesam und Gewürzen.",
-        "fr": "Tantanmen au sésame et aux épices.",
-        "es": "Tantanmen de sésamo y especias.",
+        "de": "Würzige Sichuan-Ddanan-Nudeln mit einem unverwechselbaren Aroma von Sesamöl und Chiliöl. Selbst in der Schärfe steckt ein tiefer Geschmack.",
+        "fr": "Nouilles dandan épicées du Sichuan avec un arôme distinctif d'huile de sésame et d'huile de piment. Même dans le piquant, il y a une saveur profonde.",
+        "es": "Fideos dandan picantes de Sichuan con un aroma distintivo de aceite de sésamo y aceite de chile. Incluso dentro del picante, hay un sabor profundo.",
         "ru": "Сычуаньская острая лапша тантан с ароматом кунжутного и чилийского масла. Сложный вкус под жаром."
       },
       "ingredients": {
@@ -6388,8 +6394,8 @@
         "zh-TW": "鋪上嫩蒸雞肉的一碗清潤麵食，附兩種點心與甜點。",
         "ko": "촉촉하게 찐 닭고기를 얹은 부드러운 맛의 한 잔. 딤섬 2종과 디저트 포함.",
         "de": "Menü: Nudelsuppe mit gedämpftem Huhn",
-        "fr": "Menu : nouilles au poulet vapeur",
-        "es": "Menú: fideos con pollo al vapor",
+        "fr": "Un plat légèrement parfumé garni de poulet cuit à la vapeur moelleux. Livré avec 2 types de dim sum et un dessert.",
+        "es": "Un plato de sabor suave cubierto con pollo húmedo al vapor. Viene con 2 tipos de dim sum y postre.",
         "ru": "Лёгкая лапша с нежной курицей на пару. В комплекте два димсама и десерт."
       },
       "ingredients": {
