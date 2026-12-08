@@ -443,7 +443,12 @@ async function publish(env: Env, role: Role): Promise<Response> {
     const files: Record<string, string> = { 'src/data/menu.json': await menuJsonFromD1(env) };
     const i18nRows = await env.DB.prepare("SELECT key,value FROM settings WHERE key LIKE 'i18n:%'").all<{ key: string; value: string }>();
     for (const r of (i18nRows.results ?? [])) {
-      const dict = JSON.parse(r.value);
+      const parsed = JSON.parse(r.value);
+      const dict: Record<string, string> = {};
+      for (const [k, v] of Object.entries(parsed)) {
+        if (k === 'dict') continue;
+        if (typeof v === 'string' && v.trim()) dict[k] = v;
+      }
       if (Object.keys(dict).length >= 50) {
         files['src/i18n/' + r.key.slice(5) + '.json'] = JSON.stringify(dict, null, 2) + '\n';
       }
