@@ -104,13 +104,14 @@
   "store.tel": "电话",
   "store.title": "店铺信息",
   "menu.featured": "先看这三道",
-  "dish.no_image": "Photo coming soon",
-  "filter.clear": "Clear",
-  "filter.close": "Close",
-  "filter.done": "Show results",
+  "dict": "",
+  "dish.no_image": "照片整理中",
+  "filter.clear": "清除条件",
+  "filter.close": "关闭",
+  "filter.done": "看这些",
   "filter.eyebrow": "SEARCH",
-  "filter.hint_all": "Showing all {n} dishes",
-  "filter.hint_filtered": "{n} dishes match",
-  "filter.open": "Filter",
-  "filter.title": "Narrow by preference"
+  "filter.hint_all": "当前显示全部 {n} 道",
+  "filter.hint_filtered": "符合条件 {n} 道",
+  "filter.open": "按吃法筛选",
+  "filter.title": "按喜好筛选"
 }

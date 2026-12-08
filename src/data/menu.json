@@ -4363,18 +4363,15 @@
         "en": "White sesame, black sesame, sugar, potato starch",
         "zh-CN": "白芝麻、黑芝麻、糖、淀粉",
         "zh-TW": "白芝麻、黑芝麻、糖、澱粉",
-        "ko": null,
-        "de": null,
-        "fr": null,
-        "es": null,
         "ru": "Белый кунжут, чёрный кунжут, сахар, крахмал"
       },
       "allergens": [],
-      "images": [],
-      "tags": [
-        "デザート",
-        "ごま"
+      "images": [
+        {
+          "src": "/images/dish/goma-dango-cb2f45ce930cb305.png"
+        }
       ],
+      "tags": [],
       "count": {
         "ja": "2個",
         "en": "2 pcs",
@@ -5276,7 +5273,11 @@
         "小麦",
         "虾"
       ],
-      "images": [],
+      "images": [
+        {
+          "src": "/images/dish/yaki-gyoza-a6b1d7aebe5269c7.png"
+        }
+      ],
       "tags": [],
       "count": {
         "ja": "2個",

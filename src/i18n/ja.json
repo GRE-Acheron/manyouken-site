@@ -104,13 +104,14 @@
   "store.tel": "電話",
   "store.title": "店舗情報",
   "menu.featured": "まずはこの三品",
-  "dish.no_image": "Photo coming soon",
-  "filter.clear": "Clear",
-  "filter.close": "Close",
-  "filter.done": "Show results",
+  "dict": "",
+  "dish.no_image": "写真準備中",
+  "filter.clear": "条件をクリア",
+  "filter.close": "閉じる",
+  "filter.done": "この条件で見る",
   "filter.eyebrow": "SEARCH",
-  "filter.hint_all": "Showing all {n} dishes",
-  "filter.hint_filtered": "{n} dishes match",
-  "filter.open": "Filter",
-  "filter.title": "Narrow by preference"
+  "filter.hint_all": "全 {n} 品を表示中",
+  "filter.hint_filtered": "{n} 品が条件に一致",
+  "filter.open": "食べ方で探す",
+  "filter.title": "好みで絞り込む"
 }
