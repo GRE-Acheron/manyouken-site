@@ -4885,11 +4885,12 @@
         "es": ""
       },
       "allergens": [],
-      "images": [],
-      "tags": [
-        "蒸し点心",
-        "チャーシュー"
+      "images": [
+        {
+          "src": "/images/dish/char-siu-man-5834362b03d8c986.png"
+        }
       ],
+      "tags": [],
       "count": {
         "ja": "2個",
         "en": "2 pcs",
