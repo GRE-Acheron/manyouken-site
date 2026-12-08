@@ -61,12 +61,6 @@ jobs:
         with:
           node-version: 22
 
-      - name: Show versions
-        if: steps.check.outputs.skip == '0'
-        run: |
-          node -v
-          pnpm -v
-
       - name: Install
         if: steps.check.outputs.skip == '0'
         run: pnpm install --frozen-lockfile
