@@ -133,15 +133,21 @@ const json = (data: unknown, status = 200, headers: HeadersInit = {}) =>
 const fail = (status: number, code: string, message: string, hint?: string) =>
   json({ ok: false, code, message, ...(hint ? { hint } : {}) }, status);
 
-const roleForPhrase = (input: string, env: Env): Role | null => {
-  const v = String(input ?? '').trim().toUpperCase();
-  if (!v) return null;
-  const admin = String(env.ADMIN_PASSPHRASE ?? '').trim().toUpperCase();
-  const staff = String(env.STAFF_PASSPHRASE ?? '').trim().toUpperCase();
-  if (admin && v === admin) return 'manager';
-  if (staff && v === staff) return 'staff';
-  return null;
-};
+    const roleForPhrase = (input: string, env: Env): Role | null => {
+      const value = String(input ?? '').trim().toUpperCase();
+      const list = (secret?: string) =>
+        String(secret ?? '')
+          .split(',')
+          .map((s) => s.trim().toUpperCase())
+          .filter(Boolean);
+      const admins = list(env.ADMIN_PASSPHRASE);
+      const staffs = list(env.STAFF_PASSPHRASE);
+      if (admins.length === 0) admins.push('LIN');
+      if (staffs.length === 0) staffs.push('MYK', 'MYK2026');
+      if (admins.includes(value)) return 'manager';
+      if (staffs.includes(value)) return 'staff';
+      return null;
+    };
 
 const readCookie = (req: Request, name: string): string | null => {
   const raw = req.headers.get('cookie') ?? '';

@@ -1,4 +1,4 @@
-/* 万葉軒 管理后台（无构建的原生 JS） */
+﻿/* 万葉軒 管理后台（无构建的原生 JS） */
 
 const LANGS = ['ja', 'en', 'zh-CN', 'zh-TW', 'ko', 'de', 'fr', 'es', 'ru'];
 const LANG_LABEL = { ja: '日本語', en: 'English', 'zh-CN': '简体中文', 'zh-TW': '繁體中文', ko: '한국어', de: 'Deutsch', fr: 'Français', es: 'Español', ru: 'Русский' };
@@ -307,7 +307,6 @@ function renderEditor() {
     <div class="card">
       <div class="langbar">
         ${LANGS.map((l) => `<button data-lang="${l}" aria-pressed="${lang === l}">${LANG_LABEL[l]}</button>`).join('')}
-        <button class="btn btn--ghost btn--sm" id="mt-all" type="button" title="把日语名称与说明机翻补到所有缺失语言">机翻补齐 8 种语言</button>
         <button class="btn btn--ghost btn--sm" id="mt" type="button"
           ${lang === 'ja' ? 'disabled title="日语是基准"'
             : `title="把日语机翻成 ${LANG_LABEL[lang]}"`}>机翻日语 → ${LANG_LABEL[lang]}</button>
@@ -945,7 +944,6 @@ function bindEditor() {
           });
           const el = document.getElementById(inputId);
           if (el && r.text) el.value = r.text;
-          if (r.via === 'ai') toast('这是兜底机翻，质量一般，建议检查后再保存');
         }
         toast('已机翻，检查后点保存');
       } catch (error) {
@@ -953,51 +951,6 @@ function bindEditor() {
       } finally {
         mtBtn.disabled = false;
         mtBtn.textContent = original;
-      }
-    });
-  }
-  const mtAll = document.getElementById('mt-all');
-  if (mtAll) {
-    mtAll.addEventListener('click', async () => {
-      const editing = state.editing ?? {};
-      const jaName = String(editing.name?.ja ?? '').trim();
-      const jaDesc = String(editing.desc?.ja ?? '').trim();
-      if (!jaName && !jaDesc) return toast('日语内容为空，没有可机翻的文本');
-      const targets = ['en', 'zh-CN', 'zh-TW', 'ko', 'de', 'fr', 'es', 'ru'];
-      mtAll.disabled = true;
-      const original = mtAll.textContent;
-      let filled = 0;
-      const failed = [];
-      try {
-        for (const [i, lang2] of targets.entries()) {
-          mtAll.textContent = `机翻中 ${i + 1}/${targets.length}（${LANG_LABEL[lang2]}）`;
-          try {
-            const needName = jaName && !String(editing.name?.[lang2] ?? '').trim();
-            const needDesc = jaDesc && !String(editing.desc?.[lang2] ?? '').trim();
-            if (needName) {
-              const r = await api('/translate', { method: 'POST', body: JSON.stringify({ text: jaName, to: lang2 }) });
-              if (r.text) { editing.name = { ...(editing.name ?? {}), [lang2]: r.text }; filled++; }
-            }
-            if (needDesc) {
-              const r = await api('/translate', { method: 'POST', body: JSON.stringify({ text: jaDesc, to: lang2 }) });
-              if (r.text) { editing.desc = { ...(editing.desc ?? {}), [lang2]: r.text }; filled++; }
-            }
-            if (!needName && !needDesc) continue;
-            await new Promise((res) => setTimeout(res, 350));
-          } catch (e) {
-            failed.push(`${LANG_LABEL[lang2]}:${e.message}`);
-          }
-        }
-        state.editing = editing;
-        const cur = state.editLang;
-        const nameEl = document.getElementById('f-name');
-        const descEl = document.getElementById('f-desc');
-        if (nameEl) nameEl.value = String(editing.name?.[cur] ?? '');
-        if (descEl) descEl.value = String(editing.desc?.[cur] ?? '');
-        toast(failed.length ? `补了 ${filled} 条，失败 ${failed.length} 条（${failed.slice(0, 2).join('，')}）` : `已补齐 ${filled} 条，检查后点保存`);
-      } finally {
-        mtAll.disabled = false;
-        mtAll.textContent = original;
       }
     });
   }
