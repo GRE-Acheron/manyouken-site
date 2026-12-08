@@ -2339,7 +2339,11 @@
         "en": "640ml glass ¥750 / bottle ¥4,800. Neat / on the rocks / soda available.",
         "zh-CN": "640ml杯¥750 / 整瓶¥4,800。可直饮/冰饮/苏打割。",
         "zh-TW": "640ml杯¥750 / 整瓶¥4,800。可直飲/冰飲/蘇打割。",
-        "ru": "640мл стакан ¥750 / бутылка ¥4,800. Пьюр / рокс / содовая."
+        "ru": "640мл стакан ¥750 / бутылка ¥4,800. Пьюр / рокс / содовая.",
+        "ko": "640ml 컵 ¥750 / 보틀 ¥4,800。 스트레ート 롱 소다 분해対応。",
+        "de": "640ml Glas ¥ 750 / Flasche ¥ 4.800. Straße Rock Soda verfügbar.",
+        "fr": "Un litre de soda 750ml, 4 800¥. Boissons fraîches avec glace et sans gaz.",
+        "es": "6.4L taza ¥750 / Botella ¥4,800. Straight Lock Soda con rodajas."
       },
       "ingredients": {},
       "allergens": [],
@@ -2376,7 +2380,11 @@
         "en": "700ml glass ¥1,000 / bottle ¥6,800. Neat / on the rocks / soda available.",
         "zh-CN": "700ml杯¥1,000 / 整瓶¥6,800。可直饮/冰饮/苏打割。",
         "zh-TW": "700ml杯¥1,000 / 整瓶¥6,800。可直飲/冰飲/蘇打割。",
-        "ru": "700мл стакан ¥1,000 / бутылка ¥6,800. Пьюр / рокс / содовая."
+        "ru": "700мл стакан ¥1,000 / бутылка ¥6,800. Пьюр / рокс / содовая.",
+        "ko": "700mlGlass ¥1,000 / Bottle ¥6,800。ストレート・ロック・ソーダ割対応。",
+        "de": "700ml Glas ¥1.000 / Flasche ¥6.800. Straße Rock Soda zu entsprechen.",
+        "fr": "700ml de glas 1 000 / Bouteille 6 800. Boisson straite et sans sucre.",
+        "es": "700ml de soda ¥1,000 / Botella ¥6,800. Está disponible en forma de soda straight rock con opciones de soda al gaz."
       },
       "ingredients": {},
       "allergens": [],
@@ -2413,7 +2421,11 @@
         "en": "500ml glass ¥1,000 / bottle ¥6,200. Neat / on the rocks / soda available.",
         "zh-CN": "500ml杯¥1,000 / 整瓶¥6,200。可直饮/冰饮/苏打割。",
         "zh-TW": "500ml杯¥1,000 / 整瓶¥6,200。可直飲/冰飲/蘇打割。",
-        "ru": "500мл стакан ¥1,000 / бутылка ¥6,200. Пьюр / рокс / содовая."
+        "ru": "500мл стакан ¥1,000 / бутылка ¥6,200. Пьюр / рокс / содовая.",
+        "ko": "500ml 유리 ¥ 1,000 / 병 ¥ 6,200. 스트레이트・락・소다할 대응.",
+        "de": "500ml Glas ¥1.000 / Flasche ¥6.200. Strafe Rock Soda zur Passung.",
+        "fr": "500ml de glas ¥1,000 / Bouteille ¥6,200. Soda Rock Straight correspondant.",
+        "es": "500ml de vaso ¥1,000 / Botella ¥6,200. Está disponible con soda de rock straight."
       },
       "ingredients": {},
       "allergens": [],
@@ -2450,7 +2462,11 @@
         "en": "500ml glass ¥980 / bottle ¥5,800. Neat / on the rocks / soda available.",
         "zh-CN": "500ml杯¥980 / 整瓶¥5,800。可直饮/冰饮/苏打割。",
         "zh-TW": "500ml杯¥980 / 整瓶¥5,800。可直飲/冰飲/蘇打割。",
-        "ru": "500мл стакан ¥980 / бутылка ¥5,800. Пьюр / рокс / содовая."
+        "ru": "500мл стакан ¥980 / бутылка ¥5,800. Пьюр / рокс / содовая.",
+        "ko": "500ml 유리 ¥ 980 / 병 ¥ 5,800. 스트레이트・락・소다할 대응.",
+        "de": "500ml Glas ¥980 / Flasche ¥5.800. Straße Rock Soda verfügbar.",
+        "fr": "500ml de verre ¥980 / Bouteille ¥5 800. Bois sec, soda, et soda gazeuse.",
+        "es": "500ml de agua ¥980 / Botella ¥5,800. Con sabor de roca y soda al gusto."
       },
       "ingredients": {},
       "allergens": [],
@@ -2487,7 +2503,11 @@
         "en": "Authentic Sichuan baijiu. 700ml glass ¥880 / bottle ¥8,800.",
         "zh-CN": "四川产正宗白酒。700ml杯¥880 / 整瓶¥8,800。",
         "zh-TW": "四川產正宗白酒。700ml杯¥880 / 整瓶¥8,800。",
-        "ru": "Аутентичный байцзю. 700мл ¥880 / бутылка ¥8,800."
+        "ru": "Аутентичный байцзю. 700мл ¥880 / бутылка ¥8,800.",
+        "ko": "四川産의 본격 백주. 700ml 컵 ¥880 /瓶 ¥8,800",
+        "de": "Sichuaner Weißwein. 700ml Glas ¥880 / Flasche ¥8.800.",
+        "fr": "Sichouan vin blanc authentique. 700ml verre ¥880 / bouteille ¥8 800.",
+        "es": "Sichuan Sake de Sabor Auténtico. 700ml - ¥880 / Botella - ¥8,800."
       },
       "ingredients": {},
       "allergens": [],
@@ -2524,7 +2544,11 @@
         "en": "500ml glass ¥850 / bottle ¥7,200.",
         "zh-CN": "500ml杯¥850 / 整瓶¥7,200。",
         "zh-TW": "500ml杯¥850 / 整瓶¥7,200。",
-        "ru": "500мл ¥850 / бутылка ¥7,200."
+        "ru": "500мл ¥850 / бутылка ¥7,200.",
+        "ko": "500ml 컵 ¥850 / 보틀 ¥7,200",
+        "de": "500ml Glas ¥850 / Flasche ¥7.200",
+        "fr": "500ml en verre ¥850 / en bouteille ¥7 200",
+        "es": "500ml de vaso ¥850 / Botella ¥7,200."
       },
       "ingredients": {},
       "allergens": [],
@@ -2561,7 +2585,11 @@
         "en": "500ml glass ¥980 / bottle ¥8,500.",
         "zh-CN": "500ml杯¥980 / 整瓶¥8,500。",
         "zh-TW": "500ml杯¥980 / 整瓶¥8,500。",
-        "ru": "500мл ¥980 / бутылка ¥8,500."
+        "ru": "500мл ¥980 / бутылка ¥8,500.",
+        "ko": "500ml 유리 ¥ 980 / 병 ¥ 8,500.",
+        "de": "500ml Glas ¥980 / Flasche ¥8.500",
+        "fr": "500ml de verre 980 ¥ / Bouteille 8 500 ¥.",
+        "es": "500ml de vaso ¥980 / Botella ¥8,500"
       },
       "ingredients": {},
       "allergens": [],
@@ -2598,7 +2626,11 @@
         "en": "French red wine. Bottle ¥6,200.",
         "zh-CN": "法国勃艮第红酒。整瓶¥6,200。",
         "zh-TW": "法國勃艮第紅酒。整瓶¥6,200。",
-        "ru": "Французское красное вино. Бутылка ¥6,200."
+        "ru": "Французское красное вино. Бутылка ¥6,200.",
+        "ko": "프랑스산의 الأحمر 와인.บรรจุ 6,200엔",
+        "de": "Weißer Burgunder aus Frankreich. Der Flaschenpreis beträgt 6.200 Yen.",
+        "fr": "Vin rouge de France. 6 200 ¥",
+        "es": "Vino tinto de vino de Francia. Botella ¥6,200."
       },
       "ingredients": {},
       "allergens": [],
@@ -2636,7 +2668,11 @@
         "en": "French white wine. Bottle ¥5,200.",
         "zh-CN": "法国波尔多白葡萄酒。整瓶¥5,200。",
         "zh-TW": "法國波爾多白葡萄酒。整瓶¥5,200。",
-        "ru": "Французское белое вино. Бутылка ¥5,200."
+        "ru": "Французское белое вино. Бутылка ¥5,200.",
+        "ko": "프랑스산의 하위 와인. 용량 750ml, 가격 ¥5,200.",
+        "de": "Ein französischer Weißwein. Flasche 5200 Yen.",
+        "fr": "Vin blanc de France. Botté 5 200 ¥.",
+        "es": "Vino blanco de Francia. Botella ¥5,200."
       },
       "ingredients": {},
       "allergens": [],
@@ -2674,7 +2710,11 @@
         "en": "French Chablis. Bottle ¥6,200.",
         "zh-CN": "法国夏布利白葡萄酒。整瓶¥6,200。",
         "zh-TW": "法國夏布利白葡萄酒。整瓶¥6,200。",
-        "ru": "Французское Шабли. Бутылка ¥6,200."
+        "ru": "Французское Шабли. Бутылка ¥6,200.",
+        "ko": "프랑스산의 샤피노.ottle ¥6,200.",
+        "de": "Chablis aus Frankreich. Flasche 6.200 Yen.",
+        "fr": "Vin de Bordeaux français. Bouteille 6 200 ¥",
+        "es": "Champagne de Francia. Botella ¥6,200."
       },
       "ingredients": {},
       "allergens": [],
@@ -2712,7 +2752,11 @@
         "en": "Premium French Chablis. Bottle ¥7,200.",
         "zh-CN": "法国高级夏布利。整瓶¥7,200。",
         "zh-TW": "法國高級夏布利。整瓶¥7,200。",
-        "ru": "Премиальное французское Шабли. Бутылка ¥7,200."
+        "ru": "Премиальное французское Шабли. Бутылка ¥7,200.",
+        "ko": "프랑스산 프리미엄 샤브리. 병 ¥7,200.",
+        "de": "Frankfurter Premium-Sherry. Flasche 72 Euro.",
+        "fr": "Vin de France de qualité première. Bouteille 7200 ¥",
+        "es": "Vino de la primera calidad francesa. Botella ¥7,200."
       },
       "ingredients": {},
       "allergens": [],
@@ -2750,7 +2794,11 @@
         "en": "Fresh and fruity red wine. Glass ¥600.",
         "zh-CN": "清新果香红酒。杯¥600。",
         "zh-TW": "清新果香紅酒。杯¥600。",
-        "ru": "Свежее фруктовое красное. Стакан ¥600."
+        "ru": "Свежее фруктовое красное. Стакан ¥600.",
+        "ko": "새싹이 đầy 다섯 개의 맛있는 적당한 양의 적당한 양의 포도주. 잔 ¥600.",
+        "de": "Frischer, fruchtiger Rotwein. Glas ¥600.",
+        "fr": "Vin rouge frais et fruité. Verre 600 ¥.",
+        "es": "Vino tinto frutal fresco. Vidrio ¥600."
       },
       "ingredients": {},
       "allergens": [],
@@ -2788,7 +2836,11 @@
         "en": "Fresh and fruity white wine. Glass ¥600.",
         "zh-CN": "清新果香白葡萄酒。杯¥600。",
         "zh-TW": "清新果香白葡萄酒。杯¥600。",
-        "ru": "Свежее фруктовое белое. Стакан ¥600."
+        "ru": "Свежее фруктовое белое. Стакан ¥600.",
+        "ko": "한 달에 한 번 마셔야 할 건강한 과일 주스. 컵 ¥600.",
+        "de": "Frischer, fruchtiger Weißwein. Glas ¥600.",
+        "fr": "Vin blanc frais et fruité. Verre 600 ¥.",
+        "es": "Vino blanco fresco y afrutado. Vidrio ¥600."
       },
       "ingredients": {},
       "allergens": [],
@@ -2826,7 +2878,11 @@
         "en": "Spanish sparkling wine. Bottle ¥3,200.",
         "zh-CN": "西班牙起泡酒。整瓶¥3,200。",
         "zh-TW": "西班牙起泡酒。整瓶¥3,200。",
-        "ru": "Испанское игристое. Бутылка ¥3,200."
+        "ru": "Испанское игристое. Бутылка ¥3,200.",
+        "ko": "스페인산 스파크링 와인.ottle 3,200엔.",
+        "de": "Schaumwein aus Spanien. Flasche ¥ 3.200.",
+        "fr": "Vin mousseux d'Espagne. Bouteille 3 200 ¥.",
+        "es": "Vino espumoso de España. Botella ¥ 3.200."
       },
       "ingredients": {},
       "allergens": [],
@@ -2863,7 +2919,11 @@
         "en": "French champagne. Bottle ¥16,500.",
         "zh-CN": "法国香槟。整瓶¥16,500。",
         "zh-TW": "法國香檳。整瓶¥16,500。",
-        "ru": "Французское шампанское. Бутылка ¥16,500."
+        "ru": "Французское шампанское. Бутылка ¥16,500.",
+        "ko": "프랑스산 샤ンパ는 16,500엔입니다.",
+        "de": "Champagner aus Frankreich. Flasche ¥ 16.500.",
+        "fr": "Champagne de France. Bouteille 16 500 ¥.",
+        "es": "Champán de Francia. Botella ¥ 16.500."
       },
       "ingredients": {},
       "allergens": [],
@@ -2901,7 +2961,11 @@
         "en": "Premium French champagne. Bottle ¥19,800.",
         "zh-CN": "法国高级香槟。整瓶¥19,800。",
         "zh-TW": "法國高級香檳。整瓶¥19,800。",
-        "ru": "Премиальное французское шампанское. Бутылка ¥19,800."
+        "ru": "Премиальное французское шампанское. Бутылка ¥19,800.",
+        "ko": "프랑스산의 고급 샴페인. 병 ¥19,800.",
+        "de": "Luxus-Champagner aus Frankreich. Flasche ¥ 19.800.",
+        "fr": "Champagne de luxe de France. Bouteille 19 800 ¥.",
+        "es": "Champán de lujo procedente de Francia. Botella ¥19.800."
       },
       "ingredients": {},
       "allergens": [],
@@ -2939,7 +3003,11 @@
         "en": "Chilean cabernet. Bottle ¥3,900.",
         "zh-CN": "智利赤霞珠。整瓶¥3,900。",
         "zh-TW": "智利赤霞珠。整瓶¥3,900。",
-        "ru": "Чилийское каберне. Бутылка ¥3,900."
+        "ru": "Чилийское каберне. Бутылка ¥3,900.",
+        "ko": "세계적인 기름진 치리산 아크와인 3,900엔",
+        "de": "Rotwein aus Chile. Flasche ¥3.900.",
+        "fr": "Vin rouge du Chili. Bouteille 3 900 ¥.",
+        "es": "Vino tinto de Chile. Botella ¥3.900."
       },
       "ingredients": {},
       "allergens": [],
@@ -2977,7 +3045,11 @@
         "en": "French Bordeaux red wine. Bottle ¥5,200.",
         "zh-CN": "法国波尔多红酒。整瓶¥5,200。",
         "zh-TW": "法國波爾多紅酒。整瓶¥5,200。",
-        "ru": "Французское Бордо красное. Бутылка ¥5,200."
+        "ru": "Французское Бордо красное. Бутылка ¥5,200.",
+        "ko": "프랑스産의 Bordeaux紅 와인. 포트 ¥5,200",
+        "de": "Rotwein aus Frankreich. Flasche 5.200 Yen.",
+        "fr": "Vin rouge de France. Bouteille 5 200 ¥.",
+        "es": "Vino tinto de Francia. Botella ¥ 5.200."
       },
       "ingredients": {},
       "allergens": [],
@@ -3015,7 +3087,11 @@
         "en": "1 person ¥700 / 2 persons ¥1,100.",
         "zh-CN": "1人用¥700 / 2人用¥1,100。",
         "zh-TW": "1人用¥700 / 2人用¥1,100。",
-        "ru": "1 чел. ¥700 / 2 чел. ¥1,100."
+        "ru": "1 чел. ¥700 / 2 чел. ¥1,100.",
+        "ko": "1인용 7,000원 / 2인용 11,000원",
+        "de": "700 Yen für 1 Person / 1.100 Yen für 2 Personen.",
+        "fr": "700 ¥ pour 1 personne / 1 100 ¥ pour 2 personnes.",
+        "es": "¥700 para 1 persona / ¥1.100 para 2 personas."
       },
       "ingredients": {},
       "allergens": [],
@@ -3053,7 +3129,11 @@
         "en": "1 person ¥750 / 2 persons ¥1,200.",
         "zh-CN": "1人用¥750 / 2人用¥1,200。",
         "zh-TW": "1人用¥750 / 2人用¥1,200。",
-        "ru": "1 чел. ¥750 / 2 чел. ¥1,200."
+        "ru": "1 чел. ¥750 / 2 чел. ¥1,200.",
+        "ko": "1인용 ¥750 / 2인용 ¥1,200.",
+        "de": "750 Yen für 1 Person / 1.200 Yen für 2 Personen.",
+        "fr": "750 ¥ pour 1 personne / 1 200 ¥ pour 2 personnes.",
+        "es": "¥750 para 1 persona / ¥1.200 para 2 personas."
       },
       "ingredients": {},
       "allergens": [],
@@ -3091,7 +3171,11 @@
         "en": "1 person ¥700 / 2 persons ¥1,100.",
         "zh-CN": "1人用¥700 / 2人用¥1,100。",
         "zh-TW": "1人用¥700 / 2人用¥1,100。",
-        "ru": "1 чел. ¥700 / 2 чел. ¥1,100."
+        "ru": "1 чел. ¥700 / 2 чел. ¥1,100.",
+        "ko": "1인용 7,000원 / 2인용 11,000원",
+        "de": "700 Yen für 1 Person / 1.100 Yen für 2 Personen.",
+        "fr": "700 ¥ pour 1 personne / 1 100 ¥ pour 2 personnes.",
+        "es": "¥700 para 1 persona / ¥1.100 para 2 personas."
       },
       "ingredients": {},
       "allergens": [],
@@ -3129,7 +3213,11 @@
         "en": "1 person ¥700 / 2 persons ¥1,100.",
         "zh-CN": "1人用¥700 / 2人用¥1,100。",
         "zh-TW": "1人用¥700 / 2人用¥1,100。",
-        "ru": "1 чел. ¥700 / 2 чел. ¥1,100."
+        "ru": "1 чел. ¥700 / 2 чел. ¥1,100.",
+        "ko": "1인용 7,000원 / 2인용 11,000원",
+        "de": "700 Yen für 1 Person / 1.100 Yen für 2 Personen.",
+        "fr": "700 ¥ pour 1 personne / 1 100 ¥ pour 2 personnes.",
+        "es": "¥700 para 1 persona / ¥1.100 para 2 personas."
       },
       "ingredients": {},
       "allergens": [],
@@ -3167,7 +3255,11 @@
         "en": "1 person ¥750 / 2 persons ¥1,200.",
         "zh-CN": "1人用¥750 / 2人用¥1,200。",
         "zh-TW": "1人用¥750 / 2人用¥1,200。",
-        "ru": "1 чел. ¥750 / 2 чел. ¥1,200."
+        "ru": "1 чел. ¥750 / 2 чел. ¥1,200.",
+        "ko": "1인용 ¥750 / 2인용 ¥1,200.",
+        "de": "750 Yen für 1 Person / 1.200 Yen für 2 Personen.",
+        "fr": "750 ¥ pour 1 personne / 1 200 ¥ pour 2 personnes.",
+        "es": "¥750 para 1 persona / ¥1.200 para 2 personas."
       },
       "ingredients": {},
       "allergens": [],
@@ -3205,7 +3297,11 @@
         "en": "1 person ¥700 / 2 persons ¥1,100.",
         "zh-CN": "1人用¥700 / 2人用¥1,100。",
         "zh-TW": "1人用¥700 / 2人用¥1,100。",
-        "ru": "1 чел. ¥700 / 2 чел. ¥1,100."
+        "ru": "1 чел. ¥700 / 2 чел. ¥1,100.",
+        "ko": "1인용 7,000원 / 2인용 11,000원",
+        "de": "700 Yen für 1 Person / 1.100 Yen für 2 Personen.",
+        "fr": "700 ¥ pour 1 personne / 1 100 ¥ pour 2 personnes.",
+        "es": "¥700 para 1 persona / ¥1.100 para 2 personas."
       },
       "ingredients": {},
       "allergens": [],
@@ -3242,7 +3338,11 @@
         "en": "An 11-dish value course combining our signature handmade dim sum with seasonal specialties. From steamed chicken with green onion sauce, through carefully selected dim sum and aromatic stir-fries, to our signature wonton noodles. +¥1,800 for all-you-can-drink. (Reservation required)",
         "zh-CN": "将本店自豪的手工点心与季节特色相结合的11品优惠套餐。从蒸鸡葱油酱开始，经过精选点心和香气十足的炒菜，最后以招牌虾云吞面结束。+¥1,800可追加畅饮。（需预约）",
         "zh-TW": "將本店自豪的手工點心與季節特色相結合的11品優惠套餐。從蒸雞蔥油醬開始，經過精選點心和香氣十足的炒菜，最後以招牌蝦雲吞麵結束。+¥1,800可追加暢飲。（需預約）",
-        "ru": "Выгодный курс из 11 блюд, сочетающий фирменные ручные тим-сам с сезонными деликатесами. От паровой курицы с луковым соусом через отборные тим-сам и ароматный жареный рис к фирменной лапше вонтон. +¥1,800 — напитки. (Бронь)"
+        "ru": "Выгодный курс из 11 блюд, сочетающий фирменные ручные тим-сам с сезонными деликатесами. От паровой курицы с луковым соусом через отборные тим-сам и ароматный жареный рис к фирменной лапше вонтон. +¥1,800 — напитки. (Бронь)",
+        "ko": "店의自慢의手作り dimsum과季節의 특산점을合わせて11品의 저렴한 메뉴 코스입니다.蒸신鳥의ネギ 소스부터始まり,厳選의 dimsum과香미한炒め물,명품 Wan Tan Mee로締めくROWS充実한 내용입니다.¥1,800에饮酒放漫도 추가가 가능합니다.(예약제)",
+        "de": "Ein preiswerter 11-Gänge-Kurs, der unser charakteristisches handgemachtes Dim Sum mit saisonalen Spezialitäten kombiniert. Es ist eine sättigende Mahlzeit, die mit gedämpftem Hühnchen mit Frühlingszwiebelsauce beginnt, gefolgt von sorgfältig ausgewählten Dim Sum, aromatischen Pfannengerichten und abschließend mit den berühmten Wan-Tan-Nudeln. All-you-can-drink kann für +1.800 Yen hinzugefügt werden. (Reservierung erforderlich)",
+        "fr": "Un cours de 11 plats qui combine nos dim sum faits à la main avec des spécialités de saison. C'est un repas satisfaisant qui commence par du poulet cuit à la vapeur avec une sauce aux oignons verts, suivi de dim sum soigneusement sélectionnés, de plats sautés aromatiques et se termine par les fameuses nouilles wonton. Des boissons à volonté peuvent être ajoutées pour +1 800 ¥. (Réservation obligatoire)",
+        "es": "Un curso económico de 11 platos que combina nuestro exclusivo dim sum hecho a mano con especialidades de temporada. Es una comida abundante que comienza con pollo al vapor con salsa de cebolla verde, seguido de dim sum cuidadosamente seleccionados, platos aromáticos salteados y termina con los famosos fideos wonton. Se puede agregar todo lo que puedas beber por +¥1,800. (Se requiere reservación)"
       },
       "ingredients": {
         "ja": "11品：蒸し鳥ネギソース・海老蒸し餃子・国産豚肉と海老の焼売・五目揚げ春巻・豚肉と彩野菜の四川風仕立て・イカの塩ソース炒め・名物海老ワンタン麺",
@@ -3286,7 +3386,11 @@
         "en": "A 17-dish comprehensive course with well-balanced selections from appetizer to main course. Features steamed chicken with green onion sauce, Hong Kong-style char siu, 3 varieties of carefully selected dim sum, fried spring rolls, and more of our specialties. Includes fragrant stir-fries like pork with house-made XO sauce and seasonal vegetables. Concluded with our signature shrimp wonton noodles. +¥1,800 for all-you-can-drink. (Reservation required)",
         "zh-CN": "从前菜到主食均衡搭配的17品丰盛套餐。蒸鸡葱油酱、香港风叉烧、精选点心3种、炸春卷等本店特色逸品应有尽有。猪肉自家制XO酱仕立、季节蔬菜炒等香气十足的炒菜随处可见。以招牌虾云吞面结尾。+¥1,800可追加畅饮。（需预约）",
         "zh-TW": "從前菜到主食均衡搭配的17品豐盛套餐。蒸雞蔥油醬、香港風叉燒、精選點心3種、炸春卷等本店特色逸品應有盡有。豬肉自家製XO醬仕立、季節蔬菜炒等香氣十足的炒菜隨處可見。以招牌蝦雲吞麵結尾。+¥1,800可追加暢飲。（需預約）",
-        "ru": "Комплект из 17 блюд со сбалансированным выбором от закуски до основного блюда. Включает паровую курицу с луком, гонконгский чар сю, 3 вида отборных тим-самов, жареные рулеты и многое другое из наших фирменных блюд. Ароматные жареные блюда, такие как свинина с домашним соусом XO и сезонные овощи. Завершается фирменной лапшой с креветками. +¥1,800 — напитки. (Бронь)"
+        "ru": "Комплект из 17 блюд со сбалансированным выбором от закуски до основного блюда. Включает паровую курицу с луком, гонконгский чар сю, 3 вида отборных тим-самов, жареные рулеты и многое другое из наших фирменных блюд. Ароматные жареные блюда, такие как свинина с домашним соусом XO и сезонные овощи. Завершается фирменной лапшой с креветками. +¥1,800 — напитки. (Бронь)",
+        "ko": "전菜부터 메뉴까지 cân bằng良게 구성된 17품의 충만한 코스입니다. 蒸し鳥ネギ소스, 홍콩风 차시우, 엄청난 수의 점心 3종,揚げ春巻 등 이店의 고급 dish 가 담겨있습니다.豚肉自家製XO醤仕立て와 시즌의野菜炒め 등, 향신가 richness한炒め物이 전부에 있습니다. 명품 해물 ワンタン麺으로 완성된 충만한 코스입니다. +¥1,800で饮み放題 추가가 가능합니다. (예약제)",
+        "de": "Ein ausgewogener Kurs mit 17 leckeren Gerichten, von Vorspeisen bis Hauptgerichten, bietet eine Vielzahl an Töpfchen. Gedünstete Hühnchen mit Zwiebeln, hamburgisches Steak in der hongkonger Art, 3 Art von Süßigkeiten und gebratene Frühstücksplatten wie Springrollen sind nur einige der Spezialitäten des Hauses. Selbstgemachte XO-Sauce aus Schweinefleisch und frische Jahresfrüchte sind ebenfalls auf dem Speiseplan. Die berühmten Meeresfrüchtler-Wonten sind das perfekte Ende. Für 1.800 Yen kann man das Essen noch mit unbegrenztem Getränk genießen. (Vorbelegung erforderlich).",
+        "fr": "Menu composé de 17 plats, équilibré de la préparation à la fin de repas. Les sauces de volaille pochée, les char sioux à l' Hong Kong, les trois sortes de patisseries sélectionnées, les tempuras de printemps et les spécialités de la maison se côtoient. Les sauces de porc à base de XO, les légumes de saison mijotés et les plats mijotés aromatisés se trouvent partout. Le Wonton de crab est le plat incontournable qui termine ce repas riche. Ajout possible de repas complet pour 1 800 ¥, réservé.",
+        "es": "Antojos desde el aperitivo hasta el plato principal, con un equilibrio perfecto de 17 platos. Ensalada de pollo a la hongkonesa, hamburguesas de Hong Kong, 3 tipos de pasteles seleccionados, tempura de primavera y otros platos destacados de nuestra casa. También tenemos salsas caseras de pollo con XO y guisos de verduras de temporada con un toque intenso. El famoso ramen de mariscos para cerrar el repaso. +¥1,800 para beber al límite (con reserva)."
       },
       "ingredients": {
         "ja": "13品：前菜3点盛り（蒸し鳥ネギソース・香港風チャーシュー・極上メンマ）蒸し手作り3種点心（ショーロンポー・海老蒸餃子・国産豚肉と海老の焼売）・揚げ手作り2種点心（五目揚げ春巻・揚げ海老餃子）・豚肉自家製XO醤仕立て・季節青菜炒め・国産豚肉・名物海老ワンタン麺",
@@ -3330,7 +3434,11 @@
         "en": "A 19-dish luxury course beginning with shark's fin soup. Features premium appetizers, steamed chicken with green onion sauce, Hong Kong-style char siu, bamboo shoots with pickled plum, and special preparations using premium ingredients like Wagyu beef with green pepper and clams. Opens with shark's fin soup and concludes with our signature shrimp wonton noodles. +¥1,800 for all-you-can-drink. (Reservation required)",
         "zh-CN": "从鱼翅汤开场的19品豪华套餐。前菜、蒸鸡葱油酱、香港风叉烧、梅上笋等精选逸品，加上采用和牛青椒、蛤蜊等高级食材的特别仕立。以鱼翅汤开幕，以招牌虾云吞面收尾，内容充实得让人叹为观止。+¥1,800可追加畅饮。（需预约）",
         "zh-TW": "從魚翅湯開場的19品豪華套餐。前菜、蒸雞蔥油醬、香港風叉燒、梅上筍等精選逸品，加上採用和牛青椒、蛤蜊等高級食材的特別仕立。以魚翅湯開幕，以招牌蝦雲吞麵收尾，內容充實得讓人嘆為觀止。+¥1,800可追加暢飲。（需預約）",
-        "ru": "Роскошный комплект из 19 блюд, начинающийся с супа из акульего плавника. Включает премиум-закуски, паровую курицу с луком, гонконгский чар сю, бамбук с маринованной сливой, и специальные блюда с премиум-ингредиентами, такими как говядина Вагю с зеленым перцем и моллюски. Открывается супом из акульего плавника и завершается фирменной лапшой с креветками. +¥1,800 — напитки. (Бронь)"
+        "ru": "Роскошный комплект из 19 блюд, начинающийся с супа из акульего плавника. Включает премиум-закуски, паровую курицу с луком, гонконгский чар сю, бамбук с маринованной сливой, и специальные блюда с премиум-ингредиентами, такими как говядина Вагю с зеленым перцем и моллюски. Открывается супом из акульего плавника и завершается фирменной лапшой с креветками. +¥1,800 — напитки. (Бронь)",
+        "ko": "푹신 푹신 수프로 시작하는 19품의 호화 코스. 전채·찜새 파 소스·홍콩풍 챠슈·최고 멘마 등의 엄선 일품에 더해, 와규와 청초, 조개등의 고급 식재료를 사용한 특별 원단이 곳곳에. 푹신 푹신 스프로 개막, 명물 새우 완탄면으로 마무리 되는, 압도적 충실의 내용입니다. + ¥ 1,800 음료 무제한 추가 가능. (예약제)",
+        "de": "Beginnend mit einer 19-stücklichen, luxuriösen Auswahl, die von der heißen Suppe mit Fokiahnen bis hin zu exklusiven Spezialitäten wie Nge-Sauce, Hongkong-Style-Char Siu und Memon, reich an hochwertigen Zutaten ausgewählt wurde. Mit andouille und grünen Paprika, sowie mit hochwertigem Asari-Fisch, werden die Gerichte auf vielfältige Weise zubereitet. Die Suppe beginnt das Menü, das berühmte Lohr-Wantanmaki als Abschluss beendet, ein überwältigend reichhaltiges Angebot. + 1.800 ¥ für unendliche Getränke (Vorverkündigung erforderlich).",
+        "fr": "Demi-soup de lotte, un délicieux buffet de 19 plats élaborés. Des amuse-bouche comme la sauce de poulet vapeur, le char siu hongkongais et le ménma de haute qualité, ainsi que des ingrédients de qualité supérieure comme le bœuf de Hokkaido et les poivrons verts, sont préparés avec soin. Ce buffet s'ouvre sur un délicieux potage de lotte et se termine par un délicieux tantan de crevettes, un contenu impressionnant. + 1 800¥ pour un cocktail sans limites. (Réservation nécessaire)",
+        "es": "Comienza con un delicioso caldo de lotos, un plato de 19 opciones de alta calidad. Además de platos como sopa de cebolla a vapor, hamburguesas de Hong Kong y menma, este menú incluye opciones especiales con ingredientes de alta calidad como carne de buey y pimientos verdes, azafrán y sardinas. El caldo de lotos abre el espectáculo, mientras que el famoso ramen de langostinos cierra con una satisfacción impresionante. +¥1,800, con bebidas ilimitadas adicionales posibles. (Reserva previa)"
       },
       "ingredients": {
         "ja": "14品：ふかひれスープ・前菜3点盛り合わせ（蒸し鳥ねぎソース・香港風チャーシュー・極上メンマ）蒸し手作り3種点心（ショーロンボー・海老蒸し餃子・国産豚肉と海老の焼売）・揚げ手作り2種点心（海黒揚げ春巻・揚げ海老餃子）・イカの塩ソース炒め・梅上和牛青椒肉仕立て・アサリ白合仕立て・名物海老ワンタン麺・デザート",
@@ -3809,20 +3917,7 @@
       "allergens": [],
       "images": [
         {
-          "src": "/images/dish/kani-mushi.png",
-          "alt": {
-            "ja": "蟹蒸し餃子",
-            "en": "Crab Dumplings",
-            "zh-CN": "蟹肉蒸饺",
-            "zh-TW": "蟹肉蒸餃",
-            "ko": null,
-            "de": null,
-            "fr": null,
-            "es": null,
-            "ru": "Паровые пельмени с крабом"
-          },
-          "width": 1773,
-          "height": 2364
+          "src": "/images/dish/kani-mushi-1e6533c948baeb6f.png"
         }
       ],
       "tags": [],
