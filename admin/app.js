@@ -945,6 +945,7 @@ function bindEditor() {
           });
           const el = document.getElementById(inputId);
           if (el && r.text) el.value = r.text;
+          if (r.via === 'ai') toast('这是兜底机翻，质量一般，建议检查后再保存');
         }
         toast('已机翻，检查后点保存');
       } catch (error) {

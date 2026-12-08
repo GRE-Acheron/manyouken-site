@@ -1,4 +1,4 @@
-import QRCode from 'qrcode';
+﻿import QRCode from 'qrcode';
 // 万葉軒 v3 · Worker（API + 静态资源）
 // 约定：所有失败都返回 {ok:false, code, message, hint?}，绝不静默
 
@@ -1166,22 +1166,26 @@ async function handle(req: Request, env: Env): Promise<Response> {
       const langName = LANG_NAME[to] ?? to;
       let aiErr = '';
       if (env.AI && LANG_NAME[to]) {
-        try {
-          const res = (await env.AI.run('@cf/meta/llama-3.1-8b-instruct', {
-            messages: [
-              { role: 'system', content: `You are a professional menu translator for a Hong Kong dim sum restaurant in Tokyo. Translate the Japanese text into ${langName}. Keep dish names appetizing and natural, keep numerals and units as they are. Output ONLY the translation, no quotes, no explanation.` },
-              { role: 'user', content: text },
-            ],
-            max_tokens: 400,
-          })) as { response?: string };
-          const out = (res?.response ?? '').trim().replace(/^["“]|["”]$/g, '');
-          if (out) {
-            await remember(out);
-            return json({ ok: true, text: out, via: 'ai-llama' });
+        const MODELS = ['@cf/meta/llama-3.2-3b-instruct', '@cf/qwen/qwen2.5-7b-instruct', '@cf/meta/llama-3.3-70b-instruct-fp8-fast'];
+        let out = '';
+        for (const model of MODELS) {
+          if (out) break;
+          try {
+            const res = (await env.AI.run(model, {
+              messages: [
+                { role: 'system', content: `You are a professional menu translator for a Hong Kong dim sum restaurant in Tokyo. Translate the Japanese text into ${langName}. Keep dish names appetizing and natural, keep numerals and units as they are. Output ONLY the translation, no quotes, no explanation.` },
+                { role: 'user', content: text },
+              ],
+              max_tokens: 400,
+            })) as { response?: string };
+            out = (res?.response ?? '').trim().replace(/^["“]|["”]$/g, '');
+          } catch (e) {
+            aiErr = (e as Error).message;
           }
-        } catch (e) {
-          aiErr = (e as Error).message;
-          lastErr = lastErr || aiErr;
+        }
+        if (out) {
+          await remember(out);
+          return json({ ok: true, text: out, via: 'ai' });
         }
       }
       return fail(502, 'MT_UPSTREAM', lastErr || '翻译服务无响应', aiErr ? 'AI: ' + aiErr.slice(0, 120) : '稍后再试，或手动填写');
