@@ -896,7 +896,7 @@ function bindEditor() {
       if (!confirm('确定删除这张照片？')) return;
       try {
         const data = await api(`/dishes/${state.editing.id}/image/${index}`, { method: 'DELETE' });
-        state.editing = data.dish ?? { ...state.editing, images: data.images ?? [] };
+        state.editing = { ...state.editing, images: data.images ?? [] };
         toast('已删除');
         render();
       } catch (error) { toast(error.message); }
@@ -913,7 +913,7 @@ function bindEditor() {
     toast('上传中…');
     try {
       const data = await api(`/dishes/${state.editing.id}/image`, { method: 'POST', body: form });
-      state.editing = data.dish ?? { ...state.editing, images: data.images ?? [] };
+      state.editing = { ...state.editing, images: data.images ?? [] };
       toast('照片已替换');
       render();
     } catch (error) { toast(error.message); }
