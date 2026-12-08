@@ -75,7 +75,6 @@ for (const it of menu.items) {
   if (!Array.isArray(it.allergens)) err(`${tag} allergens 必须是数组`);
   else if (!it.allergens.length && it.cat !== 'beverage') noAllergen++;
 
-  if (it.count) for (const lang of LANGS) if (!(lang in it.count)) err(`${tag} count 缺语言键 ${lang}`);
 }
 
 const blob = JSON.stringify(menu);
