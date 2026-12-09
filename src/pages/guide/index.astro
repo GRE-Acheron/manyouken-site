@@ -155,9 +155,12 @@ const faq = sections.find((s) => s.id === 'faq');
       footer { border-top: 1px solid var(--line); padding-top: 20px; color: var(--ink-3); font-size: 13px; }
       footer a { color: var(--tea); }
       @media print {
-        body { background: #fff; font-size: 12pt; }
+        body { background: #fff; font-size: 11pt; line-height: 1.7; }
         .wrap { max-width: none; padding: 0; }
-        section { page-break-inside: avoid; }
+        /* 允许长小节跨页，但单条内容（以前/现在、卡片、步骤）不要被切断 */
+        section { break-inside: auto; }
+        .pair, .card, ol.steps li, .note, h2 { break-inside: avoid; }
+        h2 { break-after: avoid; }
       }
     </style>
   </head>
