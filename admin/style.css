@@ -670,3 +670,21 @@ table.table input[data-adjust] {
 @media (hover: none) {
   .dish__del { opacity: 1; }
 }
+
+
+.dish__del.is-armed {
+  opacity: 1;
+  width: auto;
+  padding: 0 8px;
+  background: #b84a39;
+  border-color: #b84a39;
+  color: #fff;
+  font-size: 11px;
+  letter-spacing: 0.05em;
+}
+
+#del.is-armed {
+  background: #b84a39;
+  border-color: #b84a39;
+  color: #fff;
+}

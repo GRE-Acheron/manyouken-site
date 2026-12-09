@@ -976,7 +976,21 @@ function bindTab() {
       event.stopPropagation();
       event.preventDefault();
       const id = btn.dataset.del;
-      if (!window.confirm(`删除「${id}」？已发布的菜点「发布」后前台才会消失。`)) return;
+      /* 不用 window.confirm：部分浏览器会屏蔽原生弹窗（点了毫无反应），改成按钮二次确认 */
+      if (btn.dataset.armed !== '1') {
+        btn.dataset.armed = '1';
+        btn.classList.add('is-armed');
+        btn.textContent = '确认';
+        toast(`再点一次「确认」即删除「${id}」`);
+        clearTimeout(btn._t);
+        btn._t = setTimeout(() => {
+          btn.dataset.armed = '';
+          btn.classList.remove('is-armed');
+          btn.textContent = '✕';
+        }, 4000);
+        return;
+      }
+      clearTimeout(btn._t);
       btn.disabled = true;
       try {
         const r = await api(`/dishes/${encodeURIComponent(id)}`, { method: 'DELETE' });
@@ -1079,7 +1093,20 @@ function bindEditor() {
   }
 
   document.querySelectorAll('#del').forEach((btn) => btn.addEventListener('click', async () => {
-    if (!confirm('确定删除这道菜？已发布的菜要发布后才会从前台消失。')) return;
+    if (btn.dataset.armed !== '1') {
+      btn.dataset.armed = '1';
+      btn.textContent = '再点一次确认';
+      btn.classList.add('is-armed');
+      toast('已发布的菜点「发布」后前台才会消失');
+      clearTimeout(btn._t);
+      btn._t = setTimeout(() => {
+        btn.dataset.armed = '';
+        btn.textContent = '删除';
+        btn.classList.remove('is-armed');
+      }, 4000);
+      return;
+    }
+    clearTimeout(btn._t);
     try {
       const r = await api(`/dishes/${state.editing.id}`, { method: 'DELETE' });
       await refreshDishes();
