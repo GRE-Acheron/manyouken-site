@@ -7293,55 +7293,6 @@
       "updatedAt": "2026-12-09"
     },
     {
-      "id": "ebi-yasai-shisen",
-      "cat": "dish",
-      "sort": 1420,
-      "visible": true,
-      "price": 1100,
-      "status": "available",
-      "name": {
-        "ja": "海老と彩野菜の四川風仕立て",
-        "en": "Shrimp and Colorful Vegetables, Sichuan Style",
-        "zh-CN": "川味虾仁彩蔬",
-        "zh-TW": "川味蝦仁彩蔬",
-        "ko": "새우와 채소 사천풍",
-        "de": "Garnelen mit Gemüse nach Sichuan-Art",
-        "fr": "Crevettes et légumes à la sichuanaise",
-        "es": "Gambas y verduras al estilo de Sichuan",
-        "ru": "Креветки с овощами по-сычуаньски"
-      },
-      "desc": {
-        "ja": "海老と彩り野菜を四川風に仕上げた一品。",
-        "en": "Shrimp and colorful vegetables finished Sichuan style.",
-        "zh-CN": "虾仁与彩蔬以川味炒制。",
-        "zh-TW": "蝦仁與彩蔬以川味炒製。",
-        "ko": "새우와 색채를 사천풍으로 완성한 일품.",
-        "de": "Gebratene Garnelen mit einer Vielzahl von farbenfrohen Gemüsesorten, serviert im Stil von Sichuan.",
-        "fr": "Haricots de mer et légumes colorés à la mode de Sichuan.",
-        "es": "Cangrejo y verduras coloridas preparadas al estilo de Sichúan.",
-        "ru": "Креветки и овощи в сычуаньском стиле."
-      },
-      "ingredients": {
-        "ja": "海老、パプリカ、ブロッコリー、四川風調味料",
-        "en": "Shrimp, bell pepper, broccoli, Sichuan seasoning",
-        "zh-CN": "虾仁、彩椒、西兰花、川味调料",
-        "zh-TW": "蝦仁、彩椒、花椰菜、川味調料",
-        "ko": "海老、パプリカ、ブロッコリー、四川風調味料",
-        "de": "海老、パプリカ、ブロッコリー、四川風調味料",
-        "fr": "海老、パプリカ、ブロッコリー、四川風調味料",
-        "es": "海老、パプリカ、ブロッコリー、四川風調味料",
-        "ru": "Креветки, болгарский перец, брокколи, сычуаньские специи"
-      },
-      "allergens": [],
-      "images": [],
-      "tags": [
-        "海老",
-        "野菜"
-      ],
-      "count": "",
-      "updatedAt": "2026-12-09"
-    },
-    {
       "id": "lunch-set-1",
       "cat": "set",
       "sort": 10,
