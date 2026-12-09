@@ -15,6 +15,7 @@ on:
     branches: [main]
     paths:
       - 'src/**'
+      - 'scripts/write-build-meta.mjs'
       - 'public/**'
       - 'admin/**'
       - 'scripts/copy-admin.mjs'

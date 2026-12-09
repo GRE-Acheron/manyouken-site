@@ -1180,13 +1180,13 @@ async function handle(req: Request, env: Env): Promise<Response> {
       const row = await env.DB.prepare('SELECT value FROM settings WHERE key = ?').bind('last_published').first<any>();
       let published: any = null;
       try { published = row?.value ? JSON.parse(row.value) : null; } catch { /* 忽略 */ }
-      const upToDate = !!(deployed?.sha && published?.sha && deployed.sha === published.sha);
+      const upToDate = deployed?.sha ? (published?.sha ? deployed.sha === published.sha : true) : false;
       return json({
         ok: true,
         deployed,
         published,
         upToDate,
-        hint: upToDate ? '网站已更新到最近一次发布' : '内容已提交，等待构建上线（通常 1~3 分钟）',
+        hint: !deployed?.sha ? '还没有部署记录' : (published?.sha ? (upToDate ? '网站已更新到最近一次发布' : '内容已提交，等待构建上线（通常 1~3 分钟）') : '网站已上线（尚无发布记录）'),
       });
     }
 
