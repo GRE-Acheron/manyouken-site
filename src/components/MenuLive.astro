@@ -33,8 +33,18 @@ const { lang } = Astro.props;
       const yen = (n) => Number(n).toLocaleString('ja-JP');
 
       const paint = (card, it) => {
-        // 菜名与数量以构建产物为准（D1 多语言字段结构不一致，运行时覆盖会冲掉正确文案）
-        const nameEl = card.querySelector(".dish-card__name");
+        // 菜名与数量：只在接口给到「非空字符串」时覆盖，绝不写入对象
+        const nameEl = card.querySelector('.dish-card__name span, .dish-card__name');
+        if (nameEl && typeof it.name === 'string' && it.name.trim()) {
+          const textNode = Array.from(nameEl.childNodes).find((n) => n.nodeType === 3 && n.textContent.trim());
+          if (textNode) textNode.textContent = it.name;
+          else nameEl.textContent = it.name;
+        }
+        const countEl = card.querySelector('.dish-card__count');
+        if (countEl && typeof it.countText === 'string') {
+          if (it.countText) countEl.textContent = it.countText;
+          else countEl.remove();
+        }
         // 价格
         const priceEl = card.querySelector('.dish-card__price');
         if (priceEl && Number.isFinite(it.price)) {
