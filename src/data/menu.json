@@ -7194,14 +7194,14 @@
       "status": "available",
       "name": {
         "ja": "名物醤油海老入りワンタン麺セット",
-        "en": "名物醤油海老入りワンタン麺セット",
-        "zh-CN": "名物醤油海老入りワンタン麺セット",
-        "zh-TW": "名物醤油海老入りワンタン麺セット",
-        "ko": "名物醤油海老入りワンタン麺セット",
-        "de": "名物醤油海老入りワンタン麺セット",
-        "fr": "名物醤油海老入りワンタン麺セット",
-        "es": "名物醤油海老入りワンタン麺セット",
-        "ru": "名物醤油海老入りワンタン麺セット"
+        "en": "Lunch Set ① - Specialty Soy Wonton Noodles with Shrimp",
+        "zh-CN": "招牌酱油虾仁云吞面套餐",
+        "zh-TW": "招牌醬油蝦仁雲吞麵套餐",
+        "ko": "대표 간장 새우 완탕면 세트",
+        "de": "Wantan-Nudelsuppe mit Garnelen, Sojasoße",
+        "fr": "Nouilles wonton aux crevettes, soja",
+        "es": "Fideos wonton con gambas, soja",
+        "ru": "Ланч-сет ① - Фирменная лапша вонтон с креветками"
       },
       "desc": {
         "ja": "名物の醤油ベースワンタン麺に新鮮な海老を加えた一品。あっさりながら奥深い味わい。",
@@ -7234,10 +7234,10 @@
             "en": "Lunch Set ① - Specialty Soy Wonton Noodles with Shrimp",
             "zh-CN": "招牌酱油虾仁云吞面套餐",
             "zh-TW": "招牌醬油蝦仁雲吞麵套餐",
-            "ko": "名物醤油海老入りワンタン麺セット",
-            "de": "名物醤油海老入りワンタン麺セット",
-            "fr": "名物醤油海老入りワンタン麺セット",
-            "es": "名物醤油海老入りワンタン麺セット",
+            "ko": "대표 간장 새우 완탕면 세트",
+            "de": "Wantan-Nudelsuppe mit Garnelen, Sojasoße",
+            "fr": "Nouilles wonton aux crevettes, soja",
+            "es": "Fideos wonton con gambas, soja",
             "ru": "Ланч-сет ① - Фирменная лапша вонтон с креветками"
           },
           "width": 1600,
