@@ -628,3 +628,13 @@ table.table input[data-adjust] {
   0%, 100% { opacity: 1; }
   50% { opacity: 0.35; }
 }
+
+
+.dish__thumb img.dish__thumb-ph {
+  width: auto;
+  height: 54%;
+  margin: auto;
+  opacity: 0.18;
+  filter: grayscale(1);
+  object-fit: contain;
+}

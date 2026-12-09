@@ -37,7 +37,7 @@ const img = primaryImage(dish);
           decoding="async"
         />
       ) : (
-        <span class="dish-row__num" aria-hidden="true">{String(index ?? 0).padStart(2, '0')}</span>
+        <img class="dish-row__logo" src="/brand/wordmark-vertical.png" alt="" width="318" height="781" loading="lazy" decoding="async" />
       )
     }
   </span>
@@ -113,6 +113,18 @@ const img = primaryImage(dish);
     place-items: center;
     background: none;
     border: 1px solid var(--line);
+  }
+
+  .dish-row__thumb--empty {
+    overflow: hidden;
+  }
+
+  .dish-row__thumb--empty .dish-row__logo {
+    height: 34px;
+    width: auto;
+    object-fit: contain;
+    opacity: 0.18;
+    filter: grayscale(1);
   }
 
   .dish-row__num {

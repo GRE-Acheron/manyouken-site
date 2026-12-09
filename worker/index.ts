@@ -343,7 +343,7 @@ async function deleteDish(env: Env, id: string, role: Role): Promise<Response> {
      SELECT id,cat,subcat,sort,visible,price,old_price,status,status_note,doc,1,?,? FROM dishes_published WHERE id = ?
      ON CONFLICT(id) DO UPDATE SET deleted = 1, updated_by = excluded.updated_by, updated_at = excluded.updated_at`
   ).bind(String(role), now, id).run();
-  return json({ ok: true, id, pending: true });
+  return json({ ok: true, id, pending: true, needsPublish: true });
 }
 
 async function patchDish(req: Request, env: Env, id: string, role: Role): Promise<Response> {
@@ -701,7 +701,8 @@ async function handle(req: Request, env: Env): Promise<Response> {
         `SELECT (SELECT COUNT(*) FROM dishes_published) AS dishes,
                 (SELECT COUNT(*) FROM categories) AS cats,
                 (SELECT COUNT(*) FROM tags) AS tags,
-                (SELECT COUNT(*) FROM dishes_draft) AS drafts`
+                (SELECT COUNT(*) FROM dishes_draft) AS drafts,
+                (SELECT COUNT(*) FROM dishes_draft WHERE deleted = 1) AS deletedDrafts`
       ).first();
       return json({ ok: true, version: 'v3', ...counts });
     }

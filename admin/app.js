@@ -201,7 +201,7 @@ function renderDishes() {
     <div class="list">
       ${list.map((d) => `
         <article class="dish" data-id="${esc(d.id)}">
-          <div class="dish__thumb">${d.images?.[0]?.src ? `<img src="${esc(d.images[0].src)}" alt="" loading="lazy" />` : 'no img'}</div>
+          <div class="dish__thumb">${d.images?.[0]?.src ? `<img src="${esc(d.images[0].src)}" alt="" loading="lazy" />` : '<img class="dish__thumb-ph" src="/brand/wordmark-vertical.png" alt="" loading="lazy" />'}</div>
           <div>
             <div class="dish__name">${esc(d.name?.ja ?? d.id)}</div>
             <div class="dish__meta">
@@ -914,11 +914,25 @@ function renderUsers() {
     </div>`;
 }
 
+async function fillPublishPending() {
+  const box = document.getElementById('pub-pending');
+  if (!box) return;
+  try {
+    const h = await api('/health');
+    const n = Number(h.deletedDrafts ?? 0);
+    if (n > 0) {
+      box.style.display = '';
+      box.textContent = `有 ${n} 道菜已标记删除，本次发布会一并从网站移除。`;
+    }
+  } catch {}
+}
+
 function renderPublish() {
   return `
     <div class="card">
       <p>点「发布」会把后台的改动写进 <code>src/data/*.json</code>，提交到 GitHub，然后自动重建网站。</p>
       <p class="muted">整个链路大约 1～3 分钟。下面会显示提交结果和构建状态，绿灯才算真的上线。</p>
+      <p id="pub-pending" class="muted" style="display:none"></p>
       <button class="btn" id="publish">发布</button>
       <div id="publish-result" class="muted" style="margin-top:12px"></div>
       <div id="build-status" class="build-status" style="margin-top:10px"></div>
@@ -933,6 +947,7 @@ function renderPublish() {
 
 function bindTab() {
   bindQr();
+  fillPublishPending();
   const q = document.getElementById('q');
   if (q) {
     q.addEventListener('input', () => {
@@ -1044,10 +1059,10 @@ function bindEditor() {
   document.getElementById('del').addEventListener('click', async () => {
     if (!confirm('この品を删除しますか？（元に戻せません）')) return;
     try {
-      await api(`/dishes/${state.editing.id}`, { method: 'DELETE' });
+      const r = await api(`/dishes/${state.editing.id}`, { method: 'DELETE' });
       await refreshDishes();
       state.editing = null;
-      toast('已删除');
+      toast(r.needsPublish ? '已从列表移除（点「发布」后前台才会消失）' : '已删除');
       render();
     } catch (error) { toast(error.message); }
   });

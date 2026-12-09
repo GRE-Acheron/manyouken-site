@@ -62,7 +62,7 @@ const currency = lang === 'ja' ? '円' : '¥';
 >
   {!withImg && showImage && (
     <figure class="dish-card__media dish-card__media--empty" aria-hidden="true">
-      <span class="dish-card__ph" />
+      <img class="dish-card__logo" src="/brand/wordmark-vertical.png" alt="" width="318" height="781" loading="lazy" decoding="async" />
     </figure>
   )}
 
@@ -144,6 +144,19 @@ const currency = lang === 'ja' ? '円' : '¥';
     border-bottom: 1px solid var(--line);
     display: grid;
     place-items: center;
+  }
+
+  .dish-card__media--empty {
+    overflow: hidden;
+  }
+
+  .dish-card__media--empty .dish-card__logo {
+    height: clamp(52px, 8vw, 92px);
+    width: auto;
+    max-height: 60%;
+    object-fit: contain;
+    opacity: 0.13;
+    filter: grayscale(1);
   }
 
   .dish-card__ph {
