@@ -1,0 +1,239 @@
+---
+/*
+ * 资产台账（内部用）：把仓库里的图片资产摊开来看
+ * - 菜品图：标注被哪道菜引用 / 未被引用
+ * - 门店图、品牌文件、标识牌：直接预览
+ * 通过 /assets/ 访问，noindex，不进 sitemap。
+ */
+import fs from 'node:fs';
+import path from 'node:path';
+import menu from '../../data/menu.json';
+
+const PUB = path.resolve('./public');
+
+const size = (p: string) => fs.statSync(p).size;
+const kb = (n: number) => (n < 1024 * 1024 ? `${Math.round(n / 1024)} KB` : `${(n / 1048576).toFixed(1)} MB`);
+
+/** 只读文件头拿宽高，避免引第三方库 */
+function dims(file: string): string {
+  try {
+    const b = fs.readFileSync(file);
+    if (b[0] === 0x89 && b[1] === 0x50) {
+      return `${b.readUInt32BE(16)}×${b.readUInt32BE(20)}`;
+    }
+    if (b[0] === 0xff && b[1] === 0xd8) {
+      let i = 2;
+      while (i < b.length) {
+        if (b[i] !== 0xff) { i += 1; continue; }
+        const m = b[i + 1];
+        const len = b.readUInt16BE(i + 2);
+        if (m >= 0xc0 && m <= 0xcf && m !== 0xc4 && m !== 0xc8 && m !== 0xcc) {
+          return `${b.readUInt16BE(i + 7)}×${b.readUInt16BE(i + 5)}`;
+        }
+        i += 2 + len;
+      }
+    }
+  } catch {}
+  return '';
+}
+
+const readDir = (dir: string) => {
+  const abs = path.join(PUB, dir);
+  if (!fs.existsSync(abs)) return [];
+  return fs
+    .readdirSync(abs)
+    .filter((f) => /\.(jpe?g|png|webp|svg)$/i.test(f))
+    .sort()
+    .map((f) => {
+      const p = path.join(abs, f);
+      return { name: f, url: `/${dir}/${f}`, bytes: size(p), dim: dims(p) };
+    });
+};
+
+/* 菜品 → 图片 的引用关系 */
+const usedBy = new Map<string, string[]>();
+for (const d of (menu as any).items) {
+  for (const img of d.images ?? []) {
+    const key = String(img.src ?? '').replace(/^\//, '');
+    if (!key) continue;
+    const arr = usedBy.get(key) ?? [];
+    arr.push(d.id);
+    usedBy.set(key, arr);
+  }
+}
+
+const dishFiles = readDir('images/dish');
+const dishUsed = dishFiles.filter((f) => usedBy.has(f.url.replace(/^\//, '')));
+const dishUnused = dishFiles.filter((f) => !usedBy.has(f.url.replace(/^\//, '')));
+const noPhoto = (menu as any).items.filter((d: any) => !(d.images ?? []).length).length;
+const place = readDir('images/place');
+const brand = readDir('brand');
+const signs = readDir('signs');
+
+const totalBytes =
+  [...dishFiles, ...place, ...brand, ...signs].reduce((n, f) => n + f.bytes, 0);
+
+const fmtPrice = (p: number) => (p ? `¥${p.toLocaleString('ja-JP')}` : '—');
+const byId = new Map((menu as any).items.map((d: any) => [d.id, d]));
+---
+
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>资产台账 · 万葉軒</title>
+    <style>
+      :root {
+        --paper: #f7f5f0;
+        --paper-2: #fbfaf7;
+        --ink: #1c1c1b;
+        --ink-2: #575550;
+        --ink-3: #8c8881;
+        --line: #e3dfd4;
+        --leaf: #8fb339;
+        --tea: #6b4f35;
+        --bad: #b84a39;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font-family: "Noto Sans JP", "Noto Sans SC", system-ui, -apple-system, "Segoe UI", sans-serif;
+        font-size: 14px;
+        line-height: 1.7;
+      }
+      .wrap { max-width: 1180px; margin: 0 auto; padding: 40px 22px 90px; }
+      h1 { font-size: 26px; margin: 0 0 6px; letter-spacing: .04em; }
+      h2 { font-size: 18px; margin: 52px 0 4px; padding-bottom: 8px; border-bottom: 1px solid var(--line); }
+      h3 { font-size: 14px; color: var(--ink-2); margin: 26px 0 10px; font-weight: 600; }
+      .muted { color: var(--ink-3); }
+      .lede { color: var(--ink-2); margin: 0 0 4px; }
+      .stats { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0 0; }
+      .stat {
+        background: var(--paper-2); border: 1px solid var(--line); border-radius: 10px;
+        padding: 10px 14px; min-width: 132px;
+      }
+      .stat b { display: block; font-size: 20px; letter-spacing: .02em; }
+      .stat span { color: var(--ink-3); font-size: 12px; }
+      .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(176px, 1fr)); gap: 14px; margin-top: 14px; }
+      .card { background: var(--paper-2); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+      .card img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: #eee; }
+      .card .meta { padding: 8px 10px 10px; font-size: 12px; line-height: 1.5; }
+      .card .meta b { display: block; font-size: 12px; font-weight: 600; word-break: break-all; }
+      .card .meta em { color: var(--ink-3); font-style: normal; }
+      .tagline { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 4px; }
+      .pill { font-size: 11px; border: 1px solid var(--line); border-radius: 999px; padding: 1px 8px; color: var(--ink-2); background: #fff; }
+      .pill--used { border-color: #cfdcae; color: #556b1f; background: #f2f6e7; }
+      .pill--unused { border-color: #e6c9c4; color: #8f3a2d; background: #fbefed; }
+      .pill--warn { border-color: #e8d8b4; color: #7b5a1b; background: #fbf5e8; }
+      .brandgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 14px; }
+      .brandgrid .card img { aspect-ratio: 1 / 1; object-fit: contain; padding: 12px; }
+      .signs { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 14px; }
+      .signs .card img { aspect-ratio: 4 / 3; object-fit: contain; padding: 8px; background: #f1eee6; }
+      .note { background: #fff; border: 1px solid var(--line); border-left: 3px solid var(--tea); border-radius: 8px; padding: 12px 14px; margin: 18px 0 0; }
+      .back { display: inline-block; margin-top: 10px; color: var(--tea); text-decoration: none; }
+      code { background: #f1eee6; padding: 1px 5px; border-radius: 4px; font-size: 12px; }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <h1>资产台账</h1>
+      <p class="lede">这个页面把仓库里的图片资产全摊开：哪些在用、哪些没用、多大、什么尺寸。内部用，已设 noindex。</p>
+
+      <div class="stats">
+        <div class="stat"><b>{dishFiles.length}</b><span>菜品图文件</span></div>
+        <div class="stat"><b>{dishUsed.length}</b><span>被菜品引用</span></div>
+        <div class="stat"><b>{dishUnused.length}</b><span>未引用（可清理）</span></div>
+        <div class="stat"><b>{noPhoto}</b><span>无图菜品（用水印）</span></div>
+        <div class="stat"><b>{place.length}</b><span>门店图</span></div>
+        <div class="stat"><b>{brand.length}</b><span>品牌文件</span></div>
+        <div class="stat"><b>{signs.length}</b><span>标识牌</span></div>
+        <div class="stat"><b>{kb(totalBytes)}</b><span>以上合计</span></div>
+      </div>
+
+      <h2>一、菜品图（{dishFiles.length}）</h2>
+      <p class="muted">绿色 = 被某道菜引用；红色 = 文件在但没有任何菜品指向它，属于可清理或待接图的素材。</p>
+
+      <h3>在用（{dishUsed.length}）</h3>
+      <div class="grid">
+        {dishUsed.map((f) => {
+          const ids = usedBy.get(f.url.replace(/^\//, '')) ?? [];
+          return (
+            <div class="card">
+              <img src={f.url} alt={f.name} loading="lazy" />
+              <div class="meta">
+                <b>{f.name}</b>
+                <em>{f.dim} · {kb(f.bytes)}</em>
+                <div class="tagline">
+                  {ids.map((id) => {
+                    const d: any = byId.get(id);
+                    return <span class="pill pill--used">{d?.name?.['zh-CN'] ?? id} {fmtPrice(d?.price)}</span>;
+                  })}
+                </div>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+
+      <h3>未引用（{dishUnused.length}）</h3>
+      {dishUnused.length === 0 ? (
+        <p class="muted">没有未引用的文件。</p>
+      ) : (
+        <div class="grid">
+          {dishUnused.map((f) => (
+            <div class="card">
+              <img src={f.url} alt={f.name} loading="lazy" />
+              <div class="meta">
+                <b>{f.name}</b>
+                <em>{f.dim} · {kb(f.bytes)}</em>
+                <div class="tagline"><span class="pill pill--unused">未引用</span></div>
+              </div>
+            </div>
+          ))}
+        </div>
+      )}
+
+      <h2>二、门店图（{place.length}）</h2>
+      <div class="grid">
+        {place.map((f) => (
+          <div class="card">
+            <img src={f.url} alt={f.name} loading="lazy" />
+            <div class="meta"><b>{f.name}</b><em>{f.dim} · {kb(f.bytes)}</em></div>
+          </div>
+        ))}
+      </div>
+
+      <h2>三、品牌文件（{brand.length}）</h2>
+      <div class="brandgrid">
+        {brand.map((f) => (
+          <div class="card">
+            <img src={f.url} alt={f.name} loading="lazy" />
+            <div class="meta"><b>{f.name}</b><em>{f.dim} · {kb(f.bytes)}</em></div>
+          </div>
+        ))}
+      </div>
+
+      <h2>四、门店标识牌（{signs.length}）</h2>
+      <p class="muted">统一按 2 倍尺寸导出，可直接送印；9:16 适合立牌/贴纸，4:3 与 16:9 适合横版告示。</p>
+      <div class="signs">
+        {signs.map((f) => (
+          <div class="card">
+            <img src={f.url} alt={f.name} loading="lazy" />
+            <div class="meta"><b>{f.name}</b><em>{f.dim} · {kb(f.bytes)}</em></div>
+          </div>
+        ))}
+      </div>
+
+      <div class="note">
+        <strong>怎么看这份台账：</strong>红色的「未引用」是拍照后没接进菜品的素材，可以删，也可以留着以后补图；
+        菜品若要换图，在后台「菜品 → 照片」里上传即可，旧图会被替换（不会残留）。
+      </div>
+
+      <a class="back" href="/">← 回网站首页</a>
+    </div>
+  </body>
+</html>
