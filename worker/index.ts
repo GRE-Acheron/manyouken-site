@@ -742,7 +742,19 @@ async function handle(req: Request, env: Env): Promise<Response> {
         sold_out: { ja: '本日完売', en: 'Sold out', 'zh-cn': '今日售罄', 'zh-tw': '今日售罄', ko: '오늘 매진', de: 'Heute ausverkauft', fr: "Épuisé aujourd'hui", es: 'Agotado hoy', ru: 'Продано сегодня' },
         off_hours: { ja: '提供時間外', en: 'Outside hours', 'zh-cn': '非供应时段', 'zh-tw': '非供應時段', ko: '제공 시간 외', de: 'Außerhalb der Zeiten', fr: 'Hors horaires', es: 'Fuera de horario', ru: 'Вне часов' },
       };
-      const pick = (obj: any) => (obj ? obj[lang] ?? obj['zh-cn'] ?? obj.en ?? obj.ja ?? '' : '');
+      // 语言键大小写不一致（zh-CN vs zh-cn），统一按小写匹配，避免简中/繁中被回落成英文
+      const pick = (obj: any) => {
+        if (!obj) return '';
+        if (typeof obj === 'string') return obj;
+        const low: Record<string, any> = {};
+        for (const key of Object.keys(obj)) low[key.toLowerCase()] = obj[key];
+        const order = [lang, 'zh-cn', 'zh-tw', 'ja', 'en'];
+        for (const key of order) {
+          const v = low[key];
+          if (typeof v === 'string' && v.trim()) return v;
+        }
+        return '';
+      };
       const items = (rows.results ?? []).map((r: any) => {
         const doc = JSON.parse(r.doc ?? '{}');
         const label = r.status && r.status !== 'available' ? STATUS_LABEL[r.status]?.[lang] ?? STATUS_LABEL[r.status]?.ja ?? '' : '';
