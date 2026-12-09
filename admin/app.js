@@ -917,10 +917,11 @@ function renderUsers() {
 function renderPublish() {
   return `
     <div class="card">
-      <p>下面是尚未发布的改动。点「发布」会写入 <code>src/data/*.json</code> 并提交到 GitHub 仓库，站点随后自动重建。</p>
-      <p class="muted">配置 DEPLOY_HOOK_URL 后，发布会自动触发部署。</p>
+      <p>点「发布」会把后台的改动写进 <code>src/data/*.json</code>，提交到 GitHub，然后自动重建网站。</p>
+      <p class="muted">整个链路大约 1～3 分钟。下面会显示提交结果和构建状态，绿灯才算真的上线。</p>
       <button class="btn" id="publish">发布</button>
       <div id="publish-result" class="muted" style="margin-top:12px"></div>
+      <div id="build-status" class="build-status" style="margin-top:10px"></div>
     </div>
     <div class="card">
       <p class="muted">最近的改动</p>
@@ -1352,22 +1353,69 @@ function bindCategories() {
 function bindPublish() {
   const btn = document.getElementById('publish');
   if (!btn) return;
+  const out = document.getElementById('publish-result');
+  const statusBox = document.getElementById('build-status');
+  let timer = null;
+
+  const paintStatus = (run) => {
+    if (!statusBox) return;
+    if (!run) {
+      statusBox.innerHTML = '<span class="muted">还没有构建记录</span>';
+      return;
+    }
+    const state = run.status === 'completed'
+      ? (run.conclusion === 'success' ? 'success' : 'failure')
+      : 'running';
+    const label = state === 'success' ? '构建成功，网站已更新' : state === 'failure' ? '构建失败，网站没有更新' : '构建中…';
+    const cls = state === 'success' ? 'is-ok' : state === 'failure' ? 'is-bad' : 'is-run';
+    statusBox.innerHTML = `<span class="dot ${cls}"></span><strong>${label}</strong>
+      <span class="muted"> ${String(run.sha ?? '').slice(0, 7)} · ${esc(run.createdAt ?? '')}</span>
+      ${run.url ? ` · <a href="${esc(run.url)}" target="_blank" rel="noopener">查看日志</a>` : ''}`;
+  };
+
+  const poll = async (tries = 0) => {
+    try {
+      const res = await api('/publish/status').catch(() => null);
+      if (!res || !res.ok) {
+        if (statusBox) statusBox.innerHTML = `<span class="muted">无法读取构建状态：${esc(res?.error ?? '未知')}</span>`;
+        return;
+      }
+      paintStatus(res.run);
+      if (res.run && res.run.status !== 'completed' && tries < 20) {
+        timer = setTimeout(() => poll(tries + 1), 15000);
+      }
+    } catch { /* 忽略轮询失败 */ }
+  };
+
+  if (statusBox) statusBox.innerHTML = '<span class="muted">读取构建状态…</span>';
+  poll(0);
+
   btn.addEventListener('click', async () => {
-    const out = document.getElementById('publish-result');
+    if (timer) { clearTimeout(timer); timer = null; }
     btn.disabled = true;
-    if (out) out.textContent = '发布中…';
+    if (out) out.textContent = '发布中…（写入数据库 → 提交 GitHub）';
     try {
       const r = await api('/publish', { method: 'POST', body: JSON.stringify({}) });
-      const gh = r.github?.ok ? `GitHub 已提交 ${String(r.github.commit ?? '').slice(0, 7)}（${r.github.files ?? 0} 个文件）` : `GitHub 未提交：${r.github?.error ?? r.github?.skipped ?? '未知'}`;
-      if (out) out.textContent = `已发布 ${r.applied ?? 0} 项；${gh}；站点约 1 分钟后更新`;
-      toast('已发布');
+      if (r.ok === false && r.error === 'CONTENT_INVALID') {
+        const list = (r.problems ?? []).map((x) => `<li>${esc(x)}</li>`).join('');
+        if (out) out.innerHTML = `<strong>已阻止发布：内容格式不对</strong><ul class="muted">${list}</ul>`;
+        toast('内容格式有问题，已阻止发布');
+        return;
+      }
+      const gh = r.github?.ok
+        ? `GitHub 已提交 ${String(r.github.commit ?? '').slice(0, 7)}（${r.github.files ?? 0} 个文件）`
+        : `GitHub 未提交：${esc(r.github?.error ?? r.github?.skipped ?? '未知')}`;
+      if (out) out.textContent = `已发布 ${r.applied ?? 0} 项；${gh}。正在等待网站重建…`;
+      toast('已发布，等待构建');
+      poll(0);
     } catch (error) {
       if (out) out.textContent = `失败：${error.message}`;
       toast(error.message);
-    } finally { btn.disabled = false; }
+    } finally {
+      btn.disabled = false;
+    }
   });
 }
-
 
 /* ================= 飞书式日历 ================= */
 function ymd(d) {

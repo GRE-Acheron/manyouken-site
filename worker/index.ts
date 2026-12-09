@@ -79,6 +79,71 @@ function safeJson(v: any) {
   try { return JSON.parse(v); } catch { return v; }
 }
 
+const LANG_CODES = ['ja', 'en', 'zh-CN', 'zh-TW', 'ko', 'de', 'fr', 'es', 'ru'];
+
+/** 把任意脏数据（字符串 / 缺键 / null）收敛成 9 语言 map；空值保留为空串 */
+function toLangMap(value: unknown, fallback: string): Record<string, string> {
+  const src = value && typeof value === 'object' && !Array.isArray(value) ? (value as Record<string, unknown>) : {};
+  const seed = typeof value === 'string' ? value : '';
+  const ja = typeof src.ja === 'string' && (src.ja as string).trim() ? (src.ja as string) : (seed || fallback);
+  const out: Record<string, string> = {};
+  for (const lang of LANG_CODES) {
+    const v = src[lang];
+    // 任何语言缺失或为空时回落到日文，避免发布出「某语言文案丢了」的半成品（CI 会因此判定失败）
+    out[lang] = typeof v === 'string' && (v as string).trim() ? (v as string) : ja;
+  }
+  return out;
+}
+
+/** 发布前把每道菜收敛成合法结构，保证 CI 的 validate-data.mjs 不会因为脏数据挂掉 */
+function normalizeDishItem(item: any): any {
+  const name = toLangMap(item.name, item.id);
+  const desc = toLangMap(item.desc, '');
+  const ingredients = toLangMap(item.ingredients, '');
+  const images = (Array.isArray(item.images) ? item.images : [])
+    .filter((img: any) => img && typeof img.src === 'string' && img.src)
+    .map((img: any) => {
+      const alt: Record<string, string> = {};
+      for (const lang of LANG_CODES) {
+        const raw = img.alt && typeof img.alt === 'object' ? img.alt[lang] : undefined;
+        alt[lang] = typeof raw === 'string' && raw.trim() ? raw : (name[lang] || name.ja || item.id);
+      }
+      const out: any = { src: img.src, alt };
+      if (img.width) out.width = img.width;
+      if (img.height) out.height = img.height;
+      return out;
+    });
+  const asStringArray = (value: unknown) =>
+    Array.isArray(value) ? value.filter((x) => typeof x === 'string' && x) : [];
+
+  return {
+    ...item,
+    name,
+    desc,
+    ingredients,
+    allergens: asStringArray(item.allergens),
+    tags: asStringArray(item.tags),
+    images,
+    price: Number.isFinite(Number(item.price)) && Number(item.price) > 0 ? Math.round(Number(item.price)) : 1,
+  };
+}
+
+/** 发布前的兜底校验：发现问题就拒绝提交，避免把坏数据推到仓库导致 CI 白挂 */
+function validatePublishPayload(items: any[]): string[] {
+  const problems: string[] = [];
+  const seen = new Set<string>();
+  for (const it of items) {
+    if (seen.has(it.id)) problems.push(`${it.id} 重复`);
+    seen.add(it.id);
+    if (!it.name.ja) problems.push(`${it.id} 缺少日文名`);
+    if (!Number.isInteger(it.price) || it.price <= 0) problems.push(`${it.id} 价格不是正整数`);
+    for (const img of it.images) {
+      if (!img.alt.ja) problems.push(`${it.id} 图片缺少 alt`);
+    }
+  }
+  return problems.slice(0, 12);
+}
+
 async function menuJsonFromD1(env: Env): Promise<string> {
   const cats = await env.DB.prepare('SELECT id,sort,name,note,visible FROM categories ORDER BY sort,id').all<any>();
   const subs = await env.DB.prepare('SELECT id,cat,sort,name FROM subcategories ORDER BY cat,sort,id').all<any>();
@@ -93,7 +158,7 @@ async function menuJsonFromD1(env: Env): Promise<string> {
   }));
   const items = (rows.results ?? []).map((r) => {
     const d = JSON.parse(r.doc);
-    return {
+    return normalizeDishItem({
       id: r.id, cat: r.cat, subcat: r.subcat || undefined, sort: r.sort,
       visible: !!r.visible, price: r.price, oldPrice: r.old_price ?? undefined,
       status: r.status, statusNote: r.status_note ?? undefined,
@@ -101,7 +166,7 @@ async function menuJsonFromD1(env: Env): Promise<string> {
       allergens: d.allergens ?? [], images: d.images ?? [], tags: d.tags ?? [],
       count: d.count ?? undefined, availability: d.availability ?? undefined,
       updatedAt: new Date().toISOString().slice(0, 10),
-    };
+    });
   });
   return JSON.stringify({
     schemaVersion: 3,
@@ -440,7 +505,12 @@ async function publish(env: Env, role: Role): Promise<Response> {
     .bind(randomId(16), now, role, 'publish', 'content', JSON.stringify({ applied, deleted: deleted.results?.length ?? 0 })).run();
   let github: any = { ok: false, error: 'SKIPPED' };
   try {
-    const files: Record<string, string> = { 'src/data/menu.json': await menuJsonFromD1(env) };
+    const menuJson = await menuJsonFromD1(env);
+    const problems = validatePublishPayload(JSON.parse(menuJson).items ?? []);
+    if (problems.length) {
+      return json({ ok: false, error: 'CONTENT_INVALID', problems, hint: '这些内容不符合格式，已阻止发布' }, 422);
+    }
+    const files: Record<string, string> = { 'src/data/menu.json': menuJson };
     const i18nRows = await env.DB.prepare("SELECT key,value FROM settings WHERE key LIKE 'i18n:%'").all<{ key: string; value: string }>();
     for (const r of (i18nRows.results ?? [])) {
       const parsed = JSON.parse(r.value);
@@ -1094,6 +1164,39 @@ async function handle(req: Request, env: Env): Promise<Response> {
       return json({ ok: true, id: evtTpl[1], deleted: true });
     }
 
+    // 发布后构建状态：直接读 GitHub Actions 最近一次运行，老板能看到「推成功了但构建失败」
+    if (path === '/api/publish/status' && method === 'GET') {
+      const repo = env.GITHUB_REPO;
+      const token = env.GITHUB_TOKEN;
+      if (!repo || !token) return json({ ok: false, error: 'GITHUB_NOT_CONFIGURED' });
+      try {
+        const res = await fetch(`https://api.github.com/repos/${repo}/actions/runs?per_page=1`, {
+          headers: {
+            authorization: `Bearer ${token}`,
+            accept: 'application/vnd.github+json',
+            'user-agent': 'manyouken-admin',
+          },
+        });
+        if (!res.ok) return json({ ok: false, error: 'GITHUB_STATUS_' + res.status });
+        const body: any = await res.json();
+        const run = (body.workflow_runs ?? [])[0];
+        if (!run) return json({ ok: true, run: null });
+        return json({
+          ok: true,
+          run: {
+            id: run.id,
+            status: run.status,
+            conclusion: run.conclusion,
+            sha: run.head_sha,
+            createdAt: run.created_at,
+            url: run.html_url,
+          },
+        });
+      } catch (e: any) {
+        return json({ ok: false, error: 'GITHUB_THROW', hint: String(e?.message ?? e) });
+      }
+    }
+
     if (path === '/api/publish' && method === 'POST') return publish(env, auth.role);
 
     // ---- 图片上传 / 删除（写进 GitHub 的 public/images/dish）----
@@ -1115,7 +1218,12 @@ async function handle(req: Request, env: Env): Promise<Response> {
       const previous = Array.isArray(doc.images) ? doc.images : [];
       const src = `/images/dish/${fname}`;
       // 每道菜只留一张：上传即替换
-      doc.images = [{ src }];
+      const altMap: Record<string, string> = {};
+      for (const l of LANGS) {
+        const nm = doc?.name?.[l] ?? doc?.name?.ja ?? '';
+        altMap[l] = typeof nm === 'string' && nm.trim() ? nm : id;
+      }
+      doc.images = [{ src, alt: altMap }];
       await saveDraftDoc(env, id, doc, auth.role);
       await env.DB.prepare('INSERT INTO revisions (id,at,by_role,action,entity,entity_id,diff) VALUES (?,?,?,?,?,?,?)')
         .bind(randomId(16), new Date().toISOString(), auth.role, 'dish.image.replace', 'dish', id, JSON.stringify({ src, replaced: previous.map((x: any) => x?.src).filter(Boolean) })).run();

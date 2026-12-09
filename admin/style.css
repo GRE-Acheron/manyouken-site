@@ -602,3 +602,29 @@ table.table input[data-adjust] {
 #qr-url {
   width: min(560px, 100%);
 }
+
+/* 构建状态灯 */
+.build-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 0.94rem;
+}
+
+.build-status .dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  display: inline-block;
+  background: #b6b2a9;
+}
+
+.build-status .dot.is-ok { background: #5f8f3e; }
+.build-status .dot.is-bad { background: #b84a39; }
+.build-status .dot.is-run { background: #b8860b; animation: pulse 1.4s ease-in-out infinite; }
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
