@@ -1180,7 +1180,14 @@ async function handle(req: Request, env: Env): Promise<Response> {
       const row = await env.DB.prepare('SELECT value FROM settings WHERE key = ?').bind('last_published').first<any>();
       let published: any = null;
       try { published = row?.value ? JSON.parse(row.value) : null; } catch { /* 忽略 */ }
-      const upToDate = deployed?.sha ? (published?.sha ? deployed.sha === published.sha : true) : false;
+      // 构建产物是发布之后的提交（或同一提交）就算已上线：用时间戳判断，避免「代码提交在内容提交之后」被误判
+      const deployedAt = deployed?.at ? Date.parse(deployed.at) : NaN;
+      const publishedAt = published?.at ? Date.parse(published.at) : NaN;
+      const upToDate = !deployed?.sha
+        ? false
+        : (!published?.sha || Number.isNaN(deployedAt) || Number.isNaN(publishedAt)
+          ? true
+          : deployedAt >= publishedAt);
       return json({
         ok: true,
         deployed,
