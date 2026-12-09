@@ -1,94 +1,103 @@
 ---
 /*
  * 店长使用指南（非技术版）
- * 给没有代码基础的人看：这是什么、能干什么、值多少、每天怎么用。
- * 不索引，链接可直接发给店长： /guide/
+ * 文案由店长本人改写（2026-12-10），此处只做排版与少量文字校订。
+ * 不索引；链接可直接发给店里使用： /guide/
  */
-const sections = [
-  {
-    id: 'what',
-    no: '01',
-    title: '这是一套什么',
-    body: [
-      '把「万葉軒」的菜单、价格、售罄状态、店铺信息，变成一套**手机就能改**的系统。',
-      '客人扫桌上的二维码，看到的是九种语言的菜单；你在手机上改一个字、换一张图、标记一道菜卖完了，最慢两分钟网站就跟着变，不需要找人做网页、不需要会代码。',
-      '它不是一个 App，是一套网页系统：前台是顾客看的网站，后台是你和店员用的管理页面，两个都在同一个网址里。',
-    ],
-  },
-  {
-    id: 'why',
-    no: '02',
-    title: '它到底解决什么问题',
-    list: [
-      ['以前', '菜单改价要重新印、重新发，改错一次要等下一批。'],
-      ['现在', '后台改数字 → 点「发布」→ 两分钟后所有语言一起更新，旧菜单纸还能继续用（二维码不变）。'],
-      ['以前', '某道菜卖完了，只能口头跟客人说，网上照样显示。'],
-      ['现在', '在后台把它设成「售罄」，网站立刻盖红章「本日完売」，客人扫码就不会白点。'],
-      ['以前', '外国客人看不懂日文菜单，只能比手画脚。'],
-      ['现在', '九种语言（日/英/简中/繁中/韩/德/法/西/俄），客人自己切换。'],
-      ['以前', '新人不知道开店要做什么，靠老员工口传。'],
-      ['现在', '后台「日程审计」每天列好：开店前 10 项、闭店前 7 项，做一项勾一项，当天有效。'],
-    ],
-  },
-  {
-    id: 'value',
-    no: '03',
-    title: '值多少（说人话）',
-    cards: [
-      ['一年省下的印刷费', '菜单改版 2–3 次 × 每次几万日元起，现在改价 0 成本。'],
-      ['省下的人工', '改一次菜单不用等人做网页、不用来回传图，店长自己 3 分钟改完。'],
-      ['减少的误会', '售罄/时段限定标清楚，客人不会点不到想吃的菜，投诉和退单变少。'],
-      ['多做的生意', '外国客人能用母语看完菜单再进店，路过的人扫码就能决定。'],
-      ['现在的花费', '系统本身 0 元/月；只有域名是每年几千日元的固定支出。'],
-    ],
-  },
-  {
-    id: 'daily',
-    no: '04',
-    title: '你每天只需要做三件事',
-    steps: [
-      '**开门前**：打开后台 →「日程审计」→ 按清单打勾。',
-      '**营业中**：有菜卖完：菜品 → 找到它 → 状态改「售罄」→ 保存。',
-      '**收工前**：要改的都改完后，点一次「发布」，等绿灯变「已上线」就可以关手机。',
-    ],
-    note: '「保存」只是存到后台，「发布」才会上到网站。所以改错了不要紧，不点发布，客人看不到。',
-  },
-  {
-    id: 'phone',
-    no: '05',
-    title: '手机上怎么用',
-    steps: [
-      '手机浏览器打开后台地址，用口令登录（口令问老板，别写在纸上贴墙）。',
-      '点浏览器菜单里的「添加到主屏幕」，桌面会出现「万葉軒管理」图标。',
-      '以后点图标直接进，像 App 一样全屏，不用每次输网址。',
-    ],
-  },
-  {
-    id: 'faq',
-    no: '06',
-    title: '常见问题',
-    list: [
-      ['改了价格，网站没变？', '先确认点了「发布」；发布后 1–3 分钟内生效，最多等 2 分钟刷新一次。'],
-      ['怎么换菜品照片？', '菜品 → 打开那道菜 → 最下面「照片」→ 选一张新的，旧图会自动替换（一道菜只留一张）。'],
-      ['不小心删了东西？', '后台每次修改都有记录，可以找回；真的删错了，联系维护的人从历史版本恢复。'],
-      ['客人说页面是英文？', '右上角语言菜单可以切；系统会记住客人上次选的。'],
-      ['忘记口令了？', '口令由维护的人在 Cloudflare 后台修改，不要自己乱试。'],
-    ],
-  },
-  {
-    id: 'care',
-    no: '07',
-    title: '不要做的事',
-    list: [
-      ['不要把「id」改掉', 'id 是菜品的身份证，改了会连不上原来的图片和记录。'],
-      ['不要一次改十几道菜才发布', '分几次发布，出问题好回退。'],
-      ['不要把后台地址发到公开的地方', '后台有口令，但少一个人知道就少一分风险。'],
-      ['不要用旧菜单照片核价', '价格以「新菜单」那 6 张照片和后台为准，旧菜单已经过期。'],
-    ],
-  },
+const meta = {
+  title: '使用指南',
+  updated: '2026-12-10',
+  lede: '它是什么、能帮上什么忙、每天怎么用。给第一次接触这套系统的店长与店员，不需要懂代码。',
+};
+
+const pairs = [
+  ['以前：菜单改价要重新打印，等菜单重新到店。', '现在：后台改数字，点「发布」，只要菜单上印了「价格以官网为准」的标识，两分钟后所有语言一起更新，价格随时可改。'],
+  ['以前：某道菜卖完了，只能口头跟客人说，网上照样显示。', '现在：在后台把它设成「售罄」，网站就会显示「本日完売」，客人扫码就不会白点。'],
+  ['以前：外国客人看不懂日文菜单，只能比手画脚。', '现在：九种语言（日／英／简中／繁中／韩／德／法／西／俄），客人自己切换。'],
+  ['以前：新人不知道该做什么，事情一多就容易忘。', '现在：后台「日程审计」每天列好开店前 10 项、闭店前 7 项，做一项勾一项，当天有效，次日自动清空重来。'],
+  ['以前：客人不知道点什么，纠结之后往往选最保守的。', '现在：菜单有图片参考和筛选功能，愿意消费的客人更容易下决定，也避免了对过敏源不清楚的安全问题。'],
 ];
 
-const faq = sections.find((s) => s.id === 'faq');
+const value = [
+  ['省印刷费', '菜单临时改版很方便，也不会用贴纸破坏菜单美观。'],
+  ['减少误会', '售罄与时段限定写得清楚，客人少一次负面体验。'],
+  ['多做的生意', '外国客人能用母语看完菜单再进店，路过的人扫码就能决定。'],
+  ['现在的花费', '系统本身 0 元／月，只有域名是每年几千日元的固定支出。'],
+];
+
+const notes = [
+  ['日常检查', '打开 App，进「日程审计」，按清单逐项检查。'],
+  ['菜单编辑', '编辑完不要点回退，点下方的「保存」；再去发布页点「发布」，才会真正上到网站。'],
+];
+
+const login = [
+  ['店长模式', '可以编辑绝大部分内容（菜品、店铺、文案、日程、二维码、发布）。'],
+  ['店员模式', '只能编辑菜品内容，不能发布、不能改设置。'],
+  ['口令', '由老板当面告知，不要写在纸上贴墙，也不要发到群里。'],
+];
+
+const faq = [
+  ['改了价格，网站没变？', '先确认点了「发布」；发布后 1 到 3 分钟生效，最多等两分钟刷新一次。'],
+  ['不小心删了东西？', '后台每次修改都有记录，可以找回；真的删错了，联系维护的人从历史版本恢复。'],
+  ['客人看到的语言不对？', '右上角语言菜单可以切换；系统默认读取客人的浏览器语言。'],
+];
+
+const cautions = [
+  '不要修改菜品的「id」——它是每道菜的身份证，改了会连不上原来的图片和记录。',
+  '大量修改时，改一部分就发布一次；一次全发出去，出问题不好退回。',
+];
+
+const todo = [
+  ['官方邮箱位', '在前端网页预留官方邮箱位置，并申请一个店内专用邮箱。', '规划中'],
+  ['备用物品箱', '准备一个小箱子放置充电头、充电线等，供客人临时借用。', '待落地'],
+];
+
+const wines = [
+  ['1', '姜汁嗨棒／可乐嗨棒', '三得利特制角、玻璃瓶姜汁汽水（或可乐）、冰块', '冰块满杯 → 特制角 30ml → 沿壁注入汽水或可乐 → 轻提 1 下', '首选主力：零新增、出杯快、稳基本盘'],
+  ['2', '香蒂格芙', '生啤、玻璃瓶姜汁汽水（冷藏）', '冰杯先倒约 1/2 瓶姜汁汽水 → 倾斜注生啤（泡沫:酒液约 2:8，总比约 1:1）→ 轻提 1 下', '推荐主力：清爽易饮，降低点单犹豫'],
+  ['3', '葡萄酒气泡兑酒（白／红）', 'Carlo Rossi 加州白／红葡萄酒、冰镇苏打水、冰块', '冰块满杯 → 酒 90～100ml → 补满冰镇苏打水 → 轻提 1 下', '晚餐加分：佐餐感强，加快葡萄酒周转'],
+  ['4', '基蒂／卡利莫乔', 'Carlo Rossi 加州红葡萄酒、姜汁汽水（基蒂）或可乐（卡利莫乔）、冰块', '冰块满杯 → 红酒约 90ml → 补满汽水或可乐 → 轻提 1 下', '聚餐推荐：果香柔和、受众广、零备料'],
+  ['5', '橙味烧酒苏打（不叫含羞草）', '烧酒（如镜月）、100% 橙汁、冰镇苏打水、冰块', '冰块满杯 → 烧酒 30～45ml → 橙汁约 60ml → 补满苏打水 → 轻搅 1～2 下', '果味备选：100% 果汁开封 2～3 天内用完'],
+  ['6', '金酒苏打／黄柠风味兑饮', '翠 Gin、冰镇纯碳酸水、黄柠（切片／角）、冰块', '冰块满杯 → 翠 Gin 30ml → 补满纯碳酸水 → 轻提 1 下，按需加黄柠', '盘活现有：不买汤力水、不用青柠'],
+  ['7', '苦橙气泡水（可加少量烧酒）', '苦橙风味底料／气泡水、冰块；加酒版另备烧酒 15～30ml', '冰块满杯 →（加酒版先倒烧酒）→ 倒入苦橙底料与气泡水 → 轻提 1 下', '防浪费替代：避免开大瓶香槟报废'],
+  ['8', '黑加仑系（橙／乌龙／苏打／啤酒）', '黑加仑利口酒或原液（待进 1 款）＋橙汁／乌龙茶／苏打／生啤／白葡萄酒', '冰块满杯 → 黑加仑约 30ml → 补满对应冰镇饮品（啤酒先倒黑加仑）→ 轻提 1 下', '最佳增项：补 1 瓶黑加仑可带出多款'],
+  ['9', '番茄酸味啤酒／红眼风', '三得利番茄沙瓦原液、生啤、冰块（可选）', '冰杯先放定量原液 → 倾斜注生啤至满杯 → 轻提 1 下', '小众彩蛋：口味偏窄，如实标「〜風」'],
+];
+
+const handbook = [
+  {
+    no: '1',
+    ja: 'アレルギーや食べられないものはありますか？（下から指さしてください）',
+    en: 'Do you have any food allergies or dietary restrictions? (Please point below)',
+    ko: '음식 알레르기나 못 드시는 음식이 있나요? (아래에서 가리켜 주세요)',
+    ru: 'У вас есть пищевая аллергия или ограничения в еде? (Укажите ниже)',
+    chips: ['🦐 Shrimp / 새우 / Креветки', '🦀 Crab / 게 / Краб', '🌾 Wheat / 밀 / Пшеница', '🥚 Egg / 계란 / Яйца', '🥛 Milk / 우유 / Молоко', '🥜 Nuts / 견과류 / Орехи', '🐷 No Pork / 돼지고기 제외 / Без свинины', '🍶 No Alcohol / 무알코올 / Без алкоголя'],
+  },
+  {
+    no: '2',
+    ja: '点心はご注文後に蒸すため、10〜15分ほどお時間をいただきます。',
+    en: 'Dim sum is steamed to order and takes about 10–15 minutes. Thank you for waiting.',
+    ko: '딤섬은 주문 후 바로 쪄내므로 약 10~15분 정도 걸립니다.',
+    ru: 'Димсамы готовятся на пару после заказа, это займёт около 10–15 минут.',
+    chips: [],
+  },
+  {
+    no: '3',
+    ja: 'お支払い方法はいかがなさいますか？以下をご利用いただけます：',
+    en: 'How would you like to pay? We accept:',
+    ko: '어떤 방법으로 결제하시겠어요? 이용 가능한 결제 수단:',
+    ru: 'Как бы вы хотели оплатить? Мы принимаем:',
+    chips: ['💵 Cash / 현금 / Наличные', '💳 Credit Card / 신용카드 / Банковская карта', '🚃 IC Card (Suica/PASMO) / 교통카드 / Транспортная карта', '📱 QR Pay / QR결제 / QR-оплата'],
+  },
+  {
+    no: '4',
+    ja: 'レシート・領収書は必要ですか？',
+    en: 'Do you need a receipt?',
+    ko: '영수증이 필요하신가요?',
+    ru: 'Вам нужен чек или квитанция?',
+    chips: ['🧾 Receipt (レシート) / 일반 영수증 / Обычный чек', '📄 Official Receipt (領収書) / 지출증빙용 영수증 / Официальная квитанция', '❌ No thank you (不要) / 필요 없음 / Не нужно'],
+  },
+];
 ---
 
 <!doctype html>
@@ -97,7 +106,7 @@ const faq = sections.find((s) => s.id === 'faq');
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex, nofollow" />
-    <title>万葉軒 · 店长使用指南</title>
+    <title>万葉軒 · {meta.title}</title>
     <style>
       :root {
         --paper: #f7f5f0;
@@ -119,48 +128,66 @@ const faq = sections.find((s) => s.id === 'faq');
         font-size: 16px;
         -webkit-text-size-adjust: 100%;
       }
-      .wrap { max-width: 720px; margin: 0 auto; padding: 56px 22px 96px; }
-      header.top { border-bottom: 1px solid var(--line); padding-bottom: 26px; margin-bottom: 40px; }
-      .kicker { color: var(--ink-3); letter-spacing: .28em; font-size: 11px; text-transform: uppercase; }
-      h1 { font-family: "Shippori Mincho", serif; font-size: clamp(26px, 5vw, 34px); letter-spacing: .04em; margin: 10px 0 12px; }
+      .wrap { max-width: 760px; margin: 0 auto; padding: 56px 22px 96px; }
+      header.top { border-bottom: 1px solid var(--line); padding-bottom: 24px; margin-bottom: 38px; }
+      .kicker { color: var(--ink-3); letter-spacing: .28em; font-size: 11px; text-transform: uppercase; margin: 0; }
+      h1 { font-family: "Shippori Mincho", serif; font-size: clamp(26px, 5vw, 34px); letter-spacing: .06em; margin: 10px 0 12px; }
       .lede { color: var(--ink-2); margin: 0; font-size: 15px; }
-      section { margin: 0 0 46px; }
-      .no { color: var(--leaf); font-size: 12px; letter-spacing: .18em; }
+      section { margin: 0 0 44px; }
+      .no { color: var(--leaf); font-size: 12px; letter-spacing: .18em; margin: 0; }
       h2 { font-family: "Shippori Mincho", serif; font-size: 21px; margin: 4px 0 14px; letter-spacing: .03em; }
+      h3 { font-size: 15px; margin: 26px 0 10px; color: var(--ink); }
       p { margin: 0 0 12px; color: var(--ink-2); }
-      p strong, li strong { color: var(--ink); font-weight: 600; }
-      .pair { border-left: 2px solid var(--line); padding-left: 14px; margin: 0 0 12px; }
-      .pair em {
-        display: inline-block; font-style: normal; font-size: 11px; letter-spacing: .12em;
-        color: var(--ink-3); border: 1px solid var(--line); border-radius: 999px; padding: 0 8px; margin-bottom: 2px;
-      }
+      .pair { border-left: 2px solid var(--line); padding-left: 14px; margin: 0 0 16px; }
       .pair.old { border-left-color: #ded6c6; }
       .pair.now { border-left-color: var(--leaf); }
-      ol.steps { counter-reset: step; list-style: none; margin: 0; padding: 0; }
-      ol.steps li { position: relative; padding-left: 44px; margin-bottom: 14px; color: var(--ink-2); }
-      ol.steps li::before {
-        counter-increment: step; content: counter(step, decimal-leading-zero);
-        position: absolute; left: 0; top: 2px; color: var(--leaf); font-size: 13px; letter-spacing: .1em;
-      }
+      .pair p { margin: 0; }
+      .pair.old p { color: var(--ink-3); }
       .cards { display: grid; gap: 10px; }
       .card { background: var(--paper-2); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; }
       .card b { display: block; font-size: 13px; letter-spacing: .04em; color: var(--ink-3); font-weight: 500; margin-bottom: 2px; }
       .card span { color: var(--ink); }
-      .note {
-        background: #fff; border: 1px solid var(--line); border-left: 3px solid var(--tea);
-        border-radius: 8px; padding: 12px 14px; color: var(--ink-2); font-size: 14px;
+      ol.steps { counter-reset: step; list-style: none; margin: 0 0 12px; padding: 0; }
+      ol.steps li { position: relative; padding-left: 44px; margin-bottom: 12px; color: var(--ink-2); }
+      ol.steps li::before {
+        counter-increment: step; content: counter(step, decimal-leading-zero);
+        position: absolute; left: 0; top: 2px; color: var(--leaf); font-size: 13px; letter-spacing: .1em;
       }
-      ul.plain { margin: 0; padding-left: 18px; color: var(--ink-2); }
+      ul.plain { margin: 0 0 12px; padding-left: 18px; color: var(--ink-2); }
       ul.plain li { margin-bottom: 8px; }
+      .note { background: #fff; border: 1px solid var(--line); border-left: 3px solid var(--tea); border-radius: 8px; padding: 12px 14px; color: var(--ink-2); font-size: 14px; margin: 0 0 12px; }
+      .tag { display: inline-block; font-size: 11px; letter-spacing: .08em; color: var(--tea); border: 1px solid #d9cdba; border-radius: 999px; padding: 1px 9px; margin-left: 8px; vertical-align: 2px; }
+      .signs { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); margin: 14px 0 6px; }
+      .signs figure { margin: 0; }
+      .signs img { width: 100%; height: auto; display: block; border: 1px solid var(--line); border-radius: 8px; }
+      .signs figcaption { font-size: 12px; color: var(--ink-3); margin-top: 6px; line-height: 1.6; }
+      table.wine { width: 100%; border-collapse: collapse; font-size: 13.5px; margin: 8px 0 6px; }
+      table.wine th, table.wine td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--line); vertical-align: top; color: var(--ink-2); }
+      table.wine th { font-weight: 500; color: var(--ink-3); font-size: 12px; letter-spacing: .06em; white-space: nowrap; }
+      table.wine td.name { color: var(--ink); white-space: nowrap; }
+      .hb { border: 1px solid var(--line); border-radius: 10px; background: var(--paper-2); padding: 14px 16px; margin: 0 0 12px; }
+      .hb .q { color: var(--ink); font-weight: 600; margin: 0 0 8px; font-size: 15px; }
+      .hb dl { margin: 0 0 10px; display: grid; grid-template-columns: 30px 1fr; gap: 2px 8px; font-size: 14px; }
+      .hb dt { color: var(--ink-3); letter-spacing: .06em; }
+      .hb dd { margin: 0; color: var(--ink-2); }
+      .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+      .chips span { font-size: 12.5px; border: 1px solid var(--line); border-radius: 999px; padding: 3px 10px; color: var(--ink-2); background: #fff; }
       footer { border-top: 1px solid var(--line); padding-top: 20px; color: var(--ink-3); font-size: 13px; }
-      footer a { color: var(--tea); }
+      @media (max-width: 560px) {
+        .wrap { padding: 40px 16px 72px; }
+        table.wine thead { display: none; }
+        table.wine, table.wine tbody, table.wine tr, table.wine td { display: block; width: 100%; }
+        table.wine tr { border: 1px solid var(--line); border-radius: 10px; margin-bottom: 10px; padding: 10px 12px; background: var(--paper-2); }
+        table.wine td { border: 0; padding: 2px 0; }
+        table.wine td::before { content: attr(data-label) "　"; color: var(--ink-3); font-size: 11px; }
+      }
       @media print {
-        body { background: #fff; font-size: 11pt; line-height: 1.7; }
+        body { background: #fff; font-size: 10.5pt; line-height: 1.65; }
         .wrap { max-width: none; padding: 0; }
-        /* 允许长小节跨页，但单条内容（以前/现在、卡片、步骤）不要被切断 */
         section { break-inside: auto; }
-        .pair, .card, ol.steps li, .note, h2 { break-inside: avoid; }
-        h2 { break-after: avoid; }
+        .pair, .card, ol.steps li, .note, .hb, table.wine tr, h2, h3, figure { break-inside: avoid; }
+        h2, h3 { break-after: avoid; }
+        a { color: inherit; text-decoration: none; }
       }
     </style>
   </head>
@@ -168,48 +195,151 @@ const faq = sections.find((s) => s.id === 'faq');
     <div class="wrap">
       <header class="top">
         <p class="kicker">MANAGER GUIDE</p>
-        <h1>万葉軒 店长使用指南</h1>
-        <p class="lede">给第一次接触这套系统的店长：它是什么、能帮上什么忙、每天怎么用。不需要懂代码，看完这一页就能上手。</p>
+        <h1>万葉軒 · {meta.title}</h1>
+        <p class="lede">{meta.lede}</p>
       </header>
 
-      {sections.map((s) => (
-        <section id={s.id}>
-          <p class="no">{s.no}</p>
-          <h2>{s.title}</h2>
+      <section id="s1">
+        <p class="no">01</p>
+        <h2>这是一套什么</h2>
+        <p>把「万葉軒」的菜单、价格、售罄状态、店铺信息，变成一套手机就能改的系统。</p>
+        <p>客人通过扫桌上的二维码，进入九种语言（日／英／简中／繁中／韩／德／法／西／俄）的菜单，这就是<b>前端</b>。</p>
+        <p>店长与店员用手机进入管理页面编辑内容，最慢两分钟网站就跟着变，这就是<b>后端</b>。</p>
+      </section>
 
-          {s.body?.map((text) => <p set:html={text.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')} />)}
+      <section id="s2">
+        <p class="no">02</p>
+        <h2>它到底解决什么问题</h2>
+        {pairs.map(([before, after]) => (
+          <>
+            <div class="pair old"><p>{before}</p></div>
+            <div class="pair now"><p>{after}</p></div>
+          </>
+        ))}
+      </section>
 
-          {s.list?.map(([a, b]) => {
-            const isOld = a === '以前' || a.startsWith('不要');
-            return (
-              <div class={`pair ${a === '以前' ? 'old' : a === '现在' ? 'now' : ''}`}>
-                <em>{a}</em>
-                <p style="margin:0">{b}</p>
-              </div>
-            );
-          })}
-
-          {s.cards?.map(([k, v]) => (
-            <div class="cards">
-              <div class="card"><b>{k}</b><span>{v}</span></div>
-            </div>
+      <section id="s3">
+        <p class="no">03</p>
+        <h2>价值预估</h2>
+        <div class="cards">
+          {value.map(([k, v]) => (
+            <div class="card"><b>{k}</b><span>{v}</span></div>
           ))}
+        </div>
+      </section>
 
-          {s.steps && (
-            <ol class="steps">
-              {s.steps.map((v: string) => (
-                <li set:html={v.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')} />
-              ))}
-            </ol>
-          )}
+      <section id="s4">
+        <p class="no">04</p>
+        <h2>使用注意</h2>
+        <ol class="steps">
+          {notes.map(([k, v]) => (
+            <li><strong>{k}</strong>：{v}</li>
+          ))}
+        </ol>
+        <p class="note">「保存」只是存到后台，「发布」才会上到网站。所以改错了不要紧——不点发布，客人看不到。</p>
+      </section>
 
-          {s.note && <p class="note">{s.note}</p>}
-        </section>
-      ))}
+      <section id="s5">
+        <p class="no">05</p>
+        <h2>登录</h2>
+        <p>手机浏览器打开后台地址，用口令登录。两种模式：</p>
+        <div class="cards">
+          {login.map(([k, v]) => (
+            <div class="card"><b>{k}</b><span>{v}</span></div>
+          ))}
+        </div>
+        <p style="margin-top:10px">第一次用建议把后台「添加到主屏幕」，以后像 App 一样点开就用，不用每次输网址。</p>
+      </section>
+
+      <section id="s6">
+        <p class="no">06</p>
+        <h2>常见问题</h2>
+        {faq.map(([q, a]) => (
+          <div class="pair"><p><strong>{q}</strong><br />{a}</p></div>
+        ))}
+      </section>
+
+      <section id="s7">
+        <p class="no">07</p>
+        <h2>注意事项</h2>
+        <ul class="plain">
+          {cautions.map((v) => <li>{v}</li>)}
+        </ul>
+      </section>
+
+      <section id="a1">
+        <p class="no">附 01</p>
+        <h2>官网与门店待办</h2>
+        <div class="cards">
+          {todo.map(([k, v, s]) => (
+            <div class="card"><b>{k}<span class="tag">{s}</span></b><span>{v}</span></div>
+          ))}
+        </div>
+      </section>
+
+      <section id="a2">
+        <p class="no">附 02</p>
+        <h2>两张指示牌（示意版，后续会重制）</h2>
+        <p>下面两张是贴在冰箱与后门上的示意稿，用于指路与提示。真实张贴前会重新排版一版，画面比例、字体与留白可能微调——<b>以最终重制版为准</b>。</p>
+        <div class="signs">
+          <figure>
+            <img src="/guide/image1.png" alt="吸烟所示意牌：喫煙所 / SMOKING AREA，提示随手关门" loading="lazy" />
+            <figcaption>吸烟区（示意 · 后续重制）：正面写「喫煙所」，下方提示「ドアは必ずお閉めください」。</figcaption>
+          </figure>
+          <figure>
+            <img src="/guide/image2.png" alt="卫生间指示牌示意：お手洗い / RESTROOM，左箭头指路" loading="lazy" />
+            <figcaption>卫生间（示意 · 后续重制）：左箭头指路，不区分男女。</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section id="a3">
+        <p class="no">附 03</p>
+        <h2>新酒品推荐</h2>
+        <p>用现有基酒与软饮就能出杯的九款，按「材料可做 50% ／ 拉高客单价 30% ／ 制作繁杂 20%」排序。名字不要写成「含羞草」，避免与经典配方混淆。</p>
+        <table class="wine">
+          <thead>
+            <tr><th>#</th><th>酒品</th><th>所需材料</th><th>标准做法</th><th>落地结论</th></tr>
+          </thead>
+          <tbody>
+            {wines.map(([n, name, mat, how, why]) => (
+              <tr>
+                <td data-label="#">{n}</td>
+                <td class="name" data-label="酒品">{name}</td>
+                <td data-label="材料">{mat}</td>
+                <td data-label="做法">{how}</td>
+                <td data-label="结论">{why}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </section>
+
+      <section id="a4">
+        <p class="no">附 04</p>
+        <h2>外语手账（前台备用）</h2>
+        <p>菜品以外的简单沟通，说不通时让客人指。建议打印一份夹在前台。</p>
+        {handbook.map((h) => (
+          <div class="hb">
+            <p class="q">{h.no}. 常用问答</p>
+            <dl>
+              <dt>JA</dt><dd>{h.ja}</dd>
+              <dt>EN</dt><dd>{h.en}</dd>
+              <dt>KO</dt><dd>{h.ko}</dd>
+              <dt>RU</dt><dd>{h.ru}</dd>
+            </dl>
+            {h.chips.length > 0 && (
+              <div class="chips">
+                {h.chips.map((c) => <span>{c}</span>)}
+              </div>
+            )}
+          </div>
+        ))}
+      </section>
 
       <footer>
-        这份指南对应线上版本，随时可以改文字。<br />
-        后台地址与登录口令请向老板确认；遇到系统本身的问题（不是填写问题），找维护的人处理，不要自己在后台乱改设置。
+        本指南对应线上版本，最近更新：{meta.updated}。文字随时可以改。<br />
+        后台地址与登录口令请向老板确认；系统本身的问题（不是填写问题）找维护的人处理，不要自己在后台乱改设置。
       </footer>
     </div>
   </body>
