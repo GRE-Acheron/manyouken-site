@@ -321,7 +321,8 @@ async function listDishes(env: Env, url: URL): Promise<Response> {
   const merged = [...(results ?? []), ...(extra.results ?? [])];
   const out = merged.map((r: any) => {
     const doc = JSON.parse(r.doc ?? '{}');
-    return { ...r, ...doc, doc, visible: !!r.visible, pending: !!r.pending };
+    /* 顺序很重要：先 doc 后 row，保证 id/cat/price 等列不被脏 doc 覆盖 */
+    return { ...doc, ...r, doc, visible: !!r.visible, pending: !!r.pending };
   });
   return json({ ok: true, items: out, dishes: out });
 }
@@ -802,7 +803,14 @@ async function handle(req: Request, env: Env): Promise<Response> {
       if (!Number.isInteger(price) || price <= 0) return fail(422, 'PRICE_INVALID', '价格必须是正整数（日元），先填个价再保存');
       const id = `${prefix}-${String(max + 1).padStart(3, '0')}`;
       const now = new Date().toISOString();
-      const doc = body.doc ?? { name: { ja: body.name ?? '新しい料理' }, desc: {}, ingredients: {}, allergens: [], images: [], tags: [] };
+      const doc: any = { ...(body.doc ?? { name: { ja: body.name ?? '新しい料理' }, desc: {}, ingredients: {}, allergens: [], images: [], tags: [] }) };
+      /* 客户端会把编辑态整包塞进 doc（含 id:'' 与 isNew），必须清掉，
+         否则它会盖住数据库里的真实 id，导致列表点不开、删不掉、传不了图 */
+      delete doc.id;
+      delete doc.isNew;
+      delete doc.pending;
+      delete doc.doc;
+      delete doc.draftDoc;
       await env.DB.prepare(
         `INSERT INTO dishes_draft (id,cat,subcat,sort,visible,price,old_price,status,status_note,doc,deleted,updated_by,updated_at)
          VALUES (?1,?2,?3,?4,1,?5,NULL,'available',NULL,?6,0,?7,?8)`
@@ -1270,20 +1278,23 @@ async function handle(req: Request, env: Env): Promise<Response> {
           const draftRow = await env.DB.prepare('SELECT * FROM dishes_draft WHERE id = ? AND deleted = 0').bind(id).first<any>();
           if (!draftRow) return fail(404, 'DISH_NOT_FOUND', `菜品 ${id} 不存在`);
           const draftOnlyDoc = JSON.parse(draftRow.doc ?? '{}');
-          return json({ ok: true, dish: { ...draftRow, ...draftOnlyDoc, doc: draftOnlyDoc, pending: true } });
+          const draftOnly = { ...draftOnlyDoc, ...draftRow, doc: draftOnlyDoc, pending: true };
+          return json({ ok: true, ...draftOnly, dish: draftOnly });
         }
         const publishedDoc = JSON.parse(row.doc ?? '{}');
         const draftDoc = row.draft_doc ? JSON.parse(row.draft_doc) : null;
         /* 草稿覆盖已发布，否则改完再打开会回到旧值 */
         const doc = { ...publishedDoc, ...(draftDoc ?? {}) };
         const dish = {
-          ...row,
           ...doc,
           ...(draftDoc ?? {}),
+          ...row,
           doc,
           draftDoc,
           pending: !!(row.draft_at && row.draft_at > row.updated_at),
         };
+        delete (dish as any).doc;
+        (dish as any).doc = doc;
         return json({ ok: true, ...dish, dish });
       }
       if (method === 'PATCH') return patchDish(req, env, id, auth.role);

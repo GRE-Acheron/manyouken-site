@@ -1160,7 +1160,13 @@ async function saveDish() {
     if (isNew) {
       if (!payload.cat) return toast('请先选择分类');
       if (!Number(payload.price)) return toast('请先填写价格');
-      const body = { cat: payload.cat, subcat: payload.subcat || null, price: payload.price, doc: payload };
+      const clean = { ...payload };
+      delete clean.id;
+      delete clean.isNew;
+      delete clean.pending;
+      delete clean.doc;
+      delete clean.draftDoc;
+      const body = { cat: payload.cat, subcat: payload.subcat || null, price: payload.price, doc: clean };
       const created = await api('/dishes', { method: 'POST', body: JSON.stringify(body) });
       const data = await api('/dishes/' + created.id);
       state.editing = data.dish;
