@@ -6,7 +6,7 @@
   "description": "万葉軒（MANYOKEN）官方網站 — Astro 多語系靜態站",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build && node scripts/copy-admin.mjs",
+    "build": "astro build && node scripts/copy-admin.mjs && node scripts/write-build-meta.mjs",
     "preview": "astro preview",
     "check": "astro check",
     "data:migrate": "node scripts/migrate-menu.mjs && node scripts/migrate-i18n.mjs",

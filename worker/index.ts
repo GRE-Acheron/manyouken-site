@@ -524,6 +524,11 @@ async function publish(env: Env, role: Role): Promise<Response> {
       }
     }
     github = await ghCommit(env, files, 'content: 管理画面から更新');
+  if (github.ok && github.commit) {
+    await env.DB.prepare('INSERT INTO settings (key, value) VALUES (?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value')
+      .bind('last_published', JSON.stringify({ sha: github.commit, at: new Date().toISOString() }))
+      .run();
+  }
   } catch (e: any) { github = { ok: false, error: 'GITHUB_THROW', hint: String(e?.message ?? e) }; }
   return json({ ok: true, applied, deleted: deleted.results?.length ?? 0, publishedAt: now, github });
 }
@@ -1167,35 +1172,22 @@ async function handle(req: Request, env: Env): Promise<Response> {
 
     // 发布后构建状态：直接读 GitHub Actions 最近一次运行，老板能看到「推成功了但构建失败」
     if (path === '/api/publish/status' && method === 'GET') {
-      const repo = env.GITHUB_REPO;
-      const token = env.GITHUB_TOKEN;
-      if (!repo || !token) return json({ ok: false, error: 'GITHUB_NOT_CONFIGURED' });
+      let deployed: any = null;
       try {
-        const res = await fetch(`https://api.github.com/repos/${repo}/actions/runs?per_page=1`, {
-          headers: {
-            authorization: `Bearer ${token}`,
-            accept: 'application/vnd.github+json',
-            'user-agent': 'manyouken-admin',
-          },
-        });
-        if (!res.ok) return json({ ok: false, error: 'GITHUB_STATUS_' + res.status });
-        const body: any = await res.json();
-        const run = (body.workflow_runs ?? [])[0];
-        if (!run) return json({ ok: true, run: null });
-        return json({
-          ok: true,
-          run: {
-            id: run.id,
-            status: run.status,
-            conclusion: run.conclusion,
-            sha: run.head_sha,
-            createdAt: run.created_at,
-            url: run.html_url,
-          },
-        });
-      } catch (e: any) {
-        return json({ ok: false, error: 'GITHUB_THROW', hint: String(e?.message ?? e) });
-      }
+        const asset = await env.ASSETS.fetch(new Request(url.origin + '/build-meta.json'));
+        if (asset.ok) deployed = await asset.json();
+      } catch { /* 忽略 */ }
+      const row = await env.DB.prepare('SELECT value FROM settings WHERE key = ?').bind('last_published').first<any>();
+      let published: any = null;
+      try { published = row?.value ? JSON.parse(row.value) : null; } catch { /* 忽略 */ }
+      const upToDate = !!(deployed?.sha && published?.sha && deployed.sha === published.sha);
+      return json({
+        ok: true,
+        deployed,
+        published,
+        upToDate,
+        hint: upToDate ? '网站已更新到最近一次发布' : '内容已提交，等待构建上线（通常 1~3 分钟）',
+      });
     }
 
     if (path === '/api/publish' && method === 'POST') return publish(env, auth.role);

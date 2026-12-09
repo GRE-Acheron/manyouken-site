@@ -1377,39 +1377,19 @@ function bindPublish() {
     try {
       const res = await api('/publish/status').catch(() => null);
       if (!res || !res.ok) {
-        if (statusBox) {
-          statusBox.innerHTML = res?.error === 'GITHUB_STATUS_401'
-            ? '<span class="muted">发布已提交（GitHub commit 已生成）。读不到构建进度：GitHub token 缺 Actions 读取权限，这不影响内容，约 1–2 分钟后刷新前台确认。</span>'
-            : `<span class="muted">无法读取构建状态：${esc(res?.error ?? '未知')}</span>`;
-        }
+        if (statusBox) statusBox.innerHTML = `<span class="muted">无法读取构建状态：${esc(res?.error ?? '未知')}</span>`;
         return;
       }
-      paintStatus(res.run);
-      if (res.run && res.run.status !== 'completed' && tries < 20) {
-        timer = setTimeout(() => poll(tries + 1), 15000);
+      if (statusBox) {
+        const ok = !!res.upToDate;
+        statusBox.innerHTML = `<span class="dot ${ok ? 'is-ok' : 'is-run'}"></span><strong>${ok ? '已上线' : '等待构建'}</strong>
+          <span class="muted"> ${esc(res.hint ?? '')}</span>
+          ${res.deployed?.sha ? `<span class="muted"> · 线上版本 ${esc(String(res.deployed.sha).slice(0, 7))}</span>` : ''}
+          ${res.published?.sha ? `<span class="muted"> · 最近发布 ${esc(String(res.published.sha).slice(0, 7))}</span>` : ''}`;
       }
-    } catch { /* 忽略轮询失败 */ }
+      if (!res.upToDate && tries < 20) timer = setTimeout(() => poll(tries + 1), 15000);
+    } catch { /* 忽略 */ }
   };
-
-  // 最近改动（失败/为空都要给出结果，不能一直“加载中”）
-  (async () => {
-    const box = document.getElementById('revisions');
-    if (!box) return;
-    try {
-      const res = await api('/revisions').catch(() => null);
-      const items = res?.items ?? [];
-      if (!items.length) {
-        box.innerHTML = '<span class="muted">还没有修改记录</span>';
-        return;
-      }
-      box.innerHTML = items.slice(0, 12).map((it) => {
-        const when = String(it.at ?? '').replace('T', ' ').slice(0, 16);
-        return `<div class="rev-row"><span class="muted">${esc(when)}</span> · ${esc(it.by_role ?? '')} · ${esc(it.action ?? '')}${it.entity ? ' · ' + esc(it.entity) : ''}${it.entity_id ? ' · ' + esc(it.entity_id) : ''}</div>`;
-      }).join('');
-    } catch {
-      box.innerHTML = '<span class="muted">读取修改记录失败</span>';
-    }
-  })();
 
   if (statusBox) statusBox.innerHTML = '<span class="muted">读取构建状态…</span>';
   poll(0);
