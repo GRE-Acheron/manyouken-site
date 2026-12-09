@@ -121,6 +121,8 @@ const { lang } = Astro.props;
     z-index: 80;
     background: rgba(28, 28, 27, 0.34);
     backdrop-filter: blur(5px);
+    /* 桌面端左侧有导航栏，居中区域要避开它，否则面板左缘会被侧栏压住 */
+    padding-left: var(--rail-w, 0px);
   }
 
   /* 中间的大窗口，不再贴右下角 */
@@ -131,6 +133,18 @@ const { lang } = Astro.props;
     display: grid;
     place-items: center;
     padding: clamp(1rem, 3vw, 2rem);
+    /* 桌面端把居中区域让开左侧导航栏，避免卡片左缘被压住 */
+    padding-left: calc(var(--rail-w, 0px) + clamp(1rem, 3vw, 2rem));
+  }
+
+  @media (max-width: 900px) {
+    .diet__dialog {
+      padding-left: clamp(1rem, 3vw, 2rem);
+    }
+  }
+
+  html[data-rail="closed"] .diet__dialog {
+    padding-left: clamp(1rem, 3vw, 2rem);
   }
 
   .diet__card {
@@ -282,6 +296,15 @@ const { lang } = Astro.props;
     .diet__actions .btn {
       flex: 1 1 auto;
     }
+  }
+  @media (max-width: 900px) {
+    .diet__scrim {
+      padding-left: 0;
+    }
+  }
+
+  html[data-rail="closed"] .diet__scrim {
+    padding-left: 0;
   }
 </style>
 
