@@ -211,6 +211,7 @@ function renderDishes() {
             </div>
           </div>
           <div class="dish__price">${money(d.price)}</div>
+          <button class="dish__del" type="button" data-del="${esc(d.id)}" title="删除这道菜">✕</button>
         </article>`).join('')}
     </div>
     <p class="muted" style="margin-top:14px">${list.length} 条</p>`;
@@ -965,7 +966,28 @@ function bindTab() {
   if (addDish) addDish.addEventListener('click', createDish);
 
   app.querySelectorAll('.dish').forEach((el) =>
-    el.addEventListener('click', () => openDish(el.dataset.id)));
+    el.addEventListener('click', (event) => {
+      if (event.target.closest('.dish__del')) return;
+      openDish(el.dataset.id);
+    }));
+
+  app.querySelectorAll('.dish__del').forEach((btn) =>
+    btn.addEventListener('click', async (event) => {
+      event.stopPropagation();
+      event.preventDefault();
+      const id = btn.dataset.del;
+      if (!window.confirm(`删除「${id}」？已发布的菜点「发布」后前台才会消失。`)) return;
+      btn.disabled = true;
+      try {
+        const r = await api(`/dishes/${encodeURIComponent(id)}`, { method: 'DELETE' });
+        await refreshDishes();
+        render();
+        toast(r && r.needsPublish ? '已从列表移除（点「发布」后前台才会消失）' : '已删除');
+      } catch (err) {
+        btn.disabled = false;
+        toast('删除失败：' + err.message);
+      }
+    }));
 
   if (state.tab === 'store') bindStore();
   if (state.tab === 'services') bindServices();
@@ -1056,16 +1078,16 @@ function bindEditor() {
     });
   }
 
-  document.getElementById('del').addEventListener('click', async () => {
-    if (!confirm('この品を删除しますか？（元に戻せません）')) return;
+  document.querySelectorAll('#del').forEach((btn) => btn.addEventListener('click', async () => {
+    if (!confirm('确定删除这道菜？已发布的菜要发布后才会从前台消失。')) return;
     try {
       const r = await api(`/dishes/${state.editing.id}`, { method: 'DELETE' });
       await refreshDishes();
       state.editing = null;
       toast(r.needsPublish ? '已从列表移除（点「发布」后前台才会消失）' : '已删除');
       render();
-    } catch (error) { toast(error.message); }
-  });
+    } catch (error) { toast('删除失败：' + error.message); }
+  }));
 }
 
 
