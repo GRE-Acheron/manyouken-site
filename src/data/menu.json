@@ -485,11 +485,11 @@
         "en": "Aromatic oolong tea.",
         "zh-CN": "香气高扬的乌龙茶。",
         "zh-TW": "香氣高揚的烏龍茶。",
-        "ru": "Ароматный улун.",
         "ko": "향기로운 우룡차.",
         "de": "Ein hocharomatischer Oolong-Tee.",
         "fr": "Un thé oolong très aromatique.",
-        "es": "Un té oolong muy aromático."
+        "es": "Un té oolong muy aromático.",
+        "ru": "Ароматный улун."
       },
       "ingredients": {
         "ja": "",
@@ -535,11 +535,11 @@
         "en": "Refreshing green tea.",
         "zh-CN": "清爽的绿茶。",
         "zh-TW": "清爽的綠茶。",
-        "ru": "Освежающий зелёный чай.",
         "ko": "깔끔한 녹차.",
         "de": "Ein sanftes Grüntee.",
         "fr": "Thé vert frais.",
-        "es": "Té verde suave y fresco."
+        "es": "Té verde suave y fresco.",
+        "ru": "Освежающий зелёный чай."
       },
       "ingredients": {
         "ja": "",
@@ -586,11 +586,11 @@
         "en": "House-made cold jasmine tea.",
         "zh-CN": "自制冷泡茉莉花茶。",
         "zh-TW": "自製冷泡茉莉花茶。",
-        "ru": "Домашний холодный жасминовый чай.",
         "ko": "수제 차가운 재스민 차.",
         "de": "Selbstgemachte kalte Jasmintee.",
         "fr": "Thé Jasmine maison, froid.",
-        "es": "Té de jazmín fresco hecho en casa."
+        "es": "Té de jazmín fresco hecho en casa.",
+        "ru": "Домашний холодный жасминовый чай."
       },
       "ingredients": {
         "ja": "",
@@ -637,11 +637,11 @@
         "en": "Refreshing ginger ale.",
         "zh-CN": "清爽姜汁汽水。",
         "zh-TW": "清爽薑汁汽水。",
-        "ru": "Освежающий имбирный эль.",
         "ko": "청량감이 있는 진저에일.",
         "de": "Ein erfrischender Zimt Tee",
         "fr": "Thé à la ginger rafraîchissant.",
-        "es": "Refresco de zanahoria con gengibre."
+        "es": "Refresco de zanahoria con gengibre.",
+        "ru": "Освежающий имбирный эль."
       },
       "ingredients": {
         "ja": "",
@@ -687,11 +687,11 @@
         "en": "A classic carbonated drink.",
         "zh-CN": "汽水的经典之选。",
         "zh-TW": "汽水的经典之选。",
-        "ru": "Классический газированный напиток.",
         "ko": "콜라, 탄산 음료의 정평",
         "de": "Kola, Mineralwasser",
         "fr": "Boisson gazeuse, soda classique",
-        "es": "Agua con gas"
+        "es": "Agua con gas",
+        "ru": "Классический газированный напиток."
       },
       "ingredients": {
         "ja": "",
@@ -737,11 +737,11 @@
         "en": "A delicious and healthy orange juice that combines great taste with health benefits.",
         "zh-CN": "口感丰富、风味独特的橙汁，美味与健康兼得。",
         "zh-TW": "口感豐富、風味獨特的橙汁，美味與健康兼得。",
-        "ru": "Вкусный и полезный апельсиновый сок, сочетающийся с пользой для здоровья.",
         "ko": "맛이 풍부하고 부드러운 오렌지 주스, 맛과 건강을 양립하는 일품",
         "de": "Reichhaltig und saftig, mit Orangensaft aromatisiert, ein kulinarisches Highlight, das Geschmack und Gesundheit in Einklang bringt",
         "fr": "Saveur riche et douceur de jus d'orange, un véritable chef-d'œuvre qui équilibre saveur et bien-être",
-        "es": "Refrescante jugo de naranja rico y suave, una creación perfecta que combina sabor y bienestar."
+        "es": "Refrescante jugo de naranja rico y suave, una creación perfecta que combina sabor y bienestar.",
+        "ru": "Вкусный и полезный апельсиновый сок, сочетающийся с пользой для здоровья."
       },
       "ingredients": {
         "ja": "",
@@ -787,11 +787,11 @@
         "en": "Premium Malts draft beer with rich aroma.",
         "zh-CN": "香气丰富的生啤。",
         "zh-TW": "香氣豐富的生啤。",
-        "ru": "Премиальное разливное пиво.",
         "ko": "향기로운 프리미엄 몰츠 생중.",
         "de": "Prämiumpüree mit reicher Aromatik.",
         "fr": "Des morceaux de poulet de prime de haute qualité, aromatisés à l'extérieur et cuit à l'intérieur.",
-        "es": "Sabor intenso y fresco en un plato de morcilla premium."
+        "es": "Sabor intenso y fresco en un plato de morcilla premium.",
+        "ru": "Премиальное разливное пиво."
       },
       "ingredients": {
         "ja": "",
@@ -838,11 +838,11 @@
         "en": "China's representative beer. (Bottle)",
         "zh-CN": "经典啤酒。（瓶装）",
         "zh-TW": "經典啤酒。（瓶裝）",
-        "ru": "Классическое китайское пиво. (Бутылка)",
         "ko": "중국의 대표적인 맥주. (병)",
         "de": "Chinas beliebteste Bier (Flasche)",
         "fr": "Bière de Canton (bouteille)",
-        "es": "Cerveza típica china (botella)"
+        "es": "Cerveza típica china (botella)",
+        "ru": "Классическое китайское пиво. (Бутылка)"
       },
       "ingredients": {
         "ja": "",
@@ -889,11 +889,11 @@
         "en": "Zero calories, zero alcohol. Enjoy safely without the burden on your body. (Small bottle)",
         "zh-CN": "零卡零酒精，无负担放心喝。（小瓶）",
         "zh-TW": "零卡零酒精，无负担放心喝。（小瓶）",
-        "ru": "Нулевые калории, нулевой алкоголь. Наслаждайтесь безопасно, не создавая нагрузки на организм. (Маленькая бутылка)",
         "ko": "칼로리 제로·알코올 제로, 몸에 부담없이 안심하고 마실 수 있습니다(소병)",
         "de": "Alkoholfrei, kalorienfrei, ohne besonderen Aufwand genießen Sie es (kleine Flasche)",
         "fr": "Calories nulles, alcool nul, sans préjudice pour votre santé, buvez avec confiance (bouteille de 250ml)",
-        "es": "Bebida sin calorías y alcohol, para disfrutar sin preocupaciones (bottled)"
+        "es": "Bebida sin calorías y alcohol, para disfrutar sin preocupaciones (bottled)",
+        "ru": "Нулевые калории, нулевой алкоголь. Наслаждайтесь безопасно, не создавая нагрузки на организм. (Маленькая бутылка)"
       },
       "ingredients": {
         "ja": "",
@@ -940,11 +940,11 @@
         "en": "A perfect combination of lemon and carbonated water, delivering a refreshing taste with every sip.",
         "zh-CN": "柠檬与碳酸水的完美结合，为您的用餐时光带来清爽口感。",
         "zh-TW": "柠檬与碳酸水的完美结合，为您的用餐时光带来清爽口感。",
-        "ru": "Идеальное сочетание лимона и газированной воды, приносящее освежающий вкус с каждым глотком.",
         "ko": "레몬과 탄산수의 절묘한 조합, 상쾌함을 식사의 한때에 전달합니다",
         "de": "Eine perfekte Verbindung aus Limettensaft und Kohlensäure, die frische Wohlfühlgefühle bis zum Ende des Essens mitbringt",
         "fr": "Un mélange parfait de citron et d'acide carbonique, apportant une fraîcheur exceptionnelle à votre repas.",
-        "es": "Un delicioso y refrescante combate entre limón y agua carbonatada, que trae frescura a cada momento de la comida"
+        "es": "Un delicioso y refrescante combate entre limón y agua carbonatada, que trae frescura a cada momento de la comida",
+        "ru": "Идеальное сочетание лимона и газированной воды, приносящее освежающий вкус с каждым глотком."
       },
       "ingredients": {
         "ja": "",
@@ -991,11 +991,11 @@
         "en": "Large size, full of refreshment.",
         "zh-CN": "大杯装，满满清爽。",
         "zh-TW": "大杯裝，滿滿清爽。",
-        "ru": "Большой размер, полный освежения.",
         "ko": "큰 사이즈로 충분히 상쾌.",
         "de": "Groß, voller Erfrischung.",
         "fr": "Taille grande, rempli de fraîcheur.",
-        "es": "Gran tamaño, lleno de frescura."
+        "es": "Gran tamaño, lleno de frescura.",
+        "ru": "Большой размер, полный освежения."
       },
       "ingredients": {
         "ja": "",
@@ -1042,11 +1042,11 @@
         "en": "A smooth tomato flavor with a refreshing taste.",
         "zh-CN": "顺滑的番茄风味，带来全新的饮用体验。",
         "zh-TW": "順滑的番茄風味，帶來全新的飲用體驗。",
-        "ru": "Плавный томатный вкус, приносящий освежающий эффект.",
         "ko": "부드러운 토마토 맛, 새로운 마시는 느낌",
         "de": "einfache Tomatensorte mit frischer Kräuter note",
         "fr": "Saveur de tomate douce et fraîche, une nouvelle sensation en bouche.",
-        "es": "Delicioso sabor a tomate, nueva textura"
+        "es": "Delicioso sabor a tomate, nueva textura",
+        "ru": "Плавный томатный вкус, приносящий освежающий эффект."
       },
       "ingredients": {
         "ja": "",
@@ -1093,11 +1093,11 @@
         "en": "A refreshing grape flavor that fills your mouth with a sweet aroma, perfect for a graceful moment.",
         "zh-CN": "清爽的葡萄甜香在口中弥漫，为您带来优雅的时光。",
         "zh-TW": "清爽的葡萄甜香在口中蔓延，為您帶來優雅的時光。",
-        "ru": "Освежающий виноградный аромат, наполняющий ваш рот сладостью, идеально подходит для грациозного момента.",
         "ko": "상쾌한 포도의 달콤한 향기가 입 가득 퍼지고 우아한 한때를 보내십시오.",
         "de": "Etwas süßes, frisches Grünes von der japanischen Traube, das mich vollkommen erfüllt und eine elegante Stunde zu einem unvergesslichen Erlebnis macht",
         "fr": "Un délicieux buisson de thé vert, parfumé sucré, vous invite à un moment de détente et de bonheur.",
-        "es": "Deliciosa aroma agradable de sake con una dulceza que llena tu boca y te invita a disfrutar de un momento tranquilo"
+        "es": "Deliciosa aroma agradable de sake con una dulceza que llena tu boca y te invita a disfrutar de un momento tranquilo",
+        "ru": "Освежающий виноградный аромат, наполняющий ваш рот сладостью, идеально подходит для грациозного момента."
       },
       "ingredients": {
         "ja": "",
@@ -1144,11 +1144,11 @@
         "en": "The meeting of oolong tea and shochu, where astringency and refreshment intertwine.",
         "zh-CN": "乌龙茶与烧酎的邂逅，涩味与清爽感交织。",
         "zh-TW": "烏龍茶與燒酎的邂逅，澀味與清爽感交織。",
-        "ru": "Встреча улунового чая и сётю, где терпкость и освежение переплетаются.",
         "ko": "우룡차와 소주의 만남, 시부미와 상쾌감이 어우러진다",
         "de": "Die Begegnung von Uromittee und Shochu, wo Süße und erfrischende Note sich überschneiden.",
         "fr": "L'union de thé à feu doux et de liqueur de soja, où la profondeur et la fraîcheur se mélangent.",
-        "es": "El encuentro entre té de yute y sake, donde la amargura y la frescura se entrelazan."
+        "es": "El encuentro entre té de yute y sake, donde la amargura y la frescura se entrelazan.",
+        "ru": "Встреча улунового чая и сётю, где терпкость и освежение переплетаются."
       },
       "ingredients": {
         "ja": "",
@@ -1195,11 +1195,11 @@
         "en": "A harmonious blend of green tea aroma and shochu flavor, perfect for a summer night.",
         "zh-CN": "绿茶的清香与烧酎的醇厚完美融合，是夏日夜晚的绝佳选择。",
         "zh-TW": "綠茶的清香與燒酎的醇厚完美融合，是夏日夜晚的絕佳選擇。",
-        "ru": "Гармоничное сочетание аромата зеленого чая и вкуса сётю, идеально подходящее для летнего вечера.",
         "ko": "녹차의 깨끗한 향기와 소주의 부드러운 맛이 조화를 이루며, 여름 밤에 딱 맞는 일품",
         "de": "Die angenehme Note von grünem Tee und die süße Note von Sherry harmonieren perfekt, ein ideales Dessert für eine warme Sommerabend.",
         "fr": "Thé vert avec son parfum clair et le goût doux du shochu se marient en harmonie, un choix parfait pour une soirée d'été",
-        "es": "Un delicioso té verde claro con un aroma suave y un sabor a sake dulce y cremoso, perfecto para una noche de verano"
+        "es": "Un delicioso té verde claro con un aroma suave y un sabor a sake dulce y cremoso, perfecto para una noche de verano",
+        "ru": "Гармоничное сочетание аромата зеленого чая и вкуса сётю, идеально подходящее для летнего вечера."
       },
       "ingredients": {
         "ja": "",
@@ -1246,11 +1246,11 @@
         "en": "Okinawan shekwasha sour.",
         "zh-CN": "冲绳产西克瓦夏气泡酒，绝无仅有的奇妙体验。",
         "zh-TW": "沖繩產西克瓦夏气泡酒，絕無僅有的奇妙體驗。",
-        "ru": "Сауэр с окинавским шикуаса.",
         "ko": "오키나와산 시쿠워서의 사워.",
         "de": "Seikwaser-Sommersalat aus Okinawa",
         "fr": "Sour des cerises d'Okinochita",
-        "es": "Sopa de Siques de Okinawa"
+        "es": "Sopa de Siques de Okinawa",
+        "ru": "Сауэр с окинавским шикуаса."
       },
       "ingredients": {
         "ja": "",
@@ -1297,11 +1297,11 @@
         "en": "Fragrant jasmine soda mix.",
         "zh-CN": "茉莉香气的烧酒随着气泡的上升充斥口腔，带来独特的味觉体验。",
         "zh-TW": "茉莉香氣的燒酒隨著氣泡的上升充斥口腔，帶來獨特的味覺體驗。",
-        "ru": "Жасминовый совер.",
         "ko": "재스민의 향기로운 소다 분할.",
         "de": "Jasminalikör mit aromatischem Soda.",
         "fr": "Jus de jasmine aromatique.",
-        "es": "Jasmín con soda aromática."
+        "es": "Jasmín con soda aromática.",
+        "ru": "Жасминовый совер."
       },
       "ingredients": {
         "ja": "",
@@ -1348,11 +1348,11 @@
         "en": "A exquisite blend of house-made jasmine tea and jasmine shochu, offering a fantasy-like taste as if you were in a jasmine field.",
         "zh-CN": "自制茉莉花茶与茉莉花烧酒调制的精品，仿佛置身茉莉花田的梦幻之中。",
         "zh-TW": "用自製茉莉花茶調製的嗨棒。",
-        "ru": "Изысканное сочетание домашнего жасминового чая и жасминового сётю, предлагающее фантазийный вкус, как будто вы находитесь в жасминовом поле.",
         "ko": "수제 재스민 티와 재스민 소주를 혼합 한 일품, 마치 재스민 밭에있는 환상적인 맛",
         "de": "Einzigartiges Dimsum aus unserer eigenen Herstellung, mit einer perfekten Mischung aus Jasmine-Tee und Jasmine-Bitters, ein traumhaftes Gefühl, als wäre man in einem Jasminfeld.",
         "fr": "Une délicieuse création qui combine notre jus de jasmine et de jasmine spirit, un véritable voyage dans les rêves de la campagne de jasmine.",
-        "es": "Delicioso té de jasmine y un vino de jasmine casado con té de jasmine hecho en casa, un deleite para los sentidos como si estuviera en un campo de jazmín."
+        "es": "Delicioso té de jasmine y un vino de jasmine casado con té de jasmine hecho en casa, un deleite para los sentidos como si estuviera en un campo de jazmín.",
+        "ru": "Изысканное сочетание домашнего жасминового чая и жасминового сётю, предлагающее фантазийный вкус, как будто вы находитесь в жасминовом поле."
       },
       "ingredients": {
         "ja": "",
@@ -1400,11 +1400,11 @@
         "en": "Sui gin with soda water.",
         "zh-CN": "翠金酒配苏打水。",
         "zh-TW": "翠金酒配蘇打水。",
-        "ru": "Джин Суй с содовой.",
         "ko": "옥 진의 소다 분할.",
         "de": "Grünes Tapioka-Pudding mit Soda-Wasser",
         "fr": "Soda verte au citron",
-        "es": "Soda de jengibre fresco."
+        "es": "Soda de jengibre fresco.",
+        "ru": "Джин Суй с содовой."
       },
       "ingredients": {
         "ja": "",
@@ -1451,11 +1451,11 @@
         "en": "Refreshing Kaku highball.",
         "zh-CN": "清爽的角酎嗨棒，体会威士忌的醇厚。",
         "zh-TW": "清爽的角酎嗨棒。",
-        "ru": "Освежающий хайболл Каку.",
         "ko": "상쾌한 뿔 하이볼.",
         "de": "Leichte, frische Eier-Tomaten-Suppe",
         "fr": "Bois de cerf rôti au four avec une sauce de soja.",
-        "es": "Bola de hielo con canela y nueces de macadamia."
+        "es": "Bola de hielo con canela y nueces de macadamia.",
+        "ru": "Освежающий хайболл Каку."
       },
       "ingredients": {
         "ja": "",
@@ -1502,11 +1502,11 @@
         "en": "Large volume mega Kaku highball.",
         "zh-CN": "大杯角酎嗨棒。",
         "zh-TW": "大杯角酎嗨棒。",
-        "ru": "Мега хайболл Каку.",
         "ko": "볼륨 만점의 메가각 하이볼.",
         "de": "Voluminöse Mega-Hochkorn-Spezialität.",
         "fr": "Bois en bouteille au goût de citron, aromatisé à la menthe et au gingembre.",
-        "es": "Delicioso bolo de pan de Hong Kong con una gran cantidad de relleno."
+        "es": "Delicioso bolo de pan de Hong Kong con una gran cantidad de relleno.",
+        "ru": "Мега хайболл Каку."
       },
       "ingredients": {
         "ja": "",
@@ -1553,11 +1553,11 @@
         "en": "Jim Beam highball.",
         "zh-CN": "金宾威士忌嗨棒。",
         "zh-TW": "金賓威士忌嗨棒。",
-        "ru": "Хайболл Джим Бим.",
         "ko": "체육관 빔 하이볼.",
         "de": "Zimboom-Haiball",
         "fr": "Jambon à la crème et aux noix",
-        "es": "Bolillo de Jimbu con Hielo"
+        "es": "Bolillo de Jimbu con Hielo",
+        "ru": "Хайболл Джим Бим."
       },
       "ingredients": {
         "ja": "",
@@ -1604,11 +1604,11 @@
         "en": "Chita single grain highball with elegant aroma.",
         "zh-CN": "知多单一谷物威士忌嗨棒，香气优雅。",
         "zh-TW": "知多單一穀物威士忌嗨棒，香氣優雅。",
-        "ru": "Хайболл из однозернового виски Чита.",
         "ko": "치타 싱글 그레인의 풍향 하이볼.",
         "de": "Ein Singlegrains-Hai-Bouillabaisse mit knusprigen Winden.",
         "fr": "Bois de Riz Single Grain de Hong Kong, Highball",
-        "es": "Harina de arroz single grain de Hokkaido con un toque de vainilla."
+        "es": "Harina de arroz single grain de Hokkaido con un toque de vainilla.",
+        "ru": "Хайболл из однозернового виски Чита."
       },
       "ingredients": {
         "ja": "",
@@ -1655,11 +1655,11 @@
         "en": "Ao highball.",
         "zh-CN": "碧嗨棒。",
         "zh-TW": "碧嗨棒。",
-        "ru": "Хайболл Ао.",
         "ko": "푸른 하이볼.",
         "de": "Blauer Highball",
         "fr": "Boisson verte aux fruits.",
-        "es": "Bola de coctel de color azul."
+        "es": "Bola de coctel de color azul.",
+        "ru": "Хайболл Ао."
       },
       "ingredients": {
         "ja": "",
@@ -1706,11 +1706,11 @@
         "en": "Suntory Hakushu highball. Bottle ¥19,800.",
         "zh-CN": "三得利白州嗨棒。整瓶¥19,800。",
         "zh-TW": "三得利白州嗨棒。整瓶¥19,800。",
-        "ru": "Хайболл Сантори Хакусю. Бутылка ¥19,800.",
         "ko": "산토리 백주 하이볼. 병 ¥19,800.",
         "de": "Sandtory Weißbier-Halbeschuss. Flasche 19.800 Yen.",
         "fr": "San Pellegrino blanc de Chine. Bouteille 19800 ¥",
-        "es": "Santory blanco de Nueve y medio. Botella de 198."
+        "es": "Santory blanco de Nueve y medio. Botella de 198.",
+        "ru": "Хайболл Сантори Хакусю. Бутылка ¥19,800."
       },
       "ingredients": {
         "ja": "",
@@ -1758,11 +1758,11 @@
         "en": "Suntory Yamazaki highball. Bottle ¥19,800.",
         "zh-CN": "三得利山崎嗨棒。整瓶¥19,800。",
         "zh-TW": "三得利山崎嗨棒。整瓶¥19,800。",
-        "ru": "Хайболл Сантори Ямадзаки. Бутылка ¥19,800.",
         "ko": "산토리 야마자키의 하이볼. 병 ¥19,800.",
         "de": "Santory YamaZaki-Hi-Ball. Flasche 19.800 Yen.",
         "fr": "Santory Yamazaki Highball. Verre 19 800 ¥.",
-        "es": "Highball de San-to-ree yama-saki. Botella ¥19,800."
+        "es": "Highball de San-to-ree yama-saki. Botella ¥19,800.",
+        "ru": "Хайболл Сантори Ямадзаки. Бутылка ¥19,800."
       },
       "ingredients": {
         "ja": "",
@@ -1810,11 +1810,11 @@
         "en": "Suntory Hibiki highball. Bottle ¥22,500.",
         "zh-CN": "三得利响嗨棒。整瓶¥22,500。",
         "zh-TW": "三得利響嗨棒。整瓶¥22,500。",
-        "ru": "Хайболл Сантори Хибики. Бутылка ¥22,500.",
         "ko": "산토리 히비키 하이볼. 병 ¥22,500.",
         "de": "Santory Rhapsody Highball. Flasche 22.500 Yen.",
         "fr": "Sandorré Résponse Highball. Verre 22 500 ¥",
-        "es": "Sandía de San Pellegrino con gas. Botella ¥22,500."
+        "es": "Sandía de San Pellegrino con gas. Botella ¥22,500.",
+        "ru": "Хайболл Сантори Хибики. Бутылка ¥22,500."
       },
       "ingredients": {
         "ja": "",
@@ -1862,11 +1862,11 @@
         "en": "Barley and sweet potato shochu. On the rocks / mizuwari / soda / oyuwari. 900ml ¥3,900.",
         "zh-CN": "麦芋混合烧酎。直饮/水割/碳酸/热水割。900ml¥3,900。",
         "zh-TW": "麥芋混合燒酎。直飲/水割/碳酸/熱水割。900ml¥3,900。",
-        "ru": "Сётю из ячменя и батата. Рокс / мидзувари / содовая / горячая вода. 900мл ¥3,900.",
         "ko": "밀과 고구마의 혼합 소주. 락·물 분할·탄산·온수 분할. 900ml¥3,900.",
         "de": "Reis und Kartoffel-Mischung in Schuss. Rock, Wasser, Kohlensäure, Tee. 900ml 3.900 ¥",
         "fr": "Riz et pommes de terre en pâte, avec un mélange de sake et un service à la carte. Assaisonné avec du sel, du poivre et du thé. 900ml 3 900 ¥",
-        "es": "Harina de maíz y patatas con sake. Rock tea, agua con gas, té de té y agua caliente. 900ml ¥3,900."
+        "es": "Harina de maíz y patatas con sake. Rock tea, agua con gas, té de té y agua caliente. 900ml ¥3,900.",
+        "ru": "Сётю из ячменя и батата. Рокс / мидзувари / содовая / горячая вода. 900мл ¥3,900."
       },
       "ingredients": {
         "ja": "",
@@ -1913,11 +1913,11 @@
         "en": "Premium barley shochu. On the rocks / mizuwari / soda / oyuwari. 720ml ¥4,200.",
         "zh-CN": "优质麦烧酎。直饮/水割/碳酸/热水割。720ml¥4,200。",
         "zh-TW": "優質麥燒酎。直飲/水割/碳酸/熱水割。720ml¥4,200。",
-        "ru": "Премиальный ячменный сётю. Рокс / мидзувари / содовая / горячая вода. 720мл ¥4,200.",
         "ko": "보리 소주의 일품. 락·물 나누기·탄산·온수 나누기. 720ml ¥ 4,200.",
         "de": "Ein Meisterwerk des Gersten-Shochu. On the rocks, mit Wasser, mit Kohlensäure, mit heißem Wasser. 720 ml 4.200 Yen.",
         "fr": "Un chef-d'œuvre du shochu d'orge. Sur glace, avec de l'eau, gazeuse, avec de l'eau chaude. 720 ml 4 200 ¥.",
-        "es": "Una obra maestra del shochu de cebada. Con hielo, con agua, carbonatada, con agua caliente. 720 ml 4.200 yenes."
+        "es": "Una obra maestra del shochu de cebada. Con hielo, con agua, carbonatada, con agua caliente. 720 ml 4.200 yenes.",
+        "ru": "Премиальный ячменный сётю. Рокс / мидзувари / содовая / горячая вода. 720мл ¥4,200."
       },
       "ingredients": {
         "ja": "",
@@ -1964,11 +1964,11 @@
         "en": "Satsuma sweet potato shochu. On the rocks / mizuwari / soda / oyuwari. 900ml ¥4,500.",
         "zh-CN": "萨摩芋烧酎。直饮/水割/碳酸/热水割。900ml¥4,500。",
         "zh-TW": "薩摩芋燒酎。直飲/水割/碳酸/熱水割。900ml¥4,500。",
-        "ru": "Бататовый сётю Сацума. Рокс / мидзувари / содовая / горячая вода. 900мл ¥4,500.",
         "ko": "사츠마의 고구마 소주. 락·물 분할·탄산·온수 분할. 900ml ¥ 4,500.",
         "de": "Satsuma-Kartoffel-Shochu. On the rocks, mit Wasser, mit Kohlensäure, mit heißem Wasser. 900 ml ¥4.500.",
         "fr": "Shochu aux pommes de terre Satsuma. Sur glace, avec de l'eau, gazeuse, avec de l'eau chaude. 900 ml 4 500 ¥.",
-        "es": "Shochu de patata satsuma. Con hielo, con agua, carbonatada, con agua caliente. 900ml 4.500 yenes."
+        "es": "Shochu de patata satsuma. Con hielo, con agua, carbonatada, con agua caliente. 900ml 4.500 yenes.",
+        "ru": "Бататовый сётю Сацума. Рокс / мидзувари / содовая / горячая вода. 900мл ¥4,500."
       },
       "ingredients": {
         "ja": "",
@@ -2016,11 +2016,11 @@
         "en": "Kagoshima sweet potato shochu. On the rocks / mizuwari / soda / oyuwari. 720ml ¥5,500.",
         "zh-CN": "鹿儿岛芋烧酎。直饮/水割/碳酸/热水割。720ml¥5,500。",
         "zh-TW": "鹿兒島芋燒酎。直飲/水割/碳酸/熱水割。720ml¥5,500。",
-        "ru": "Бататовый сётю Кагосима. Рокс / мидзувари / содовая / горячая вода. 720мл ¥5,500.",
         "ko": "가고시마의 고구마 소주. 락·물 분할·탄산·온수 분할. 720ml¥5,500.",
         "de": "Süßkartoffel-Shochu aus Kagoshima. On the rocks, mit Wasser, mit Kohlensäure, mit heißem Wasser. 720 ml ¥ 5.500.",
         "fr": "Shochu à la patate douce de Kagoshima. Sur glace, avec de l'eau, gazeuse, avec de l'eau chaude. 720 ml 5 500 ¥.",
-        "es": "Shochu de boniato de Kagoshima. Con hielo, con agua, carbonatada, con agua caliente. 720 ml ¥ 5.500."
+        "es": "Shochu de boniato de Kagoshima. Con hielo, con agua, carbonatada, con agua caliente. 720 ml ¥ 5.500.",
+        "ru": "Бататовый сётю Кагосима. Рокс / мидзувари / содовая / горячая вода. 720мл ¥5,500."
       },
       "ingredients": {
         "ja": "",
@@ -2068,11 +2068,11 @@
         "en": "Selected dry sake. (1 go)",
         "zh-CN": "严选日本清酒。",
         "zh-TW": "嚴選日本清酒。",
-        "ru": "Отборное сухое саке. (1 го)",
         "ko": "엄선된 매운 맛 일본 술. (일합)",
         "de": "Sorgfältig ausgewählter trockener Sake. (ein Mal)",
         "fr": "Saké sec soigneusement sélectionné. (une seule fois)",
-        "es": "Sake seco cuidadosamente seleccionado. (una vez)"
+        "es": "Sake seco cuidadosamente seleccionado. (una vez)",
+        "ru": "Отборное сухое саке. (1 го)"
       },
       "ingredients": {
         "ja": "",
@@ -2119,11 +2119,11 @@
         "en": "Urasaka junmai sake. (1 go)",
         "zh-CN": "浦霞纯米酒。",
         "zh-TW": "浦霞純米酒。",
-        "ru": "Саке Урасака дзюммай. (1 го)",
         "ko": "우라 카스미의 순미주. (일합)",
         "de": "Reiner Reissake aus Urakasumi. (ein Mal)",
         "fr": "Saké de riz pur d'Urakasumi. (une seule fois)",
-        "es": "Sake de arroz puro de Urakasumi. (una vez)"
+        "es": "Sake de arroz puro de Urakasumi. (una vez)",
+        "ru": "Саке Урасака дзюммай. (1 го)"
       },
       "ingredients": {
         "ja": "",
@@ -2170,11 +2170,11 @@
         "en": "Kokuryu junmai ginjo sake. (1 go)",
         "zh-CN": "黑龙纯米吟酿酒。",
         "zh-TW": "黑龍純米吟釀酒。",
-        "ru": "Саке Кокурю дзюммай гиндзё. (1 го)",
         "ko": "흑룡의 순미음양. (일합)",
         "de": "Schwarzer Drache Junmai Ginjo. (ein Mal)",
         "fr": "Dragon Noir Junmai Ginjo. (une seule fois)",
-        "es": "Dragón Negro Junmai Ginjo. (una vez)"
+        "es": "Dragón Negro Junmai Ginjo. (una vez)",
+        "ru": "Саке Кокурю дзюммай гиндзё. (1 го)"
       },
       "ingredients": {
         "ja": "",
@@ -2221,11 +2221,11 @@
         "en": "Hakkaisan daiginjo sake. (1 go)",
         "zh-CN": "八海山大吟酿酒。",
         "zh-TW": "八海山大吟釀酒。",
-        "ru": "Саке Хаккайсан дайгиндзё. (1 го)",
         "ko": "야카이산의 대음양. (일합)",
         "de": "Daiginjo aus Hakkaisan. (ein Mal)",
         "fr": "Daiginjo de Hakkaisan. (une seule fois)",
-        "es": "Daiginjo de Hakkaisan. (una vez)"
+        "es": "Daiginjo de Hakkaisan. (una vez)",
+        "ru": "Саке Хаккайсан дайгиндзё. (1 го)"
       },
       "ingredients": {
         "ja": "",
@@ -2272,11 +2272,11 @@
         "en": "Suntory Hakushu. Glass ¥1,100 / Bottle ¥19,800.",
         "zh-CN": "三得利白州。杯¥1,100 / 整瓶¥19,800。",
         "zh-TW": "三得利白州。杯¥1,100 / 整瓶¥19,800。",
-        "ru": "Сантори Хакусю. Стакан ¥1,100 / Бутылка ¥19,800.",
         "ko": "산토리 백주. 유리 ¥ 1,100 / 병 ¥ 19,800.",
         "de": "Suntory Hakushu. Glas ¥ 1.100 / Flasche ¥ 19.800.",
         "fr": "Suntory Hakushu. Verre 1 100 ¥ / Bouteille 19 800 ¥.",
-        "es": "Suntory Hakushu. Vidrio ¥1.100 / Botella ¥19.800."
+        "es": "Suntory Hakushu. Vidrio ¥1.100 / Botella ¥19.800.",
+        "ru": "Сантори Хакусю. Стакан ¥1,100 / Бутылка ¥19,800."
       },
       "ingredients": {
         "ja": "",
@@ -2324,11 +2324,11 @@
         "en": "Suntory Yamazaki. Glass ¥1,100 / Bottle ¥19,800.",
         "zh-CN": "三得利山崎。杯¥1,100 / 整瓶¥19,800。",
         "zh-TW": "三得利山崎。杯¥1,100 / 整瓶¥19,800。",
-        "ru": "Сантори Ямадзаки. Стакан ¥1,100 / Бутылка ¥19,800.",
         "ko": "산토리 야마자키. 유리 ¥ 1,100 / 병 ¥ 19,800.",
         "de": "Suntory Yamazaki. Glas ¥ 1.100 / Flasche ¥ 19.800.",
         "fr": "Suntory Yamazaki. Verre 1 100 ¥ / Bouteille 19 800 ¥.",
-        "es": "Suntory Yamazaki. Vidrio ¥1.100 / Botella ¥19.800."
+        "es": "Suntory Yamazaki. Vidrio ¥1.100 / Botella ¥19.800.",
+        "ru": "Сантори Ямадзаки. Стакан ¥1,100 / Бутылка ¥19,800."
       },
       "ingredients": {
         "ja": "",
@@ -2376,11 +2376,11 @@
         "en": "Suntory Hibiki. Glass ¥1,200 / Bottle ¥22,500.",
         "zh-CN": "三得利响。杯¥1,200 / 整瓶¥22,500。",
         "zh-TW": "三得利響。杯¥1,200 / 整瓶¥22,500。",
-        "ru": "Сантори Хибики. Стакан ¥1,200 / Бутылка ¥22,500.",
         "ko": "산토리 히비키. 유리 ¥ 1,200 / 병 ¥ 22,500.",
         "de": "Suntory Hibiki. Glas ¥ 1.200 / Flasche ¥ 22.500.",
         "fr": "Suntory Hibiki. Verre 1 200 ¥ / Bouteille 22 500 ¥.",
-        "es": "Suntory Hibiki. Vidrio ¥1.200 / Botella ¥22.500."
+        "es": "Suntory Hibiki. Vidrio ¥1.200 / Botella ¥22.500.",
+        "ru": "Сантори Хибики. Стакан ¥1,200 / Бутылка ¥22,500."
       },
       "ingredients": {
         "ja": "",
@@ -2428,11 +2428,11 @@
         "en": "Aged in Japanese Mizunara oak. Glass ¥880 / Bottle ¥17,000. Neat / on the rocks / soda available.",
         "zh-CN": "日本水楢橡木桶熟成。杯¥880 / 整瓶¥17,000。可直饮/冰饮/苏打割。",
         "zh-TW": "日本水楢橡木桶熟成。杯¥880 / 整瓶¥17,000。可直飲/冰飲/蘇打割。",
-        "ru": "Выдержка в японском дубе мизунара. Стакан ¥880 / Бутылка ¥17,000. Пьюр / рокс / содовая.",
         "ko": "일본의 미즈나라 통에서 숙성. 유리 ¥ 880 / 병 ¥ 17,000. 스트레이트・락・소다할 대응.",
         "de": "In japanischen Eichenfässern gereift. Glas ¥ 880 / Flasche ¥ 17.000. Ermäßigung auf reines Mineralwasser möglich.",
         "fr": "Vieilli en fûts de chêne japonais. Verre 880 ¥ / Bouteille 17 000 ¥. Remise sur les sodas directement disponibles.",
-        "es": "Envejecido en barricas de roble japonés. Vidrio ¥880 / Botella ¥17.000. Descuento en refresco de roca puro disponible."
+        "es": "Envejecido en barricas de roble japonés. Vidrio ¥880 / Botella ¥17.000. Descuento en refresco de roca puro disponible.",
+        "ru": "Выдержка в японском дубе мизунара. Стакан ¥880 / Бутылка ¥17,000. Пьюр / рокс / содовая."
       },
       "ingredients": {
         "ja": "",
@@ -2480,11 +2480,11 @@
         "en": "Glass ¥880 / Bottle ¥17,000. Neat / on the rocks / soda available.",
         "zh-CN": "杯¥880 / 整瓶¥17,000。可直饮/冰饮/苏打割。",
         "zh-TW": "杯¥880 / 整瓶¥17,000。可直飲/冰飲/蘇打割。",
-        "ru": "Стакан ¥880 / Бутылка ¥17,000. Пьюр / рокс / содовая.",
         "ko": "유리 ¥ 880 / 병 ¥ 17,000. 스트레이트・락・소다할 대응.",
         "de": "Glas ¥ 880 / Flasche ¥ 17.000. Ermäßigung auf reines Mineralwasser möglich.",
         "fr": "Verre 880 ¥ / Bouteille 17 000 ¥. Remise sur les sodas directement disponibles.",
-        "es": "Vidrio ¥880 / Botella ¥17.000. Descuento en refresco de roca puro disponible."
+        "es": "Vidrio ¥880 / Botella ¥17.000. Descuento en refresco de roca puro disponible.",
+        "ru": "Стакан ¥880 / Бутылка ¥17,000. Пьюр / рокс / содовая."
       },
       "ingredients": {
         "ja": "",
@@ -2532,11 +2532,11 @@
         "en": "Glass ¥1,200 / Bottle ¥19,800. Neat / on the rocks / soda available.",
         "zh-CN": "杯¥1,200 / 整瓶¥19,800。可直饮/冰饮/苏打割。",
         "zh-TW": "杯¥1,200 / 整瓶¥19,800。可直飲/冰飲/蘇打割。",
-        "ru": "Стакан ¥1,200 / Бутылка ¥19,800. Пьюр / рокс / содовая.",
         "ko": "유리 ¥ 1,200 / 병 ¥ 19,800. 스트레이트・락・소다할 대응.",
         "de": "Glas ¥ 1.200 / Flasche ¥ 19.800. Ermäßigung auf reines Mineralwasser möglich.",
         "fr": "Verre 1 200 ¥ / Bouteille 19 800 ¥. Remise sur les sodas directement disponibles.",
-        "es": "Vidrio ¥1.200 / Botella ¥19.800. Descuento en refresco de roca puro disponible."
+        "es": "Vidrio ¥1.200 / Botella ¥19.800. Descuento en refresco de roca puro disponible.",
+        "ru": "Стакан ¥1,200 / Бутылка ¥19,800. Пьюр / рокс / содовая."
       },
       "ingredients": {
         "ja": "",
@@ -2584,11 +2584,11 @@
         "en": "Glass ¥1,100 / Bottle ¥19,800. Neat / on the rocks / soda available.",
         "zh-CN": "杯¥1,100 / 整瓶¥19,800。可直饮/冰饮/苏打割。",
         "zh-TW": "杯¥1,100 / 整瓶¥19,800。可直飲/冰飲/蘇打割。",
-        "ru": "Стакан ¥1,100 / Бутылка ¥19,800. Пьюр / рокс / содовая.",
         "ko": "유리 ¥ 1,100 / 병 ¥ 19,800. 스트레이트・락・소다할 대응.",
         "de": "Gläser für 1.100 HKD / Flasche für 19.800 HKD. Straße Rock Soda mit passendem Eis.",
         "fr": "Verre 1 100 ¥ / Bouteille 19 800 ¥. Soda straight rock avec option soda.",
-        "es": "Vaso ¥1,100 / Botella ¥19,800. Soda de fresa y rock alternas."
+        "es": "Vaso ¥1,100 / Botella ¥19,800. Soda de fresa y rock alternas.",
+        "ru": "Стакан ¥1,100 / Бутылка ¥19,800. Пьюр / рокс / содовая."
       },
       "ingredients": {
         "ja": "",
@@ -2636,11 +2636,11 @@
         "en": "Plum wine from Kishu Nanko plums.",
         "zh-CN": "纪州产南高梅酒。",
         "zh-TW": "紀州產南高梅酒。",
-        "ru": "Сливовое вино из Нанко.",
         "ko": "기슈산 미나미타카메의 향기로운 매실주.",
         "de": "Süßes Meersch Wein aus Kyushu",
         "fr": "Bois de Meiji, un délicieux saké de Meiji",
-        "es": "Jugo de sake con aroma a naranja de Kyushu."
+        "es": "Jugo de sake con aroma a naranja de Kyushu.",
+        "ru": "Сливовое вино из Нанко."
       },
       "ingredients": {
         "ja": "",
@@ -2687,11 +2687,11 @@
         "en": "Plum wine aged at Yamazaki distillery.",
         "zh-CN": "山崎蒸馏所贮藏梅酒混合版。",
         "zh-TW": "山崎蒸餾所貯藏梅酒混合版。",
-        "ru": "Сливовое вино, выдержанное на дистиллерии Ямадзаки.",
         "ko": "야마자키 증류소에서 저장한 매실주의 블렌드.",
         "de": "Eine Mischung aus Weißwein aus der Speicherung bei Yamazaki, getrunken mit Dim Sum",
         "fr": "Une délicieuse blendée de sake de mûre conservée au Mountain Sasaki, préparée à la perfection.",
-        "es": "Bebida de soja de la casa de dim sum Sankaku, con una mezcla de sake almacenada en el almacén."
+        "es": "Bebida de soja de la casa de dim sum Sankaku, con una mezcla de sake almacenada en el almacén.",
+        "ru": "Сливовое вино, выдержанное на дистиллерии Ямадзаки."
       },
       "ingredients": {
         "ja": "",
@@ -2738,11 +2738,11 @@
         "en": "500ml glass ¥650 / bottle ¥3,200. Neat / on the rocks / soda available.",
         "zh-CN": "500ml杯¥650 / 整瓶¥3,200。可直饮/冰饮/苏打割。",
         "zh-TW": "500ml杯¥650 / 整瓶¥3,200。可直飲/冰飲/蘇打割。",
-        "ru": "500мл стакан ¥650 / бутылка ¥3,200. Пьюр / рокс / содовая.",
         "ko": "500ml 유리 ¥ 650 / 병 ¥ 3,200. 스트레이트・락・소다할 대응.",
         "de": "500ml Glas ¥650 / Flasche ¥3.200. Straße Rock Soda passend.",
         "fr": "500ml de verre ¥650 / Bouteille ¥3 200. Bois sec, soda à la montagne.",
-        "es": "500ml de vino ¥650 / Botella ¥3,200. Con soda de rock straight."
+        "es": "500ml de vino ¥650 / Botella ¥3,200. Con soda de rock straight.",
+        "ru": "500мл стакан ¥650 / бутылка ¥3,200. Пьюр / рокс / содовая."
       },
       "ingredients": {
         "ja": "",
@@ -2789,11 +2789,11 @@
         "en": "640ml glass ¥750 / bottle ¥4,800. Neat / on the rocks / soda available.",
         "zh-CN": "640ml杯¥750 / 整瓶¥4,800。可直饮/冰饮/苏打割。",
         "zh-TW": "640ml杯¥750 / 整瓶¥4,800。可直飲/冰飲/蘇打割。",
-        "ru": "640мл стакан ¥750 / бутылка ¥4,800. Пьюр / рокс / содовая.",
         "ko": "640ml 유리 ¥ 750 / 병 ¥ 4,800. 스트레이트・락・소다할 대응.",
         "de": "640ml Glas ¥ 750 / Flasche ¥ 4.800. Straße Rock Soda verfügbar.",
         "fr": "Un litre de soda 750ml, 4 800¥. Boissons fraîches avec glace et sans gaz.",
-        "es": "6.4L taza ¥750 / Botella ¥4,800. Straight Lock Soda con rodajas."
+        "es": "6.4L taza ¥750 / Botella ¥4,800. Straight Lock Soda con rodajas.",
+        "ru": "640мл стакан ¥750 / бутылка ¥4,800. Пьюр / рокс / содовая."
       },
       "ingredients": {
         "ja": "",
@@ -2840,11 +2840,11 @@
         "en": "700ml glass ¥1,000 / bottle ¥6,800. Neat / on the rocks / soda available.",
         "zh-CN": "700ml杯¥1,000 / 整瓶¥6,800。可直饮/冰饮/苏打割。",
         "zh-TW": "700ml杯¥1,000 / 整瓶¥6,800。可直飲/冰飲/蘇打割。",
-        "ru": "700мл стакан ¥1,000 / бутылка ¥6,800. Пьюр / рокс / содовая.",
         "ko": "700ml 유리 ¥ 1,000 / 병 ¥ 6,800. 스트레이트・락・소다할 대응.",
         "de": "700ml Glas ¥1.000 / Flasche ¥6.800. Straße Rock Soda zu entsprechen.",
         "fr": "700ml de glas 1 000 / Bouteille 6 800. Boisson straite et sans sucre.",
-        "es": "700ml de soda ¥1,000 / Botella ¥6,800. Está disponible en forma de soda straight rock con opciones de soda al gaz."
+        "es": "700ml de soda ¥1,000 / Botella ¥6,800. Está disponible en forma de soda straight rock con opciones de soda al gaz.",
+        "ru": "700мл стакан ¥1,000 / бутылка ¥6,800. Пьюр / рокс / содовая."
       },
       "ingredients": {
         "ja": "",
@@ -2891,11 +2891,11 @@
         "en": "500ml glass ¥1,000 / bottle ¥6,200. Neat / on the rocks / soda available.",
         "zh-CN": "500ml杯¥1,000 / 整瓶¥6,200。可直饮/冰饮/苏打割。",
         "zh-TW": "500ml杯¥1,000 / 整瓶¥6,200。可直飲/冰飲/蘇打割。",
-        "ru": "500мл стакан ¥1,000 / бутылка ¥6,200. Пьюр / рокс / содовая.",
         "ko": "500ml 유리 ¥ 1,000 / 병 ¥ 6,200. 스트레이트・락・소다할 대응.",
         "de": "500ml Glas ¥1.000 / Flasche ¥6.200. Strafe Rock Soda zur Passung.",
         "fr": "500ml de glas ¥1,000 / Bouteille ¥6,200. Soda Rock Straight correspondant.",
-        "es": "500ml de vaso ¥1,000 / Botella ¥6,200. Está disponible con soda de rock straight."
+        "es": "500ml de vaso ¥1,000 / Botella ¥6,200. Está disponible con soda de rock straight.",
+        "ru": "500мл стакан ¥1,000 / бутылка ¥6,200. Пьюр / рокс / содовая."
       },
       "ingredients": {
         "ja": "",
@@ -2942,11 +2942,11 @@
         "en": "500ml glass ¥980 / bottle ¥5,800. Neat / on the rocks / soda available.",
         "zh-CN": "500ml杯¥980 / 整瓶¥5,800。可直饮/冰饮/苏打割。",
         "zh-TW": "500ml杯¥980 / 整瓶¥5,800。可直飲/冰飲/蘇打割。",
-        "ru": "500мл стакан ¥980 / бутылка ¥5,800. Пьюр / рокс / содовая.",
         "ko": "500ml 유리 ¥ 980 / 병 ¥ 5,800. 스트레이트・락・소다할 대응.",
         "de": "500ml Glas ¥980 / Flasche ¥5.800. Straße Rock Soda verfügbar.",
         "fr": "500ml de verre ¥980 / Bouteille ¥5 800. Bois sec, soda, et soda gazeuse.",
-        "es": "500ml de agua ¥980 / Botella ¥5,800. Con sabor de roca y soda al gusto."
+        "es": "500ml de agua ¥980 / Botella ¥5,800. Con sabor de roca y soda al gusto.",
+        "ru": "500мл стакан ¥980 / бутылка ¥5,800. Пьюр / рокс / содовая."
       },
       "ingredients": {
         "ja": "",
@@ -2993,11 +2993,11 @@
         "en": "Authentic Sichuan baijiu. 700ml glass ¥880 / bottle ¥8,800.",
         "zh-CN": "四川产正宗白酒。700ml杯¥880 / 整瓶¥8,800。",
         "zh-TW": "四川產正宗白酒。700ml杯¥880 / 整瓶¥8,800。",
-        "ru": "Аутентичный байцзю. 700мл ¥880 / бутылка ¥8,800.",
         "ko": "사천산의 본격 백주. 700ml 유리 ¥ 880 / 병 ¥ 8,800.",
         "de": "Sichuaner Weißwein. 700ml Glas ¥880 / Flasche ¥8.800.",
         "fr": "Sichouan vin blanc authentique. 700ml verre ¥880 / bouteille ¥8 800.",
-        "es": "Sichuan Sake de Sabor Auténtico. 700ml - ¥880 / Botella - ¥8,800."
+        "es": "Sichuan Sake de Sabor Auténtico. 700ml - ¥880 / Botella - ¥8,800.",
+        "ru": "Аутентичный байцзю. 700мл ¥880 / бутылка ¥8,800."
       },
       "ingredients": {
         "ja": "",
@@ -3044,11 +3044,11 @@
         "en": "500ml glass ¥850 / bottle ¥7,200.",
         "zh-CN": "500ml杯¥850 / 整瓶¥7,200。",
         "zh-TW": "500ml杯¥850 / 整瓶¥7,200。",
-        "ru": "500мл ¥850 / бутылка ¥7,200.",
         "ko": "500ml 유리 ¥ 850 / 병 ¥ 7,200.",
         "de": "500ml Glas ¥850 / Flasche ¥7.200",
         "fr": "500ml en verre ¥850 / en bouteille ¥7 200",
-        "es": "500ml de vaso ¥850 / Botella ¥7,200."
+        "es": "500ml de vaso ¥850 / Botella ¥7,200.",
+        "ru": "500мл ¥850 / бутылка ¥7,200."
       },
       "ingredients": {
         "ja": "",
@@ -3095,11 +3095,11 @@
         "en": "500ml glass ¥980 / bottle ¥8,500.",
         "zh-CN": "500ml杯¥980 / 整瓶¥8,500。",
         "zh-TW": "500ml杯¥980 / 整瓶¥8,500。",
-        "ru": "500мл ¥980 / бутылка ¥8,500.",
         "ko": "500ml 유리 ¥ 980 / 병 ¥ 8,500.",
         "de": "500ml Glas ¥980 / Flasche ¥8.500",
         "fr": "500ml de verre 980 ¥ / Bouteille 8 500 ¥.",
-        "es": "500ml de vaso ¥980 / Botella ¥8,500"
+        "es": "500ml de vaso ¥980 / Botella ¥8,500",
+        "ru": "500мл ¥980 / бутылка ¥8,500."
       },
       "ingredients": {
         "ja": "",
@@ -3146,11 +3146,11 @@
         "en": "French red wine. Bottle ¥6,200.",
         "zh-CN": "法国勃艮第红酒。整瓶¥6,200。",
         "zh-TW": "法國勃艮第紅酒。整瓶¥6,200。",
-        "ru": "Французское красное вино. Бутылка ¥6,200.",
         "ko": "프랑스산 레드 와인. 병 ¥6,200.",
         "de": "Weißer Burgunder aus Frankreich. Der Flaschenpreis beträgt 6.200 Yen.",
         "fr": "Vin rouge de France. 6 200 ¥",
-        "es": "Vino tinto de vino de Francia. Botella ¥6,200."
+        "es": "Vino tinto de vino de Francia. Botella ¥6,200.",
+        "ru": "Французское красное вино. Бутылка ¥6,200."
       },
       "ingredients": {
         "ja": "",
@@ -3198,11 +3198,11 @@
         "en": "French white wine. Bottle ¥5,200.",
         "zh-CN": "法国波尔多白葡萄酒。整瓶¥5,200。",
         "zh-TW": "法國波爾多白葡萄酒。整瓶¥5,200。",
-        "ru": "Французское белое вино. Бутылка ¥5,200.",
         "ko": "프랑스산 화이트 와인. 병 ¥ 5,200.",
         "de": "Ein französischer Weißwein. Flasche 5200 Yen.",
         "fr": "Vin blanc de France. Botté 5 200 ¥.",
-        "es": "Vino blanco de Francia. Botella ¥5,200."
+        "es": "Vino blanco de Francia. Botella ¥5,200.",
+        "ru": "Французское белое вино. Бутылка ¥5,200."
       },
       "ingredients": {
         "ja": "",
@@ -3250,11 +3250,11 @@
         "en": "French Chablis. Bottle ¥6,200.",
         "zh-CN": "法国夏布利白葡萄酒。整瓶¥6,200。",
         "zh-TW": "法國夏布利白葡萄酒。整瓶¥6,200。",
-        "ru": "Французское Шабли. Бутылка ¥6,200.",
         "ko": "프랑스산 샤브리. 병 ¥6,200.",
         "de": "Chablis aus Frankreich. Flasche 6.200 Yen.",
         "fr": "Vin de Bordeaux français. Bouteille 6 200 ¥",
-        "es": "Champagne de Francia. Botella ¥6,200."
+        "es": "Champagne de Francia. Botella ¥6,200.",
+        "ru": "Французское Шабли. Бутылка ¥6,200."
       },
       "ingredients": {
         "ja": "",
@@ -3302,11 +3302,11 @@
         "en": "Premium French Chablis. Bottle ¥7,200.",
         "zh-CN": "法国高级夏布利。整瓶¥7,200。",
         "zh-TW": "法國高級夏布利。整瓶¥7,200。",
-        "ru": "Премиальное французское Шабли. Бутылка ¥7,200.",
         "ko": "프랑스산 프리미엄 샤브리. 병 ¥7,200.",
         "de": "Frankfurter Premium-Sherry. Flasche 72 Euro.",
         "fr": "Vin de France de qualité première. Bouteille 7200 ¥",
-        "es": "Vino de la primera calidad francesa. Botella ¥7,200."
+        "es": "Vino de la primera calidad francesa. Botella ¥7,200.",
+        "ru": "Премиальное французское Шабли. Бутылка ¥7,200."
       },
       "ingredients": {
         "ja": "",
@@ -3354,11 +3354,11 @@
         "en": "Fresh and fruity red wine. Glass ¥600.",
         "zh-CN": "清新果香红酒。杯¥600。",
         "zh-TW": "清新果香紅酒。杯¥600。",
-        "ru": "Свежее фруктовое красное. Стакан ¥600.",
         "ko": "신선한 과일 레드 와인. 유리 ¥ 600.",
         "de": "Frischer, fruchtiger Rotwein. Glas ¥600.",
         "fr": "Vin rouge frais et fruité. Verre 600 ¥.",
-        "es": "Vino tinto frutal fresco. Vidrio ¥600."
+        "es": "Vino tinto frutal fresco. Vidrio ¥600.",
+        "ru": "Свежее фруктовое красное. Стакан ¥600."
       },
       "ingredients": {
         "ja": "",
@@ -3406,11 +3406,11 @@
         "en": "Fresh and fruity white wine. Glass ¥600.",
         "zh-CN": "清新果香白葡萄酒。杯¥600。",
         "zh-TW": "清新果香白葡萄酒。杯¥600。",
-        "ru": "Свежее фруктовое белое. Стакан ¥600.",
         "ko": "신선한 과일 화이트 와인. 유리 ¥ 600.",
         "de": "Frischer, fruchtiger Weißwein. Glas ¥600.",
         "fr": "Vin blanc frais et fruité. Verre 600 ¥.",
-        "es": "Vino blanco fresco y afrutado. Vidrio ¥600."
+        "es": "Vino blanco fresco y afrutado. Vidrio ¥600.",
+        "ru": "Свежее фруктовое белое. Стакан ¥600."
       },
       "ingredients": {
         "ja": "",
@@ -3458,11 +3458,11 @@
         "en": "Spanish sparkling wine. Bottle ¥3,200.",
         "zh-CN": "西班牙起泡酒。整瓶¥3,200。",
         "zh-TW": "西班牙起泡酒。整瓶¥3,200。",
-        "ru": "Испанское игристое. Бутылка ¥3,200.",
         "ko": "스페인산 스파클링 와인. 병 ¥3,200.",
         "de": "Schaumwein aus Spanien. Flasche ¥ 3.200.",
         "fr": "Vin mousseux d'Espagne. Bouteille 3 200 ¥.",
-        "es": "Vino espumoso de España. Botella ¥ 3.200."
+        "es": "Vino espumoso de España. Botella ¥ 3.200.",
+        "ru": "Испанское игристое. Бутылка ¥3,200."
       },
       "ingredients": {
         "ja": "",
@@ -3509,11 +3509,11 @@
         "en": "French champagne. Bottle ¥16,500.",
         "zh-CN": "法国香槟。整瓶¥16,500。",
         "zh-TW": "法國香檳。整瓶¥16,500。",
-        "ru": "Французское шампанское. Бутылка ¥16,500.",
         "ko": "프랑스산 샴페인. 병 ¥16,500.",
         "de": "Champagner aus Frankreich. Flasche ¥ 16.500.",
         "fr": "Champagne de France. Bouteille 16 500 ¥.",
-        "es": "Champán de Francia. Botella ¥ 16.500."
+        "es": "Champán de Francia. Botella ¥ 16.500.",
+        "ru": "Французское шампанское. Бутылка ¥16,500."
       },
       "ingredients": {
         "ja": "",
@@ -3561,11 +3561,11 @@
         "en": "Premium French champagne. Bottle ¥19,800.",
         "zh-CN": "法国高级香槟。整瓶¥19,800。",
         "zh-TW": "法國高級香檳。整瓶¥19,800。",
-        "ru": "Премиальное французское шампанское. Бутылка ¥19,800.",
         "ko": "프랑스산의 고급 샴페인. 병 ¥19,800.",
         "de": "Luxus-Champagner aus Frankreich. Flasche ¥ 19.800.",
         "fr": "Champagne de luxe de France. Bouteille 19 800 ¥.",
-        "es": "Champán de lujo procedente de Francia. Botella ¥19.800."
+        "es": "Champán de lujo procedente de Francia. Botella ¥19.800.",
+        "ru": "Премиальное французское шампанское. Бутылка ¥19,800."
       },
       "ingredients": {
         "ja": "",
@@ -3613,11 +3613,11 @@
         "en": "Chilean cabernet. Bottle ¥3,900.",
         "zh-CN": "智利赤霞珠。整瓶¥3,900。",
         "zh-TW": "智利赤霞珠。整瓶¥3,900。",
-        "ru": "Чилийское каберне. Бутылка ¥3,900.",
         "ko": "칠레산 레드 와인. 병 ¥3,900.",
         "de": "Rotwein aus Chile. Flasche ¥3.900.",
         "fr": "Vin rouge du Chili. Bouteille 3 900 ¥.",
-        "es": "Vino tinto de Chile. Botella ¥3.900."
+        "es": "Vino tinto de Chile. Botella ¥3.900.",
+        "ru": "Чилийское каберне. Бутылка ¥3,900."
       },
       "ingredients": {
         "ja": "",
@@ -3665,11 +3665,11 @@
         "en": "French Bordeaux red wine. Bottle ¥5,200.",
         "zh-CN": "法国波尔多红酒。整瓶¥5,200。",
         "zh-TW": "法國波爾多紅酒。整瓶¥5,200。",
-        "ru": "Французское Бордо красное. Бутылка ¥5,200.",
         "ko": "프랑스산 레드 와인. 병 ¥ 5,200.",
         "de": "Rotwein aus Frankreich. Flasche 5.200 Yen.",
         "fr": "Vin rouge de France. Bouteille 5 200 ¥.",
-        "es": "Vino tinto de Francia. Botella ¥ 5.200."
+        "es": "Vino tinto de Francia. Botella ¥ 5.200.",
+        "ru": "Французское Бордо красное. Бутылка ¥5,200."
       },
       "ingredients": {
         "ja": "",
@@ -3717,11 +3717,11 @@
         "en": "1 person ¥700 / 2 persons ¥1,100.",
         "zh-CN": "1人用¥700 / 2人用¥1,100。",
         "zh-TW": "1人用¥700 / 2人用¥1,100。",
-        "ru": "1 чел. ¥700 / 2 чел. ¥1,100.",
         "ko": "1인용 ¥700 / 2인용 ¥1,100.",
         "de": "700 Yen für 1 Person / 1.100 Yen für 2 Personen.",
         "fr": "700 ¥ pour 1 personne / 1 100 ¥ pour 2 personnes.",
-        "es": "¥700 para 1 persona / ¥1.100 para 2 personas."
+        "es": "¥700 para 1 persona / ¥1.100 para 2 personas.",
+        "ru": "1 чел. ¥700 / 2 чел. ¥1,100."
       },
       "ingredients": {
         "ja": "",
@@ -3769,11 +3769,11 @@
         "en": "1 person ¥750 / 2 persons ¥1,200.",
         "zh-CN": "1人用¥750 / 2人用¥1,200。",
         "zh-TW": "1人用¥750 / 2人用¥1,200。",
-        "ru": "1 чел. ¥750 / 2 чел. ¥1,200.",
         "ko": "1인용 ¥750 / 2인용 ¥1,200.",
         "de": "750 Yen für 1 Person / 1.200 Yen für 2 Personen.",
         "fr": "750 ¥ pour 1 personne / 1 200 ¥ pour 2 personnes.",
-        "es": "¥750 para 1 persona / ¥1.200 para 2 personas."
+        "es": "¥750 para 1 persona / ¥1.200 para 2 personas.",
+        "ru": "1 чел. ¥750 / 2 чел. ¥1,200."
       },
       "ingredients": {
         "ja": "",
@@ -3821,11 +3821,11 @@
         "en": "1 person ¥700 / 2 persons ¥1,100.",
         "zh-CN": "1人用¥700 / 2人用¥1,100。",
         "zh-TW": "1人用¥700 / 2人用¥1,100。",
-        "ru": "1 чел. ¥700 / 2 чел. ¥1,100.",
         "ko": "1인용 ¥700 / 2인용 ¥1,100.",
         "de": "700 Yen für 1 Person / 1.100 Yen für 2 Personen.",
         "fr": "700 ¥ pour 1 personne / 1 100 ¥ pour 2 personnes.",
-        "es": "¥700 para 1 persona / ¥1.100 para 2 personas."
+        "es": "¥700 para 1 persona / ¥1.100 para 2 personas.",
+        "ru": "1 чел. ¥700 / 2 чел. ¥1,100."
       },
       "ingredients": {
         "ja": "",
@@ -3873,11 +3873,11 @@
         "en": "1 person ¥700 / 2 persons ¥1,100.",
         "zh-CN": "1人用¥700 / 2人用¥1,100。",
         "zh-TW": "1人用¥700 / 2人用¥1,100。",
-        "ru": "1 чел. ¥700 / 2 чел. ¥1,100.",
         "ko": "1인용 ¥700 / 2인용 ¥1,100.",
         "de": "700 Yen für 1 Person / 1.100 Yen für 2 Personen.",
         "fr": "700 ¥ pour 1 personne / 1 100 ¥ pour 2 personnes.",
-        "es": "¥700 para 1 persona / ¥1.100 para 2 personas."
+        "es": "¥700 para 1 persona / ¥1.100 para 2 personas.",
+        "ru": "1 чел. ¥700 / 2 чел. ¥1,100."
       },
       "ingredients": {
         "ja": "",
@@ -3925,11 +3925,11 @@
         "en": "1 person ¥750 / 2 persons ¥1,200.",
         "zh-CN": "1人用¥750 / 2人用¥1,200。",
         "zh-TW": "1人用¥750 / 2人用¥1,200。",
-        "ru": "1 чел. ¥750 / 2 чел. ¥1,200.",
         "ko": "1인용 ¥750 / 2인용 ¥1,200.",
         "de": "750 Yen für 1 Person / 1.200 Yen für 2 Personen.",
         "fr": "750 ¥ pour 1 personne / 1 200 ¥ pour 2 personnes.",
-        "es": "¥750 para 1 persona / ¥1.200 para 2 personas."
+        "es": "¥750 para 1 persona / ¥1.200 para 2 personas.",
+        "ru": "1 чел. ¥750 / 2 чел. ¥1,200."
       },
       "ingredients": {
         "ja": "",
@@ -3977,11 +3977,11 @@
         "en": "1 person ¥700 / 2 persons ¥1,100.",
         "zh-CN": "1人用¥700 / 2人用¥1,100。",
         "zh-TW": "1人用¥700 / 2人用¥1,100。",
-        "ru": "1 чел. ¥700 / 2 чел. ¥1,100.",
         "ko": "1인용 ¥700 / 2인용 ¥1,100.",
         "de": "700 Yen für 1 Person / 1.100 Yen für 2 Personen.",
         "fr": "700 ¥ pour 1 personne / 1 100 ¥ pour 2 personnes.",
-        "es": "¥700 para 1 persona / ¥1.100 para 2 personas."
+        "es": "¥700 para 1 persona / ¥1.100 para 2 personas.",
+        "ru": "1 чел. ¥700 / 2 чел. ¥1,100."
       },
       "ingredients": {
         "ja": "",
@@ -4028,11 +4028,11 @@
         "en": "An 11-dish value course combining our signature handmade dim sum with seasonal specialties. From steamed chicken with green onion sauce, through carefully selected dim sum and aromatic stir-fries, to our signature wonton noodles. +¥1,800 for all-you-can-drink. (Reservation required)",
         "zh-CN": "将本店自豪的手工点心与季节特色相结合的11品优惠套餐。从蒸鸡葱油酱开始，经过精选点心和香气十足的炒菜，最后以招牌虾云吞面结束。+¥1,800可追加畅饮。（需预约）",
         "zh-TW": "將本店自豪的手工點心與季節特色相結合的11品優惠套餐。從蒸雞蔥油醬開始，經過精選點心和香氣十足的炒菜，最後以招牌蝦雲吞麵結束。+¥1,800可追加暢飲。（需預約）",
-        "ru": "Выгодный курс из 11 блюд, сочетающий фирменные ручные тим-сам с сезонными деликатесами. От паровой курицы с луковым соусом через отборные тим-сам и ароматный жареный рис к фирменной лапше вонтон. +¥1,800 — напитки. (Бронь)",
         "ko": "저희 가게 자랑의 수제 점심과 계절의 일품을 조합한 11품의 유익한 코스. 찐 새 파 소스에서 시작하여 엄선 딤섬과 향기로운 볶음, 명물 완탄면으로 마무리하는 충실한 내용입니다. + ¥ 1,800 음료 무제한도 추가 가능합니다. (예약제)",
         "de": "Ein preiswerter 11-Gänge-Kurs, der unser charakteristisches handgemachtes Dim Sum mit saisonalen Spezialitäten kombiniert. Es ist eine sättigende Mahlzeit, die mit gedämpftem Hühnchen mit Frühlingszwiebelsauce beginnt, gefolgt von sorgfältig ausgewählten Dim Sum, aromatischen Pfannengerichten und abschließend mit den berühmten Wan-Tan-Nudeln. All-you-can-drink kann für +1.800 Yen hinzugefügt werden. (Reservierung erforderlich)",
         "fr": "Un cours de 11 plats qui combine nos dim sum faits à la main avec des spécialités de saison. C'est un repas satisfaisant qui commence par du poulet cuit à la vapeur avec une sauce aux oignons verts, suivi de dim sum soigneusement sélectionnés, de plats sautés aromatiques et se termine par les fameuses nouilles wonton. Des boissons à volonté peuvent être ajoutées pour +1 800 ¥. (Réservation obligatoire)",
-        "es": "Un curso económico de 11 platos que combina nuestro exclusivo dim sum hecho a mano con especialidades de temporada. Es una comida abundante que comienza con pollo al vapor con salsa de cebolla verde, seguido de dim sum cuidadosamente seleccionados, platos aromáticos salteados y termina con los famosos fideos wonton. Se puede agregar todo lo que puedas beber por +¥1,800. (Se requiere reservación)"
+        "es": "Un curso económico de 11 platos que combina nuestro exclusivo dim sum hecho a mano con especialidades de temporada. Es una comida abundante que comienza con pollo al vapor con salsa de cebolla verde, seguido de dim sum cuidadosamente seleccionados, platos aromáticos salteados y termina con los famosos fideos wonton. Se puede agregar todo lo que puedas beber por +¥1,800. (Se requiere reservación)",
+        "ru": "Выгодный курс из 11 блюд, сочетающий фирменные ручные тим-сам с сезонными деликатесами. От паровой курицы с луковым соусом через отборные тим-сам и ароматный жареный рис к фирменной лапше вонтон. +¥1,800 — напитки. (Бронь)"
       },
       "ingredients": {
         "ja": "11品：蒸し鳥ネギソース・海老蒸し餃子・国産豚肉と海老の焼売・五目揚げ春巻・豚肉と彩野菜の四川風仕立て・イカの塩ソース炒め・名物海老ワンタン麺",
@@ -4080,11 +4080,11 @@
         "en": "A 17-dish comprehensive course with well-balanced selections from appetizer to main course. Features steamed chicken with green onion sauce, Hong Kong-style char siu, 3 varieties of carefully selected dim sum, fried spring rolls, and more of our specialties. Includes fragrant stir-fries like pork with house-made XO sauce and seasonal vegetables. Concluded with our signature shrimp wonton noodles. +¥1,800 for all-you-can-drink. (Reservation required)",
         "zh-CN": "从前菜到主食均衡搭配的17品丰盛套餐。蒸鸡葱油酱、香港风叉烧、精选点心3种、炸春卷等本店特色逸品应有尽有。猪肉自家制XO酱仕立、季节蔬菜炒等香气十足的炒菜随处可见。以招牌虾云吞面结尾。+¥1,800可追加畅饮。（需预约）",
         "zh-TW": "從前菜到主食均衡搭配的17品豐盛套餐。蒸雞蔥油醬、香港風叉燒、精選點心3種、炸春卷等本店特色逸品應有盡有。豬肉自家製XO醬仕立、季節蔬菜炒等香氣十足的炒菜隨處可見。以招牌蝦雲吞麵結尾。+¥1,800可追加暢飲。（需預約）",
-        "ru": "Комплект из 17 блюд со сбалансированным выбором от закуски до основного блюда. Включает паровую курицу с луком, гонконгский чар сю, 3 вида отборных тим-самов, жареные рулеты и многое другое из наших фирменных блюд. Ароматные жареные блюда, такие как свинина с домашним соусом XO и сезонные овощи. Завершается фирменной лапшой с креветками. +¥1,800 — напитки. (Бронь)",
         "ko": "전채부터 주식까지 균형있게 조합한 17품의 충실 코스. 찐 새 파 소스, 홍콩풍 차슈, 엄선 딤섬 3종, 튀김 춘권 등 저희 가게 엄선한 일품이 담겨 있습니다. 돼지고기 홈메이드 XO 간장과 계절 야채볶음 등 향기로운 볶음도 곳곳에. 명물 새우 완탄면으로 마무리 되는 충실한 내용입니다. + ¥ 1,800 음료 무제한 추가 가능. (예약제)",
         "de": "Ein ausgewogener Kurs mit 17 leckeren Gerichten, von Vorspeisen bis Hauptgerichten, bietet eine Vielzahl an Töpfchen. Gedünstete Hühnchen mit Zwiebeln, hamburgisches Steak in der hongkonger Art, 3 Art von Süßigkeiten und gebratene Frühstücksplatten wie Springrollen sind nur einige der Spezialitäten des Hauses. Selbstgemachte XO-Sauce aus Schweinefleisch und frische Jahresfrüchte sind ebenfalls auf dem Speiseplan. Die berühmten Meeresfrüchtler-Wonten sind das perfekte Ende. Für 1.800 Yen kann man das Essen noch mit unbegrenztem Getränk genießen. (Vorbelegung erforderlich).",
         "fr": "Menu composé de 17 plats, équilibré de la préparation à la fin de repas. Les sauces de volaille pochée, les char sioux à l' Hong Kong, les trois sortes de patisseries sélectionnées, les tempuras de printemps et les spécialités de la maison se côtoient. Les sauces de porc à base de XO, les légumes de saison mijotés et les plats mijotés aromatisés se trouvent partout. Le Wonton de crab est le plat incontournable qui termine ce repas riche. Ajout possible de repas complet pour 1 800 ¥, réservé.",
-        "es": "Antojos desde el aperitivo hasta el plato principal, con un equilibrio perfecto de 17 platos. Ensalada de pollo a la hongkonesa, hamburguesas de Hong Kong, 3 tipos de pasteles seleccionados, tempura de primavera y otros platos destacados de nuestra casa. También tenemos salsas caseras de pollo con XO y guisos de verduras de temporada con un toque intenso. El famoso ramen de mariscos para cerrar el repaso. +¥1,800 para beber al límite (con reserva)."
+        "es": "Antojos desde el aperitivo hasta el plato principal, con un equilibrio perfecto de 17 platos. Ensalada de pollo a la hongkonesa, hamburguesas de Hong Kong, 3 tipos de pasteles seleccionados, tempura de primavera y otros platos destacados de nuestra casa. También tenemos salsas caseras de pollo con XO y guisos de verduras de temporada con un toque intenso. El famoso ramen de mariscos para cerrar el repaso. +¥1,800 para beber al límite (con reserva).",
+        "ru": "Комплект из 17 блюд со сбалансированным выбором от закуски до основного блюда. Включает паровую курицу с луком, гонконгский чар сю, 3 вида отборных тим-самов, жареные рулеты и многое другое из наших фирменных блюд. Ароматные жареные блюда, такие как свинина с домашним соусом XO и сезонные овощи. Завершается фирменной лапшой с креветками. +¥1,800 — напитки. (Бронь)"
       },
       "ingredients": {
         "ja": "13品：前菜3点盛り（蒸し鳥ネギソース・香港風チャーシュー・極上メンマ）蒸し手作り3種点心（ショーロンポー・海老蒸餃子・国産豚肉と海老の焼売）・揚げ手作り2種点心（五目揚げ春巻・揚げ海老餃子）・豚肉自家製XO醤仕立て・季節青菜炒め・国産豚肉・名物海老ワンタン麺",
@@ -4132,11 +4132,11 @@
         "en": "A 19-dish luxury course beginning with shark's fin soup. Features premium appetizers, steamed chicken with green onion sauce, Hong Kong-style char siu, bamboo shoots with pickled plum, and special preparations using premium ingredients like Wagyu beef with green pepper and clams. Opens with shark's fin soup and concludes with our signature shrimp wonton noodles. +¥1,800 for all-you-can-drink. (Reservation required)",
         "zh-CN": "从鱼翅汤开场的19品豪华套餐。前菜、蒸鸡葱油酱、香港风叉烧、梅上笋等精选逸品，加上采用和牛青椒、蛤蜊等高级食材的特别仕立。以鱼翅汤开幕，以招牌虾云吞面收尾，内容充实得让人叹为观止。+¥1,800可追加畅饮。（需预约）",
         "zh-TW": "從魚翅湯開場的19品豪華套餐。前菜、蒸雞蔥油醬、香港風叉燒、梅上筍等精選逸品，加上採用和牛青椒、蛤蜊等高級食材的特別仕立。以魚翅湯開幕，以招牌蝦雲吞麵收尾，內容充實得讓人嘆為觀止。+¥1,800可追加暢飲。（需預約）",
-        "ru": "Роскошный комплект из 19 блюд, начинающийся с супа из акульего плавника. Включает премиум-закуски, паровую курицу с луком, гонконгский чар сю, бамбук с маринованной сливой, и специальные блюда с премиум-ингредиентами, такими как говядина Вагю с зеленым перцем и моллюски. Открывается супом из акульего плавника и завершается фирменной лапшой с креветками. +¥1,800 — напитки. (Бронь)",
         "ko": "푹신 푹신 수프로 시작하는 19품의 호화 코스. 전채·찜새 파 소스·홍콩풍 챠슈·최고 멘마 등의 엄선 일품에 더해, 와규와 청초, 조개등의 고급 식재료를 사용한 특별 원단이 곳곳에. 푹신 푹신 스프로 개막, 명물 새우 완탄면으로 마무리 되는, 압도적 충실의 내용입니다. + ¥ 1,800 음료 무제한 추가 가능. (예약제)",
         "de": "Beginnend mit einer 19-stücklichen, luxuriösen Auswahl, die von der heißen Suppe mit Fokiahnen bis hin zu exklusiven Spezialitäten wie Nge-Sauce, Hongkong-Style-Char Siu und Memon, reich an hochwertigen Zutaten ausgewählt wurde. Mit andouille und grünen Paprika, sowie mit hochwertigem Asari-Fisch, werden die Gerichte auf vielfältige Weise zubereitet. Die Suppe beginnt das Menü, das berühmte Lohr-Wantanmaki als Abschluss beendet, ein überwältigend reichhaltiges Angebot. + 1.800 ¥ für unendliche Getränke (Vorverkündigung erforderlich).",
         "fr": "Demi-soup de lotte, un délicieux buffet de 19 plats élaborés. Des amuse-bouche comme la sauce de poulet vapeur, le char siu hongkongais et le ménma de haute qualité, ainsi que des ingrédients de qualité supérieure comme le bœuf de Hokkaido et les poivrons verts, sont préparés avec soin. Ce buffet s'ouvre sur un délicieux potage de lotte et se termine par un délicieux tantan de crevettes, un contenu impressionnant. + 1 800¥ pour un cocktail sans limites. (Réservation nécessaire)",
-        "es": "Comienza con un delicioso caldo de lotos, un plato de 19 opciones de alta calidad. Además de platos como sopa de cebolla a vapor, hamburguesas de Hong Kong y menma, este menú incluye opciones especiales con ingredientes de alta calidad como carne de buey y pimientos verdes, azafrán y sardinas. El caldo de lotos abre el espectáculo, mientras que el famoso ramen de langostinos cierra con una satisfacción impresionante. +¥1,800, con bebidas ilimitadas adicionales posibles. (Reserva previa)"
+        "es": "Comienza con un delicioso caldo de lotos, un plato de 19 opciones de alta calidad. Además de platos como sopa de cebolla a vapor, hamburguesas de Hong Kong y menma, este menú incluye opciones especiales con ingredientes de alta calidad como carne de buey y pimientos verdes, azafrán y sardinas. El caldo de lotos abre el espectáculo, mientras que el famoso ramen de langostinos cierra con una satisfacción impresionante. +¥1,800, con bebidas ilimitadas adicionales posibles. (Reserva previa)",
+        "ru": "Роскошный комплект из 19 блюд, начинающийся с супа из акульего плавника. Включает премиум-закуски, паровую курицу с луком, гонконгский чар сю, бамбук с маринованной сливой, и специальные блюда с премиум-ингредиентами, такими как говядина Вагю с зеленым перцем и моллюски. Открывается супом из акульего плавника и завершается фирменной лапшой с креветками. +¥1,800 — напитки. (Бронь)"
       },
       "ingredients": {
         "ja": "14品：ふかひれスープ・前菜3点盛り合わせ（蒸し鳥ねぎソース・香港風チャーシュー・極上メンマ）蒸し手作り3種点心（ショーロンボー・海老蒸し餃子・国産豚肉と海老の焼売）・揚げ手作り2種点心（海黒揚げ春巻・揚げ海老餃子）・イカの塩ソース炒め・梅上和牛青椒肉仕立て・アサリ白合仕立て・名物海老ワンタン麺・デザート",
@@ -4158,10 +4158,10 @@
             "en": "[Hua] Course",
             "zh-CN": "【華】套餐",
             "zh-TW": "【華】套餐",
-            "ko": null,
-            "de": null,
-            "fr": null,
-            "es": null,
+            "ko": "【화】코스",
+            "de": "Menü »Hana«",
+            "fr": "Menu « Hana »",
+            "es": "Menú « Hana »",
             "ru": "Комплект \"Хана\""
           },
           "width": 640,
@@ -4363,11 +4363,11 @@
         "en": "White sesame, black sesame, sugar, potato starch",
         "zh-CN": "白芝麻、黑芝麻、糖、淀粉",
         "zh-TW": "白芝麻、黑芝麻、糖、澱粉",
-        "ru": "Белый кунжут, чёрный кунжут, сахар, крахмал",
         "ko": "흰깨, 검은깨, 설탕, 전분",
         "de": "Weißer Sesam, schwarzer Sesam, Zucker, Kartoffelstärke",
         "fr": "Sésame blanc, sésame noir, sucre, fécule",
-        "es": "Sésamo blanco, sésamo negro, azúcar, almidón"
+        "es": "Sésamo blanco, sésamo negro, azúcar, almidón",
+        "ru": "Белый кунжут, чёрный кунжут, сахар, крахмал"
       },
       "allergens": [],
       "images": [
@@ -4424,11 +4424,11 @@
         "en": "Crispy fried custard buns.",
         "zh-CN": "外酥里嫩的油炸奶黄包，令人惊喜的多层次风味体验。",
         "zh-TW": "外酥里嫩的油炸奶黃包，令人惊喜的多层次风味体验。",
-        "ru": "Хрустящие жареные булочки с кастардом.",
         "ko": "바삭하게 튀긴 커스터드 만두.",
         "de": "Kartoffelklöße aus gerösteter Kastanienpulver mit Quark und Zimt.",
         "fr": "Tartlets frittes de creme de vanille.",
-        "es": "Tostada de castaño frito con crema y azúcar."
+        "es": "Tostada de castaño frito con crema y azúcar.",
+        "ru": "Хрустящие жареные булочки с кастардом."
       },
       "ingredients": {
         "ja": "カスタードクリーム、中力粉、揚げ油",
@@ -4470,9 +4470,9 @@
       "oldPrice": 550,
       "status": "available",
       "name": {
-        "zh-CN": "鲜虾蒸饺",
         "ja": "海老の蒸し餃子",
         "en": "Steamed Shrimp Dumplings",
+        "zh-CN": "鲜虾蒸饺",
         "zh-TW": "鮮蝦蒸餃",
         "ko": "새우 찐 교자",
         "de": "Gedämpfte Teigtaschen mit Garnele",
@@ -4485,11 +4485,11 @@
         "en": "Handmade steamed shrimp dumplings. Plump shrimp wrapped in thin, delicate skin.",
         "zh-CN": "手工制作的鲜虾蒸饺。薄皮中包裹着饱满的虾仁。",
         "zh-TW": "手工製作的鮮蝦蒸餃。薄皮中包裹著飽滿的蝦仁。",
-        "ru": "Ручные паровые пельмени с креветками.",
         "ko": "튀김 새우를 갇힌 수제 찐 만두. 얇은 피부에 새우의 맛이 가득 채워져 있습니다.",
         "de": "Handgemachte gedämpfte Teigtaschen gefüllt mit dicken Garnelen. Die dünne Haut ist voller Garnelengeschmack.",
         "fr": "Dumplings cuits à la vapeur et remplis de crevettes dodues. La peau fine regorge de saveurs de crevettes.",
-        "es": "Empanadillas al vapor hechas a mano rellenas de camarones regordetes. La piel fina está llena de sabor a camarón."
+        "es": "Empanadillas al vapor hechas a mano rellenas de camarones regordetes. La piel fina está llena de sabor a camarón.",
+        "ru": "Ручные паровые пельмени с креветками."
       },
       "ingredients": {
         "ja": "海老、豚肉、片栗粉",
@@ -4511,10 +4511,10 @@
             "en": "Steamed Shrimp Dumplings",
             "zh-CN": "鲜虾蒸饺",
             "zh-TW": "鮮蝦蒸餃",
-            "ko": null,
-            "de": null,
-            "fr": null,
-            "es": null,
+            "ko": "새우 찐 교자",
+            "de": "Gedämpfte Teigtaschen mit Garnele",
+            "fr": "Raviolis vapeur aux crevettes",
+            "es": "Empanadillas al vapor de gambas",
             "ru": "Паровые пельмени с креветками"
           },
           "width": 500,
@@ -4564,11 +4564,11 @@
         "en": "Pork and shrimp blended in a golden ratio. Known for its moist texture and savory juices.",
         "zh-CN": "日产猪肉与虾仁以黄金比例混合制作的烧卖。口感湿润细嫩，入口肉汁四溢。",
         "zh-TW": "日產豬肉與蝦仁以黃金比例混合製作的燒賣。口感濕潤細嫩，入口肉汁四溢。",
-        "ru": "Свинина и креветки в золотой пропорции.",
         "ko": "국산 돼지고기와 새우를 황금비로 혼합한 소매. 제대로 된 식감과 입안에 퍼지는 육즙이 특징입니다.",
         "de": "Shumai ist eine Mischung aus heimischem Schweinefleisch und Garnelen im Goldenen Schnitt. Es zeichnet sich durch seine feste Konsistenz und saftiges Fleisch aus, das sich im Mund verteilt.",
         "fr": "Shumai est un mélange de porc et de crevettes domestiques, composé du nombre d'or. Il se caractérise par sa texture ferme et sa viande juteuse qui s'étale dans la bouche.",
-        "es": "Shumai es una mezcla áurea de carne de cerdo y camarones nacionales. Se caracteriza por su textura firme y su carne jugosa que se esparce en la boca."
+        "es": "Shumai es una mezcla áurea de carne de cerdo y camarones nacionales. Se caracteriza por su textura firme y su carne jugosa que se esparce en la boca.",
+        "ru": "Свинина и креветки в золотой пропорции."
       },
       "ingredients": {
         "ja": "国産豚肉、海老",
@@ -4590,10 +4590,10 @@
             "en": "Pork & Shrimp Shumai",
             "zh-CN": "猪肉虾仁烧卖",
             "zh-TW": "豬肉蝦仁燒賣",
-            "ko": null,
-            "de": null,
-            "fr": null,
-            "es": null,
+            "ko": "돼지고기 새우 슈마이",
+            "de": "Shumai mit Schweinefleisch und Garnele",
+            "fr": "Shumai au porc et aux crevettes",
+            "es": "Shumai de cerdo y gambas",
             "ru": "Сумай со свининой и креветками"
           },
           "width": 550,
@@ -4643,11 +4643,11 @@
         "en": "Luxurious steamed crab dumplings.",
         "zh-CN": "蟹肉蒸饺，鲜美无比。",
         "zh-TW": "蟹肉蒸餃，鮮美無比。",
-        "ru": "Паровые пельмени с крабом.",
         "ko": "게의 맛이 담긴 호화로운 찐만두.",
         "de": "Krabbenfüllte Steamed Dumplings mit exquisiter Geschmack.",
         "fr": "De luxueuses boulettes cuites à la vapeur au goût de crabe.",
-        "es": "Lujosas albóndigas al vapor llenas de sabor a cangrejo."
+        "es": "Lujosas albóndigas al vapor llenas de sabor a cangrejo.",
+        "ru": "Паровые пельмени с крабом."
       },
       "ingredients": {
         "ja": "蟹肉、豚肉、片栗粉",
@@ -4727,11 +4727,11 @@
         "en": "Premium domestic pork, potato starch",
         "zh-CN": "日本产猪肉、淀粉",
         "zh-TW": "日本產豬肉、澱粉",
-        "ru": "Премиальная свинина, крахмал",
         "ko": "국산 명품돼지고기, 전분",
         "de": "Heimisches Markenschweinefleisch, Kartoffelstärke",
         "fr": "Porc de race locale, fécule de pomme de terre",
-        "es": "Cerdo nacional de raza selecta, fécula de patata"
+        "es": "Cerdo nacional de raza selecta, fécula de patata",
+        "ru": "Премиальная свинина, крахмал"
       },
       "allergens": [
         "小麦",
@@ -4745,10 +4745,10 @@
             "en": "Domestic Pork Xiaolongbao",
             "zh-CN": "国产猪肉小笼包",
             "zh-TW": "國產豬肉小籠包",
-            "ko": null,
-            "de": null,
-            "fr": null,
-            "es": null,
+            "ko": "국산 명품돼지 샤오롱바오",
+            "de": "Xiao-Long-Bao vom heimischen Markenschwein",
+            "fr": "Xiao Long Bao au porc de race locale",
+            "es": "Xiao Long Bao de cerdo nacional",
             "ru": "Сяолунбао с домашней свининой"
           },
           "width": 550,
@@ -4867,22 +4867,22 @@
         "en": "Steamed bun filled with sweet and savory homemade char siu.",
         "zh-CN": "叉烧包，甜咸适口。",
         "zh-TW": "叉燒包，甜鹹適口。",
-        "ru": "Паровая булочка с ча сиу.",
         "ko": "달콤한 수제 차슈를 감싼 포자.",
         "de": "Bao, eingewickelt in süßen und salzigen hausgemachten Saibling.",
         "fr": "Bao enveloppé dans du char siu maison sucré et salé.",
-        "es": "Bao envuelto en char siu casero dulce y salado."
+        "es": "Bao envuelto en char siu casero dulce y salado.",
+        "ru": "Паровая булочка с ча сиу."
       },
       "ingredients": {
         "ja": "自家製チャーシュー、中力粉、砂糖",
         "en": "Homemade char siu, flour, sugar",
         "zh-CN": "秘制叉烧、中筋面粉、糖",
         "zh-TW": "秘制叉燒、中筋麵粉、糖",
-        "ru": "Домашний ча сиу, мука, сахар",
         "ko": "",
         "de": "",
         "fr": "",
-        "es": ""
+        "es": "",
+        "ru": "Домашний ча сиу, мука, сахар"
       },
       "allergens": [],
       "images": [
@@ -4940,11 +4940,11 @@
         "en": "Spareribs steamed with black bean sauce.",
         "zh-CN": "豉汁蒸排骨。",
         "zh-TW": "豉汁蒸排骨。",
-        "ru": "Рёбрышки на пару с соусом из чёрных бобов.",
         "ko": "콩의 맛이 향기로운 뼈가 달린 예비 갈비.",
         "de": "Spareribs mit Knochen und dem Geschmack von Bohnentrommeln.",
         "fr": "Côtes levées avec os au goût de tambour de haricots.",
-        "es": "Costillas de cerdo con hueso y sabor a tambor de frijol."
+        "es": "Costillas de cerdo con hueso y sabor a tambor de frijol.",
+        "ru": "Рёбрышки на пару с соусом из чёрных бобов."
       },
       "ingredients": {
         "ja": "豚スペアリブ、豆鼓",
@@ -5005,11 +5005,11 @@
         "en": "Chef's recommendation. Steamed with medicinal herbs.",
         "zh-CN": "林师傅推荐。药膳蒸制。",
         "zh-TW": "林師傅推薦。藥膳蒸製。",
-        "ru": "Рекомендация шефа. На пару с травами.",
         "ko": "하야시 씨의 추천. 약선의 향기가 감도는 일품.",
         "de": "Empfohlen von Herrn Hayashi. Ein Gericht mit medizinischem Aroma.",
         "fr": "Recommandé par M. Hayashi. Un plat à l'arôme médicinal.",
-        "es": "Recomendado por el Sr. Hayashi. Un plato con aroma medicinal."
+        "es": "Recomendado por el Sr. Hayashi. Un plato con aroma medicinal.",
+        "ru": "Рекомендация шефа. На пару с травами."
       },
       "ingredients": {
         "ja": "海老、豚肉、虫草花、党参",
@@ -5025,7 +5025,18 @@
       "allergens": [],
       "images": [
         {
-          "src": "/images/dish/yakusho-mushi-3e5487f119a66cfc.png"
+          "src": "/images/dish/yakusho-mushi-3e5487f119a66cfc.png",
+          "alt": {
+            "ja": "海老と豚肉の薬膳蒸し",
+            "en": "Herbal Shrimp & Pork",
+            "zh-CN": "虾仁猪肉药膳蒸",
+            "zh-TW": "蝦仁豬肉藥膳蒸",
+            "ko": "새우·돼지 약선 찜",
+            "de": "Gedämpftes mit Garnele, Schweinefleisch und Kräutern",
+            "fr": "Vapeur de crevettes et porc aux herbes médicinales",
+            "es": "Vapor de gambas y cerdo con hierbas medicinales",
+            "ru": "Паровые креветки с травами"
+          }
         }
       ],
       "tags": [],
@@ -5059,11 +5070,11 @@
         "en": "Sticky rice wrapped in lotus leaf.",
         "zh-CN": "荷叶糯米鸡。",
         "zh-TW": "荷葉糯米雞。",
-        "ru": "Липкий рис в листе лотоса.",
         "ko": "연꽃잎의 향기가 옮겨진 떡의 치마키.",
         "de": "Ein zäher Reiskuchen mit dem Duft von Lotusblättern.",
         "fr": "Un gâteau de riz moelleux au parfum de feuilles de lotus.",
-        "es": "Un pastel de arroz masticable con aroma a hojas de loto."
+        "es": "Un pastel de arroz masticable con aroma a hojas de loto.",
+        "ru": "Липкий рис в листе лотоса."
       },
       "ingredients": {
         "ja": "もち米、鶏肉、蓮の葉",
@@ -5124,11 +5135,11 @@
         "en": "Handmade steamed dumplings with chives and shrimp.",
         "zh-CN": "韭菜虾仁手工蒸饺。",
         "zh-TW": "韭菜蝦仁手工蒸餃。",
-        "ru": "Ручные паровые пельмени с луком и креветками.",
         "ko": "부추와 새우의 맛이 담긴 수제 찐 만두.",
         "de": "Handgemachte gedämpfte Teigtaschen gefüllt mit dem Geschmack von Schnittlauch und Garnelen.",
         "fr": "Dumplings cuits à la vapeur à la main, remplis de saveur de ciboulette et de crevettes.",
-        "es": "Empanadillas hechas a mano al vapor rellenas del sabor de cebollino y camarones."
+        "es": "Empanadillas hechas a mano al vapor rellenas del sabor de cebollino y camarones.",
+        "ru": "Ручные паровые пельмени с луком и креветками."
       },
       "ingredients": {
         "ja": "海老、ニラ、片栗粉",
@@ -5150,10 +5161,10 @@
             "en": "Steamed Chive & Shrimp Dumplings",
             "zh-CN": "韭菜鲜虾饺",
             "zh-TW": "韭菜鮮蝦餃",
-            "ko": null,
-            "de": null,
-            "fr": null,
-            "es": null,
+            "ko": "부추 새우 찐 교자",
+            "de": "Gedämpfte Teigtaschen mit Garnele und Schnittlauch",
+            "fr": "Raviolis vapeur aux crevettes et ciboule",
+            "es": "Empanadillas al vapor de gambas y cebollino",
             "ru": "Паровые пельмени с чесночным луком и креветками"
           },
           "width": 550,
@@ -5230,10 +5241,10 @@
             "en": "Turnip Cake",
             "zh-CN": "萝卜糕",
             "zh-TW": "蘿蔔糕",
-            "ko": null,
-            "de": null,
-            "fr": null,
-            "es": null,
+            "ko": "무 케이크",
+            "de": "Rettichkuchen (Daikon-Mochi)",
+            "fr": "Gâteau de daikon",
+            "es": "Pastel de rábano (daikon)",
             "ru": "Пирог с редькой"
           },
           "width": 658,
@@ -5282,22 +5293,22 @@
         "en": "Pan-fried chives and shrimp dumplings.",
         "zh-CN": "煎韭菜虾饺。",
         "zh-TW": "煎韭菜蝦粿。",
-        "ru": "Жареные пельмени с луком и креветками.",
         "ko": "부추와 새우의 고소한 구운 만두.",
         "de": "Knusprig gebratene Teigtaschen mit Schnittlauch und Garnele.",
         "fr": "Raviolis poêlés aux crevettes et à la ciboule, bien croustillants.",
-        "es": "Empanadillas a la plancha con gambas y cebollino."
+        "es": "Empanadillas a la plancha con gambas y cebollino.",
+        "ru": "Жареные пельмени с луком и креветками."
       },
       "ingredients": {
         "ja": "海老、ニラ、餃子の皮",
         "en": "Shrimp, chives, gyoza wrappers",
         "zh-CN": "虾仁、韭菜、饺子皮",
         "zh-TW": "蝦仁、韭菜、餃子皮",
-        "ru": "Креветки, лук-батун, оболочки",
         "ko": "새우, 부추, 만두피",
         "de": "Garnele, Schnittlauch, Teigblätter",
         "fr": "Crevettes, ciboule, feuilles de ravioli",
-        "es": "Gambas, cebollino, obleas de empanadilla"
+        "es": "Gambas, cebollino, obleas de empanadilla",
+        "ru": "Креветки, лук-батун, оболочки"
       },
       "allergens": [
         "小麦",
@@ -5358,11 +5369,11 @@
         "en": "Crispy handmade fried gyoza.",
         "zh-CN": "手工炸饺子，外酥里嫩。",
         "zh-TW": "手工炸餃子，外酥裡嫩。",
-        "ru": "Хрустящие ручные жареные гёдза.",
         "ko": "바삭바삭한 옷에 싸인 수제 튀김 만두.",
         "de": "Handgefertigte frittierte Teigtaschen im knusprigen Teigmantel.",
         "fr": "Dumplings frits faits à la main, enveloppés dans une pâte croustillante.",
-        "es": "Empanadillas fritas hechas a mano envueltas en masa crujiente."
+        "es": "Empanadillas fritas hechas a mano envueltas en masa crujiente.",
+        "ru": "Хрустящие ручные жареные гёдза."
       },
       "ingredients": {
         "ja": "豚肉、海老、餃子の皮",
@@ -5419,11 +5430,11 @@
         "en": "Shrimp wrapped in yuba sheets and deep-fried. Crispy outside, plump inside.",
         "zh-CN": "腐皮包裹虾仁炸制，外酥里弹。",
         "zh-TW": "腐皮包裹蝦仁炸制，外酥裡彈。",
-        "ru": "Креветки в тофу-супе, обжаренные во фритюре.",
         "ko": "유바에서 새우를 감싼 튀김. 밖은 바삭바삭, 안은 뿌리뿌리.",
         "de": "Frühlingsrollen mit Garnelen, in Tofu-Haut gewickelt und frittiert. Außen knusprig und innen prall.",
         "fr": "Rouleaux de printemps aux crevettes enveloppés dans une peau de tofu et frits. Croustillant à l'extérieur et dodu à l'intérieur.",
-        "es": "Rollitos de primavera con camarones envueltos en piel de tofu y fritos. Crujientes por fuera y regordetas por dentro."
+        "es": "Rollitos de primavera con camarones envueltos en piel de tofu y fritos. Crujientes por fuera y regordetas por dentro.",
+        "ru": "Креветки в тофу-супе, обжаренные во фритюре."
       },
       "ingredients": {
         "ja": "海老、湯葉、パクチー、春巻の皮",
@@ -5445,10 +5456,10 @@
             "en": "Shrimp & Beancurd Roll",
             "zh-CN": "腐皮芫荽春卷",
             "zh-TW": "腐皮蕪荽春卷",
-            "ko": null,
-            "de": null,
-            "fr": null,
-            "es": null,
+            "ko": "새우 두부껍질 봄롤",
+            "de": "Frittierte Frühlingsrollen mit Garnele im Yuba-Teig",
+            "fr": "Rouleaux de printemps frits aux crevettes et yuba",
+            "es": "Rollitos de primavera fritos con gambas y yuba",
             "ru": "Спринг-ролл с креветками и тофу-супой"
           },
           "width": 550,
@@ -5498,11 +5509,11 @@
         "en": "Spring rolls with irresistible bouncy shrimp texture.",
         "zh-CN": "弹牙虾肉春卷，口感绝佳。",
         "zh-TW": "彈牙蝦肉春卷，口感絕佳。",
-        "ru": "Спринг-роллы с нежными креветками.",
         "ko": "새우 새우의 식감이 견딜 수없는 춘권.",
         "de": "Frühlingsrollen mit einer unwiderstehlichen Garnelentextur.",
         "fr": "Rouleaux de printemps à la texture irrésistible de crevettes.",
-        "es": "Rollitos primavera con una irresistible textura de gamba."
+        "es": "Rollitos primavera con una irresistible textura de gamba.",
+        "ru": "Спринг-роллы с нежными креветками."
       },
       "ingredients": {
         "ja": "海老、豚肉、春巻の皮",
@@ -5571,11 +5582,11 @@
         "en": "Chewy fried dumplings with five kinds of filling.",
         "zh-CN": "外糯内鲜的五味炸饺。",
         "zh-TW": "外糯內鮮的五味炸餃。",
-        "ru": "Жареные жевательные пельмени с пятью начинками.",
         "ko": "떡의 ​​껍질에 오목재가 들어간 튀김 만두.",
         "de": "Gebratene Gyoza mit zäher Haut und Gomoku-Zutaten.",
         "fr": "Gyoza frit avec peau moelleuse et ingrédients gomoku.",
-        "es": "Gyoza frita con piel masticable e ingredientes de gomoku."
+        "es": "Gyoza frita con piel masticable e ingredientes de gomoku.",
+        "ru": "Жареные жевательные пельмени с пятью начинками."
       },
       "ingredients": {
         "ja": "もち米粉、砂糖、ピーナッツ",
@@ -5591,7 +5602,18 @@
       "allergens": [],
       "images": [
         {
-          "src": "/images/dish/ensui-gyoza-426df2f0a9ba1275.png"
+          "src": "/images/dish/ensui-gyoza-426df2f0a9ba1275.png",
+          "alt": {
+            "ja": "揚げ五目もち",
+            "en": "Fried Five-Flavor Mochi",
+            "zh-CN": "咸水饺",
+            "zh-TW": "咸水餃",
+            "ko": "오색 찹쌀 경단 튀김",
+            "de": "Frittierte Klebreisbällchen mit fünf Zutaten",
+            "fr": "Boulettes de riz gluant frites aux cinq ingrédients",
+            "es": "Bolitas de arroz glutinoso fritas con cinco ingredientes",
+            "ru": "Жареные рисовые клецки с пятью вкусами"
+          }
         }
       ],
       "tags": [],
@@ -5633,11 +5655,11 @@
         "en": "Crispy spring rolls with five kinds of filling.",
         "zh-CN": "什锦炸春卷，酥脆可口。",
         "zh-TW": "什錦炸春卷，酥脆可口。",
-        "ru": "Хрустящие спринг-роллы.",
         "ko": "바삭바삭한 옷에 오목재가 담긴 춘권.",
         "de": "Frühlingsrollen gefüllt mit Gomoku-Topping in einem knusprigen Teig.",
         "fr": "Rouleaux de printemps remplis de garnitures de gomoku dans une pâte croustillante.",
-        "es": "Rollitos de primavera rellenos con aderezos de gomoku en una masa crujiente."
+        "es": "Rollitos de primavera rellenos con aderezos de gomoku en una masa crujiente.",
+        "ru": "Хрустящие спринг-роллы."
       },
       "ingredients": {
         "ja": "豚肉、エビ、筍、 春巻の皮",
@@ -5659,10 +5681,10 @@
             "en": "Spring Rolls",
             "zh-CN": "什锦炸春卷",
             "zh-TW": "什錦炸春卷",
-            "ko": null,
-            "de": null,
-            "fr": null,
-            "es": null,
+            "ko": "오색 봄롤",
+            "de": "Frühlingsrollen mit fünf Zutaten",
+            "fr": "Rouleaux de printemps aux cinq ingrédients",
+            "es": "Rollitos de primavera de cinco ingredientes",
             "ru": "Спринг-роллы"
           },
           "width": 550,
@@ -5731,7 +5753,18 @@
       "allergens": [],
       "images": [
         {
-          "src": "/images/dish/age-wonton-ae6eff019303ee8d.png"
+          "src": "/images/dish/age-wonton-ae6eff019303ee8d.png",
+          "alt": {
+            "ja": "名物揚げワンタン",
+            "en": "Signature Fried Wontons",
+            "zh-CN": "招牌炸云吞",
+            "zh-TW": "招牌炸雲吞",
+            "ko": "대표 튀김 완탕",
+            "de": "Spezialität: frittierte Wantans",
+            "fr": "Spécialité : wontons frits",
+            "es": "Especialidad: wontones fritos",
+            "ru": "Фирменные жареные вонтон"
+          }
         }
       ],
       "tags": [],
@@ -5772,11 +5805,11 @@
         "en": "The perfect balance of saltiness and sweetness, a unique flavor of Manyoken",
         "zh-CN": "盐香与甘甜完美融合，体验万叶轩的独特风味",
         "zh-TW": "鹽香與甘甜完美融合，體驗萬葉軒的獨特風味",
-        "ru": "Идеальный баланс солености и сладости, уникальный вкус Manyoken",
         "ko": "소금기의 고소함과 단맛이 녹아 만엽채 특유의 맛",
         "de": "Eine Kombination aus salzigem Aroma und Süße, die es nur bei Manyoken gibt.",
         "fr": "Une combinaison d'arôme salé et de douceur unique à Manyoken.",
-        "es": "Una combinación de aroma salado y dulzura exclusiva de Manyoken."
+        "es": "Una combinación de aroma salado y dulzura exclusiva de Manyoken.",
+        "ru": "Идеальный баланс солености и сладости, уникальный вкус Manyoken"
       },
       "ingredients": {
         "ja": "鶏むね肉、長ネギ、生姜、ごま油",
@@ -5792,7 +5825,18 @@
       "allergens": [],
       "images": [
         {
-          "src": "/images/dish/zensai-548d13a54e6f2316.png"
+          "src": "/images/dish/zensai-548d13a54e6f2316.png",
+          "alt": {
+            "ja": "前菜の盛り合わせ",
+            "en": "Assorted Cold Dishes",
+            "zh-CN": "冷盘拼盘",
+            "zh-TW": "冷盤拼盤",
+            "ko": "전채 모둠",
+            "de": "Vorspeisenplatte",
+            "fr": "Assiette d’entrées",
+            "es": "Surtido de entrantes",
+            "ru": "Разнообразные холодные блюда"
+          }
         }
       ],
       "tags": [],
@@ -5825,11 +5869,11 @@
         "en": "Tender and non-greasy, infused with scallion oil, taste the classic Cantonese cuisine.",
         "zh-CN": "嫩滑不腻，葱油浸润，品尝粤菜经典。",
         "zh-TW": "嫩滑不膩，蔥油浸潤，品嚐粵菜經典。",
-        "ru": "Нежное и нежирное, пропитано луковым маслом, вкусите классику кантонской кухни",
         "ko": "부드럽고 기름기 없이 파기름 향이 배어든 광둥 요리의 스테디셀러.",
         "de": "Zart, nicht fettend und mit Frühlingszwiebelöl getränkt, ist dies ein klassisches kantonesisches Gericht.",
         "fr": "Tendre, non gras et imbibé d’huile d’oignon vert, c’est un plat cantonais classique.",
-        "es": "Tierno, no grasoso y empapado con aceite de cebolla verde, este es un plato cantonés clásico."
+        "es": "Tierno, no grasoso y empapado con aceite de cebolla verde, este es un plato cantonés clásico.",
+        "ru": "Нежное и нежирное, пропитано луковым маслом, вкусите классику кантонской кухни"
       },
       "ingredients": {
         "ja": "鶏むね肉、長ネギ、生姜、ごま油",
@@ -5845,7 +5889,18 @@
       "allergens": [],
       "images": [
         {
-          "src": "/images/dish/mushi-tori-eb63cbffa480d3df.png"
+          "src": "/images/dish/mushi-tori-eb63cbffa480d3df.png",
+          "alt": {
+            "ja": "蒸し鶏の冷菜",
+            "en": "Poached Chicken",
+            "zh-CN": "葱油白切鸡",
+            "zh-TW": "蔥油白切雞",
+            "ko": "찐 닭고기 냉채",
+            "de": "Gedämpftes Huhn, kalt serviert",
+            "fr": "Poulet vapeur en salade froide",
+            "es": "Pollo al vapor en ensalada fría",
+            "ru": "Паровая курица с луковым соусом"
+          }
         }
       ],
       "tags": [],
@@ -5878,11 +5933,11 @@
         "en": "Spicy Sichuan-style chicken dish. Aromatic and delicious, perfect for rice.",
         "zh-CN": "麻辣鲜香的四川风味鸡肉料理，香气扑鼻，是搭配米饭的绝佳选择。",
         "zh-TW": "麻辣鮮香的四川風味雞肉料理，香氣撲鼻，是搭配米飯的絕佳選擇。",
-        "ru": "Острое блюдо в сичуанском стиле. Ароматное и вкусное, идеально подходит для риса.",
         "ko": "매운 매운 사천풍 닭고기 요리. 고소하고 밥이 맛있는 일품",
         "de": "Würziges Sichuan-Hühnchengericht. Ein duftendes Gericht, das gut zu Reis passt",
         "fr": "Plat de poulet épicé du Sichuan. Un plat parfumé qui se marie bien avec le riz",
-        "es": "Plato de pollo picante de Sichuan. Un plato fragante que combina bien con el arroz."
+        "es": "Plato de pollo picante de Sichuan. Un plato fragante que combina bien con el arroz.",
+        "ru": "Острое блюдо в сичуанском стиле. Ароматное и вкусное, идеально подходит для риса."
       },
       "ingredients": {
         "ja": "鶏むね肉、長ネギ、生姜、ごま油",
@@ -5898,7 +5953,18 @@
       "allergens": [],
       "images": [
         {
-          "src": "/images/dish/shisentori-243b2dbcd09072f9.png"
+          "src": "/images/dish/shisentori-243b2dbcd09072f9.png",
+          "alt": {
+            "ja": "鶏肉と彩野菜の四川仕立て",
+            "en": "chicken and colourful vegetables in Sichuan style",
+            "zh-CN": "辣子鸡",
+            "zh-TW": "四川辣子雞",
+            "ko": "닭고기와 채소 사천식",
+            "de": "Huhn mit buntem Gemüse nach Sichuan-Art",
+            "fr": "Poulet et légumes à la sichuanaise",
+            "es": "Pollo y verduras al estilo de Sichuan",
+            "ru": "Курица и овощи в сичуанском стиле"
+          }
         }
       ],
       "tags": [],
@@ -5931,11 +5997,11 @@
         "en": "Unique color and flavor created by a special manufacturing process. A deep and precious culinary experience.",
         "zh-CN": "独特的制作工艺造就了其特有的色泽和风味，带来深邃而珍贵的美食体验。",
         "zh-TW": "獨特的製作工藝造就了其特有的色泽和風味，帶來深邃而珍貴的美食體驗。",
-        "ru": "Уникальный цвет и вкус, созданные специальным способом производства. Глубокий и ценный кулинарный опыт.",
         "ko": "독특한 제법에 의해 태어나는 특유의 색과 풍미가 매력의 피탄. 맛있고 귀중한 맛 체험.",
         "de": "Pitan ist bekannt für seine einzigartige Farbe und seinen einzigartigen Geschmack, der durch eine einzigartige Herstellungsmethode entsteht. Eine köstliche und wertvolle Erfahrung.",
         "fr": "Pitan est connu pour sa couleur et sa saveur uniques produites grâce à une méthode de fabrication unique. Une expérience délicieuse et précieuse.",
-        "es": "Pitan es conocido por su color y sabor únicos producidos mediante un método de fabricación único. Una experiencia deliciosa y valiosa."
+        "es": "Pitan es conocido por su color y sabor únicos producidos mediante un método de fabricación único. Una experiencia deliciosa y valiosa.",
+        "ru": "Уникальный цвет и вкус, созданные специальным способом производства. Глубокий и ценный кулинарный опыт."
       },
       "ingredients": {
         "ja": "ピータン、ごま油",
@@ -5951,7 +6017,18 @@
       "allergens": [],
       "images": [
         {
-          "src": "/images/dish/piitan-626d855ab761c72d.png"
+          "src": "/images/dish/piitan-626d855ab761c72d.png",
+          "alt": {
+            "ja": "ピータン",
+            "en": "p’i-tan",
+            "zh-CN": "皮蛋",
+            "zh-TW": "皮蛋",
+            "ko": "피단",
+            "de": "Tausendjähriges Ei",
+            "fr": "Œuf de cent ans",
+            "es": "Huevo centenario",
+            "ru": "Пидан"
+          }
         }
       ],
       "tags": [
@@ -5986,11 +6063,11 @@
         "en": "Homemade char siu by our chef.",
         "zh-CN": "店主精心制作的自制叉烧。",
         "zh-TW": "店主精心製作的自製叉燒。",
-        "ru": "Домашний ча сиу от шефа.",
         "ko": "가게 주인이 정성스럽게 만드는 수제 차슈.",
         "de": "Hausgemachter Char Siu, vom Eigentümer mit großer Sorgfalt zubereitet.",
         "fr": "Char siu fait maison réalisé avec beaucoup de soin par le propriétaire.",
-        "es": "Char siu casero elaborado con mucho mimo por el propietario."
+        "es": "Char siu casero elaborado con mucho mimo por el propietario.",
+        "ru": "Домашний ча сиу от шефа."
       },
       "ingredients": {
         "ja": "国産豚肩ロース、醤油、オイスターソース、蜂蜜",
@@ -6006,7 +6083,18 @@
       "allergens": [],
       "images": [
         {
-          "src": "/images/dish/chashu-5d1449fe59b96688.png"
+          "src": "/images/dish/chashu-5d1449fe59b96688.png",
+          "alt": {
+            "ja": "自家製チャーシュー",
+            "en": "Homemade Char Siu",
+            "zh-CN": "自制叉烧",
+            "zh-TW": "自製叉燒",
+            "ko": "수제 차슈",
+            "de": "Hausgemachtes Char-Siu",
+            "fr": "Porc laqué maison",
+            "es": "Cerdo asado casero",
+            "ru": "Домашний ча сиу"
+          }
         }
       ],
       "tags": [],
@@ -6039,11 +6127,11 @@
         "en": "A classic dish with addictive crispy texture.",
         "zh-CN": "口感爽脆、让人回味无穷的经典小菜。",
         "zh-TW": "口感爽脆、讓人回味無窮的經典小菜。",
-        "ru": "Классическая закуска с хрустящей текстурой.",
         "ko": "샤키샤키로 한 식감이 버릇이 되는 정평의 요리입니다.",
         "de": "Dies ist ein klassisches Gericht mit einer süchtig machenden knusprigen Textur.",
         "fr": "C'est un plat classique à la texture croustillante addictive.",
-        "es": "Se trata de un plato clásico con una textura crujiente adictiva."
+        "es": "Se trata de un plato clásico con una textura crujiente adictiva.",
+        "ru": "Классическая закуска с хрустящей текстурой."
       },
       "ingredients": {
         "ja": "搾菜、調味料",
@@ -6088,11 +6176,11 @@
         "en": "Crispy jellyfish salad with a refreshing taste.",
         "zh-CN": "口感爽脆、风味清淡的凉菜",
         "zh-TW": "口感爽脆、風味清淡的涼菜",
-        "ru": "Хрустящий салат из медуз с освежающим вкусом",
         "ko": "샤키샤키로 한 식감과 상쾌한 맛이 인기의 차가운 채소",
         "de": "Ein beliebtes kaltes Gericht mit knuspriger Textur und erfrischendem Geschmack.",
         "fr": "Un plat froid populaire avec une texture croquante et un goût rafraîchissant.",
-        "es": "Un plato frío popular con una textura crujiente y un sabor refrescante."
+        "es": "Un plato frío popular con una textura crujiente y un sabor refrescante.",
+        "ru": "Хрустящий салат из медуз с освежающим вкусом"
       },
       "ingredients": {
         "ja": "クラゲ、ごま油",
@@ -6138,11 +6226,11 @@
         "en": "A delicious stir-fried dish with a rich crab meat sauce.",
         "zh-CN": "浓郁的蟹肉酱与西兰花完美搭配，是一道绝品煮制料理。",
         "zh-TW": "濃郁的蟹肉醬與西蘭花完美搭配，是一道絕品煮制料理。",
-        "ru": "Богатый крабовый соус, хорошо сочетающийся с брокколи, - это изысканное тушёное блюдо.",
         "ko": "농후한 게 고기의 앙이 브로콜리에 잘 어울리는, 일품의 삶은 요리",
         "de": "Ein exquisiter Eintopf mit reichhaltiger Krabbenfleischsauce, der gut zu Brokkoli passt.",
         "fr": "Un ragoût exquis avec une riche sauce à la chair de crabe qui se marie bien avec le brocoli.",
-        "es": "Un exquisito guiso con rica salsa de carne de cangrejo que combina muy bien con el brócoli."
+        "es": "Un exquisito guiso con rica salsa de carne de cangrejo que combina muy bien con el brócoli.",
+        "ru": "Богатый крабовый соус, хорошо сочетающийся с брокколи, - это изысканное тушёное блюдо."
       },
       "ingredients": {
         "ja": "ブロッコリー、蟹肉、醤油",
@@ -6187,11 +6275,11 @@
         "en": "A flavorful stir-fried dish with crispy squid and seasonal vegetables.",
         "zh-CN": "爽嫩劲道的鱿鱼搭配时蔬翻炒，风味独特。",
         "zh-TW": "爽嫩勁道的鯊魚搭配時蔬翻炒，風味獨特。",
-        "ru": "Вкусное жареное блюдо с хрустящим кальмаром и сезонными овощами.",
         "ko": "코리코리 오징어와 야채를 볶은 풍미가 풍부한 일품",
         "de": "Ein schmackhaftes Gericht aus knusprigem Tintenfisch und gebratenem Gemüse.",
         "fr": "Un plat savoureux à base de calamars croquants et de légumes sautés.",
-        "es": "Un plato sabroso elaborado con calamares crujientes y verduras salteadas."
+        "es": "Un plato sabroso elaborado con calamares crujientes y verduras salteadas.",
+        "ru": "Вкусное жареное блюдо с хрустящим кальмаром и сезонными овощами."
       },
       "ingredients": {
         "ja": "季節の野菜、油、塩",
@@ -6236,11 +6324,11 @@
         "en": "A refreshing stir-fried dish made with seasonal vegetables.",
         "zh-CN": "用时令蔬菜制作的清爽小炒。",
         "zh-TW": "用時令蔬菜製作的清爽小炒。",
-        "ru": "Освежающее жареное блюдо из сезонных овощей.",
         "ko": "계절 야채를 사용한 깔끔한 볶음",
         "de": "Erfrischende Pfannengerichte mit Gemüse der Saison",
         "fr": "Sauté rafraîchissant aux légumes de saison",
-        "es": "Sofrito refrescante con verduras de temporada"
+        "es": "Sofrito refrescante con verduras de temporada",
+        "ru": "Освежающее жареное блюдо из сезонных овощей."
       },
       "ingredients": {
         "ja": "季節の野菜、油、塩",
@@ -6262,10 +6350,10 @@
             "en": "Spicy Stir-fried Squid with Seasonal Vegetables",
             "zh-CN": "辣炒鱿鱼配时蔬",
             "zh-TW": "辣炒鯊魚配時蔬",
-            "ko": null,
-            "de": null,
-            "fr": null,
-            "es": null,
+            "ko": "오징어 채소 매운 볶음",
+            "de": "Scharf gebratener Tintenfisch mit Gemüse",
+            "fr": "Encornet sauté épicé aux légumes",
+            "es": "Calamar salteado picante con verduras",
             "ru": "Острый жареный кальмар с сезонными овощами"
           },
           "width": 1920,
@@ -6353,11 +6441,11 @@
         "en": "A delicious stir-fry of shrimp and eggs.",
         "zh-CN": "虾仁和鸡蛋的绝妙炒制。",
         "zh-TW": "蝦仁和雞蛋的絕妙炒製。",
-        "ru": "Вкусное жареное блюдо из креветок и яиц.",
         "ko": "새우와 계란의 일품 볶음.",
         "de": "Ausgezeichnete gebratene Garnelen und Eier.",
         "fr": "Excellents crevettes sautées et œuf.",
-        "es": "Excelentes camarones salteados y huevo."
+        "es": "Excelentes camarones salteados y huevo.",
+        "ru": "Вкусное жареное блюдо из креветок и яиц."
       },
       "ingredients": {
         "ja": "海老、玉子、レモン、マヨネーズ",
@@ -6404,11 +6492,11 @@
         "en": "Shrimp braised in chili sauce.",
         "zh-CN": "用辣酱炖煮的虾仁。",
         "zh-TW": "用辣醬燉煮的蝦仁。",
-        "ru": "Креветки тушёные в чили соусе.",
         "ko": "칠리소스로 완성한 새우 조림.",
         "de": "Gekochte Garnelen mit Chilisauce.",
         "fr": "Crevettes bouillies agrémentées de sauce chili.",
-        "es": "Camarones hervidos terminados con salsa de chile."
+        "es": "Camarones hervidos terminados con salsa de chile.",
+        "ru": "Креветки тушёные в чили соусе."
       },
       "ingredients": {
         "ja": "エビ、チリソース、玉子",
@@ -6455,11 +6543,11 @@
         "en": "Tender shrimp with silky scrambled eggs, rich in flavor, classic Cantonese home dish.",
         "zh-CN": "嫩滑虾仁配丝绸蛋花，风味浓郁，经典粤菜家常菜。",
         "zh-TW": "嫩滑蝦仁配絲滑蛋花，風味濃郁，經典粵菜家常菜。",
-        "ru": "Нежные креветки с нежной яичницей, богатый вкус, классическое блюдо кантонской кухни.",
         "ko": "프리프리의 새우와 푹신푹신 계란, 향기 풍부한 광동풍 단골 요리.",
         "de": "Ein klassisches kantonesisches Gericht mit dicken Garnelen und flauschigen Eiern, reich an Aroma.",
         "fr": "Un plat cantonais classique avec des crevettes dodues et des œufs moelleux, riche en arômes.",
-        "es": "Un plato cantonés clásico con camarones regordetes y huevos esponjosos, rico en aroma."
+        "es": "Un plato cantonés clásico con camarones regordetes y huevos esponjosos, rico en aroma.",
+        "ru": "Нежные креветки с нежной яичницей, богатый вкус, классическое блюдо кантонской кухни."
       },
       "ingredients": {
         "ja": "海老、卵、ネギ、塩、胡椒",
@@ -6481,10 +6569,10 @@
             "en": "Shrimp & Egg Stir-fry",
             "zh-CN": "虾仁滑蛋",
             "zh-TW": "滑蛋蝦仁",
-            "ko": null,
-            "de": null,
-            "fr": null,
-            "es": null,
+            "ko": "새우 계란 볶음",
+            "de": "Gebratene Garnelen mit Ei",
+            "fr": "Crevettes sautées aux œufs",
+            "es": "Gambas salteadas con huevo",
             "ru": "Яичница с креветками"
           },
           "width": 1920,
@@ -6623,11 +6711,11 @@
         "en": "Beef stir-fried with black pepper.",
         "zh-CN": "黑椒牛柳。",
         "zh-TW": "黑椒牛柳。",
-        "ru": "Говядина с чёрным перцем.",
         "ko": "검은 후추의 향기가 식욕을 돋우는 일품.",
         "de": "Ein appetitliches Gericht mit dem Aroma von schwarzem Pfeffer.",
         "fr": "Un plat appétissant à l'arôme de poivre noir.",
-        "es": "Un plato apetitoso con aroma a pimienta negra."
+        "es": "Un plato apetitoso con aroma a pimienta negra.",
+        "ru": "Говядина с чёрным перцем."
       },
       "ingredients": {
         "ja": "牛肉、黒胡椒、玉ねぎ、ピーマン、オイスターソース",
@@ -6673,11 +6761,11 @@
         "en": "Melt-in-your-mouth domestic pork belly.",
         "zh-CN": "入口即化的日式红烧肉。",
         "zh-TW": "入口即化的日式紅燒肉。",
-        "ru": "Тающая во рту томлёная свинина.",
         "ko": "끓여서 삶은 국산 돼지의 볶음.",
         "de": "Scharf gebratenes Schweineknochen aus der Heimat.",
         "fr": "Le porc de Hong Kong cuit au bain-marie avec un angle délicieux",
-        "es": "Asado de cerdo con hueso, cocinado en salsa espesa."
+        "es": "Asado de cerdo con hueso, cocinado en salsa espesa.",
+        "ru": "Тающая во рту томлёная свинина."
       },
       "ingredients": {
         "ja": "国産豚バラ、醤油、味醂、日本酒、砂糖",
@@ -6723,11 +6811,11 @@
         "en": "Popular vinegar pork with a sweet and sour sauce that gets addictive.",
         "zh-CN": "入口即化的日式醋烧肉。",
         "zh-TW": "入口即化的日式醋燒肉。",
-        "ru": "Тающая во рту томлёная свинина.",
         "ko": "새콤달콤한 소스가 버릇이 되는 인기 식초돼지",
         "de": "Scharfe, saure Sauce macht es zu einem unvergesslichen Geschmackserlebnis, dem beliebten Pökelfisch",
         "fr": "Sauce piquante et acide qui surprend, le porc aux vinaigres \n\nSteamed Pork Belly with Vinegar Sauce",
-        "es": "Tarta de vinagre con sabor a frutas cítricas, cerdo ahumado"
+        "es": "Tarta de vinagre con sabor a frutas cítricas, cerdo ahumado",
+        "ru": "Тающая во рту томлёная свинина."
       },
       "ingredients": {
         "ja": "国産豚バラ、醤油、黒酢/白酢、日本酒、砂糖",
@@ -6873,11 +6961,11 @@
         "en": "A classic shark fin soup with rich umami flavor.",
         "zh-CN": "素材的鲜美充分展现的经典鱼翅汤",
         "zh-TW": "素材的鮮美充分展現的经典魚翅湯",
-        "ru": "Классический суп из рыбьих плавников с богатым вкусом",
         "ko": "소재의 맛이 살아있는 스테디셀러 생선 수프",
         "de": "Fischklawensuppe mit einem klassischen Aroma",
         "fr": "Soupe de pattes de poisson fraîche et traditionnelle",
-        "es": "Sopa de pechuga de pescado fresco y sabroso"
+        "es": "Sopa de pechuga de pescado fresco y sabroso",
+        "ru": "Классический суп из рыбьих плавников с богатым вкусом"
       },
       "ingredients": {
         "ja": "ふかひれ",
@@ -6923,11 +7011,11 @@
         "en": "A classic seafood soup with rich umami flavor.",
         "zh-CN": "素材的鲜美充分展现的经典海鲜汤",
         "zh-TW": "素材的鮮美充分展現的经典海鲜湯",
-        "ru": "Классический суп из морепродуктов с богатым вкусом",
         "ko": "소재의 맛이 살아있는 클래식한 해산 스프",
         "de": "Die lebendige, traditionelle Meeresfrüchte-Suppe",
         "fr": "Potage de poisson traditionnel, conservant l'équilibre des saveurs des ingrédients frais.",
-        "es": "Sopa de mariscos con sabor a Hong Kong"
+        "es": "Sopa de mariscos con sabor a Hong Kong",
+        "ru": "Классический суп из морепродуктов с богатым вкусом"
       },
       "ingredients": {
         "ja": "海の幸",
@@ -6972,11 +7060,11 @@
         "en": "Premium seasoned bamboo shoots, chosen for texture and aroma.",
         "zh-CN": "讲究口感与香气的上品笋干，佐餐小菜。",
         "zh-TW": "講究口感與香氣的上品筍乾，佐餐小菜。",
-        "ru": "Бамбуковые побеги премиум-класса — текстура и аромат.",
         "ko": "식감과 향기를 고집한 극상의 멘마. 젓가락 휴식.",
         "de": "Ein exzellentes Dimsum, geschmackvoll zubereitet und mit viel Aroma. Bitte, denken Sie daran, sich die Zeit zu nehmen, es zu genießen.",
         "fr": "Dim sum élégant, savoureux et parfumé, préparé avec soin, pour être dégusté avec délice.",
-        "es": "Deliciosas momos con una textura y sabor extremadamente ricos, servidas para compartir."
+        "es": "Deliciosas momos con una textura y sabor extremadamente ricos, servidas para compartir.",
+        "ru": "Бамбуковые побеги премиум-класса — текстура и аромат."
       },
       "ingredients": {
         "ja": "メンマ、ごま油、醤油",
@@ -7021,11 +7109,11 @@
         "en": "Our chef's mapo tofu — a balance of numbing heat and spice.",
         "zh-CN": "店主坚持的麻婆豆腐，麻与辣的平衡。",
         "zh-TW": "店主堅持的麻婆豆腐，麻與辣的平衡。",
-        "ru": "Мапо-тофу от шефа: баланс жгучей остроты и аромата.",
         "ko": "가게 주인 엄선한 마파 두부. 가려움과 매운 맛의 균형을 즐기십시오.",
         "de": "Chef der Besitzerin besonderes Mäpao-Tofu. Ein perfektes Gleichgewicht zwischen Krämpfen und Scharfe.",
         "fr": "Une délicieuse préparation de tofu aux choux, préparée spécialement par notre propriétaire, offrant un équilibre parfait entre la toux et la piquanté.",
-        "es": "Una deliciosa y especial Mopaodofu casera, con un perfecto equilibrio de picante y sabor."
+        "es": "Una deliciosa y especial Mopaodofu casera, con un perfecto equilibrio de picante y sabor.",
+        "ru": "Мапо-тофу от шефа: баланс жгучей остроты и аромата."
       },
       "ingredients": {
         "ja": "豆腐、挽肉、豆板醤、花椒、ねぎ",
@@ -7070,11 +7158,11 @@
         "en": "Shrimp and colorful vegetables finished Sichuan style.",
         "zh-CN": "虾仁与彩蔬以川味炒制。",
         "zh-TW": "蝦仁與彩蔬以川味炒製。",
-        "ru": "Креветки и овощи в сычуаньском стиле.",
         "ko": "새우와 색채를 사천풍으로 완성한 일품.",
         "de": "Gebratene Garnelen mit einer Vielzahl von farbenfrohen Gemüsesorten, serviert im Stil von Sichuan.",
         "fr": "Haricots de mer et légumes colorés à la mode de Sichuan.",
-        "es": "Cangrejo y verduras coloridas preparadas al estilo de Sichúan."
+        "es": "Cangrejo y verduras coloridas preparadas al estilo de Sichúan.",
+        "ru": "Креветки и овощи в сычуаньском стиле."
       },
       "ingredients": {
         "ja": "海老、パプリカ、ブロッコリー、四川風調味料",
@@ -7105,9 +7193,9 @@
       "oldPrice": 1500,
       "status": "available",
       "name": {
-        "zh-CN": "招牌酱油虾仁云吞面套餐",
         "ja": "名物醤油海老入りワンタン麺セット",
         "en": "Lunch Set ① - Specialty Soy Wonton Noodles with Shrimp",
+        "zh-CN": "招牌酱油虾仁云吞面套餐",
         "zh-TW": "招牌醬油蝦仁雲吞麵套餐",
         "ko": "대표 간장 새우 완탕면 세트",
         "de": "Wantan-Nudelsuppe mit Garnelen, Sojasoße",
@@ -7116,7 +7204,15 @@
         "ru": "Ланч-сет ① - Фирменная лапша вонтон с креветками"
       },
       "desc": {
-        "ja": "链路测试MARK00289"
+        "ja": "链路测试MARK00289",
+        "en": "",
+        "zh-CN": "",
+        "zh-TW": "",
+        "ko": "",
+        "de": "",
+        "fr": "",
+        "es": "",
+        "ru": ""
       },
       "ingredients": {
         "ja": "醤油ワンタン麺、海老ワンタン、チンゲン菜、スープ",
@@ -7138,10 +7234,10 @@
             "en": "Lunch Set ① - Specialty Soy Wonton Noodles with Shrimp",
             "zh-CN": "招牌酱油虾仁云吞面套餐",
             "zh-TW": "招牌醬油蝦仁雲吞麵套餐",
-            "ko": null,
-            "de": null,
-            "fr": null,
-            "es": null,
+            "ko": "대표 간장 새우 완탕면 세트",
+            "de": "Wantan-Nudelsuppe mit Garnelen, Sojasoße",
+            "fr": "Nouilles wonton aux crevettes, soja",
+            "es": "Fideos wonton con gambas, soja",
             "ru": "Ланч-сет ① - Фирменная лапша вонтон с креветками"
           },
           "width": 1600,
@@ -7215,10 +7311,10 @@
             "en": "Lunch Set ② - Specialty Salted Shrimp Wonton Noodles",
             "zh-CN": "招牌盐味虾仁云吞面套餐",
             "zh-TW": "招牌鹽味蝦仁雲吞麵套餐 ",
-            "ko": null,
-            "de": null,
-            "fr": null,
-            "es": null,
+            "ko": "대표 소금 새우 완탕면 세트",
+            "de": "Wantan-Nudelsuppe mit Garnelen, Salz",
+            "fr": "Nouilles wonton aux crevettes, sel",
+            "es": "Fideos wonton con gambas, sal",
             "ru": "Ланч-сет ② - Фирменная соленая лапша с креветками"
           },
           "width": 2289,
@@ -7587,10 +7683,10 @@
             "en": "Signature Shoyu Wonton Noodles",
             "zh-CN": "招牌酱油鲜虾云吞面",
             "zh-TW": "招牌醬油鮮蝦雲吞麵",
-            "ko": null,
-            "de": null,
-            "fr": null,
-            "es": null,
+            "ko": "대표 간장 새우 완탕면",
+            "de": "Spezialität: Wantan-Nudelsuppe mit Garnelen, Sojasoße",
+            "fr": "Spécialité : nouilles wonton aux crevettes, sauce soja",
+            "es": "Especialidad: fideos wonton con gambas en salsa de soja",
             "ru": "Вонтон с креветками в соевом бульоне"
           },
           "width": 550,
@@ -7656,10 +7752,10 @@
             "en": "Signature Shio Wonton Noodles",
             "zh-CN": "招牌盐味鲜虾云吞面",
             "zh-TW": "招牌鹹味鮮蝦雲吞麵",
-            "ko": null,
-            "de": null,
-            "fr": null,
-            "es": null,
+            "ko": "대표 소금 새우 완탕면",
+            "de": "Spezialität: Wantan-Nudelsuppe mit Garnelen, Salz",
+            "fr": "Spécialité : nouilles wonton aux crevettes, sel",
+            "es": "Especialidad: fideos wonton con gambas a la sal",
             "ru": "Вонтон с креветками в солёном бульоне"
           },
           "width": 550,
@@ -7725,10 +7821,10 @@
             "en": "Pork Belly Noodles",
             "zh-CN": "日式红烧肉面",
             "zh-TW": "日式紅燒肉麵",
-            "ko": null,
-            "de": null,
-            "fr": null,
-            "es": null,
+            "ko": "국산 돼지 삼겹조림 국수",
+            "de": "Nudelsuppe mit geschmortem Schweinebauch",
+            "fr": "Nouilles au porc braisé",
+            "es": "Fideos con panceta de cerdo estofada",
             "ru": "Лапша с томлёной свининой"
           },
           "width": 550,
@@ -7793,10 +7889,10 @@
             "en": "HK-style Beef Brisket Noodles",
             "zh-CN": "香港传统牛腩面",
             "zh-TW": "香港傳統牛腩麵",
-            "ko": null,
-            "de": null,
-            "fr": null,
-            "es": null,
+            "ko": "홍콩 전통 소고기 갈비 국수",
+            "de": "Nudelsuppe mit Rinderbrust nach Hongkong-Art",
+            "fr": "Nouilles à la poitrine de bœuf hongkongaise",
+            "es": "Fideos con falda de ternera al estilo de Hong Kong",
             "ru": "Традиционная гонконгская лапша с говядиной"
           },
           "width": 550,
@@ -7835,11 +7931,11 @@
         "en": "Rich tantan  noodles with sesame aroma.",
         "zh-CN": "芝麻香浓的担担面。",
         "zh-TW": "芝麻香濃的擔擔麵。",
-        "ru": "Тантан лапша с ароматом кунжута.",
         "ko": "참깨향기는 진한 담요면.",
         "de": "Hülsenfruchtsaft aromatisiertes dickes Tofu-Nudelgericht.",
         "fr": "Haricots verts au sésame croustillants, sauce piquante.",
-        "es": "Macadamia con aroma intenso y espeso noodles de tofu."
+        "es": "Macadamia con aroma intenso y espeso noodles de tofu.",
+        "ru": "Тантан лапша с ароматом кунжута."
       },
       "ingredients": {
         "ja": "豚挽肉、中華麺、胡麻ペースト、ラー油、チャーシュー",
@@ -7861,10 +7957,10 @@
             "en": "Tantan Noodles",
             "zh-CN": "担担面",
             "zh-TW": "擔擔麵",
-            "ko": null,
-            "de": null,
-            "fr": null,
-            "es": null,
+            "ko": "만요켄 탄탄면",
+            "de": "Manyoken-Tantanmen",
+            "fr": "Tantanmen Manyoken",
+            "es": "Tantanmen Manyoken",
             "ru": "Тантан лапша"
           },
           "width": 550,
@@ -7903,11 +7999,11 @@
         "en": "With wonton soup. Traditional Hong Kong beef brisket rice.",
         "zh-CN": "附云吞汤。香港传统牛腩饭。",
         "zh-TW": "附雲吞湯。香港傳統牛腩飯。",
-        "ru": "С супом вонтон. Традиционный рис с говядиной.",
         "ko": "원탄 수프 포함. 홍콩 전통의 소 장미 쌀.",
         "de": "Wunschsuppe beigefügt. Hongkong traditioneller Rinderblumenreis.",
         "fr": "Soupe au riz aux bœufs et aux fleurs de loto, traditionnel de Hong Kong.",
-        "es": "Sopa de prolongación incluida. Arroz de Hong Kong con barra de ternera."
+        "es": "Sopa de prolongación incluida. Arroz de Hong Kong con barra de ternera.",
+        "ru": "С супом вонтон. Традиционный рис с говядиной."
       },
       "ingredients": {
         "ja": "牛バラ煮込み、白飯、ワンタンスープ",
@@ -7929,10 +8025,10 @@
             "en": "HK-style Beef Brisket Rice",
             "zh-CN": "香港传统牛腩饭",
             "zh-TW": "香港傳統牛腩飯",
-            "ko": null,
-            "de": null,
-            "fr": null,
-            "es": null,
+            "ko": "홍콩 전통 소고기 갈비 덮밥",
+            "de": "Rinderbrust nach Hongkong-Art auf Reis",
+            "fr": "Poitrine de bœuf hongkongaise sur riz",
+            "es": "Falda de ternera al estilo de Hong Kong con arroz",
             "ru": "Традиционный гонконгский рис с говядиной"
           },
           "width": 550,
@@ -7971,11 +8067,11 @@
         "en": "Fried rice with homemade char siu. (Dinner only)",
         "zh-CN": "自制叉烧炒饭。（仅晚餐）",
         "zh-TW": "自製叉燒炒飯。（僅晚餐）",
-        "ru": "Жареный рис с домашним ча сиу. (Только ужин)",
         "ko": "수제 챠슈가 들어간 볶음밥. (저녁만)",
         "de": "Eigenmäßig zubereitete Char Siu-Fleischfrittata (abends nur)",
         "fr": "Riz frit aux char siu maison.",
-        "es": "Arroz frito con carne de carne asada casera."
+        "es": "Arroz frito con carne de carne asada casera.",
+        "ru": "Жареный рис с домашним ча сиу. (Только ужин)"
       },
       "ingredients": {
         "ja": "自家製チャーシュー、卵、ネギ、白飯",
@@ -8022,11 +8118,11 @@
         "en": "Seafood fried rice. ",
         "zh-CN": "海鲜炒饭。",
         "zh-TW": "海鮮炒飯。",
-        "ru": "Жареный рис с морепродуктами. ",
         "ko": "해물의 맛이 담긴 볶음밥.",
         "de": "Seetang mit frischen Zutaten, zart gebraten.",
         "fr": "Riz aux fruits de mer riche et aromatique.",
-        "es": "Arroz frito relleno de mariscos."
+        "es": "Arroz frito relleno de mariscos.",
+        "ru": "Жареный рис с морепродуктами. "
       },
       "ingredients": {
         "ja": "海老、イカ、卵、ネギ、白飯",
@@ -8073,11 +8169,11 @@
         "en": "Seafood congee. (Dinner only)",
         "zh-CN": "海鲜粥。（仅晚餐）",
         "zh-TW": "海鮮粥。（僅晚餐）",
-        "ru": "Рыбная каша. (Только ужин)",
         "ko": "해물의 국물이 스며든 죽. (저녁만)",
         "de": "Risotto mit Fischsauce, (nur Abendessen)",
         "fr": "Riz aux épicées aux fruits de mer (dîner uniquement)",
-        "es": "Arroz con salsa de mariscos empapado en una salsa marina. (Solo para la cena)"
+        "es": "Arroz con salsa de mariscos empapado en una salsa marina. (Solo para la cena)",
+        "ru": "Рыбная каша. (Только ужин)"
       },
       "ingredients": {
         "ja": "海老、イカ、白粥、生姜",
@@ -8124,11 +8220,11 @@
         "en": "Pork congee with preserved egg. ",
         "zh-CN": "皮蛋瘦肉粥。",
         "zh-TW": "皮蛋瘦肉粥。",
-        "ru": "Свиная каша с вековым яйцом. ",
         "ko": "피탄이 악센트의 돼지고기 죽.",
         "de": "Pieringer mit Akzent, ein Schweinefleischsuppe.",
         "fr": "Pête de porc avec accents de truffe.",
-        "es": "Pietan con el acento de cerdo."
+        "es": "Pietan con el acento de cerdo.",
+        "ru": "Свиная каша с вековым яйцом. "
       },
       "ingredients": {
         "ja": "国産豚、ピータン、白粥、ネギ",
@@ -8174,11 +8270,11 @@
         "en": "Clear-broth noodles topped with moist steamed chicken.",
         "zh-CN": "清澈汤底配嫩蒸鸡肉的一碗面。",
         "zh-TW": "清澈湯底配嫩蒸雞肉的一碗麵。",
-        "ru": "Лапша в прозрачном бульоне с нежной курицей на пару.",
         "ko": "촉촉하게 찐 닭고기를 얹은 맑은 스프 한 잔.",
         "de": "Ein leckeres Hühnerbrühen mit saftigem Hühnerfleisch und klarem Saft.",
         "fr": "Un bol de poulet cuit à la vapeur coulé dans une consommation claire.",
-        "es": "Un delicioso plato de pollo cocinado al vapor cubierto de una deliciosa sopa clara."
+        "es": "Un delicioso plato de pollo cocinado al vapor cubierto de una deliciosa sopa clara.",
+        "ru": "Лапша в прозрачном бульоне с нежной курицей на пару."
       },
       "ingredients": {
         "ja": "蒸し鶏、細麺、チンゲン菜、鶏スープ",
@@ -8224,11 +8320,11 @@
         "en": "Ten handmade shrimp wontons, skin and filling made in-house. Choose soy sauce or salt broth.",
         "zh-CN": "皮与馅皆手工制作的虾仁云吞十只，可选酱油或盐味汤底。",
         "zh-TW": "皮與餡皆手工製作的蝦仁雲吞十只，可選醬油或鹽味湯底。",
-        "ru": "Десять вонтонов с креветкой ручной работы. На выбор соевый или солевой бульон.",
         "ko": "가죽도 팥소도 손수 만든 새우 원단을 10개. 간장, 소금 중에서 선택할 수 있습니다.",
         "de": "Handgeformte Meeresfrüchtewontan mit 10 Stücken, ausgewählt nach Geschmack: Sojasauce und Salz.",
         "fr": "Paniers aux crevettes maison, 10 pièces. Choisissez parmi nos sauces soja et sel.",
-        "es": "Tarta de mariscos casera, con piel y relleno de mariscos, 10 unidades. Seleccionamos la salsa y el sal."
+        "es": "Tarta de mariscos casera, con piel y relleno de mariscos, 10 unidades. Seleccionamos la salsa y el sal.",
+        "ru": "Десять вонтонов с креветкой ручной работы. На выбор соевый или солевой бульон."
       },
       "ingredients": {
         "ja": "海老ワンタン10個、スープ、チンゲン菜、ねぎ",
