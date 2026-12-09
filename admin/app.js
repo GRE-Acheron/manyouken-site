@@ -1377,7 +1377,11 @@ function bindPublish() {
     try {
       const res = await api('/publish/status').catch(() => null);
       if (!res || !res.ok) {
-        if (statusBox) statusBox.innerHTML = `<span class="muted">无法读取构建状态：${esc(res?.error ?? '未知')}</span>`;
+        if (statusBox) {
+          statusBox.innerHTML = res?.error === 'GITHUB_STATUS_401'
+            ? '<span class="muted">发布已提交（GitHub commit 已生成）。读不到构建进度：GitHub token 缺 Actions 读取权限，这不影响内容，约 1–2 分钟后刷新前台确认。</span>'
+            : `<span class="muted">无法读取构建状态：${esc(res?.error ?? '未知')}</span>`;
+        }
         return;
       }
       paintStatus(res.run);
