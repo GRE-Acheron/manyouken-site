@@ -6194,12 +6194,28 @@
         "ru": "Медуза, кунжутное масло"
       },
       "allergens": [],
-      "images": [],
-      "tags": [
-        "逸品料理",
-        "冷菜"
+      "images": [
+        {
+          "src": "/images/dish/kurage-53bcdabd744d7011.png",
+          "alt": {
+            "ja": "クラゲのコリコリ冷菜",
+            "en": "Crispy Jellyfish Salad",
+            "zh-CN": "凉拌海蜇",
+            "zh-TW": "涼拌海蜇",
+            "ko": "해파리 냉채",
+            "de": "Quallensalat, knackig",
+            "fr": "Salade de méduse croquante",
+            "es": "Ensalada de medusa crujiente",
+            "ru": "Хрустящий салат из медуз"
+          }
+        }
       ],
-      "count": "",
+      "tags": [
+        "alg-sesame"
+      ],
+      "count": {
+        "ja": null
+      },
       "updatedAt": "2026-12-09"
     },
     {
@@ -6293,11 +6309,28 @@
         "ru": "Сезонные овощи, масло, соль"
       },
       "allergens": [],
-      "images": [],
-      "tags": [
-        "逸品料理"
+      "images": [
+        {
+          "src": "/images/dish/yasai-ab223e268771e0e5.png",
+          "alt": {
+            "ja": "中国季節野菜の炒め物",
+            "en": "Stir-fried Seasonal Vegetables",
+            "zh-CN": "时蔬小炒",
+            "zh-TW": "時蔬小炒",
+            "ko": "제철 중국 채소 볶음",
+            "de": "Gebratenes Saisongemüse nach chinesischer Art",
+            "fr": "Légumes de saison sautés à la chinoise",
+            "es": "Verduras de temporada salteadas al estilo chino",
+            "ru": "Жареные сезонные овощи"
+          }
+        }
       ],
-      "count": "",
+      "tags": [
+        "type-veg"
+      ],
+      "count": {
+        "ja": null
+      },
       "updatedAt": "2026-12-09"
     },
     {
@@ -6408,13 +6441,26 @@
         "ru": "Креветки, кальмар, сушёный гребешок, соус XO"
       },
       "allergens": [],
-      "images": [],
-      "tags": [
-        "逸品料理",
-        "海鮮",
-        "XO醤"
+      "images": [
+        {
+          "src": "/images/dish/xo-sauce-fa5a9e48ca5d5e3b.png",
+          "alt": {
+            "ja": "海の幸XO醤仕上げ",
+            "en": "XO Sauce Seafood",
+            "zh-CN": "XO酱炒海鲜",
+            "zh-TW": "XO醬炒海鮮",
+            "ko": "해물 XO소스 볶음",
+            "de": "Meeresfrüchte in XO-Sauce",
+            "fr": "Fruits de mer à la sauce XO",
+            "es": "Marisco en salsa XO",
+            "ru": "Морепродукты с соусом XO"
+          }
+        }
       ],
-      "count": "",
+      "tags": [],
+      "count": {
+        "ja": null
+      },
       "updatedAt": "2026-12-09"
     },
     {
@@ -6459,13 +6505,26 @@
         "ru": "Креветки, яйцо, лимон, майонез"
       },
       "allergens": [],
-      "images": [],
-      "tags": [
-        "逸品料理",
-        "玉子",
-        "マヨネーズ"
+      "images": [
+        {
+          "src": "/images/dish/mayunezu-421adabf3497dff8.png",
+          "alt": {
+            "ja": "エビレモン風味マヨネーズ",
+            "en": "Shrimp Lemon Mayonnaise",
+            "zh-CN": "虾仁柠檬蛋黄酱",
+            "zh-TW": "蝦仁檸檬蛋黃醬",
+            "ko": "새우 레몬 마요",
+            "de": "Garnelen in Zitronen-Mayonnaise",
+            "fr": "Crevettes à la mayonnaise au citron",
+            "es": "Gambas con mahonesa de limón",
+            "ru": "Креветки с лимонным майонезом"
+          }
+        }
       ],
-      "count": "",
+      "tags": [],
+      "count": {
+        "ja": null
+      },
       "updatedAt": "2026-12-09"
     },
     {
@@ -6510,13 +6569,26 @@
         "ru": "Креветки, чили соус, яйцо"
       },
       "allergens": [],
-      "images": [],
-      "tags": [
-        "逸品料理",
-        "玉子",
-        "チリソース"
+      "images": [
+        {
+          "src": "/images/dish/ebichiri-d03b9bbf0863a75d.png",
+          "alt": {
+            "ja": "エビのチリソース煮",
+            "en": "Shrimp Chili Sauce",
+            "zh-CN": "虾仁辣酱",
+            "zh-TW": "蝦仁辣醬",
+            "ko": "새우 칠리 소스",
+            "de": "Garnelen in Chili-Sauce",
+            "fr": "Crevettes à la sauce chili",
+            "es": "Gambas en salsa de chile",
+            "ru": "Креветки с чили соусом"
+          }
+        }
       ],
-      "count": "",
+      "tags": [],
+      "count": {
+        "ja": null
+      },
       "updatedAt": "2026-12-09"
     },
     {
@@ -6678,13 +6750,26 @@
         "ru": "Премиальный вагю, спаржа, шиитаке, устричный соус"
       },
       "allergens": [],
-      "images": [],
-      "tags": [
-        "逸品料理",
-        "和牛",
-        "高級"
+      "images": [
+        {
+          "src": "/images/dish/wagyu-bcdd9181a5493e76.png",
+          "alt": {
+            "ja": "和牛と彩り野菜のオイスターソース炒め",
+            "en": "Wagyu & Vegetable Oyster Sauce",
+            "zh-CN": "和牛彩蔬蚝油炒",
+            "zh-TW": "和牛彩蔬蠔油炒",
+            "ko": "와규와 채소 굴소스 볶음",
+            "de": "Wagyu mit Gemüse in Austernsauce",
+            "fr": "Wagyu et légumes à la sauce d’huître",
+            "es": "Wagyu y verduras en salsa de ostra",
+            "ru": "Вагю с овощами в устричном соусе"
+          }
+        }
       ],
-      "count": "",
+      "tags": [],
+      "count": {
+        "ja": null
+      },
       "updatedAt": "2026-12-09"
     },
     {
@@ -6729,12 +6814,26 @@
         "ru": "Говядина, чёрный перец, лук, перец, устричный соус"
       },
       "allergens": [],
-      "images": [],
-      "tags": [
-        "逸品料理",
-        "牛肉"
+      "images": [
+        {
+          "src": "/images/dish/gyu-kosho-eb8dfa48a0b92332.png",
+          "alt": {
+            "ja": "牛肉の黒胡椒炒め",
+            "en": "Black Pepper Beef",
+            "zh-CN": "黑椒牛柳",
+            "zh-TW": "黑椒牛柳",
+            "ko": "소고기 흑후추 볶음",
+            "de": "Rindfleisch mit schwarzem Pfeffer",
+            "fr": "Bœuf sauté au poivre noir",
+            "es": "Ternera salteada con pimienta negra",
+            "ru": "Говядина с чёрным перцем"
+          }
+        }
       ],
-      "count": "",
+      "tags": [],
+      "count": {
+        "ja": null
+      },
       "updatedAt": "2026-12-09"
     },
     {
@@ -6779,12 +6878,28 @@
         "ru": "Свиная грудинка, соевый соус, мирин, саке, сахар"
       },
       "allergens": [],
-      "images": [],
-      "tags": [
-        "逸品料理",
-        "国産豚"
+      "images": [
+        {
+          "src": "/images/dish/buta-kakuni-3262c4fffcb01298.png",
+          "alt": {
+            "ja": "国産豚角煮",
+            "en": "Domestic Pork Kakuni",
+            "zh-CN": "日本产猪角煮",
+            "zh-TW": "日本產豬角煮",
+            "ko": "국산 돼지 삼겹조림",
+            "de": "Geschmorter Schweinebauch, heimische Rasse",
+            "fr": "Porc braisé de race locale",
+            "es": "Panceta de cerdo nacional estofada",
+            "ru": "Томлёная свинина"
+          }
+        }
       ],
-      "count": "",
+      "tags": [
+        "alg-pork"
+      ],
+      "count": {
+        "ja": null
+      },
       "updatedAt": "2026-12-09"
     },
     {
@@ -6829,12 +6944,26 @@
         "ru": "Свиная грудинка, соевый соус, черный уксус/белый уксус, саке, сахар"
       },
       "allergens": [],
-      "images": [],
-      "tags": [
-        "逸品料理",
-        "国産豚"
+      "images": [
+        {
+          "src": "/images/dish/zubuta-11434fba474f185a.png",
+          "alt": {
+            "ja": "国産銘柄酢豚",
+            "en": "Domestic Pork Zubuta",
+            "zh-CN": "日本产名牌咕咾肉",
+            "zh-TW": "日本產名牌咕咾肉",
+            "ko": "국산 명품 돼지 탕수육",
+            "de": "Süß-saures Schweinefleisch, heimische Rasse",
+            "fr": "Porc aigre-doux de race locale",
+            "es": "Cerdo agridulce de raza nacional",
+            "ru": "Томлёная свинина"
+          }
+        }
       ],
-      "count": "",
+      "tags": [],
+      "count": {
+        "ja": null
+      },
       "updatedAt": "2026-12-09"
     },
     {
@@ -6929,12 +7058,26 @@
         "ru": "Устрицы, грибы, соль"
       },
       "allergens": [],
-      "images": [],
-      "tags": [
-        "逸品料理",
-        "アワビ"
+      "images": [
+        {
+          "src": "/images/dish/awabi-fb1eaa0ae4e4a53b.png",
+          "alt": {
+            "ja": "アワビとキノコうま煮",
+            "en": "Braised Abalone with Mushrooms",
+            "zh-CN": "鲍鱼蘑菇煲",
+            "zh-TW": "鮑魚蘑菇煲",
+            "ko": "전복 버섯 조림",
+            "de": "Geschmorte Abalone mit Pilzen",
+            "fr": "Ormeau braisé aux champignons",
+            "es": "Abulón estofado con setas",
+            "ru": "Богатый суп из устриц"
+          }
+        }
       ],
-      "count": "",
+      "tags": [],
+      "count": {
+        "ja": null
+      },
       "updatedAt": "2026-12-09"
     },
     {
@@ -7078,12 +7221,26 @@
         "ru": "Бамбуковые побеги, кунжутное масло, соевый соус"
       },
       "allergens": [],
-      "images": [],
-      "tags": [
-        "前菜",
-        "メンマ"
+      "images": [
+        {
+          "src": "/images/dish/menma-c2d06208f1448558.png",
+          "alt": {
+            "ja": "極上メンマ",
+            "en": "Premium Menma (Bamboo Shoots)",
+            "zh-CN": "上品笋干",
+            "zh-TW": "上品筍乾",
+            "ko": "최상급 죽순 조림",
+            "de": "Premium-Menma (Bambussprossen)",
+            "fr": "Menma premium (pousses de bambou)",
+            "es": "Menma premium (brotes de bambú)",
+            "ru": "Мэмма премиум (бамбуковые побеги)"
+          }
+        }
       ],
-      "count": "",
+      "tags": [],
+      "count": {
+        "ja": null
+      },
       "updatedAt": "2026-12-09"
     },
     {
@@ -7371,13 +7528,26 @@
         "ru": "Японская свинина, лапша вонтон, зеленый лук, суп"
       },
       "allergens": [],
-      "images": [],
-      "tags": [
-        "ランチセット",
-        "麺セット",
-        "豚"
+      "images": [
+        {
+          "src": "/images/dish/lunch-set-3-a3198b587b45002d.png",
+          "alt": {
+            "ja": "国産豚角煮麺セット",
+            "en": "Lunch Set ③ - Japanese Pork Cube Noodle Set",
+            "zh-CN": "日本产猪角煮面套餐",
+            "zh-TW": "日本產豬角煮麵套餐",
+            "ko": "국산 돼지 삼겹조림 국수 세트",
+            "de": "Nudelsuppe mit geschmortem Schweinebauch",
+            "fr": "Nouilles au porc braisé",
+            "es": "Fideos con panceta estofada",
+            "ru": "Ланч-сет ③ - Лапша с японской свининой"
+          }
+        }
       ],
-      "count": "",
+      "tags": [],
+      "count": {
+        "ja": null
+      },
       "updatedAt": "2026-12-09"
     },
     {
@@ -7422,13 +7592,26 @@
         "ru": "Говядина, лапша вонтон, ароматизированная анисом и корицей, суп"
       },
       "allergens": [],
-      "images": [],
-      "tags": [
-        "ランチセット",
-        "麺セット",
-        "香港"
+      "images": [
+        {
+          "src": "/images/dish/lunch-set-4-439e347435ee2c87.png",
+          "alt": {
+            "ja": "香港伝統牛バラ麺セット",
+            "en": "Lunch Set ④ - Hong Kong Traditional Beef Belly Noodles",
+            "zh-CN": "午间定食④ - 香港传统牛腩面",
+            "zh-TW": "午間定食④ - 香港傳統牛腩麵",
+            "ko": "홍콩 전통 소고기 갈비 국수 세트",
+            "de": "Nudelsuppe mit Rinderbrust, Hongkong-Art",
+            "fr": "Nouilles, bœuf hongkongais",
+            "es": "Fideos con falda, estilo Hong Kong",
+            "ru": "Ланч-сет ④ - Гонконгская традиционная лапша с говядиной"
+          }
+        }
       ],
-      "count": "",
+      "tags": [],
+      "count": {
+        "ja": null
+      },
       "updatedAt": "2026-12-09"
     },
     {
@@ -7473,13 +7656,29 @@
         "ru": "Масло чили, кунжутное масло, фарш, арахисовое масло, лапша, суп"
       },
       "allergens": [],
-      "images": [],
-      "tags": [
-        "ランチセット",
-        "麺セット",
-        "担々麺"
+      "images": [
+        {
+          "src": "/images/dish/lunch-set-5-a03e1edf738141f9.png",
+          "alt": {
+            "ja": "担々麺セット",
+            "en": "Lunch Set ⑤ - Tantanmen Noodle Set",
+            "zh-CN": "午间定食⑤ - 担担面套餐",
+            "zh-TW": "午間定食⑤ - 擔擔麵套餐",
+            "ko": "탄탄면 세트",
+            "de": "Tantanmen-Menü",
+            "fr": "Menu tantanmen",
+            "es": "Menú tantanmen",
+            "ru": "Ланч-сет ⑤ - Набор лапши Тантан"
+          }
+        }
       ],
-      "count": "",
+      "tags": [
+        "temp-hot",
+        "alg-sesame"
+      ],
+      "count": {
+        "ja": null
+      },
       "updatedAt": "2026-12-09"
     },
     {
@@ -7523,13 +7722,26 @@
         "ru": "Курица на пару, тонкая лапша, пак-чой, куриный бульон, 2 димсама, десерт"
       },
       "allergens": [],
-      "images": [],
-      "tags": [
-        "ランチセット",
-        "麺セット",
-        "鶏"
+      "images": [
+        {
+          "src": "/images/dish/lunch-set-mushi-tori-75752ed6515774e0.png",
+          "alt": {
+            "ja": "蒸し鶏肉麺セット",
+            "en": "Lunch Set - Steamed Chicken Noodle Set",
+            "zh-CN": "蒸鸡面套餐",
+            "zh-TW": "蒸雞麵套餐",
+            "ko": "찐 닭고기 국수 세트",
+            "de": "Nudelsuppe mit gedämpftem Huhn",
+            "fr": "Nouilles au poulet vapeur",
+            "es": "Fideos con pollo al vapor",
+            "ru": "Ланч-сет с лапшой и курицей на пару"
+          }
+        }
       ],
-      "count": "",
+      "tags": [],
+      "count": {
+        "ja": null
+      },
       "updatedAt": "2026-12-09"
     },
     {
@@ -7573,13 +7785,28 @@
         "ru": "Тушёная свинина, рис, зелень, 2 димсама, десерт"
       },
       "allergens": [],
-      "images": [],
-      "tags": [
-        "ランチセット",
-        "ご飯もの",
-        "豚"
+      "images": [
+        {
+          "src": "/images/dish/lunch-set-kakuni-gohan-413ba5ca7ff70717.png",
+          "alt": {
+            "ja": "国産銘柄豚角煮ご飯セット",
+            "en": "Lunch Set - Braised Japanese Pork Rice Set",
+            "zh-CN": "日本产名牌猪角煮盖饭套餐",
+            "zh-TW": "日本產名牌豬角煮蓋飯套餐",
+            "ko": "삼겹조림 덮밥 세트",
+            "de": "Geschmorter Schweinebauch auf Reis",
+            "fr": "Porc braisé sur riz",
+            "es": "Panceta estofada con arroz",
+            "ru": "Ланч-сет с рисом и тушёной свининой"
+          }
+        }
       ],
-      "count": "",
+      "tags": [
+        "alg-pork"
+      ],
+      "count": {
+        "ja": null
+      },
       "updatedAt": "2026-12-09"
     },
     {
@@ -7623,13 +7850,29 @@
         "ru": "Говяжья грудинка, рис, зелень, 2 димсама, десерт"
       },
       "allergens": [],
-      "images": [],
-      "tags": [
-        "ランチセット",
-        "ご飯もの",
-        "牛"
+      "images": [
+        {
+          "src": "/images/dish/lunch-set-gyu-bara-gohan-e16f9318e3e311b8.png",
+          "alt": {
+            "ja": "香港伝統牛バラご飯セット",
+            "en": "Lunch Set - Hong Kong Traditional Beef Brisket Rice Set",
+            "zh-CN": "香港传统牛腩盖饭套餐",
+            "zh-TW": "香港傳統牛腩蓋飯套餐",
+            "ko": "소고기 갈비 덮밥 세트",
+            "de": "Rinderbrust auf Reis, Hongkong-Art",
+            "fr": "Bœuf hongkongais sur riz",
+            "es": "Falda con arroz, estilo Hong Kong",
+            "ru": "Ланч-сет с рисом и говяжьей грудинкой по-гонконгски"
+          }
+        }
       ],
-      "count": "",
+      "tags": [
+        "temp-hot",
+        "alg-beef"
+      ],
+      "count": {
+        "ja": null
+      },
       "updatedAt": "2026-12-09"
     },
     {
@@ -8085,12 +8328,28 @@
         "ru": "Домашний ча сиу, яйцо, лук, рис"
       },
       "allergens": [],
-      "images": [],
-      "tags": [
-        "ご飯",
-        "夕食のみ"
+      "images": [
+        {
+          "src": "/images/dish/chashu-chahan-193bb7f538241515.png",
+          "alt": {
+            "ja": "チャーシュー炒飯",
+            "en": "Char Siu Fried Rice",
+            "zh-CN": "叉烧炒饭",
+            "zh-TW": "叉燒炒飯",
+            "ko": "차슈 볶음밥",
+            "de": "Gebratener Reis mit Char-Siu",
+            "fr": "Riz sauté au porc laqué",
+            "es": "Arroz frito con cerdo asado",
+            "ru": "Жареный рис с ча сиу"
+          }
+        }
       ],
-      "count": "",
+      "tags": [
+        "temp-hot"
+      ],
+      "count": {
+        "ja": null
+      },
       "updatedAt": "2026-12-09"
     },
     {
@@ -8136,12 +8395,28 @@
         "ru": "Креветки, кальмар, яйцо, лук, рис"
       },
       "allergens": [],
-      "images": [],
-      "tags": [
-        "ご飯",
-        "夕食のみ"
+      "images": [
+        {
+          "src": "/images/dish/kaisen-chahan-98988aab7f293807.png",
+          "alt": {
+            "ja": "海鮮炒飯",
+            "en": "Seafood Fried Rice",
+            "zh-CN": "海鲜炒饭",
+            "zh-TW": "海鮮炒飯",
+            "ko": "해물 볶음밥",
+            "de": "Gebratener Reis mit Meeresfrüchten",
+            "fr": "Riz sauté aux fruits de mer",
+            "es": "Arroz frito con marisco",
+            "ru": "Жареный рис с морепродуктами"
+          }
+        }
       ],
-      "count": "",
+      "tags": [
+        "temp-hot"
+      ],
+      "count": {
+        "ja": null
+      },
       "updatedAt": "2026-12-09"
     },
     {
@@ -8288,12 +8563,28 @@
         "ru": "Курица на пару, тонкая лапша, пак-чой, куриный бульон"
       },
       "allergens": [],
-      "images": [],
-      "tags": [
-        "麺",
-        "鶏"
+      "images": [
+        {
+          "src": "/images/dish/men-mushi-tori-bf26cd3483cfc2ad.png",
+          "alt": {
+            "ja": "蒸し鶏肉麺",
+            "en": "Steamed Chicken Noodles",
+            "zh-CN": "蒸鸡面",
+            "zh-TW": "蒸雞麵",
+            "ko": "찐 닭고기 국수",
+            "de": "Nudelsuppe mit gedämpftem Huhn",
+            "fr": "Nouilles au poulet vapeur",
+            "es": "Fideos con pollo al vapor",
+            "ru": "Лапша с курицей на пару"
+          }
+        }
       ],
-      "count": "",
+      "tags": [
+        "alg-chicken"
+      ],
+      "count": {
+        "ja": null
+      },
       "updatedAt": "2026-12-09"
     },
     {
@@ -8327,22 +8618,35 @@
         "ru": "Десять вонтонов с креветкой ручной работы. На выбор соевый или солевой бульон."
       },
       "ingredients": {
-        "ja": "海老ワンタン10個、スープ、チンゲン菜、ねぎ",
+        "ja": "海老ワンタン、スープ、チンゲン菜、ねぎ",
         "en": "10 shrimp wontons, broth, bok choy, scallion",
         "zh-CN": "虾仁云吞十只、汤底、小白菜、葱",
         "zh-TW": "蝦仁雲吞十只、湯底、小白菜、蔥",
-        "ko": "海老ワンタン10個、スープ、チンゲン菜、ねぎ",
-        "de": "海老ワンタン10個、スープ、チンゲン菜、ねぎ",
-        "fr": "海老ワンタン10個、スープ、チンゲン菜、ねぎ",
-        "es": "海老ワンタン10個、スープ、チンゲン菜、ねぎ",
+        "ko": "海老ワンタン、スープ、チンゲン菜、ねぎ",
+        "de": "海老ワンタン、スープ、チンゲン菜、ねぎ",
+        "fr": "海老ワンタン、スープ、チンゲン菜、ねぎ",
+        "es": "海老ワンタン、スープ、チンゲン菜、ねぎ",
         "ru": "10 вонтонов с креветкой, бульон, пак-чой, зелёный лук"
       },
       "allergens": [],
-      "images": [],
+      "images": [
+        {
+          "src": "/images/dish/wantan-soup-2092d2a659bbbd97.png",
+          "alt": {
+            "ja": "名物ワンタンスープ",
+            "en": "Signature Wonton Soup",
+            "zh-CN": "招牌云吞汤",
+            "zh-TW": "招牌雲吞湯",
+            "ko": "대표 완탕 수프",
+            "de": "Spezialität: Wantan-Suppe",
+            "fr": "Spécialité : soupe de wontons",
+            "es": "Especialidad: sopa de wontones",
+            "ru": "Фирменный суп с вонтонами"
+          }
+        }
+      ],
       "tags": [
-        "スープ",
-        "ワンタン",
-        "名物"
+        "alg-pork"
       ],
       "count": {
         "ja": "10個",
