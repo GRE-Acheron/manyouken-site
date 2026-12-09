@@ -1,0 +1,213 @@
+---
+/*
+ * 店长使用指南（非技术版）
+ * 给没有代码基础的人看：这是什么、能干什么、值多少、每天怎么用。
+ * 不索引，链接可直接发给店长： /guide/
+ */
+const sections = [
+  {
+    id: 'what',
+    no: '01',
+    title: '这是一套什么',
+    body: [
+      '把「万葉軒」的菜单、价格、售罄状态、店铺信息，变成一套**手机就能改**的系统。',
+      '客人扫桌上的二维码，看到的是九种语言的菜单；你在手机上改一个字、换一张图、标记一道菜卖完了，最慢两分钟网站就跟着变，不需要找人做网页、不需要会代码。',
+      '它不是一个 App，是一套网页系统：前台是顾客看的网站，后台是你和店员用的管理页面，两个都在同一个网址里。',
+    ],
+  },
+  {
+    id: 'why',
+    no: '02',
+    title: '它到底解决什么问题',
+    list: [
+      ['以前', '菜单改价要重新印、重新发，改错一次要等下一批。'],
+      ['现在', '后台改数字 → 点「发布」→ 两分钟后所有语言一起更新，旧菜单纸还能继续用（二维码不变）。'],
+      ['以前', '某道菜卖完了，只能口头跟客人说，网上照样显示。'],
+      ['现在', '在后台把它设成「售罄」，网站立刻盖红章「本日完売」，客人扫码就不会白点。'],
+      ['以前', '外国客人看不懂日文菜单，只能比手画脚。'],
+      ['现在', '九种语言（日/英/简中/繁中/韩/德/法/西/俄），客人自己切换。'],
+      ['以前', '新人不知道开店要做什么，靠老员工口传。'],
+      ['现在', '后台「日程审计」每天列好：开店前 10 项、闭店前 7 项，做一项勾一项，当天有效。'],
+    ],
+  },
+  {
+    id: 'value',
+    no: '03',
+    title: '值多少（说人话）',
+    cards: [
+      ['一年省下的印刷费', '菜单改版 2–3 次 × 每次几万日元起，现在改价 0 成本。'],
+      ['省下的人工', '改一次菜单不用等人做网页、不用来回传图，店长自己 3 分钟改完。'],
+      ['减少的误会', '售罄/时段限定标清楚，客人不会点不到想吃的菜，投诉和退单变少。'],
+      ['多做的生意', '外国客人能用母语看完菜单再进店，路过的人扫码就能决定。'],
+      ['现在的花费', '系统本身 0 元/月；只有域名是每年几千日元的固定支出。'],
+    ],
+  },
+  {
+    id: 'daily',
+    no: '04',
+    title: '你每天只需要做三件事',
+    steps: [
+      '**开门前**：打开后台 →「日程审计」→ 按清单打勾。',
+      '**营业中**：有菜卖完：菜品 → 找到它 → 状态改「售罄」→ 保存。',
+      '**收工前**：要改的都改完后，点一次「发布」，等绿灯变「已上线」就可以关手机。',
+    ],
+    note: '「保存」只是存到后台，「发布」才会上到网站。所以改错了不要紧，不点发布，客人看不到。',
+  },
+  {
+    id: 'phone',
+    no: '05',
+    title: '手机上怎么用',
+    steps: [
+      '手机浏览器打开后台地址，用口令登录（口令问老板，别写在纸上贴墙）。',
+      '点浏览器菜单里的「添加到主屏幕」，桌面会出现「万葉軒管理」图标。',
+      '以后点图标直接进，像 App 一样全屏，不用每次输网址。',
+    ],
+  },
+  {
+    id: 'faq',
+    no: '06',
+    title: '常见问题',
+    list: [
+      ['改了价格，网站没变？', '先确认点了「发布」；发布后 1–3 分钟内生效，最多等 2 分钟刷新一次。'],
+      ['怎么换菜品照片？', '菜品 → 打开那道菜 → 最下面「照片」→ 选一张新的，旧图会自动替换（一道菜只留一张）。'],
+      ['不小心删了东西？', '后台每次修改都有记录，可以找回；真的删错了，联系维护的人从历史版本恢复。'],
+      ['客人说页面是英文？', '右上角语言菜单可以切；系统会记住客人上次选的。'],
+      ['忘记口令了？', '口令由维护的人在 Cloudflare 后台修改，不要自己乱试。'],
+    ],
+  },
+  {
+    id: 'care',
+    no: '07',
+    title: '不要做的事',
+    list: [
+      ['不要把「id」改掉', 'id 是菜品的身份证，改了会连不上原来的图片和记录。'],
+      ['不要一次改十几道菜才发布', '分几次发布，出问题好回退。'],
+      ['不要把后台地址发到公开的地方', '后台有口令，但少一个人知道就少一分风险。'],
+      ['不要用旧菜单照片核价', '价格以「新菜单」那 6 张照片和后台为准，旧菜单已经过期。'],
+    ],
+  },
+];
+
+const faq = sections.find((s) => s.id === 'faq');
+---
+
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>万葉軒 · 店长使用指南</title>
+    <style>
+      :root {
+        --paper: #f7f5f0;
+        --paper-2: #fdfcf9;
+        --ink: #1c1c1b;
+        --ink-2: #575550;
+        --ink-3: #8c8881;
+        --line: #e3dfd4;
+        --leaf: #8fb339;
+        --tea: #6b4f35;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font-family: "Noto Sans JP", "Noto Sans SC", system-ui, -apple-system, "Segoe UI", sans-serif;
+        line-height: 1.85;
+        font-size: 16px;
+        -webkit-text-size-adjust: 100%;
+      }
+      .wrap { max-width: 720px; margin: 0 auto; padding: 56px 22px 96px; }
+      header.top { border-bottom: 1px solid var(--line); padding-bottom: 26px; margin-bottom: 40px; }
+      .kicker { color: var(--ink-3); letter-spacing: .28em; font-size: 11px; text-transform: uppercase; }
+      h1 { font-family: "Shippori Mincho", serif; font-size: clamp(26px, 5vw, 34px); letter-spacing: .04em; margin: 10px 0 12px; }
+      .lede { color: var(--ink-2); margin: 0; font-size: 15px; }
+      section { margin: 0 0 46px; }
+      .no { color: var(--leaf); font-size: 12px; letter-spacing: .18em; }
+      h2 { font-family: "Shippori Mincho", serif; font-size: 21px; margin: 4px 0 14px; letter-spacing: .03em; }
+      p { margin: 0 0 12px; color: var(--ink-2); }
+      p strong, li strong { color: var(--ink); font-weight: 600; }
+      .pair { border-left: 2px solid var(--line); padding-left: 14px; margin: 0 0 12px; }
+      .pair em {
+        display: inline-block; font-style: normal; font-size: 11px; letter-spacing: .12em;
+        color: var(--ink-3); border: 1px solid var(--line); border-radius: 999px; padding: 0 8px; margin-bottom: 2px;
+      }
+      .pair.old { border-left-color: #ded6c6; }
+      .pair.now { border-left-color: var(--leaf); }
+      ol.steps { counter-reset: step; list-style: none; margin: 0; padding: 0; }
+      ol.steps li { position: relative; padding-left: 44px; margin-bottom: 14px; color: var(--ink-2); }
+      ol.steps li::before {
+        counter-increment: step; content: counter(step, decimal-leading-zero);
+        position: absolute; left: 0; top: 2px; color: var(--leaf); font-size: 13px; letter-spacing: .1em;
+      }
+      .cards { display: grid; gap: 10px; }
+      .card { background: var(--paper-2); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; }
+      .card b { display: block; font-size: 13px; letter-spacing: .04em; color: var(--ink-3); font-weight: 500; margin-bottom: 2px; }
+      .card span { color: var(--ink); }
+      .note {
+        background: #fff; border: 1px solid var(--line); border-left: 3px solid var(--tea);
+        border-radius: 8px; padding: 12px 14px; color: var(--ink-2); font-size: 14px;
+      }
+      ul.plain { margin: 0; padding-left: 18px; color: var(--ink-2); }
+      ul.plain li { margin-bottom: 8px; }
+      footer { border-top: 1px solid var(--line); padding-top: 20px; color: var(--ink-3); font-size: 13px; }
+      footer a { color: var(--tea); }
+      @media print {
+        body { background: #fff; font-size: 12pt; }
+        .wrap { max-width: none; padding: 0; }
+        section { page-break-inside: avoid; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="top">
+        <p class="kicker">MANAGER GUIDE</p>
+        <h1>万葉軒 店长使用指南</h1>
+        <p class="lede">给第一次接触这套系统的店长：它是什么、能帮上什么忙、每天怎么用。不需要懂代码，看完这一页就能上手。</p>
+      </header>
+
+      {sections.map((s) => (
+        <section id={s.id}>
+          <p class="no">{s.no}</p>
+          <h2>{s.title}</h2>
+
+          {s.body?.map((text) => <p set:html={text.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')} />)}
+
+          {s.list?.map(([a, b]) => {
+            const isOld = a === '以前' || a.startsWith('不要');
+            return (
+              <div class={`pair ${a === '以前' ? 'old' : a === '现在' ? 'now' : ''}`}>
+                <em>{a}</em>
+                <p style="margin:0">{b}</p>
+              </div>
+            );
+          })}
+
+          {s.cards?.map(([k, v]) => (
+            <div class="cards">
+              <div class="card"><b>{k}</b><span>{v}</span></div>
+            </div>
+          ))}
+
+          {s.steps && (
+            <ol class="steps">
+              {s.steps.map((v: string) => (
+                <li set:html={v.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')} />
+              ))}
+            </ol>
+          )}
+
+          {s.note && <p class="note">{s.note}</p>}
+        </section>
+      ))}
+
+      <footer>
+        这份指南对应线上版本，随时可以改文字。<br />
+        后台地址与登录口令请向老板确认；遇到系统本身的问题（不是填写问题），找维护的人处理，不要自己在后台乱改设置。
+      </footer>
+    </div>
+  </body>
+</html>

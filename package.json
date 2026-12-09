@@ -13,8 +13,6 @@
     "data:validate": "node scripts/validate-data.mjs",
     "data:validate:strict": "node scripts/validate-data.mjs --strict",
     "verify": "npm run data:validate && npm run build",
-    "serve": "node server/index.mjs",
-    "publish": "node server/publish.mjs",
     "deploy": "npx wrangler deploy",
     "deploy:dev": "npx wrangler dev"
   },

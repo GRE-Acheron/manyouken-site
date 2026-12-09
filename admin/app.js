@@ -124,6 +124,7 @@ function renderShell() {
       <p class="topbar__title">万葉軒 管理</p>
       <span class="topbar__user">${esc(state.user.name)}</span>
       <a class="btn btn--ghost btn--sm" href="/assets/" target="_blank" rel="noopener">资产台账</a>
+      <a class="btn btn--ghost btn--sm" href="/guide/" target="_blank" rel="noopener">使用指南</a>
       <button class="btn btn--ghost btn--sm" id="logout">退出</button>
     </div>
     ${state.editing ? '' : `<nav class="tabs">${TABS.map(([id, label]) =>
