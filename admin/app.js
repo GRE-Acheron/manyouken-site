@@ -1391,6 +1391,26 @@ function bindPublish() {
     } catch { /* 忽略轮询失败 */ }
   };
 
+  // 最近改动（失败/为空都要给出结果，不能一直“加载中”）
+  (async () => {
+    const box = document.getElementById('revisions');
+    if (!box) return;
+    try {
+      const res = await api('/revisions').catch(() => null);
+      const items = res?.items ?? [];
+      if (!items.length) {
+        box.innerHTML = '<span class="muted">还没有修改记录</span>';
+        return;
+      }
+      box.innerHTML = items.slice(0, 12).map((it) => {
+        const when = String(it.at ?? '').replace('T', ' ').slice(0, 16);
+        return `<div class="rev-row"><span class="muted">${esc(when)}</span> · ${esc(it.by_role ?? '')} · ${esc(it.action ?? '')}${it.entity ? ' · ' + esc(it.entity) : ''}${it.entity_id ? ' · ' + esc(it.entity_id) : ''}</div>`;
+      }).join('');
+    } catch {
+      box.innerHTML = '<span class="muted">读取修改记录失败</span>';
+    }
+  })();
+
   if (statusBox) statusBox.innerHTML = '<span class="muted">读取构建状态…</span>';
   poll(0);
 
