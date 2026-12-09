@@ -658,6 +658,13 @@ async function handle(req: Request, env: Env): Promise<Response> {
     const method = req.method;
 
     if (!path.startsWith('/api/')) {
+      // 店长指南只给店里看：未登录一律拉去后台登录，登录后自动回到指南
+      if (path === '/guide' || path.startsWith('/guide/')) {
+        const who = await currentRole(req, env);
+        if (!who) {
+          return Response.redirect(`${url.origin}/admin/?next=/guide/`, 302);
+        }
+      }
       // 目录路径自己补 index.html（assets.html_handling 设为 none，避免 301 循环）
       if (path === '/admin') return Response.redirect(`${url.origin}/admin/`, 301);
       // 页面 HTML 一律绕过边缘缓存：后台随时改内容，缓存会把旧页面钉住

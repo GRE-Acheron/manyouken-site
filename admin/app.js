@@ -96,6 +96,12 @@ function renderLogin() {
         body: JSON.stringify({ passphrase: input.value.trim() }),
       });
       state.user = data.user;
+      // 从 /guide/ 被挡下来时会带 ?next=，登录后直接送回原页面
+      const next = new URLSearchParams(location.search).get('next');
+      if (next && next.startsWith('/')) {
+        location.replace(next);
+        return;
+      }
       await bootstrap();
     } catch (error) {
       input.select();
