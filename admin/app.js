@@ -1120,7 +1120,11 @@ function bindEditor() {
 
 /* ---- 标签勾选 ---- */
 function renderTagPicks(dish) {
-  const picked = new Set((dish.tags ?? []).map((t) => (typeof t === 'string' ? t : t.id)));
+  /* 以 dish_tags 为准（tagIds）；doc.tags 里还留着旧的中文串，只能当补充 */
+  const picked = new Set([
+    ...(Array.isArray(dish.tagIds) ? dish.tagIds : []),
+    ...((dish.tags ?? []).map((t) => (typeof t === 'string' ? t : t.id))),
+  ]);
   const groups = state.tagGroups ?? [];
   if (!groups.length) return '<p class="muted">标签还没准备好</p>';
   return groups

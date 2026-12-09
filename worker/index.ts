@@ -319,10 +319,17 @@ async function listDishes(env: Env, url: URL): Promise<Response> {
     ORDER BY d.cat, d.sort, d.id`;
   const extra = await env.DB.prepare(extraSql).bind(cat, q).all<DishRow>();
   const merged = [...(results ?? []), ...(extra.results ?? [])];
+  const links = await env.DB.prepare('SELECT dish_id, tag_id FROM dish_tags').all<any>();
+  const tagMap = new Map<string, string[]>();
+  for (const l of links.results ?? []) {
+    const a = tagMap.get(l.dish_id) ?? [];
+    a.push(l.tag_id);
+    tagMap.set(l.dish_id, a);
+  }
   const out = merged.map((r: any) => {
     const doc = JSON.parse(r.doc ?? '{}');
     /* 顺序很重要：先 doc 后 row，保证 id/cat/price 等列不被脏 doc 覆盖 */
-    return { ...doc, ...r, doc, visible: !!r.visible, pending: !!r.pending };
+    return { ...doc, ...r, doc, visible: !!r.visible, pending: !!r.pending, tagIds: tagMap.get(r.id) ?? [] };
   });
   return json({ ok: true, items: out, dishes: out });
 }
@@ -1278,13 +1285,21 @@ async function handle(req: Request, env: Env): Promise<Response> {
           const draftRow = await env.DB.prepare('SELECT * FROM dishes_draft WHERE id = ? AND deleted = 0').bind(id).first<any>();
           if (!draftRow) return fail(404, 'DISH_NOT_FOUND', `菜品 ${id} 不存在`);
           const draftOnlyDoc = JSON.parse(draftRow.doc ?? '{}');
-          const draftOnly = { ...draftOnlyDoc, ...draftRow, doc: draftOnlyDoc, pending: true };
+          const dt = await env.DB.prepare('SELECT tag_id FROM dish_tags WHERE dish_id = ?').bind(draftRow.id).all<any>();
+          const draftOnly = {
+            ...draftOnlyDoc,
+            ...draftRow,
+            doc: draftOnlyDoc,
+            pending: true,
+            tagIds: (dt.results ?? []).map((x: any) => x.tag_id),
+          };
           return json({ ok: true, ...draftOnly, dish: draftOnly });
         }
         const publishedDoc = JSON.parse(row.doc ?? '{}');
         const draftDoc = row.draft_doc ? JSON.parse(row.draft_doc) : null;
         /* 草稿覆盖已发布，否则改完再打开会回到旧值 */
         const doc = { ...publishedDoc, ...(draftDoc ?? {}) };
+        const tagRows = await env.DB.prepare('SELECT tag_id FROM dish_tags WHERE dish_id = ?').bind(row.id).all<any>();
         const dish = {
           ...doc,
           ...(draftDoc ?? {}),
@@ -1292,6 +1307,7 @@ async function handle(req: Request, env: Env): Promise<Response> {
           doc,
           draftDoc,
           pending: !!(row.draft_at && row.draft_at > row.updated_at),
+          tagIds: (tagRows.results ?? []).map((x: any) => x.tag_id),
         };
         delete (dish as any).doc;
         (dish as any).doc = doc;
