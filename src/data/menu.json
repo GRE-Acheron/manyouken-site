@@ -4191,36 +4191,36 @@
       "status": "available",
       "name": {
         "ja": "【風】コース",
-        "en": "【風】コース",
+        "en": "Kaze Course (Basic)",
         "zh-CN": "【風】コース",
         "zh-TW": "【風】コース",
-        "ko": "【風】コース",
-        "de": "【風】コース",
-        "fr": "【風】コース",
-        "es": "【風】コース",
-        "ru": "【風】コース"
+        "ko": "가제 코스 (기본)",
+        "de": "Kaze-Menü (Basis)",
+        "fr": "Menu Kaze (essentiel)",
+        "es": "Menú Kaze (básico)",
+        "ru": "Курс «Казэ» (базовый)"
       },
       "desc": {
         "ja": " \n当店自慢の手作り点心を中心に、香港料理をお楽しみいただけるベーシックなコースです",
-        "en": " \n当店自慢の手作り点心を中心に、香港料理をお楽しみいただけるベーシックなコースです",
+        "en": "A basic 11-dish course built around our handmade dim sum, showing what Hong Kong cooking is about.",
         "zh-CN": " \n当店自慢の手作り点心を中心に、香港料理をお楽しみいただけるベーシックなコースです",
         "zh-TW": " \n当店自慢の手作り点心を中心に、香港料理をお楽しみいただけるベーシックなコースです",
-        "ko": " \n当店自慢の手作り点心を中心に、香港料理をお楽しみいただけるベーシックなコースです",
-        "de": " \n当店自慢の手作り点心を中心に、香港料理をお楽しみいただけるベーシックなコースです",
-        "fr": " \n当店自慢の手作り点心を中心に、香港料理をお楽しみいただけるベーシックなコースです",
-        "es": " \n当店自慢の手作り点心を中心に、香港料理をお楽しみいただけるベーシックなコースです",
-        "ru": " \n当店自慢の手作り点心を中心に、香港料理をお楽しみいただけるベーシックなコースです"
+        "ko": "직접 만든 딤섬을 중심으로 홍콩 요리를 맛보는 11가지 기본 코스입니다.",
+        "de": "Ein Basis-Menü mit 11 Gängen rund um unsere handgemachten Dim Sum – ein guter Einstieg in die Hongkonger Küche.",
+        "fr": "Un menu essentiel de 11 plats autour de nos dim sum faits maison : une première découverte de la cuisine hongkongaise.",
+        "es": "Menú básico de 11 platos en torno a nuestros dim sum artesanales: una buena entrada a la cocina de Hong Kong.",
+        "ru": "Базовый курс из 11 блюд вокруг наших димсамов ручной работы — первое знакомство с гонконгской кухней."
       },
       "ingredients": {
         "ja": "11品：■前菜3点盛り合わせ 　蒸し鶏ねぎソース 　クラゲのコリコリ冷菜 　極上メンマ　 ■蒸し手作り点心 　海老蒸し餃子 　海老入り豚肉の焼売 ■手作り肉餡入り鮮魚団子蒸し ■牛肉と彩り野菜黒胡椒炒め ■揚げ手作り点心 　五目揚げ春巻 　揚げ海老入り餃子 ■名物海老ワンタン麺 ■デザート",
-        "en": "11品：■前菜3点盛り合わせ 　蒸し鶏ねぎソース 　クラゲのコリコリ冷菜 　極上メンマ　 ■蒸し手作り点心 　海老蒸し餃子 　海老入り豚肉の焼売 ■手作り肉餡入り鮮魚団子蒸し ■牛肉と彩り野菜黒胡椒炒め ■揚げ手作り点心 　五目揚げ春巻 　揚げ海老入り餃子 ■名物海老ワンタン麺 ■デザート",
+        "en": "11 items: 3 appetizers · 2 steamed dim sum · steamed fish ball · beef with peppers · 2 fried dim sum · signature shrimp wonton noodles · dessert",
         "zh-CN": "11品：■前菜3点盛り合わせ 　蒸し鶏ねぎソース 　クラゲのコリコリ冷菜 　極上メンマ　 ■蒸し手作り点心 　海老蒸し餃子 　海老入り豚肉の焼売 ■手作り肉餡入り鮮魚団子蒸し ■牛肉と彩り野菜黒胡椒炒め ■揚げ手作り点心 　五目揚げ春巻 　揚げ海老入り餃子 ■名物海老ワンタン麺 ■デザート",
         "zh-TW": "11品：■前菜3点盛り合わせ 　蒸し鶏ねぎソース 　クラゲのコリコリ冷菜 　極上メンマ　 ■蒸し手作り点心 　海老蒸し餃子 　海老入り豚肉の焼売 ■手作り肉餡入り鮮魚団子蒸し ■牛肉と彩り野菜黒胡椒炒め ■揚げ手作り点心 　五目揚げ春巻 　揚げ海老入り餃子 ■名物海老ワンタン麺 ■デザート",
-        "ko": "11品：■前菜3点盛り合わせ 　蒸し鶏ねぎソース 　クラゲのコリコリ冷菜 　極上メンマ　 ■蒸し手作り点心 　海老蒸し餃子 　海老入り豚肉の焼売 ■手作り肉餡入り鮮魚団子蒸し ■牛肉と彩り野菜黒胡椒炒め ■揚げ手作り点心 　五目揚げ春巻 　揚げ海老入り餃子 ■名物海老ワンタン麺 ■デザート",
-        "de": "11品：■前菜3点盛り合わせ 　蒸し鶏ねぎソース 　クラゲのコリコリ冷菜 　極上メンマ　 ■蒸し手作り点心 　海老蒸し餃子 　海老入り豚肉の焼売 ■手作り肉餡入り鮮魚団子蒸し ■牛肉と彩り野菜黒胡椒炒め ■揚げ手作り点心 　五目揚げ春巻 　揚げ海老入り餃子 ■名物海老ワンタン麺 ■デザート",
-        "fr": "11品：■前菜3点盛り合わせ 　蒸し鶏ねぎソース 　クラゲのコリコリ冷菜 　極上メンマ　 ■蒸し手作り点心 　海老蒸し餃子 　海老入り豚肉の焼売 ■手作り肉餡入り鮮魚団子蒸し ■牛肉と彩り野菜黒胡椒炒め ■揚げ手作り点心 　五目揚げ春巻 　揚げ海老入り餃子 ■名物海老ワンタン麺 ■デザート",
-        "es": "11品：■前菜3点盛り合わせ 　蒸し鶏ねぎソース 　クラゲのコリコリ冷菜 　極上メンマ　 ■蒸し手作り点心 　海老蒸し餃子 　海老入り豚肉の焼売 ■手作り肉餡入り鮮魚団子蒸し ■牛肉と彩り野菜黒胡椒炒め ■揚げ手作り点心 　五目揚げ春巻 　揚げ海老入り餃子 ■名物海老ワンタン麺 ■デザート",
-        "ru": "11品：■前菜3点盛り合わせ 　蒸し鶏ねぎソース 　クラゲのコリコリ冷菜 　極上メンマ　 ■蒸し手作り点心 　海老蒸し餃子 　海老入り豚肉の焼売 ■手作り肉餡入り鮮魚団子蒸し ■牛肉と彩り野菜黒胡椒炒め ■揚げ手作り点心 　五目揚げ春巻 　揚げ海老入り餃子 ■名物海老ワンタン麺 ■デザート"
+        "ko": "11가지: 전채 3종 · 찐 딤섬 2종 · 생선 완자찜 · 소고기 채소 볶음 · 튀김 딤섬 2종 · 새우 완탕면 · 디저트",
+        "de": "11 Gänge: 3 Vorspeisen · 2 gedämpfte Dim Sum · gedämpfte Fischbällchen · Rind mit Paprika · 2 frittierte Dim Sum · Wantan-Nudelsuppe · Dessert",
+        "fr": "11 plats : 3 entrées · 2 dim sum vapeur · boulettes de poisson vapeur · bœuf aux poivrons · 2 dim sum frits · nouilles wonton aux crevettes · dessert",
+        "es": "11 platos: 3 entrantes · 2 dim sum al vapor · bolas de pescado al vapor · ternera con pimientos · 2 dim sum fritos · fideos wonton con gambas · postre",
+        "ru": "11 блюд: 3 закуски · 2 димсама на пару · рыбные шарики на пару · говядина с перцем · 2 димсама во фритюре · лапша вонтон с креветками · десерт"
       },
       "allergens": [],
       "images": [],
@@ -4239,36 +4239,36 @@
       "status": "available",
       "name": {
         "ja": "【雲】コース",
-        "en": "【雲】コース",
+        "en": "Kumo Course (Standard)",
         "zh-CN": "【雲】コース",
         "zh-TW": "【雲】コース",
-        "ko": "【雲】コース",
-        "de": "【雲】コース",
-        "fr": "【雲】コース",
-        "es": "【雲】コース",
-        "ru": "【雲】コース"
+        "ko": "구모 코스 (스탠다드)",
+        "de": "Kumo-Menü (Standard)",
+        "fr": "Menu Kumo (standard)",
+        "es": "Menú Kumo (estándar)",
+        "ru": "Курс «Кумо» (стандарт)"
       },
       "desc": {
         "ja": " \n当店自慢の手作り蒸し＆揚げ点心を中心に香港料理・蒸し料理をお楽しみいただけるお得な満腹コースです",
-        "en": " \n当店自慢の手作り蒸し＆揚げ点心を中心に香港料理・蒸し料理をお楽しみいただけるお得な満腹コースです",
+        "en": "A generous 14-dish course with our handmade steamed and fried dim sum plus Hong Kong and steamed dishes.",
         "zh-CN": " \n当店自慢の手作り蒸し＆揚げ点心を中心に香港料理・蒸し料理をお楽しみいただけるお得な満腹コースです",
         "zh-TW": " \n当店自慢の手作り蒸し＆揚げ点心を中心に香港料理・蒸し料理をお楽しみいただけるお得な満腹コースです",
-        "ko": " \n当店自慢の手作り蒸し＆揚げ点心を中心に香港料理・蒸し料理をお楽しみいただけるお得な満腹コースです",
-        "de": " \n当店自慢の手作り蒸し＆揚げ点心を中心に香港料理・蒸し料理をお楽しみいただけるお得な満腹コースです",
-        "fr": " \n当店自慢の手作り蒸し＆揚げ点心を中心に香港料理・蒸し料理をお楽しみいただけるお得な満腹コースです",
-        "es": " \n当店自慢の手作り蒸し＆揚げ点心を中心に香港料理・蒸し料理をお楽しみいただけるお得な満腹コースです",
-        "ru": " \n当店自慢の手作り蒸し＆揚げ点心を中心に香港料理・蒸し料理をお楽しみいただけるお得な満腹コースです"
+        "ko": "직접 만든 찜·튀김 딤섬과 홍콩 요리, 찜 요리로 푸짐하게 구성한 14가지 코스입니다.",
+        "de": "Ein üppiges Menü mit 14 Gängen: handgemachte gedämpfte und frittierte Dim Sum, dazu Hongkonger und gedämpfte Gerichte.",
+        "fr": "Un menu copieux de 14 plats : dim sum vapeur et frits maison, plats hongkongais et cuits à la vapeur.",
+        "es": "Menú abundante de 14 platos: dim sum al vapor y fritos artesanales, platos de Hong Kong y al vapor.",
+        "ru": "Сытный курс из 14 блюд: домашние димсамы на пару и во фритюре, блюда Гонконга и на пару."
       },
       "ingredients": {
         "ja": "14品：■菜3点盛り合わせ 　蒸し鶏ねぎソース 　香港風チャーシュー 　極上メンマ ■蒸し手作り点心 　国産銘柄豚ショーロンポー 　海老蒸し餃子 　豚肉と海老の焼売 ■旬の魚セイロ蒸し温野菜添え ■国産銘柄黒酢豚 ■アワビとキノコ煮込み ■揚げ手作り点心 　五目揚げもち 　揚げ海老餃子 ■名物海老ワンタン麺 ■デザート",
-        "en": "14品：■菜3点盛り合わせ 　蒸し鶏ねぎソース 　香港風チャーシュー 　極上メンマ ■蒸し手作り点心 　国産銘柄豚ショーロンポー 　海老蒸し餃子 　豚肉と海老の焼売 ■旬の魚セイロ蒸し温野菜添え ■国産銘柄黒酢豚 ■アワビとキノコ煮込み ■揚げ手作り点心 　五目揚げもち 　揚げ海老餃子 ■名物海老ワンタン麺 ■デザート",
+        "en": "14 items: 3 appetizers · 3 steamed dim sum · steamed seasonal fish · black-vinegar pork · braised abalone & mushrooms · 2 fried dim sum · signature shrimp wonton noodles · dessert",
         "zh-CN": "14品：■菜3点盛り合わせ 　蒸し鶏ねぎソース 　香港風チャーシュー 　極上メンマ ■蒸し手作り点心 　国産銘柄豚ショーロンポー 　海老蒸し餃子 　豚肉と海老の焼売 ■旬の魚セイロ蒸し温野菜添え ■国産銘柄黒酢豚 ■アワビとキノコ煮込み ■揚げ手作り点心 　五目揚げもち 　揚げ海老餃子 ■名物海老ワンタン麺 ■デザート",
         "zh-TW": "14品：■菜3点盛り合わせ 　蒸し鶏ねぎソース 　香港風チャーシュー 　極上メンマ ■蒸し手作り点心 　国産銘柄豚ショーロンポー 　海老蒸し餃子 　豚肉と海老の焼売 ■旬の魚セイロ蒸し温野菜添え ■国産銘柄黒酢豚 ■アワビとキノコ煮込み ■揚げ手作り点心 　五目揚げもち 　揚げ海老餃子 ■名物海老ワンタン麺 ■デザート",
-        "ko": "14品：■菜3点盛り合わせ 　蒸し鶏ねぎソース 　香港風チャーシュー 　極上メンマ ■蒸し手作り点心 　国産銘柄豚ショーロンポー 　海老蒸し餃子 　豚肉と海老の焼売 ■旬の魚セイロ蒸し温野菜添え ■国産銘柄黒酢豚 ■アワビとキノコ煮込み ■揚げ手作り点心 　五目揚げもち 　揚げ海老餃子 ■名物海老ワンタン麺 ■デザート",
-        "de": "14品：■菜3点盛り合わせ 　蒸し鶏ねぎソース 　香港風チャーシュー 　極上メンマ ■蒸し手作り点心 　国産銘柄豚ショーロンポー 　海老蒸し餃子 　豚肉と海老の焼売 ■旬の魚セイロ蒸し温野菜添え ■国産銘柄黒酢豚 ■アワビとキノコ煮込み ■揚げ手作り点心 　五目揚げもち 　揚げ海老餃子 ■名物海老ワンタン麺 ■デザート",
-        "fr": "14品：■菜3点盛り合わせ 　蒸し鶏ねぎソース 　香港風チャーシュー 　極上メンマ ■蒸し手作り点心 　国産銘柄豚ショーロンポー 　海老蒸し餃子 　豚肉と海老の焼売 ■旬の魚セイロ蒸し温野菜添え ■国産銘柄黒酢豚 ■アワビとキノコ煮込み ■揚げ手作り点心 　五目揚げもち 　揚げ海老餃子 ■名物海老ワンタン麺 ■デザート",
-        "es": "14品：■菜3点盛り合わせ 　蒸し鶏ねぎソース 　香港風チャーシュー 　極上メンマ ■蒸し手作り点心 　国産銘柄豚ショーロンポー 　海老蒸し餃子 　豚肉と海老の焼売 ■旬の魚セイロ蒸し温野菜添え ■国産銘柄黒酢豚 ■アワビとキノコ煮込み ■揚げ手作り点心 　五目揚げもち 　揚げ海老餃子 ■名物海老ワンタン麺 ■デザート",
-        "ru": "14品：■菜3点盛り合わせ 　蒸し鶏ねぎソース 　香港風チャーシュー 　極上メンマ ■蒸し手作り点心 　国産銘柄豚ショーロンポー 　海老蒸し餃子 　豚肉と海老の焼売 ■旬の魚セイロ蒸し温野菜添え ■国産銘柄黒酢豚 ■アワビとキノコ煮込み ■揚げ手作り点心 　五目揚げもち 　揚げ海老餃子 ■名物海老ワンタン麺 ■デザート"
+        "ko": "14가지: 전채 3종 · 찐 딤섬 3종 · 제철 생선찜 · 흑초 탕수육 · 전복 버섯조림 · 튀김 딤섬 2종 · 새우 완탕면 · 디저트",
+        "de": "14 Gänge: 3 Vorspeisen · 3 gedämpfte Dim Sum · gedämpfter Saisonfisch · Schweinefleisch in schwarzem Essig · geschmorte Abalone mit Pilzen · 2 frittierte Dim Sum · Wantan-Nudelsuppe · Dessert",
+        "fr": "14 plats : 3 entrées · 3 dim sum vapeur · poisson de saison vapeur · porc au vinaigre noir · ormeau braisé aux champignons · 2 dim sum frits · nouilles wonton · dessert",
+        "es": "14 platos: 3 entrantes · 3 dim sum al vapor · pescado de temporada al vapor · cerdo al vinagre negro · abulón estofado con setas · 2 dim sum fritos · fideos wonton · postre",
+        "ru": "14 блюд: 3 закуски · 3 димсама на пару · сезонная рыба на пару · свинина в чёрном уксусе · тушёный абалон с грибами · 2 димсама во фритюре · лапша вонтон · десерт"
       },
       "allergens": [],
       "images": [],
@@ -4287,36 +4287,36 @@
       "status": "available",
       "name": {
         "ja": "【雪】コース",
-        "en": "【雪】コース",
+        "en": "Yuki Course (Premium)",
         "zh-CN": "【雪】コース",
         "zh-TW": "【雪】コース",
-        "ko": "【雪】コース",
-        "de": "【雪】コース",
-        "fr": "【雪】コース",
-        "es": "【雪】コース",
-        "ru": "【雪】コース"
+        "ko": "유키 코스 (프리미엄)",
+        "de": "Yuki-Menü (Premium)",
+        "fr": "Menu Yuki (premium)",
+        "es": "Menú Yuki (premium)",
+        "ru": "Курс «Юки» (премиум)"
       },
       "desc": {
         "ja": "当店自慢の手作り点心を中心に、豪華な香港料理をお楽しみ頂ける特別なコースです",
-        "en": "当店自慢の手作り点心を中心に、豪華な香港料理をお楽しみ頂ける特別なコースです",
+        "en": "A special 13-dish course of premium Hong Kong cooking — shark’s fin, abalone and wagyu — built around handmade dim sum.",
         "zh-CN": "当店自慢の手作り点心を中心に、豪華な香港料理をお楽しみ頂ける特別なコースです",
         "zh-TW": "当店自慢の手作り点心を中心に、豪華な香港料理をお楽しみ頂ける特別なコースです",
-        "ko": "当店自慢の手作り点心を中心に、豪華な香港料理をお楽しみ頂ける特別なコースです",
-        "de": "当店自慢の手作り点心を中心に、豪華な香港料理をお楽しみ頂ける特別なコースです",
-        "fr": "当店自慢の手作り点心を中心に、豪華な香港料理をお楽しみ頂ける特別なコースです",
-        "es": "当店自慢の手作り点心を中心に、豪華な香港料理をお楽しみ頂ける特別なコースです",
-        "ru": "当店自慢の手作り点心を中心に、豪華な香港料理をお楽しみ頂ける特別なコースです"
+        "ko": "상어 지느러미, 전복, 와규 등 고급 재료를 담은 13가지 스페셜 코스입니다.",
+        "de": "Ein besonderes Menü mit 13 Gängen gehobener Hongkonger Küche – Haifischflosse, Abalone und Wagyu – rund um handgemachte Dim Sum.",
+        "fr": "Un menu d’exception de 13 plats : aileron de requin, ormeau et wagyu, autour de nos dim sum maison.",
+        "es": "Menú especial de 13 platos de alta cocina de Hong Kong — aleta de tiburón, abulón y wagyu — con dim sum artesanales.",
+        "ru": "Особый курс из 13 блюд высокой гонконгской кухни — плавник акулы, абалон и вагю — вокруг домашних димсамов."
       },
       "ingredients": {
         "ja": "13品：■前菜3点盛り合わせ 　蒸し鶏ねぎソース 　香港風チャーシュー 　極上メンマ ■蒸し手作り点心 　国産銘柄豚ショーロンポー 　海老蒸し餃子 　蟹味噌入り海老の焼売 ■海の幸XO醬炒め ■ふかひれ姿セイロ蒸し　温野菜添え ■極上和牛　オイスターソース仕立て ■揚げ手作り点心 　湯葉揚げ春巻 　金糸揚げ海老団子 ■鮑入り名物海老ワンタン麺 ■デザート",
-        "en": "13品：■前菜3点盛り合わせ 　蒸し鶏ねぎソース 　香港風チャーシュー 　極上メンマ ■蒸し手作り点心 　国産銘柄豚ショーロンポー 　海老蒸し餃子 　蟹味噌入り海老の焼売 ■海の幸XO醬炒め ■ふかひれ姿セイロ蒸し　温野菜添え ■極上和牛　オイスターソース仕立て ■揚げ手作り点心 　湯葉揚げ春巻 　金糸揚げ海老団子 ■鮑入り名物海老ワンタン麺 ■デザート",
+        "en": "13 items: 3 appetizers · 3 steamed dim sum · XO seafood stir-fry · steamed shark’s fin · wagyu in oyster sauce · 2 fried dim sum · signature wonton noodles with abalone · dessert",
         "zh-CN": "13品：■前菜3点盛り合わせ 　蒸し鶏ねぎソース 　香港風チャーシュー 　極上メンマ ■蒸し手作り点心 　国産銘柄豚ショーロンポー 　海老蒸し餃子 　蟹味噌入り海老の焼売 ■海の幸XO醬炒め ■ふかひれ姿セイロ蒸し　温野菜添え ■極上和牛　オイスターソース仕立て ■揚げ手作り点心 　湯葉揚げ春巻 　金糸揚げ海老団子 ■鮑入り名物海老ワンタン麺 ■デザート",
         "zh-TW": "13品：■前菜3点盛り合わせ 　蒸し鶏ねぎソース 　香港風チャーシュー 　極上メンマ ■蒸し手作り点心 　国産銘柄豚ショーロンポー 　海老蒸し餃子 　蟹味噌入り海老の焼売 ■海の幸XO醬炒め ■ふかひれ姿セイロ蒸し　温野菜添え ■極上和牛　オイスターソース仕立て ■揚げ手作り点心 　湯葉揚げ春巻 　金糸揚げ海老団子 ■鮑入り名物海老ワンタン麺 ■デザート",
-        "ko": "13品：■前菜3点盛り合わせ 　蒸し鶏ねぎソース 　香港風チャーシュー 　極上メンマ ■蒸し手作り点心 　国産銘柄豚ショーロンポー 　海老蒸し餃子 　蟹味噌入り海老の焼売 ■海の幸XO醬炒め ■ふかひれ姿セイロ蒸し　温野菜添え ■極上和牛　オイスターソース仕立て ■揚げ手作り点心 　湯葉揚げ春巻 　金糸揚げ海老団子 ■鮑入り名物海老ワンタン麺 ■デザート",
-        "de": "13品：■前菜3点盛り合わせ 　蒸し鶏ねぎソース 　香港風チャーシュー 　極上メンマ ■蒸し手作り点心 　国産銘柄豚ショーロンポー 　海老蒸し餃子 　蟹味噌入り海老の焼売 ■海の幸XO醬炒め ■ふかひれ姿セイロ蒸し　温野菜添え ■極上和牛　オイスターソース仕立て ■揚げ手作り点心 　湯葉揚げ春巻 　金糸揚げ海老団子 ■鮑入り名物海老ワンタン麺 ■デザート",
-        "fr": "13品：■前菜3点盛り合わせ 　蒸し鶏ねぎソース 　香港風チャーシュー 　極上メンマ ■蒸し手作り点心 　国産銘柄豚ショーロンポー 　海老蒸し餃子 　蟹味噌入り海老の焼売 ■海の幸XO醬炒め ■ふかひれ姿セイロ蒸し　温野菜添え ■極上和牛　オイスターソース仕立て ■揚げ手作り点心 　湯葉揚げ春巻 　金糸揚げ海老団子 ■鮑入り名物海老ワンタン麺 ■デザート",
-        "es": "13品：■前菜3点盛り合わせ 　蒸し鶏ねぎソース 　香港風チャーシュー 　極上メンマ ■蒸し手作り点心 　国産銘柄豚ショーロンポー 　海老蒸し餃子 　蟹味噌入り海老の焼売 ■海の幸XO醬炒め ■ふかひれ姿セイロ蒸し　温野菜添え ■極上和牛　オイスターソース仕立て ■揚げ手作り点心 　湯葉揚げ春巻 　金糸揚げ海老団子 ■鮑入り名物海老ワンタン麺 ■デザート",
-        "ru": "13品：■前菜3点盛り合わせ 　蒸し鶏ねぎソース 　香港風チャーシュー 　極上メンマ ■蒸し手作り点心 　国産銘柄豚ショーロンポー 　海老蒸し餃子 　蟹味噌入り海老の焼売 ■海の幸XO醬炒め ■ふかひれ姿セイロ蒸し　温野菜添え ■極上和牛　オイスターソース仕立て ■揚げ手作り点心 　湯葉揚げ春巻 　金糸揚げ海老団子 ■鮑入り名物海老ワンタン麺 ■デザート"
+        "ko": "13가지: 전채 3종 · 찐 딤섬 3종 · 해산물 XO 볶음 · 상어 지느러미찜 · 와규 굴소스 · 튀김 딤섬 2종 · 전복 완탕면 · 디저트",
+        "de": "13 Gänge: 3 Vorspeisen · 3 gedämpfte Dim Sum · Meeresfrüchte in XO-Sauce · gedämpfte Haifischflosse · Wagyu in Austernsauce · 2 frittierte Dim Sum · Wantan-Nudelsuppe mit Abalone · Dessert",
+        "fr": "13 plats : 3 entrées · 3 dim sum vapeur · fruits de mer sauce XO · aileron de requin vapeur · wagyu sauce huître · 2 dim sum frits · nouilles wonton à l’ormeau · dessert",
+        "es": "13 platos: 3 entrantes · 3 dim sum al vapor · marisco salteado con salsa XO · aleta de tiburón al vapor · wagyu en salsa de ostra · 2 dim sum fritos · fideos wonton con abulón · postre",
+        "ru": "13 блюд: 3 закуски · 3 димсама на пару · морепродукты в соусе XO · плавник акулы на пару · вагю в устричном соусе · 2 димсама во фритюре · вонтон с абалоном · десерт"
       },
       "allergens": [],
       "images": [],
@@ -4853,14 +4853,14 @@
       "status": "available",
       "name": {
         "ja": "国産銘柄豚小籠包",
-        "en": "Domestic Pork Xiaolongbao",
+        "en": "Japanese Branded Pork Xiaolongbao",
         "zh-CN": "日产猪肉小笼包",
         "zh-TW": "日本產名牌豬肉小籠包",
-        "ko": "국산 명품돼지 샤오롱바오",
-        "de": "Xiao-Long-Bao vom heimischen Markenschwein",
-        "fr": "Xiao Long Bao au porc de race locale",
-        "es": "Xiao Long Bao de cerdo nacional",
-        "ru": "Сяолунбао с домашней свининой"
+        "ko": "국산 명품 돼지 샤오롱바오",
+        "de": "Xiao-Long-Bao mit japanischem Markenschwein",
+        "fr": "Xiaolongbao au porc de race japonaise",
+        "es": "Xiaolongbao de cerdo de raza japonesa",
+        "ru": "Сяолунбао со свининой японской породы"
       },
       "desc": {
         "ja": "国産銘柄豚の肉汁が溢れる手作り小籠包。薄い皮の中にたっぷりのスープが詰まっています。",
@@ -4896,10 +4896,10 @@
             "en": "Domestic Pork Xiaolongbao",
             "zh-CN": "国产猪肉小笼包",
             "zh-TW": "國產豬肉小籠包",
-            "ko": "국산 명품돼지 샤오롱바오",
-            "de": "Xiao-Long-Bao vom heimischen Markenschwein",
-            "fr": "Xiao Long Bao au porc de race locale",
-            "es": "Xiao Long Bao de cerdo nacional",
+            "ko": "국산 명품 돼지 샤오롱바오",
+            "de": "Xiao-Long-Bao mit japanischem Markenschwein",
+            "fr": "Xiaolongbao au porc de race japonaise",
+            "es": "Xiaolongbao de cerdo de raza japonesa",
             "ru": "Сяолунбао с домашней свининой"
           },
           "width": 550,
@@ -5221,14 +5221,14 @@
       },
       "desc": {
         "ja": "蓮の葉の香りが移ったもちもちのちまき。",
-        "en": "Sticky rice wrapped in lotus leaf.",
+        "en": "Sticky rice wrapped in lotus leaf. Sticky rice and chicken wrapped in a lotus leaf, then steamed.",
         "zh-CN": "荷叶糯米鸡。",
         "zh-TW": "荷葉糯米雞。",
-        "ko": "연꽃잎의 향기가 옮겨진 떡의 치마키.",
-        "de": "Ein zäher Reiskuchen mit dem Duft von Lotusblättern.",
-        "fr": "Un gâteau de riz moelleux au parfum de feuilles de lotus.",
-        "es": "Un pastel de arroz masticable con aroma a hojas de loto.",
-        "ru": "Липкий рис в листе лотоса."
+        "ko": "연꽃잎의 향기가 옮겨진 떡의 치마키. 찹쌀과 닭고기를 연잎에 싸서 찐 요리입니다.",
+        "de": "Ein zäher Reiskuchen mit dem Duft von Lotusblättern. Klebreis mit Huhn, in einem Lotusblatt gedämpft.",
+        "fr": "Un gâteau de riz moelleux au parfum de feuilles de lotus. Riz gluant et poulet enveloppés dans une feuille de lotus, puis cuits à la vapeur.",
+        "es": "Un pastel de arroz masticable con aroma a hojas de loto. Arroz glutinoso y pollo envueltos en hoja de loto y cocidos al vapor.",
+        "ru": "Липкий рис в листе лотоса. Клейкий рис с курицей, приготовленный на пару в листе лотоса."
       },
       "ingredients": {
         "ja": "もち米、鶏肉、蓮の葉",
@@ -6997,14 +6997,14 @@
       "status": "available",
       "name": {
         "ja": "国産豚角煮",
-        "en": "Domestic Pork Kakuni",
+        "en": "Japanese Pork Kakuni",
         "zh-CN": "日本产猪角煮",
         "zh-TW": "日本產豬角煮",
         "ko": "국산 돼지 삼겹조림",
-        "de": "Geschmorter Schweinebauch, heimische Rasse",
-        "fr": "Porc braisé de race locale",
-        "es": "Panceta de cerdo nacional estofada",
-        "ru": "Томлёная свинина"
+        "de": "Geschmorter japanischer Schweinebauch",
+        "fr": "Porc japonais braisé",
+        "es": "Panceta de cerdo japonés estofada",
+        "ru": "Томлёная японская свинина"
       },
       "desc": {
         "ja": "とろとろに煮込んだ国産豚の角煮。",
@@ -7063,14 +7063,14 @@
       "status": "available",
       "name": {
         "ja": "国産銘柄酢豚",
-        "en": "Domestic Pork Zubuta",
+        "en": "Sweet & Sour Japanese Pork",
         "zh-CN": "日本产名牌咕咾肉",
         "zh-TW": "日本產名牌咕咾肉",
-        "ko": "국산 명품 돼지 탕수육",
-        "de": "Süß-saures Schweinefleisch, heimische Rasse",
-        "fr": "Porc aigre-doux de race locale",
-        "es": "Cerdo agridulce de raza nacional",
-        "ru": "Томлёная свинина"
+        "ko": "국산 탕수육",
+        "de": "Süß-saures Schweinefleisch (Japan)",
+        "fr": "Porc aigre-doux japonais",
+        "es": "Cerdo agridulce japonés",
+        "ru": "Кисло-сладкая японская свинина"
       },
       "desc": {
         "ja": "甘酸っぱいタレがクセになる、人気の酢豚",
@@ -7453,14 +7453,14 @@
       "status": "available",
       "name": {
         "ja": "名物醤油海老入りワンタン麺セット",
-        "en": "Lunch Set ① - Specialty Soy Wonton Noodles with Shrimp",
+        "en": "Lunch set · Signature Soy Shrimp Wonton Noodles",
         "zh-CN": "招牌酱油虾仁云吞面套餐",
         "zh-TW": "招牌醬油蝦仁雲吞麵套餐",
-        "ko": "대표 간장 새우 완탕면 세트",
-        "de": "Wantan-Nudelsuppe mit Garnelen, Sojasoße",
-        "fr": "Nouilles wonton aux crevettes, soja",
-        "es": "Fideos wonton con gambas, soja",
-        "ru": "Ланч-сет ① - Фирменная лапша вонтон с креветками"
+        "ko": "런치 세트 · 새우 완탕면 (간장)",
+        "de": "Mittagsmenü · Wantan-Nudelsuppe mit Garnelen, Sojasoße",
+        "fr": "Menu du midi · Nouilles wonton aux crevettes, sauce soja",
+        "es": "Menú del mediodía · Fideos wonton con gambas, salsa de soja",
+        "ru": "Обеденный сет · Лапша вонтон с креветками, соевый соус"
       },
       "desc": {
         "ja": "名物の醤油ベースワンタン麺に新鮮な海老を加えた一品。あっさりながら奥深い味わい。",
@@ -7493,10 +7493,10 @@
             "en": "Lunch Set ① - Specialty Soy Wonton Noodles with Shrimp",
             "zh-CN": "招牌酱油虾仁云吞面套餐",
             "zh-TW": "招牌醬油蝦仁雲吞麵套餐",
-            "ko": "대표 간장 새우 완탕면 세트",
-            "de": "Wantan-Nudelsuppe mit Garnelen, Sojasoße",
-            "fr": "Nouilles wonton aux crevettes, soja",
-            "es": "Fideos wonton con gambas, soja",
+            "ko": "런치 세트 · 새우 완탕면 (간장)",
+            "de": "Mittagsmenü · Wantan-Nudelsuppe mit Garnelen, Sojasoße",
+            "fr": "Menu du midi · Nouilles wonton aux crevettes, sauce soja",
+            "es": "Menú del mediodía · Fideos wonton con gambas, salsa de soja",
             "ru": "Ланч-сет ① - Фирменная лапша вонтон с креветками"
           },
           "width": 1600,
@@ -7530,14 +7530,14 @@
       "status": "available",
       "name": {
         "ja": "名物塩海老入りワンタン麺セット",
-        "en": "Lunch Set ② - Specialty Salted Shrimp Wonton Noodles",
+        "en": "Lunch set · Signature Salted Shrimp Wonton Noodles",
         "zh-CN": "招牌盐味虾仁云吞面套餐",
         "zh-TW": "招牌鹽味蝦仁雲吞麵套餐 ",
-        "ko": "대표 소금 새우 완탕면 세트",
-        "de": "Wantan-Nudelsuppe mit Garnelen, Salz",
-        "fr": "Nouilles wonton aux crevettes, sel",
-        "es": "Fideos wonton con gambas, sal",
-        "ru": "Ланч-сет ② - Фирменная соленая лапша с креветками"
+        "ko": "런치 세트 · 새우 완탕면 (소금)",
+        "de": "Mittagsmenü · Wantan-Nudelsuppe mit Garnelen, Salz",
+        "fr": "Menu du midi · Nouilles wonton aux crevettes, sel",
+        "es": "Menú del mediodía · Fideos wonton con gambas, sal",
+        "ru": "Обеденный сет · Лапша вонтон с креветками, соль"
       },
       "desc": {
         "ja": "塩ベースの上品なワンタン麺に海老を加えた一品。素材の味が引き立つ逸品。",
@@ -7570,10 +7570,10 @@
             "en": "Lunch Set ② - Specialty Salted Shrimp Wonton Noodles",
             "zh-CN": "招牌盐味虾仁云吞面套餐",
             "zh-TW": "招牌鹽味蝦仁雲吞麵套餐 ",
-            "ko": "대표 소금 새우 완탕면 세트",
-            "de": "Wantan-Nudelsuppe mit Garnelen, Salz",
-            "fr": "Nouilles wonton aux crevettes, sel",
-            "es": "Fideos wonton con gambas, sal",
+            "ko": "런치 세트 · 새우 완탕면 (소금)",
+            "de": "Mittagsmenü · Wantan-Nudelsuppe mit Garnelen, Salz",
+            "fr": "Menu du midi · Nouilles wonton aux crevettes, sel",
+            "es": "Menú del mediodía · Fideos wonton con gambas, sal",
             "ru": "Ланч-сет ② - Фирменная соленая лапша с креветками"
           },
           "width": 2289,
@@ -7598,14 +7598,14 @@
       "status": "available",
       "name": {
         "ja": "国産豚角煮麺セット",
-        "en": "Lunch Set ③ - Japanese Pork Cube Noodle Set",
+        "en": "Lunch set · Japanese Pork Kakuni Noodles",
         "zh-CN": "日本产猪角煮面套餐",
         "zh-TW": "日本產豬角煮麵套餐",
-        "ko": "국산 돼지 삼겹조림 국수 세트",
-        "de": "Nudelsuppe mit geschmortem Schweinebauch",
-        "fr": "Nouilles au porc braisé",
-        "es": "Fideos con panceta estofada",
-        "ru": "Ланч-сет ③ - Лапша с японской свининой"
+        "ko": "런치 세트 · 국산 돼지 삼겹조림 면",
+        "de": "Mittagsmenü · Nudelsuppe mit japanischem Schweinebauch",
+        "fr": "Menu du midi · Nouilles au porc japonais braisé",
+        "es": "Menú del mediodía · Fideos con panceta de cerdo japonés",
+        "ru": "Обеденный сет · Лапша с томлёной японской свининой"
       },
       "desc": {
         "ja": "国産豚の角煮を使用したこだわりの一品。とろけるような柔らかさと深い味わいが特徴。",
@@ -7662,14 +7662,14 @@
       "status": "available",
       "name": {
         "ja": "香港伝統牛バラ麺セット",
-        "en": "Lunch Set ④ - Hong Kong Traditional Beef Belly Noodles",
+        "en": "Lunch set · Hong Kong Beef Brisket Noodles",
         "zh-CN": "午间定食④ - 香港传统牛腩面",
         "zh-TW": "午間定食④ - 香港傳統牛腩麵",
-        "ko": "홍콩 전통 소고기 갈비 국수 세트",
-        "de": "Nudelsuppe mit Rinderbrust, Hongkong-Art",
-        "fr": "Nouilles, bœuf hongkongais",
-        "es": "Fideos con falda, estilo Hong Kong",
-        "ru": "Ланч-сет ④ - Гонконгская традиционная лапша с говядиной"
+        "ko": "런치 세트 · 홍콩 전통 소갈비찜 면",
+        "de": "Mittagsmenü · Nudelsuppe mit Rinderbrust, Hongkong-Art",
+        "fr": "Menu du midi · Nouilles au bœuf braisé de Hong Kong",
+        "es": "Menú del mediodía · Fideos con ternera braseada de Hong Kong",
+        "ru": "Обеденный сет · Лапша с говяжьей грудинкой по-гонконгски"
       },
       "desc": {
         "ja": "香港の伝統的な調理法で作る牛バラ麺。煮込まれた牛肉の香りと深い味わいが特徴。",
@@ -7726,14 +7726,14 @@
       "status": "available",
       "name": {
         "ja": "担々麺セット",
-        "en": "Lunch Set ⑤ - Tantanmen Noodle Set",
+        "en": "Lunch set · Tantanmen",
         "zh-CN": "午间定食⑤ - 担担面套餐",
         "zh-TW": "午間定食⑤ - 擔擔麵套餐",
-        "ko": "탄탄면 세트",
-        "de": "Tantanmen-Menü",
-        "fr": "Menu tantanmen",
-        "es": "Menú tantanmen",
-        "ru": "Ланч-сет ⑤ - Набор лапши Тантан"
+        "ko": "런치 세트 · 탄탄면",
+        "de": "Mittagsmenü · Tantanmen",
+        "fr": "Menu du midi · Tantanmen",
+        "es": "Menú del mediodía · Tantanmen",
+        "ru": "Обеденный сет · Тантанмен"
       },
       "desc": {
         "ja": "ごま油とラー油の香りが特徴の四川麻辣担々麺。辛さの中にも奥深い味わいがあります。",
@@ -7792,14 +7792,14 @@
       "status": "available",
       "name": {
         "ja": "蒸し鶏肉麺セット",
-        "en": "Lunch Set - Steamed Chicken Noodle Set",
+        "en": "Lunch set · Steamed Chicken Noodles",
         "zh-CN": "蒸鸡面套餐",
         "zh-TW": "蒸雞麵套餐",
-        "ko": "찐 닭고기 국수 세트",
-        "de": "Nudelsuppe mit gedämpftem Huhn",
-        "fr": "Nouilles au poulet vapeur",
-        "es": "Fideos con pollo al vapor",
-        "ru": "Ланч-сет с лапшой и курицей на пару"
+        "ko": "런치 세트 · 찐 닭고기 면",
+        "de": "Mittagsmenü · Nudelsuppe mit gedämpftem Huhn",
+        "fr": "Menu du midi · Nouilles au poulet vapeur",
+        "es": "Menú del mediodía · Fideos con pollo al vapor",
+        "ru": "Обеденный сет · Лапша с курицей на пару"
       },
       "desc": {
         "ja": "しっとり蒸し上げた鶏肉をのせた、やさしい味わいの一杯。点心2種とデザート付き。",
@@ -7855,14 +7855,14 @@
       "status": "available",
       "name": {
         "ja": "国産銘柄豚角煮ご飯セット",
-        "en": "Lunch Set - Braised Japanese Pork Rice Set",
+        "en": "Lunch set · Japanese Pork Kakuni on Rice",
         "zh-CN": "日本产名牌猪角煮盖饭套餐",
         "zh-TW": "日本產名牌豬角煮蓋飯套餐",
-        "ko": "삼겹조림 덮밥 세트",
-        "de": "Geschmorter Schweinebauch auf Reis",
-        "fr": "Porc braisé sur riz",
-        "es": "Panceta estofada con arroz",
-        "ru": "Ланч-сет с рисом и тушёной свининой"
+        "ko": "런치 세트 · 국산 돼지 삼겹조림 덮밥",
+        "de": "Mittagsmenü · Geschmorter Schweinebauch auf Reis",
+        "fr": "Menu du midi · Porc braisé sur riz",
+        "es": "Menú del mediodía · Cerdo estofado con arroz",
+        "ru": "Обеденный сет · Томлёная свинина с рисом"
       },
       "desc": {
         "ja": "国産銘柄豚の角煮をご飯にのせた、食べごたえのあるセット。点心2種とデザート付き。",
@@ -7920,14 +7920,14 @@
       "status": "available",
       "name": {
         "ja": "香港伝統牛バラご飯セット",
-        "en": "Lunch Set - Hong Kong Traditional Beef Brisket Rice Set",
+        "en": "Lunch set · Hong Kong Beef Brisket on Rice",
         "zh-CN": "香港传统牛腩盖饭套餐",
         "zh-TW": "香港傳統牛腩蓋飯套餐",
-        "ko": "소고기 갈비 덮밥 세트",
-        "de": "Rinderbrust auf Reis, Hongkong-Art",
-        "fr": "Bœuf hongkongais sur riz",
-        "es": "Falda con arroz, estilo Hong Kong",
-        "ru": "Ланч-сет с рисом и говяжьей грудинкой по-гонконгски"
+        "ko": "런치 세트 · 홍콩 전통 소갈비찜 덮밥",
+        "de": "Mittagsmenü · Rinderbrust auf Reis, Hongkong-Art",
+        "fr": "Menu du midi · Bœuf braisé de Hong Kong sur riz",
+        "es": "Menú del mediodía · Ternera braseada de Hong Kong con arroz",
+        "ru": "Обеденный сет · Говяжья грудинка с рисом по-гонконгски"
       },
       "desc": {
         "ja": "香港伝統の製法でじっくり煮込んだ牛バラをご飯にのせたセット。点心2種とデザート付き。",
@@ -8130,14 +8130,14 @@
       "status": "available",
       "name": {
         "ja": "国産豚角煮麺",
-        "en": "Pork Belly Noodles",
+        "en": "Japanese Pork Kakuni Noodles",
         "zh-CN": "日本产猪角煮面",
         "zh-TW": "日本產豬角煮麵",
-        "ko": "국산 돼지 삼겹조림 국수",
-        "de": "Nudelsuppe mit geschmortem Schweinebauch",
-        "fr": "Nouilles au porc braisé",
-        "es": "Fideos con panceta de cerdo estofada",
-        "ru": "Лапша с томлёной свининой"
+        "ko": "국산 돼지 삼겹조림 면",
+        "de": "Nudelsuppe mit japanischem Schweinebauch",
+        "fr": "Nouilles au porc japonais braisé",
+        "es": "Fideos con panceta de cerdo japonés",
+        "ru": "Лапша с томлёной японской свининой"
       },
       "desc": {
         "ja": "とろとろの国産豚角煮がのった一杯。",
@@ -8170,10 +8170,10 @@
             "en": "Pork Belly Noodles",
             "zh-CN": "日式红烧肉面",
             "zh-TW": "日式紅燒肉麵",
-            "ko": "국산 돼지 삼겹조림 국수",
-            "de": "Nudelsuppe mit geschmortem Schweinebauch",
-            "fr": "Nouilles au porc braisé",
-            "es": "Fideos con panceta de cerdo estofada",
+            "ko": "국산 돼지 삼겹조림 면",
+            "de": "Nudelsuppe mit japanischem Schweinebauch",
+            "fr": "Nouilles au porc japonais braisé",
+            "es": "Fideos con panceta de cerdo japonés",
             "ru": "Лапша с томлёной свининой"
           },
           "width": 550,
@@ -8599,14 +8599,14 @@
       "status": "available",
       "name": {
         "ja": "国産銘柄豚のピータン入りお粥",
-        "en": "Pork & Century Egg Congee",
+        "en": "Japanese Pork & Century Egg Congee",
         "zh-CN": "日本产猪肉皮蛋粥",
         "zh-TW": "日本產豬肉皮蛋粥",
-        "ko": "국산 명품돼지 피단 죽",
-        "de": "Reisbrei mit Markenschwein und Tausendjährigem Ei",
-        "fr": "Congee au porc et à l’œuf de cent ans",
-        "es": "Congee de cerdo con huevo centenario",
-        "ru": "Свиная каша с столетним яйцом"
+        "ko": "국산 돼지 피단 죽",
+        "de": "Reisbrei mit japanischem Schweinefleisch und Tausendjährigem Ei",
+        "fr": "Congee au porc japonais et œuf de cent ans",
+        "es": "Congee de cerdo japonés y huevo centenario",
+        "ru": "Рисовая каша со свининой и «тысячелетним» яйцом"
       },
       "desc": {
         "ja": "ピータンがアクセントの豚肉粥。",
