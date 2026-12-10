@@ -1,6 +1,6 @@
 {
   "schemaVersion": 3,
-  "updatedAt": "2026-12-09",
+  "updatedAt": "2026-12-10",
   "languages": [
     "ja",
     "en",
@@ -508,7 +508,7 @@
       "count": {
         "ja": null
       },
-      "updatedAt": "2026-12-09"
+      "updatedAt": "2026-12-10"
     },
     {
       "id": "green-tea",
@@ -559,7 +559,7 @@
         "日本茶"
       ],
       "count": "",
-      "updatedAt": "2026-12-09"
+      "updatedAt": "2026-12-10"
     },
     {
       "id": "jasmine-cold",
@@ -610,7 +610,7 @@
         "自家製"
       ],
       "count": "",
-      "updatedAt": "2026-12-09"
+      "updatedAt": "2026-12-10"
     },
     {
       "id": "ginger-ale",
@@ -660,7 +660,7 @@
         "ドリンク"
       ],
       "count": "",
-      "updatedAt": "2026-12-09"
+      "updatedAt": "2026-12-10"
     },
     {
       "id": "cola",
@@ -710,7 +710,7 @@
         "ドリンク"
       ],
       "count": "",
-      "updatedAt": "2026-12-09"
+      "updatedAt": "2026-12-10"
     },
     {
       "id": "orange-juice",
@@ -760,7 +760,7 @@
         "ドリンク"
       ],
       "count": "",
-      "updatedAt": "2026-12-09"
+      "updatedAt": "2026-12-10"
     },
     {
       "id": "premium-malts",
@@ -811,7 +811,7 @@
         "ビール"
       ],
       "count": "",
-      "updatedAt": "2026-12-09"
+      "updatedAt": "2026-12-10"
     },
     {
       "id": "tsingtao",
@@ -862,7 +862,7 @@
         "ビール"
       ],
       "count": "",
-      "updatedAt": "2026-12-09"
+      "updatedAt": "2026-12-10"
     },
     {
       "id": "all-free",
@@ -913,7 +913,7 @@
         "ノンアルコール"
       ],
       "count": "",
-      "updatedAt": "2026-12-09"
+      "updatedAt": "2026-12-10"
     },
     {
       "id": "lemon-sour",
@@ -964,7 +964,7 @@
         "サワー"
       ],
       "count": "",
-      "updatedAt": "2026-12-09"
+      "updatedAt": "2026-12-10"
     },
     {
       "id": "mega-lemon-sour",
@@ -1015,7 +1015,7 @@
         "サワー"
       ],
       "count": "",
-      "updatedAt": "2026-12-09"
+      "updatedAt": "2026-12-10"
     },
     {
       "id": "tomato-sour",
@@ -1066,7 +1066,7 @@
         "サワー"
       ],
       "count": "",
-      "updatedAt": "2026-12-09"
+      "updatedAt": "2026-12-10"
     },
     {
       "id": "kyoho-sour",
@@ -1117,7 +1117,7 @@
         "サワー"
       ],
       "count": "",
-      "updatedAt": "2026-12-09"
+      "updatedAt": "2026-12-10"
     },
     {
       "id": "oolong-hi",
@@ -1168,7 +1168,7 @@
         "ハイボール"
       ],
       "count": "",
-      "updatedAt": "2026-12-09"
+      "updatedAt": "2026-12-10"
     },
     {
       "id": "green-tea-hi",
@@ -1219,7 +1219,7 @@
         "ハイボール"
       ],
       "count": "",
-      "updatedAt": "2026-12-09"
+      "updatedAt": "2026-12-10"
     },
     {
       "id": "shekwasha-sour",
@@ -1270,7 +1270,7 @@
         "サワー"
       ],
       "count": "",
-      "updatedAt": "2026-12-09"
+      "updatedAt": "2026-12-10"
     },
     {
       "id": "jasmine-soda",
@@ -1321,7 +1321,7 @@
         "サワー"
       ],
       "count": "",
-      "updatedAt": "2026-12-09"
+      "updatedAt": "2026-12-10"
     },
     {
       "id": "jasmine-hi",
@@ -1373,7 +1373,7 @@
         "自家製"
       ],
       "count": "",
-      "updatedAt": "2026-12-09"
+      "updatedAt": "2026-12-10"
     },
     {
       "id": "sui-gin-soda",
@@ -1424,7 +1424,7 @@
         "サワー"
       ],
       "count": "",
-      "updatedAt": "2026-12-09"
+      "updatedAt": "2026-12-10"
     },
     {
       "id": "kaku-highball",
@@ -1475,7 +1475,7 @@
         "ハイボール"
       ],
       "count": "",
-      "updatedAt": "2026-12-09"
+      "updatedAt": "2026-12-10"
     },
     {
       "id": "mega-kaku-highball",
@@ -1526,7 +1526,7 @@
         "ハイボール"
       ],
       "count": "",
-      "updatedAt": "2026-12-09"
+      "updatedAt": "2026-12-10"
     },
     {
       "id": "jim-beam-highball",
@@ -1577,7 +1577,7 @@
         "ハイボール"
       ],
       "count": "",
-      "updatedAt": "2026-12-09"
+      "updatedAt": "2026-12-10"
     },
     {
       "id": "chita-highball",
@@ -1628,7 +1628,7 @@
         "ハイボール"
       ],
       "count": "",
-      "updatedAt": "2026-12-09"
+      "updatedAt": "2026-12-10"
     },
     {
       "id": "ao-highball",
@@ -1679,7 +1679,7 @@
         "ハイボール"
       ],
       "count": "",
-      "updatedAt": "2026-12-09"
+      "updatedAt": "2026-12-10"
     },
     {
       "id": "hakushu-highball",
@@ -1731,7 +1731,7 @@
         "プレミアム"
       ],
       "count": "",
-      "updatedAt": "2026-12-09"
+      "updatedAt": "2026-12-10"
     },
     {
       "id": "yamazaki-highball",
@@ -1783,7 +1783,7 @@
         "プレミアム"
       ],
       "count": "",
-      "updatedAt": "2026-12-09"
+      "updatedAt": "2026-12-10"
     },
     {
       "id": "hibiki-highball",
@@ -1835,7 +1835,7 @@
         "プレミアム"
       ],
       "count": "",
-      "updatedAt": "2026-12-09"
+      "updatedAt": "2026-12-10"
     },
     {
       "id": "daiso-shochu",
@@ -1886,7 +1886,7 @@
         "焼酎"
       ],
       "count": "",
-      "updatedAt": "2026-12-09"
+      "updatedAt": "2026-12-10"
     },
     {
       "id": "ichiryu-no-mugi",
@@ -1937,7 +1937,7 @@
         "焼酎"
       ],
       "count": "",
-      "updatedAt": "2026-12-09"
+      "updatedAt": "2026-12-10"
     },
     {
       "id": "kuro-kirishima",
@@ -1989,7 +1989,7 @@
         "芋"
       ],
       "count": "",
-      "updatedAt": "2026-12-09"
+      "updatedAt": "2026-12-10"
     },
     {
       "id": "tominoho-zan",
@@ -2041,7 +2041,7 @@
         "芋"
       ],
       "count": "",
-      "updatedAt": "2026-12-09"
+      "updatedAt": "2026-12-10"
     },
     {
       "id": "yoshinogawa",
@@ -2092,7 +2092,7 @@
         "日本酒"
       ],
       "count": "",
-      "updatedAt": "2026-12-09"
+      "updatedAt": "2026-12-10"
     },
     {
       "id": "urasaka",
@@ -2143,7 +2143,7 @@
         "日本酒"
       ],
       "count": "",
-      "updatedAt": "2026-12-09"
+      "updatedAt": "2026-12-10"
     },
     {
       "id": "kokuryu",
@@ -2194,7 +2194,7 @@
         "日本酒"
       ],
       "count": "",
-      "updatedAt": "2026-12-09"
+      "updatedAt": "2026-12-10"
     },
     {
       "id": "hakkaisan",
@@ -2245,7 +2245,7 @@
         "日本酒"
       ],
       "count": "",
-      "updatedAt": "2026-12-09"
+      "updatedAt": "2026-12-10"
     },
     {
       "id": "hakushu-bottle",
@@ -2297,7 +2297,7 @@
         "プレミアム"
       ],
       "count": "",
-      "updatedAt": "2026-12-09"
+      "updatedAt": "2026-12-10"
     },
     {
       "id": "yamazaki-bottle",
@@ -2349,7 +2349,7 @@
         "プレミアム"
       ],
       "count": "",
-      "updatedAt": "2026-12-09"
+      "updatedAt": "2026-12-10"
     },
     {
       "id": "hibiki-bottle",
@@ -2401,7 +2401,7 @@
         "プレミアム"
       ],
       "count": "",
-      "updatedAt": "2026-12-09"
+      "updatedAt": "2026-12-10"
     },
     {
       "id": "chivas-nara",
@@ -2453,7 +2453,7 @@
         "世界"
       ],
       "count": "",
-      "updatedAt": "2026-12-09"
+      "updatedAt": "2026-12-10"
     },
     {
       "id": "iw-barrel",
@@ -2505,7 +2505,7 @@
         "世界"
       ],
       "count": "",
-      "updatedAt": "2026-12-09"
+      "updatedAt": "2026-12-10"
     },
     {
       "id": "macallan-dc",
@@ -2557,7 +2557,7 @@
         "世界"
       ],
       "count": "",
-      "updatedAt": "2026-12-09"
+      "updatedAt": "2026-12-10"
     },
     {
       "id": "ballantines",
@@ -2609,7 +2609,7 @@
         "世界"
       ],
       "count": "",
-      "updatedAt": "2026-12-09"
+      "updatedAt": "2026-12-10"
     },
     {
       "id": "nanko-umeshu",
@@ -2660,7 +2660,7 @@
         "梅酒"
       ],
       "count": "",
-      "updatedAt": "2026-12-09"
+      "updatedAt": "2026-12-10"
     },
     {
       "id": "yamazaki-umeshu",
@@ -2711,7 +2711,7 @@
         "梅酒"
       ],
       "count": "",
-      "updatedAt": "2026-12-09"
+      "updatedAt": "2026-12-10"
     },
     {
       "id": "guyue-5yr",
@@ -2762,7 +2762,7 @@
         "紹興酒"
       ],
       "count": "",
-      "updatedAt": "2026-12-09"
+      "updatedAt": "2026-12-10"
     },
     {
       "id": "guyue-8yr",
@@ -2813,7 +2813,7 @@
         "紹興酒"
       ],
       "count": "",
-      "updatedAt": "2026-12-09"
+      "updatedAt": "2026-12-10"
     },
     {
       "id": "guyue-10yr",
@@ -2864,7 +2864,7 @@
         "紹興酒"
       ],
       "count": "",
-      "updatedAt": "2026-12-09"
+      "updatedAt": "2026-12-10"
     },
     {
       "id": "guyue-chenglong",
@@ -2915,7 +2915,7 @@
         "紹興酒"
       ],
       "count": "",
-      "updatedAt": "2026-12-09"
+      "updatedAt": "2026-12-10"
     },
     {
       "id": "tangsong-shaofeng",
@@ -2966,7 +2966,7 @@
         "紹興酒"
       ],
       "count": "",
-      "updatedAt": "2026-12-09"
+      "updatedAt": "2026-12-10"
     },
     {
       "id": "mingjiang-baijiu",
@@ -3017,7 +3017,7 @@
         "白酒"
       ],
       "count": "",
-      "updatedAt": "2026-12-09"
+      "updatedAt": "2026-12-10"
     },
     {
       "id": "gujing-gongjiu",
@@ -3068,7 +3068,7 @@
         "白酒"
       ],
       "count": "",
-      "updatedAt": "2026-12-09"
+      "updatedAt": "2026-12-10"
     },
     {
       "id": "site-baijiu",
@@ -3119,7 +3119,7 @@
         "白酒"
       ],
       "count": "",
-      "updatedAt": "2026-12-09"
+      "updatedAt": "2026-12-10"
     },
     {
       "id": "bourgogne-pinot",
@@ -3171,7 +3171,7 @@
         "赤"
       ],
       "count": "",
-      "updatedAt": "2026-12-09"
+      "updatedAt": "2026-12-10"
     },
     {
       "id": "bordeaux-blanc",
@@ -3223,7 +3223,7 @@
         "白"
       ],
       "count": "",
-      "updatedAt": "2026-12-09"
+      "updatedAt": "2026-12-10"
     },
     {
       "id": "chablis-william",
@@ -3275,7 +3275,7 @@
         "白"
       ],
       "count": "",
-      "updatedAt": "2026-12-09"
+      "updatedAt": "2026-12-10"
     },
     {
       "id": "chablis-premier",
@@ -3327,7 +3327,7 @@
         "白"
       ],
       "count": "",
-      "updatedAt": "2026-12-09"
+      "updatedAt": "2026-12-10"
     },
     {
       "id": "house-red",
@@ -3379,7 +3379,7 @@
         "赤"
       ],
       "count": "",
-      "updatedAt": "2026-12-09"
+      "updatedAt": "2026-12-10"
     },
     {
       "id": "house-white",
@@ -3431,7 +3431,7 @@
         "白"
       ],
       "count": "",
-      "updatedAt": "2026-12-09"
+      "updatedAt": "2026-12-10"
     },
     {
       "id": "anjou-brut",
@@ -3482,7 +3482,7 @@
         "スパークリング"
       ],
       "count": "",
-      "updatedAt": "2026-12-09"
+      "updatedAt": "2026-12-10"
     },
     {
       "id": "laurent-perrier",
@@ -3534,7 +3534,7 @@
         "高級"
       ],
       "count": "",
-      "updatedAt": "2026-12-09"
+      "updatedAt": "2026-12-10"
     },
     {
       "id": "veuve-cliquot",
@@ -3586,7 +3586,7 @@
         "高級"
       ],
       "count": "",
-      "updatedAt": "2026-12-09"
+      "updatedAt": "2026-12-10"
     },
     {
       "id": "red-cabernet-chile",
@@ -3638,7 +3638,7 @@
         "赤"
       ],
       "count": "",
-      "updatedAt": "2026-12-09"
+      "updatedAt": "2026-12-10"
     },
     {
       "id": "bordeaux-rouge",
@@ -3690,7 +3690,7 @@
         "赤"
       ],
       "count": "",
-      "updatedAt": "2026-12-09"
+      "updatedAt": "2026-12-10"
     },
     {
       "id": "tieguanyin",
@@ -3742,7 +3742,7 @@
         "烏龍茶"
       ],
       "count": "",
-      "updatedAt": "2026-12-09"
+      "updatedAt": "2026-12-10"
     },
     {
       "id": "wuyi-rock",
@@ -3794,7 +3794,7 @@
         "岩茶"
       ],
       "count": "",
-      "updatedAt": "2026-12-09"
+      "updatedAt": "2026-12-10"
     },
     {
       "id": "zhengshan-xiaozhong",
@@ -3846,7 +3846,7 @@
         "紅茶"
       ],
       "count": "",
-      "updatedAt": "2026-12-09"
+      "updatedAt": "2026-12-10"
     },
     {
       "id": "rose-tea",
@@ -3898,7 +3898,7 @@
         "花茶"
       ],
       "count": "",
-      "updatedAt": "2026-12-09"
+      "updatedAt": "2026-12-10"
     },
     {
       "id": "bitong-lu-cha",
@@ -3950,7 +3950,7 @@
         "緑茶"
       ],
       "count": "",
-      "updatedAt": "2026-12-09"
+      "updatedAt": "2026-12-10"
     },
     {
       "id": "chrysanthemum",
@@ -4002,7 +4002,7 @@
         "花茶"
       ],
       "count": "",
-      "updatedAt": "2026-12-09"
+      "updatedAt": "2026-12-10"
     },
     {
       "id": "wa-course",
@@ -4054,7 +4054,7 @@
         "予約専用"
       ],
       "count": "",
-      "updatedAt": "2026-12-09"
+      "updatedAt": "2026-12-10"
     },
     {
       "id": "shin-course",
@@ -4106,7 +4106,7 @@
         "予約専用"
       ],
       "count": "",
-      "updatedAt": "2026-12-09"
+      "updatedAt": "2026-12-10"
     },
     {
       "id": "hana-course",
@@ -4176,7 +4176,7 @@
         "予約専用"
       ],
       "count": "",
-      "updatedAt": "2026-12-09"
+      "updatedAt": "2026-12-10"
     },
     {
       "id": "annin-tofu",
@@ -4226,7 +4226,7 @@
         "手作り"
       ],
       "count": "",
-      "updatedAt": "2026-12-09"
+      "updatedAt": "2026-12-10"
     },
     {
       "id": "mango-pudding",
@@ -4276,7 +4276,7 @@
         "マンゴー"
       ],
       "count": "",
-      "updatedAt": "2026-12-09"
+      "updatedAt": "2026-12-10"
     },
     {
       "id": "coconut",
@@ -4326,7 +4326,7 @@
         "タピオカ"
       ],
       "count": "",
-      "updatedAt": "2026-12-09"
+      "updatedAt": "2026-12-10"
     },
     {
       "id": "goma-dango",
@@ -4398,7 +4398,7 @@
         "es": "2 uds.",
         "ru": "2 шт."
       },
-      "updatedAt": "2026-12-09"
+      "updatedAt": "2026-12-10"
     },
     {
       "id": "custard-man",
@@ -4458,7 +4458,7 @@
         "es": "2 uds.",
         "ru": "2 шт."
       },
-      "updatedAt": "2026-12-09"
+      "updatedAt": "2026-12-10"
     },
     {
       "id": "ebi-mushi",
@@ -4492,14 +4492,14 @@
         "ru": "Ручные паровые пельмени с креветками."
       },
       "ingredients": {
-        "ja": "海老、豚肉、片栗粉",
+        "ja": "海老",
         "en": "Shrimp, pork, potato starch",
         "zh-CN": "虾仁、猪肉、淀粉",
         "zh-TW": "蝦仁、豬肉、澱粉",
-        "ko": "海老、豚肉、片栗粉",
-        "de": "海老、豚肉、片栗粉",
-        "fr": "海老、豚肉、片栗粉",
-        "es": "海老、豚肉、片栗粉",
+        "ko": "海老",
+        "de": "海老",
+        "fr": "海老",
+        "es": "海老",
         "ru": "Креветки, свинина, крахмал"
       },
       "allergens": [],
@@ -4522,9 +4522,8 @@
         }
       ],
       "tags": [
-        "蒸し点心",
-        "手作り",
-        "海老"
+        "temp-hot",
+        "alg-shrimp"
       ],
       "count": {
         "ja": "2個",
@@ -4537,7 +4536,7 @@
         "es": "2 uds.",
         "ru": "2 шт."
       },
-      "updatedAt": "2026-12-09"
+      "updatedAt": "2026-12-10"
     },
     {
       "id": "buta-ebi-shumai",
@@ -4601,9 +4600,9 @@
         }
       ],
       "tags": [
-        "蒸し点心",
-        "手作り",
-        "豚肉・海老"
+        "temp-hot",
+        "alg-pork",
+        "alg-shrimp"
       ],
       "count": {
         "ja": "2個",
@@ -4616,7 +4615,7 @@
         "es": "2 uds.",
         "ru": "2 шт."
       },
-      "updatedAt": "2026-12-09"
+      "updatedAt": "2026-12-10"
     },
     {
       "id": "kani-mushi",
@@ -4650,14 +4649,14 @@
         "ru": "Паровые пельмени с крабом."
       },
       "ingredients": {
-        "ja": "蟹肉、豚肉、片栗粉",
+        "ja": "蟹肉、豚肉、海老",
         "en": "Crab meat, pork, potato starch",
         "zh-CN": "蟹肉、猪肉、淀粉",
         "zh-TW": "蟹肉、豬肉、澱粉",
-        "ko": "蟹肉、豚肉、片栗粉",
-        "de": "蟹肉、豚肉、片栗粉",
-        "fr": "蟹肉、豚肉、片栗粉",
-        "es": "蟹肉、豚肉、片栗粉",
+        "ko": "蟹肉、豚肉、海老",
+        "de": "蟹肉、豚肉、海老",
+        "fr": "蟹肉、豚肉、海老",
+        "es": "蟹肉、豚肉、海老",
         "ru": "Краб, свинина, крахмал"
       },
       "allergens": [],
@@ -4677,7 +4676,11 @@
           }
         }
       ],
-      "tags": [],
+      "tags": [
+        "temp-hot",
+        "alg-crab",
+        "alg-shrimp"
+      ],
       "count": {
         "ja": "2個",
         "en": "2 pcs",
@@ -4689,7 +4692,7 @@
         "es": "2 uds.",
         "ru": "2 шт."
       },
-      "updatedAt": "2026-12-09"
+      "updatedAt": "2026-12-10"
     },
     {
       "id": "shoronpo",
@@ -4767,7 +4770,7 @@
         "es": "2 uds.",
         "ru": "2 шт."
       },
-      "updatedAt": "2026-12-09"
+      "updatedAt": "2026-12-10"
     },
     {
       "id": "fukahire-shoronpo",
@@ -4840,7 +4843,7 @@
         "es": "2 uds.",
         "ru": "2 шт."
       },
-      "updatedAt": "2026-12-09"
+      "updatedAt": "2026-12-10"
     },
     {
       "id": "char-siu-man",
@@ -4874,14 +4877,14 @@
         "ru": "Паровая булочка с ча сиу."
       },
       "ingredients": {
-        "ja": "自家製チャーシュー、中力粉、砂糖",
+        "ja": "自家製チャーシュー",
         "en": "Homemade char siu, flour, sugar",
         "zh-CN": "秘制叉烧、中筋面粉、糖",
         "zh-TW": "秘制叉燒、中筋麵粉、糖",
-        "ko": "自家製チャーシュー、中力粉、砂糖",
-        "de": "自家製チャーシュー、中力粉、砂糖",
-        "fr": "自家製チャーシュー、中力粉、砂糖",
-        "es": "自家製チャーシュー、中力粉、砂糖",
+        "ko": "自家製チャーシュー",
+        "de": "自家製チャーシュー",
+        "fr": "自家製チャーシュー",
+        "es": "自家製チャーシュー",
         "ru": "Домашний ча сиу, мука, сахар"
       },
       "allergens": [],
@@ -4901,7 +4904,10 @@
           }
         }
       ],
-      "tags": [],
+      "tags": [
+        "temp-hot",
+        "alg-pork"
+      ],
       "count": {
         "ja": "2個",
         "en": "2 pcs",
@@ -4913,7 +4919,7 @@
         "es": "2 uds.",
         "ru": "2 шт."
       },
-      "updatedAt": "2026-12-09"
+      "updatedAt": "2026-12-10"
     },
     {
       "id": "spareribs",
@@ -4978,7 +4984,7 @@
       "count": {
         "ja": null
       },
-      "updatedAt": "2026-12-09"
+      "updatedAt": "2026-12-10"
     },
     {
       "id": "yakusho-mushi",
@@ -5043,7 +5049,7 @@
       "count": {
         "ja": null
       },
-      "updatedAt": "2026-12-09"
+      "updatedAt": "2026-12-10"
     },
     {
       "id": "chimaki",
@@ -5108,7 +5114,7 @@
       "count": {
         "ja": null
       },
-      "updatedAt": "2026-12-09"
+      "updatedAt": "2026-12-10"
     },
     {
       "id": "nira-ebi-mushi",
@@ -5142,14 +5148,14 @@
         "ru": "Ручные паровые пельмени с луком и креветками."
       },
       "ingredients": {
-        "ja": "海老、ニラ、片栗粉",
+        "ja": "海老、ニラ",
         "en": "Shrimp, chives, potato starch",
         "zh-CN": "虾仁、韭菜、淀粉",
         "zh-TW": "蝦仁、韭菜、澱粉",
-        "ko": "海老、ニラ、片栗粉",
-        "de": "海老、ニラ、片栗粉",
-        "fr": "海老、ニラ、片栗粉",
-        "es": "海老、ニラ、片栗粉",
+        "ko": "海老、ニラ",
+        "de": "海老、ニラ",
+        "fr": "海老、ニラ",
+        "es": "海老、ニラ",
         "ru": "Креветки, лук-батун, крахмал"
       },
       "allergens": [],
@@ -5172,10 +5178,8 @@
         }
       ],
       "tags": [
-        "蒸し点心",
-        "手作り",
-        "ニラ",
-        "海老"
+        "temp-hot",
+        "alg-shrimp"
       ],
       "count": {
         "ja": "2個",
@@ -5188,7 +5192,7 @@
         "es": "2 uds.",
         "ru": "2 шт."
       },
-      "updatedAt": "2026-12-09"
+      "updatedAt": "2026-12-10"
     },
     {
       "id": "daikon-mochi",
@@ -5266,7 +5270,7 @@
         "es": "2 uds.",
         "ru": "2 шт."
       },
-      "updatedAt": "2026-12-09"
+      "updatedAt": "2026-12-10"
     },
     {
       "id": "yaki-gyoza",
@@ -5342,7 +5346,7 @@
         "es": "2 uds.",
         "ru": "2 шт."
       },
-      "updatedAt": "2026-12-09"
+      "updatedAt": "2026-12-10"
     },
     {
       "id": "age-gyoza",
@@ -5403,7 +5407,7 @@
         "es": "2 uds.",
         "ru": "2 шт."
       },
-      "updatedAt": "2026-12-09"
+      "updatedAt": "2026-12-10"
     },
     {
       "id": "ebi-age-harumaki",
@@ -5467,9 +5471,8 @@
         }
       ],
       "tags": [
-        "揚げ点心",
-        "海老",
-        "湯葉"
+        "temp-hot",
+        "alg-shrimp"
       ],
       "count": {
         "ja": "2本",
@@ -5482,7 +5485,7 @@
         "es": "2 uds.",
         "ru": "2 шт."
       },
-      "updatedAt": "2026-12-09"
+      "updatedAt": "2026-12-10"
     },
     {
       "id": "ebi-puri-harumaki",
@@ -5555,7 +5558,7 @@
         "es": "2 uds.",
         "ru": "2 шт."
       },
-      "updatedAt": "2026-12-09"
+      "updatedAt": "2026-12-10"
     },
     {
       "id": "ensui-gyoza",
@@ -5628,7 +5631,7 @@
         "es": "2 uds.",
         "ru": "2 шт."
       },
-      "updatedAt": "2026-12-09"
+      "updatedAt": "2026-12-10"
     },
     {
       "id": "harumaki",
@@ -5706,7 +5709,7 @@
         "es": "2 uds.",
         "ru": "2 шт."
       },
-      "updatedAt": "2026-12-09"
+      "updatedAt": "2026-12-10"
     },
     {
       "id": "age-wonton",
@@ -5779,7 +5782,7 @@
         "es": "5 uds.",
         "ru": "5 шт."
       },
-      "updatedAt": "2026-12-09"
+      "updatedAt": "2026-12-10"
     },
     {
       "id": "zensai",
@@ -5843,7 +5846,7 @@
       "count": {
         "ja": null
       },
-      "updatedAt": "2026-12-09"
+      "updatedAt": "2026-12-10"
     },
     {
       "id": "mushi-tori",
@@ -5907,7 +5910,7 @@
       "count": {
         "ja": null
       },
-      "updatedAt": "2026-12-09"
+      "updatedAt": "2026-12-10"
     },
     {
       "id": "shisentori",
@@ -5971,7 +5974,7 @@
       "count": {
         "ja": null
       },
-      "updatedAt": "2026-12-09"
+      "updatedAt": "2026-12-10"
     },
     {
       "id": "piitan",
@@ -6037,7 +6040,7 @@
       "count": {
         "ja": null
       },
-      "updatedAt": "2026-12-09"
+      "updatedAt": "2026-12-10"
     },
     {
       "id": "chashu",
@@ -6101,7 +6104,7 @@
       "count": {
         "ja": null
       },
-      "updatedAt": "2026-12-09"
+      "updatedAt": "2026-12-10"
     },
     {
       "id": "zasai",
@@ -6150,7 +6153,7 @@
       "count": {
         "ja": null
       },
-      "updatedAt": "2026-12-09"
+      "updatedAt": "2026-12-10"
     },
     {
       "id": "kurage",
@@ -6216,7 +6219,7 @@
       "count": {
         "ja": null
       },
-      "updatedAt": "2026-12-09"
+      "updatedAt": "2026-12-10"
     },
     {
       "id": "buroxtukori",
@@ -6265,7 +6268,7 @@
         "逸品料理"
       ],
       "count": "",
-      "updatedAt": "2026-12-09"
+      "updatedAt": "2026-12-10"
     },
     {
       "id": "yasai",
@@ -6331,7 +6334,7 @@
       "count": {
         "ja": null
       },
-      "updatedAt": "2026-12-09"
+      "updatedAt": "2026-12-10"
     },
     {
       "id": "ikaitame",
@@ -6397,7 +6400,7 @@
         "逸品料理"
       ],
       "count": "",
-      "updatedAt": "2026-12-09"
+      "updatedAt": "2026-12-10"
     },
     {
       "id": "xo-sauce",
@@ -6461,7 +6464,7 @@
       "count": {
         "ja": null
       },
-      "updatedAt": "2026-12-09"
+      "updatedAt": "2026-12-10"
     },
     {
       "id": "mayunezu",
@@ -6525,7 +6528,7 @@
       "count": {
         "ja": null
       },
-      "updatedAt": "2026-12-09"
+      "updatedAt": "2026-12-10"
     },
     {
       "id": "ebichiri",
@@ -6589,7 +6592,7 @@
       "count": {
         "ja": null
       },
-      "updatedAt": "2026-12-09"
+      "updatedAt": "2026-12-10"
     },
     {
       "id": "ebi-tamago",
@@ -6656,7 +6659,7 @@
         "海老"
       ],
       "count": "",
-      "updatedAt": "2026-12-09"
+      "updatedAt": "2026-12-10"
     },
     {
       "id": "gyu-bara",
@@ -6706,7 +6709,7 @@
         "香港伝統"
       ],
       "count": "",
-      "updatedAt": "2026-12-09"
+      "updatedAt": "2026-12-10"
     },
     {
       "id": "wagyu",
@@ -6770,7 +6773,7 @@
       "count": {
         "ja": null
       },
-      "updatedAt": "2026-12-09"
+      "updatedAt": "2026-12-10"
     },
     {
       "id": "gyu-kosho",
@@ -6834,7 +6837,7 @@
       "count": {
         "ja": null
       },
-      "updatedAt": "2026-12-09"
+      "updatedAt": "2026-12-10"
     },
     {
       "id": "buta-kakuni",
@@ -6900,7 +6903,7 @@
       "count": {
         "ja": null
       },
-      "updatedAt": "2026-12-09"
+      "updatedAt": "2026-12-10"
     },
     {
       "id": "zubuta",
@@ -6964,7 +6967,7 @@
       "count": {
         "ja": null
       },
-      "updatedAt": "2026-12-09"
+      "updatedAt": "2026-12-10"
     },
     {
       "id": "fukahire",
@@ -7014,7 +7017,7 @@
         "ふかひれ"
       ],
       "count": "",
-      "updatedAt": "2026-12-09"
+      "updatedAt": "2026-12-10"
     },
     {
       "id": "awabi",
@@ -7078,7 +7081,7 @@
       "count": {
         "ja": null
       },
-      "updatedAt": "2026-12-09"
+      "updatedAt": "2026-12-10"
     },
     {
       "id": "fukahiresuupu",
@@ -7128,7 +7131,7 @@
         "ふかひれ"
       ],
       "count": "",
-      "updatedAt": "2026-12-09"
+      "updatedAt": "2026-12-10"
     },
     {
       "id": "umisuupu",
@@ -7178,7 +7181,7 @@
         "ふかひれ"
       ],
       "count": "",
-      "updatedAt": "2026-12-09"
+      "updatedAt": "2026-12-10"
     },
     {
       "id": "menma",
@@ -7241,7 +7244,7 @@
       "count": {
         "ja": null
       },
-      "updatedAt": "2026-12-09"
+      "updatedAt": "2026-12-10"
     },
     {
       "id": "mabo-tofu",
@@ -7290,7 +7293,7 @@
         "辛味"
       ],
       "count": "",
-      "updatedAt": "2026-12-09"
+      "updatedAt": "2026-12-10"
     },
     {
       "id": "lunch-set-1",
@@ -7367,7 +7370,7 @@
         "es": null,
         "ru": null
       },
-      "updatedAt": "2026-12-09"
+      "updatedAt": "2026-12-10"
     },
     {
       "id": "lunch-set-2",
@@ -7435,7 +7438,7 @@
         "塩"
       ],
       "count": "",
-      "updatedAt": "2026-12-09"
+      "updatedAt": "2026-12-10"
     },
     {
       "id": "lunch-set-3",
@@ -7499,7 +7502,7 @@
       "count": {
         "ja": null
       },
-      "updatedAt": "2026-12-09"
+      "updatedAt": "2026-12-10"
     },
     {
       "id": "lunch-set-4",
@@ -7563,7 +7566,7 @@
       "count": {
         "ja": null
       },
-      "updatedAt": "2026-12-09"
+      "updatedAt": "2026-12-10"
     },
     {
       "id": "lunch-set-5",
@@ -7630,7 +7633,7 @@
       "count": {
         "ja": null
       },
-      "updatedAt": "2026-12-09"
+      "updatedAt": "2026-12-10"
     },
     {
       "id": "lunch-set-mushi-tori",
@@ -7693,7 +7696,7 @@
       "count": {
         "ja": null
       },
-      "updatedAt": "2026-12-09"
+      "updatedAt": "2026-12-10"
     },
     {
       "id": "lunch-set-kakuni-gohan",
@@ -7758,7 +7761,7 @@
       "count": {
         "ja": null
       },
-      "updatedAt": "2026-12-09"
+      "updatedAt": "2026-12-10"
     },
     {
       "id": "lunch-set-gyu-bara-gohan",
@@ -7824,7 +7827,7 @@
       "count": {
         "ja": null
       },
-      "updatedAt": "2026-12-09"
+      "updatedAt": "2026-12-10"
     },
     {
       "id": "wantan-men-shoyu",
@@ -7858,14 +7861,14 @@
         "ru": "Фирменное блюдо. Вонтон с креветками в соевом бульоне."
       },
       "ingredients": {
-        "ja": "海老ワンタン、中華麺、醤油スープ、チャーシュー、ネギ",
+        "ja": "海老ワンタン、中華麺、醤油スープ、チンゲン菜、ネギ",
         "en": "Shrimp wontons, Chinese noodles, soy broth, char siu, scallion",
         "zh-CN": "鲜虾云吞、中式面条、酱油汤底、叉烧、葱",
         "zh-TW": "鮮蝦雲吞、中式麵條、醬油湯底、叉燒、蔥",
-        "ko": "海老ワンタン、中華麺、醤油スープ、チャーシュー、ネギ",
-        "de": "海老ワンタン、中華麺、醤油スープ、チャーシュー、ネギ",
-        "fr": "海老ワンタン、中華麺、醤油スープ、チャーシュー、ネギ",
-        "es": "海老ワンタン、中華麺、醤油スープ、チャーシュー、ネギ",
+        "ko": "海老ワンタン、中華麺、醤油スープ、チンゲン菜、ネギ",
+        "de": "海老ワンタン、中華麺、醤油スープ、チンゲン菜、ネギ",
+        "fr": "海老ワンタン、中華麺、醤油スープ、チンゲン菜、ネギ",
+        "es": "海老ワンタン、中華麺、醤油スープ、チンゲン菜、ネギ",
         "ru": "Вонтон с креветками, лапша, соевый бульон, ча сиу, лук"
       },
       "allergens": [],
@@ -7888,12 +7891,15 @@
         }
       ],
       "tags": [
+        "temp-hot",
+        "type-soup",
+        "alg-pork",
         "alg-shrimp"
       ],
       "count": {
         "ja": null
       },
-      "updatedAt": "2026-12-09"
+      "updatedAt": "2026-12-10"
     },
     {
       "id": "wantan-men-shio",
@@ -7927,14 +7933,14 @@
         "ru": "Прозрачный солёный бульон с креветками."
       },
       "ingredients": {
-        "ja": "海老ワンタン、中華麺、塩スープ、三つ葉",
+        "ja": "海老ワンタン、中華麺、塩スープ、チンゲン菜",
         "en": "Shrimp wontons, Chinese noodles, salt broth, mitsuba",
         "zh-CN": "鲜虾云吞、中式面条、盐汤、三叶芹",
         "zh-TW": "鮮蝦雲吞、中式麵條、鹽湯、三葉芹",
-        "ko": "海老ワンタン、中華麺、塩スープ、三つ葉",
-        "de": "海老ワンタン、中華麺、塩スープ、三つ葉",
-        "fr": "海老ワンタン、中華麺、塩スープ、三つ葉",
-        "es": "海老ワンタン、中華麺、塩スープ、三つ葉",
+        "ko": "海老ワンタン、中華麺、塩スープ、チンゲン菜",
+        "de": "海老ワンタン、中華麺、塩スープ、チンゲン菜",
+        "fr": "海老ワンタン、中華麺、塩スープ、チンゲン菜",
+        "es": "海老ワンタン、中華麺、塩スープ、チンゲン菜",
         "ru": "Вонтон с креветками, лапша, солёный бульон, мицуба"
       },
       "allergens": [],
@@ -7957,12 +7963,13 @@
         }
       ],
       "tags": [
-        "看板商品",
-        "麺類",
-        "塩"
+        "temp-hot",
+        "alg-shrimp"
       ],
-      "count": "",
-      "updatedAt": "2026-12-09"
+      "count": {
+        "ja": null
+      },
+      "updatedAt": "2026-12-10"
     },
     {
       "id": "buta-kakuni-men",
@@ -8026,11 +8033,13 @@
         }
       ],
       "tags": [
-        "麺類",
-        "国産豚"
+        "temp-hot",
+        "alg-pork"
       ],
-      "count": "",
-      "updatedAt": "2026-12-09"
+      "count": {
+        "ja": null
+      },
+      "updatedAt": "2026-12-10"
     },
     {
       "id": "gyu-bara-men",
@@ -8094,11 +8103,13 @@
         }
       ],
       "tags": [
-        "麺類",
-        "香港伝統"
+        "temp-hot",
+        "alg-beef"
       ],
-      "count": "",
-      "updatedAt": "2026-12-09"
+      "count": {
+        "ja": null
+      },
+      "updatedAt": "2026-12-10"
     },
     {
       "id": "tantan-men",
@@ -8162,11 +8173,14 @@
         }
       ],
       "tags": [
-        "麺類",
-        "胡麻"
+        "temp-hot",
+        "alg-pork",
+        "alg-sesame"
       ],
-      "count": "",
-      "updatedAt": "2026-12-09"
+      "count": {
+        "ja": null
+      },
+      "updatedAt": "2026-12-10"
     },
     {
       "id": "gyu-bara-gohan",
@@ -8230,11 +8244,13 @@
         }
       ],
       "tags": [
-        "ご飯",
-        "ワンタンスープ付き"
+        "temp-hot",
+        "alg-beef"
       ],
-      "count": "",
-      "updatedAt": "2026-12-09"
+      "count": {
+        "ja": null
+      },
+      "updatedAt": "2026-12-10"
     },
     {
       "id": "chashu-chahan",
@@ -8301,7 +8317,7 @@
       "count": {
         "ja": null
       },
-      "updatedAt": "2026-12-09"
+      "updatedAt": "2026-12-10"
     },
     {
       "id": "kaisen-chahan",
@@ -8363,12 +8379,14 @@
         }
       ],
       "tags": [
-        "temp-hot"
+        "temp-hot",
+        "alg-egg",
+        "alg-shrimp"
       ],
       "count": {
         "ja": null
       },
-      "updatedAt": "2026-12-09"
+      "updatedAt": "2026-12-10"
     },
     {
       "id": "kaisen-okayu",
@@ -8415,11 +8433,12 @@
       "allergens": [],
       "images": [],
       "tags": [
-        "お粥",
-        "夕食のみ"
+        "time-slow"
       ],
-      "count": "",
-      "updatedAt": "2026-12-09"
+      "count": {
+        "ja": null
+      },
+      "updatedAt": "2026-12-10"
     },
     {
       "id": "buta-okayu",
@@ -8466,11 +8485,12 @@
       "allergens": [],
       "images": [],
       "tags": [
-        "お粥",
-        "夕食のみ"
+        "time-slow"
       ],
-      "count": "",
-      "updatedAt": "2026-12-09"
+      "count": {
+        "ja": null
+      },
+      "updatedAt": "2026-12-10"
     },
     {
       "id": "men-mushi-tori",
@@ -8531,12 +8551,13 @@
         }
       ],
       "tags": [
+        "temp-hot",
         "alg-chicken"
       ],
       "count": {
         "ja": null
       },
-      "updatedAt": "2026-12-09"
+      "updatedAt": "2026-12-10"
     },
     {
       "id": "wantan-soup",
@@ -8610,7 +8631,7 @@
         "es": "10 uds.",
         "ru": "10 шт."
       },
-      "updatedAt": "2026-12-09"
+      "updatedAt": "2026-12-10"
     },
     {
       "id": "tea-party-premium",
@@ -8662,7 +8683,7 @@
         "麺6選1"
       ],
       "count": "",
-      "updatedAt": "2026-12-09"
+      "updatedAt": "2026-12-10"
     }
   ]
 }
