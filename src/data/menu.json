@@ -4114,7 +4114,7 @@
       "id": "hana-course",
       "cat": "course",
       "sort": 600,
-      "visible": true,
+      "visible": false,
       "price": 6200,
       "oldPrice": 6200,
       "status": "available",
@@ -4171,13 +4171,15 @@
         }
       ],
       "tags": [
-        "コース",
-        "19品",
-        "高級",
-        "飲み放題追加可",
-        "予約専用"
+        "temp-hot",
+        "alg-beef",
+        "alg-fish",
+        "alg-pork",
+        "alg-shrimp"
       ],
-      "count": "",
+      "count": {
+        "ja": null
+      },
       "updatedAt": "2026-12-10"
     },
     {
