@@ -1019,11 +1019,31 @@ function bindTab() {
   if (state.editing) bindEditor();
 }
 
+/* 把当前语言输入框里的值写回 state.editing（切语言 / 返回 / 存盘前调用） */
+function syncEditorFields() {
+  const d = state.editing;
+  if (!d) return;
+  const lang = state.editLang ?? 'ja';
+  const get = (id) => document.getElementById(id);
+  const name = get('f-name');
+  const desc = get('f-desc');
+  const ing = get('f-ing');
+  const al = get('f-allergen');
+  if (name) { d.name = { ...(d.name ?? {}) }; d.name[lang] = name.value; }
+  if (desc) { d.desc = { ...(d.desc ?? {}) }; d.desc[lang] = desc.value; }
+  if (ing) {
+    d.ingredients = { ...(d.ingredients ?? {}) };
+    d.ingredients[lang] = ing.value.split(/[、,]/).map((x) => x.trim()).filter(Boolean).join('、');
+  }
+  if (al) d.allergens = al.value.split(/[、,]/).map((x) => x.trim()).filter(Boolean);
+}
+
 function bindEditor() {
-  document.getElementById('back').addEventListener('click', () => { state.editing = null; render(); });
+  document.getElementById('back').addEventListener('click', () => { syncEditorFields(); state.editing = null; render(); });
 
   app.querySelectorAll('[data-lang]').forEach((el) =>
     el.addEventListener('click', () => {
+      syncEditorFields();
       state.editLang = el.dataset.lang;
       render();
     }));
@@ -1354,11 +1374,10 @@ function bindQr() {
 
 /* 列表刷新（放在模块最外层，避免被块级作用域包住）*/
 async function refreshDishes() {
-  const params = new URLSearchParams();
-  if (state.q) params.set('q', state.q);
-  if (state.filterCat) params.set('cat', state.filterCat);
-  const qs = params.toString();
-  const data = await api('/dishes' + (qs ? '?' + qs : ''));
+  /* 始终拉全量：筛选只在本地做。
+     否则「按分类筛过再保存」会把 state.dishes 缩成单一分类，
+     分类下拉里其它分类的计数就会全变成 0。 */
+  const data = await api('/dishes');
   state.dishes = data.items ?? data.dishes ?? [];
 }
 
@@ -1621,15 +1640,40 @@ function renderCalendar() {
   );
 }
 
+function refreshTemplateChips() {
+  const wrap = document.getElementById('ev-templates');
+  if (!wrap) return;
+  wrap.innerHTML = (state.eventTemplates ?? [])
+    .map((t) => '<button type="button" class="tpl-chip" data-tpl="' + esc(t.id) + '">' + esc(t.title) + '</button>')
+    .join('');
+  wrap.querySelectorAll('[data-tpl]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const tpl = (state.eventTemplates ?? []).find((t) => t.id === btn.dataset.tpl);
+      if (!tpl) return;
+      const titleEl = document.getElementById('ev-title');
+      const recEl = document.getElementById('ev-recurrence');
+      if (titleEl) titleEl.value = tpl.title;
+      if (recEl && tpl.recurrence) recEl.value = tpl.recurrence;
+      wrap.querySelectorAll('.tpl-chip').forEach((el) => el.classList.toggle('is-active', el === btn));
+    });
+  });
+}
+
 function bindCalendar() {
   const cursor = () => (state.calCursor ?? (state.calCursor = new Date()));
-  api('/event-templates')
-    .then((res) => {
-      state.eventTemplates = res.items ?? [];
-      const editor = document.getElementById('cal-editor');
-      if (state.tab === 'calendar' && (!editor || editor.style.display !== 'block')) render();
-    })
-    .catch(() => {});
+  /* 只拉一次；回调里绝不 render()。
+     以前这里是 render()，而 renderShell 又会 bindCalendar()，
+     于是 render→请求→render 无限循环，整个后台点一下就卡死。 */
+  if (!state.templatesLoaded) {
+    api('/event-templates')
+      .then((res) => {
+        state.eventTemplates = res.items ?? [];
+        state.templatesLoaded = true;
+        /* 模板按钮是渲染期生成的：数据到齐后只刷新这几个按钮，不整页重绘 */
+        if (state.tab === 'calendar') refreshTemplateChips();
+      })
+      .catch(() => { state.templatesLoaded = true; });
+  }
   const fetchEvents = async () => {
     const year = cursor().getFullYear();
     const res = await api('/events?from=' + year + '-01-01&to=' + year + '-12-31').catch(() => ({ items: [] }));

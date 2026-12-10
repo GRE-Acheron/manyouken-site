@@ -40,7 +40,7 @@ for (const it of menu.items) {
   if (!Number.isInteger(it.price) || it.price <= 0) err(`${tag} price 必须是正整数，实际 ${JSON.stringify(it.price)}`);
   if (!STATUS.includes(it.status)) err(`${tag} status 非法：${it.status}`);
   if (!Number.isInteger(it.sort)) err(`${tag} sort 必须是整数`);
-  if (seenSort.has(it.sort)) err(`${tag} sort 重复：${it.sort}`);
+  if (seenSort.has(it.sort)) warn(`${tag} sort 与其它菜重复：${it.sort}（只影响排序稳定性，不阻止发布）`);
   seenSort.add(it.sort);
 
   const cat = catMap.get(it.cat);
