@@ -4185,7 +4185,7 @@
     {
       "id": "course-001",
       "cat": "course",
-      "sort": 910,
+      "sort": 1420,
       "visible": true,
       "price": 5000,
       "status": "available",
@@ -4233,7 +4233,7 @@
     {
       "id": "course-002",
       "cat": "course",
-      "sort": 920,
+      "sort": 1430,
       "visible": true,
       "price": 6500,
       "status": "available",
@@ -4281,7 +4281,7 @@
     {
       "id": "course-003",
       "cat": "course",
-      "sort": 930,
+      "sort": 1440,
       "visible": true,
       "price": 10000,
       "status": "available",
