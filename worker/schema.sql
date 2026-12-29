@@ -117,6 +117,7 @@ CREATE TABLE IF NOT EXISTS copy_groups (
 
 CREATE TABLE IF NOT EXISTS schedule_templates (
   id           TEXT PRIMARY KEY,
+  phase        TEXT DEFAULT 'open',
   sort         INTEGER NOT NULL DEFAULT 100,
   title        TEXT NOT NULL,
   icon         TEXT,
@@ -329,6 +330,16 @@ INSERT OR IGNORE INTO settings (key, value) VALUES
   ('payroll_rounding',  '10');
 
 -- 飞书式日历：一次性 / 每天 / 每周 / 每月 的日程
+CREATE TABLE IF NOT EXISTS event_templates (
+  id TEXT PRIMARY KEY,
+  title TEXT NOT NULL,
+  recurrence TEXT DEFAULT 'once',
+  note TEXT,
+  sort INTEGER DEFAULT 100,
+  active INTEGER DEFAULT 1,
+  created_at TEXT
+);
+
 CREATE TABLE IF NOT EXISTS schedule_events (
   id TEXT PRIMARY KEY,
   title TEXT NOT NULL,

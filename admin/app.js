@@ -5,6 +5,14 @@ const LANG_LABEL = { ja: '日本語', en: 'English', 'zh-CN': '简体中文', 'z
 const STATUS = { available: '在售', sold_out: '售罄', off_hours: '时段外' };
 
 const app = document.getElementById('app');
+// 私有仓库中的新图片需等构建上线，预览不可用时保留占位和删除按钮。
+app.addEventListener('error', (event) => {
+  const img = event.target;
+  if (!(img instanceof HTMLImageElement) || !img.getAttribute('src')?.startsWith('/images/dish/')) return;
+  img.title = '照片暂时无法预览，发布后请核对';
+  img.alt = img.title;
+  img.src = '/brand/wordmark-vertical.png';
+}, true);
 
 const state = {
   user: null,
@@ -1471,7 +1479,7 @@ function bindPublish() {
   const poll = async (tries = 0) => {
     if (!btn.isConnected) return;
     try {
-      const res = await api('/publish/status').catch(() => null);
+      const res = await api('/publish/status').catch(err => ({ ok: false, error: err.message }));
       if (!res || !res.ok) {
         if (tries < 20) timer = setTimeout(() => poll(tries + 1), 15000);
         if (statusBox) statusBox.innerHTML = `<span class="muted">无法读取构建状态：${esc(res?.error ?? '未知')}</span>`;
@@ -1527,7 +1535,7 @@ function bindPublish() {
       if (out) out.textContent = r.message;
       toast(r.message);
     } catch (error) {
-      if (out) { out.dataset.failed = '1'; out.textContent = '提交失败：' + error.message; }
+      if (out) { out.dataset.failed = '1'; out.textContent = error.message; }
       toast(error.message);
     } finally {
       submitting = false;

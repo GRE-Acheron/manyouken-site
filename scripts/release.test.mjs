@@ -140,7 +140,11 @@ test('deletion and tag update roll back together on DB failure; next read retrie
   assert.equal(r.status,202,JSON.stringify(r));
   f.meta.releaseId=r.id;
   f.sql.exec("CREATE TRIGGER fail BEFORE INSERT ON revisions BEGIN SELECT RAISE(ABORT,'test'); END");
-  assert.equal((await f.status()).status,500);
+  assert.equal((await f.status()).status,503);
+  const blocked=await f.call('public/menu');
+  assert.equal(blocked.status,503);
+  assert.equal(blocked.code,'MENU_SYNC_PENDING');
+  assert.equal(blocked.items,undefined);
   assert.equal(f.price(),500);
   assert.equal(f.count(),2);
   assert.equal(f.scalar('SELECT count(*) FROM dish_tags'),3);
@@ -238,6 +242,17 @@ test('empty database round trip matches catalogue and all languages',async t=>{
   f.meta.releaseId=r.id;
   assert.equal((await f.status()).upToDate,true);
 });
+test('missing build identity leaves the static menu intact and draft pending',async t=>{
+  const f=fixture(t);
+  await f.edit({price:605});
+  await f.post();
+  delete f.meta.sha;
+  const fallback=await f.call('public/menu');
+  assert.equal(fallback.status,503);
+  assert.equal(f.count(),1);
+  assert.equal(f.price(),500);
+});
+
 test('price-only edits retain free text and existing filter links',async t=>{
   const f=fixture(t);
   await f.edit({price:600});
@@ -274,4 +289,13 @@ test('new dish saved through the admin API retains visibility, sort, old price a
   f.meta.releaseId=r.id;
   assert.equal((await f.status()).upToDate,true);
   assert.deepEqual((await f.call('dishes/'+saved.id)).dish.tagIds,['cold']);
+});
+
+test('fresh database supports audit and event template panels after login',async t=>{
+  const f=fixture(t,true);
+  for(const path of ['audit','event-templates']){
+    const response=await f.call(path);
+    assert.equal(response.status,200,JSON.stringify(response));
+    assert.ok(Array.isArray(response.items));
+  }
 });

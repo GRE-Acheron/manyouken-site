@@ -682,8 +682,15 @@ async function handle(req: Request, env: Env): Promise<Response> {
       // 店长关闭页面后，第一次菜单读取也能完成已验证的任务。
       const waiting = await env.DB.prepare("SELECT 1 FROM settings WHERE key='release.pending'").first();
       if (waiting) {
-        try { await releaseStatus(env, url.origin); }
-        catch { console.error('Release confirmation failed; serving last published menu'); }
+        // 若静态页面已经更新但 D1 确认失败，不允许实时补丁把页面重新刷成旧价。
+        const fallback = () => json({ ok: false, code: 'MENU_SYNC_PENDING' }, 503, { 'retry-after': '15' });
+        try {
+          const state = await releaseStatus(env, url.origin);
+          if (!state.deployed?.sha) return fallback();
+        } catch {
+          console.error('Menu sync failed; keeping static page');
+          return fallback();
+        }
       }
       const lang = (url.searchParams.get('lang') ?? 'ja').toLowerCase();
       const rows = await env.DB.prepare(
@@ -732,7 +739,7 @@ async function handle(req: Request, env: Env): Promise<Response> {
           tagIds: tagMap.get(r.id) ?? [],
         };
       });
-      return json({ ok: true, lang, items }, 200, { 'cache-control': 'public, max-age=60' });
+      return json({ ok: true, lang, items });
     }
 
     if (path === '/api/login' && method === 'POST') return handleLogin(req, env);
@@ -1152,7 +1159,10 @@ async function handle(req: Request, env: Env): Promise<Response> {
     }
 
     if (path === '/api/publish/status' && method === 'GET') {
-      return json(await releaseStatus(env, url.origin));
+      try { return json(await releaseStatus(env, url.origin)); }
+      catch {
+        return fail(503,'CONFIRM_RETRY','构建状态暂时无法确认，已保留草稿，稍后自动重试');
+      }
     }
     if (path === '/api/publish' && method === 'POST') {
       if (!ROLES[auth.role].canPublish) return fail(403, 'FORBIDDEN_PUBLISH', '只有店长可以发布');
