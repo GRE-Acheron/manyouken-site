@@ -90,6 +90,7 @@
         "ingredients": { "$ref": "#/definitions/i18nText" },
         "allergens": { "type": "array", "items": { "type": "string" }, "description": "代号数组，如 shrimp/egg/pork" },
         "images": { "type": "array", "items": { "$ref": "#/definitions/image" } },
+        "filterTagIds": { "type": "array", "uniqueItems": true, "items": { "type": "string" } },
         "tags": { "type": "array", "items": { "type": "string" } },
         "updatedAt": { "type": "string", "description": "YYYY-MM-DD" }
       }

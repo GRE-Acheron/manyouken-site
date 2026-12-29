@@ -1,5 +1,8 @@
 <div align="center">
 
+部署、发布及回退前请阅读[发布与恢复说明](docs/publish-recovery.md)。新建空库前用 `pnpm run seed:build` 生成当前初始化文件。
+
+
 # 万葉軒 <sub>MANYOKEN</sub>
 
 **ワンタン麺 & 香港飲茶 Dining**

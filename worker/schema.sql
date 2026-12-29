@@ -304,45 +304,7 @@ CREATE TABLE IF NOT EXISTS media (
 
 /* ============ 预置数据 ============ */
 
-INSERT OR IGNORE INTO tag_groups (id, sort, title, purpose, multi) VALUES
-  ('temp',     10, '{"ja":"温度","en":"Temperature","zh-CN":"温度","zh-TW":"溫度","ko":"온도","de":"Temperatur","fr":"Température","es":"Temperatura","ru":"Температура"}', 'filter', 1),
-  ('type',     20, '{"ja":"料理の型","en":"Dish type","zh-CN":"菜型","zh-TW":"菜型","ko":"요리 유형","de":"Gerichtart","fr":"Type de plat","es":"Tipo de plato","ru":"Тип блюда"}', 'filter', 1),
-  ('diet',     30, '{"ja":"食事の条件","en":"Dietary needs","zh-CN":"饮食需求","zh-TW":"飲食需求","ko":"식사 조건","de":"Ernährungsbedarf","fr":"Besoins alimentaires","es":"Necesidades dietéticas","ru":"Пищевые потребности"}', 'filter', 1),
-  ('time',     40, '{"ja":"提供まで","en":"Time to serve","zh-CN":"出品时间","zh-TW":"出餐時間","ko":"제공 시간","de":"Zubereitungszeit","fr":"Délai de service","es":"Tiempo de servicio","ru":"Время подачи"}', 'filter', 1),
-  ('allergen', 50, '{"ja":"アレルゲン","en":"Allergens","zh-CN":"过敏原","zh-TW":"過敏原","ko":"알레르겐","de":"Allergene","fr":"Allergènes","es":"Alérgenos","ru":"Аллергены"}', 'warn', 1);
-
-INSERT OR IGNORE INTO tags (id, group_id, sort, name, kind) VALUES
-  ('temp-hot',      'temp', 10, '{"ja":"温かい","en":"Hot","zh-CN":"热食","zh-TW":"熱食","ko":"뜨거움","de":"Heiß","fr":"Chaud","es":"Caliente","ru":"Горячее"}', 'temp'),
-  ('temp-cold',     'temp', 20, '{"ja":"冷たい","en":"Cold","zh-CN":"冷食","zh-TW":"冷食","ko":"차가움","de":"Kalt","fr":"Froid","es":"Frío","ru":"Холодное"}', 'temp'),
-  ('type-starter',  'type', 10, '{"ja":"前菜","en":"Appetizer","zh-CN":"前菜","zh-TW":"前菜","ko":"전채","de":"Vorspeise","fr":"Entrée","es":"Entrante","ru":"Закуска"}', 'type'),
-  ('type-veg',      'type', 20, '{"ja":"野菜料理","en":"Vegetable","zh-CN":"素菜","zh-TW":"素菜","ko":"채소 요리","de":"Gemüse","fr":"Légumes","es":"Verdura","ru":"Овощное"}', 'type'),
-  ('type-meat',     'type', 30, '{"ja":"肉料理","en":"Meat","zh-CN":"荤菜","zh-TW":"葷菜","ko":"고기 요리","de":"Fleisch","fr":"Viande","es":"Carne","ru":"Мясное"}', 'type'),
-  ('type-soup',     'type', 40, '{"ja":"スープ・汁物","en":"Soup","zh-CN":"汤品","zh-TW":"湯品","ko":"수프","de":"Suppe","fr":"Soupe","es":"Sopa","ru":"Суп"}', 'type'),
-  ('diet-veg',      'diet', 10, '{"ja":"ベジタリアン対応可","en":"Vegetarian-friendly","zh-CN":"可做素食","zh-TW":"可做素食","ko":"채식 가능","de":"Vegetarisch möglich","fr":"Végétarien possible","es":"Apto vegetariano","ru":"Можно вегетарианское"}', 'diet'),
-  ('diet-small',    'diet', 20, '{"ja":"小盛り相談可","en":"Small portion available","zh-CN":"可做小份","zh-TW":"可做小份","ko":"소량 가능","de":"Kleine Portion möglich","fr":"Petite portion possible","es":"Porción pequeña","ru":"Можно меньшую порцию"}', 'diet'),
-  ('time-quick',    'time', 10, '{"ja":"すぐ出る","en":"Served quickly","zh-CN":"出餐快","zh-TW":"出餐快","ko":"빠른 제공","de":"Schnell serviert","fr":"Servi rapidement","es":"Servicio rápido","ru":"Быстро"}', 'time'),
-  ('time-slow',     'time', 20, '{"ja":"少しお時間をいただきます","en":"Takes a little longer","zh-CN":"需稍等","zh-TW":"需稍等","ko":"조금 오래 걸림","de":"Dauert etwas länger","fr":"Un peu plus long","es":"Tarda algo más","ru":"Нужно подождать"}', 'time'),
-  ('alg-egg',       'allergen', 10, '{"ja":"卵","en":"Egg","zh-CN":"蛋","zh-TW":"蛋","ko":"달걀","de":"Ei","fr":"Œuf","es":"Huevo","ru":"Яйцо"}', 'allergen'),
-  ('alg-milk',      'allergen', 20, '{"ja":"乳","en":"Milk","zh-CN":"乳制品","zh-TW":"乳製品","ko":"유제품","de":"Milch","fr":"Lait","es":"Leche","ru":"Молоко"}', 'allergen'),
-  ('alg-wheat',     'allergen', 30, '{"ja":"小麦","en":"Wheat","zh-CN":"小麦","zh-TW":"小麥","ko":"밀","de":"Weizen","fr":"Blé","es":"Trigo","ru":"Пшеница"}', 'allergen'),
-  ('alg-shrimp',    'allergen', 40, '{"ja":"えび","en":"Shrimp","zh-CN":"虾","zh-TW":"蝦","ko":"새우","de":"Garnele","fr":"Crevette","es":"Camarón","ru":"Креветки"}', 'allergen'),
-  ('alg-crab',      'allergen', 50, '{"ja":"かに","en":"Crab","zh-CN":"蟹","zh-TW":"蟹","ko":"게","de":"Krabbe","fr":"Crabe","es":"Cangrejo","ru":"Краб"}', 'allergen'),
-  ('alg-peanut',    'allergen', 60, '{"ja":"落花生","en":"Peanut","zh-CN":"花生","zh-TW":"花生","ko":"땅콩","de":"Erdnuss","fr":"Arachide","es":"Cacahuete","ru":"Арахис"}', 'allergen'),
-  ('alg-soy',       'allergen', 70, '{"ja":"大豆","en":"Soy","zh-CN":"大豆","zh-TW":"大豆","ko":"대두","de":"Soja","fr":"Soja","es":"Soja","ru":"Соя"}', 'allergen'),
-  ('alg-sesame',    'allergen', 80, '{"ja":"ごま","en":"Sesame","zh-CN":"芝麻","zh-TW":"芝麻","ko":"참깨","de":"Sesam","fr":"Sésame","es":"Sésamo","ru":"Кунжут"}', 'allergen'),
-  ('alg-pork',      'allergen', 90, '{"ja":"豚肉","en":"Pork","zh-CN":"猪肉","zh-TW":"豬肉","ko":"돼지고기","de":"Schwein","fr":"Porc","es":"Cerdo","ru":"Свинина"}', 'allergen'),
-  ('alg-beef',      'allergen', 100, '{"ja":"牛肉","en":"Beef","zh-CN":"牛肉","zh-TW":"牛肉","ko":"소고기","de":"Rind","fr":"Bœuf","es":"Ternera","ru":"Говядина"}', 'allergen'),
-  ('alg-chicken',   'allergen', 110, '{"ja":"鶏肉","en":"Chicken","zh-CN":"鸡肉","zh-TW":"雞肉","ko":"닭고기","de":"Huhn","fr":"Poulet","es":"Pollo","ru":"Курица"}', 'allergen'),
-  ('alg-fish',      'allergen', 120, '{"ja":"魚","en":"Fish","zh-CN":"鱼","zh-TW":"魚","ko":"생선","de":"Fisch","fr":"Poisson","es":"Pescado","ru":"Рыба"}', 'allergen'),
-  ('alg-shell',     'allergen', 130, '{"ja":"貝類","en":"Shellfish","zh-CN":"贝类","zh-TW":"貝類","ko":"조개류","de":"Muscheln","fr":"Coquillages","es":"Marisco","ru":"Моллюски"}', 'allergen'),
-  ('alg-buckwheat', 'allergen', 145, '{"ja":"そば","en":"Buckwheat","zh-CN":"荞麦","zh-TW":"蕎麥","ko":"메밀","de":"Buchweizen","fr":"Sarrasin","es":"Trigo sarraceno","ru":"Гречка"}', 'allergen'),
-  ('alg-nuts',      'allergen', 140, '{"ja":"ナッツ","en":"Nuts","zh-CN":"坚果","zh-TW":"堅果","ko":"견과류","de":"Nüsse","fr":"Noix","es":"Frutos secos","ru":"Орехи"}', 'allergen'),
-  ('alg-gelatin',   'allergen', 150, '{"ja":"ゼラチン","en":"Gelatin","zh-CN":"明胶","zh-TW":"明膠","ko":"젤라틴","de":"Gelatine","fr":"Gélatine","es":"Gelatina","ru":"Желатин"}', 'allergen');
-
-INSERT OR IGNORE INTO badges (id, sort, name, style) VALUES
-  ('meibutsu', 10, '{"ja":"名物","en":"Signature","zh-CN":"招牌","zh-TW":"招牌","ko":"대표","de":"Spezialität","fr":"Spécialité","es":"Especialidad","ru":"Фирменное"}', 'ink'),
-  ('kanban',   20, '{"ja":"看板商品","en":"Best Seller","zh-CN":"看板推荐","zh-TW":"看板推薦","ko":"간판 메뉴","de":"Bestes Gericht","fr":"Meilleure vente","es":"Más pedido","ru":"Хит"}', 'leaf');
-
+-- 菜品筛选及角标定义由空库 seed.sql 载入。
 INSERT OR IGNORE INTO schedule_templates (id, sort, title, icon, default_time) VALUES
   ('buy-ingredients', 10, '{"ja":"食材の買い出し","zh-CN":"购买食材","en":"Buy ingredients"}', 'basket', '09:30'),
   ('make',            20, '{"ja":"仕込み（お茶・点心・デザート）","zh-CN":"制作（泡茶、包点心、做甜点）","en":"Prep (tea, dim sum, dessert)"}', 'steam', '10:00'),

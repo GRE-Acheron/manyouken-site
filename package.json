@@ -12,6 +12,8 @@
     "data:migrate": "node scripts/migrate-menu.mjs && node scripts/migrate-i18n.mjs",
     "data:validate": "node scripts/validate-data.mjs",
     "data:validate:strict": "node scripts/validate-data.mjs --strict",
+    "seed:build": "node scripts/seed.mjs",
+    "test:publish": "node --experimental-strip-types --test scripts/release.test.mjs",
     "verify": "npm run data:validate && npm run build",
     "deploy": "npx wrangler deploy",
     "deploy:dev": "npx wrangler dev"

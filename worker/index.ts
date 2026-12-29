@@ -1,9 +1,13 @@
-﻿import QRCode from 'qrcode';
+﻿import { submit, status as releaseStatus } from './release.ts';
+import QRCode from 'qrcode';
 // 万葉軒 v3 · Worker（API + 静态资源）
 // 约定：所有失败都返回 {ok:false, code, message, hint?}，绝不静默
 
 export interface Env {
   DB: D1Database;
+  GITHUB_BRANCH?: string;
+  GITHUB_TOKEN?: string;
+  GITHUB_REPO?: string;
   BUCKET: R2Bucket;
   ASSETS: Fetcher;
   ADMIN_PASSPHRASE: string;
@@ -40,6 +44,7 @@ async function ghCommit(env: Env, files: Record<string, string>, message: string
     const head = (await refRes.json()) as any;
     const headSha = head.object.sha;
     const commitRes0 = await fetch(`${base}/commits/${headSha}`, { headers: h });
+    if (!commitRes0.ok) return { ok:false, error:'GITHUB_BASE' };
     const headCommit = (await commitRes0.json()) as any;
     const tree: any[] = [];
     for (const [path, content] of Object.entries(files)) {
@@ -63,9 +68,13 @@ async function ghCommit(env: Env, files: Record<string, string>, message: string
     });
     if (!cr.ok) return { ok: false, error: `GITHUB_COMMIT_${cr.status}` };
     const commit = (await cr.json()) as any;
+    // 长时间停顿后若管理员已经替换任务，旧请求不能推进分支。
+    const active = await env.DB.prepare("SELECT json_extract(value,'$.id') AS id FROM settings WHERE key='release.pending'").first<{id:string}>();
+    if (!active || message !== 'content: '+active.id) return { ok:false, error:'RELEASE_SUPERSEDED' };
     const ur = await fetch(`${base}/refs/heads/${branch}`, {
       method: 'PATCH', headers: h, body: JSON.stringify({ sha: commit.sha }),
-    });
+    }).catch(() => null);
+    if (!ur || ur.status >= 500 || ur.status === 408) return { ok:false, error:'GITHUB_UNCERTAIN', commit:commit.sha };
     if (!ur.ok) return { ok: false, error: `GITHUB_REF_UPDATE_${ur.status}` };
     return { ok: true, commit: commit.sha, files: tree.length };
   } catch (e: any) {
@@ -124,7 +133,7 @@ function normalizeDishItem(item: any): any {
     allergens: asStringArray(item.allergens),
     tags: asStringArray(item.tags),
     images,
-    price: Number.isFinite(Number(item.price)) && Number(item.price) > 0 ? Math.round(Number(item.price)) : 1,
+    price: item.price,
   };
 }
 
@@ -144,26 +153,21 @@ function validatePublishPayload(items: any[]): string[] {
   return problems.slice(0, 12);
 }
 
-async function menuJsonFromD1(env: Env): Promise<string> {
-  const cats = await env.DB.prepare('SELECT id,sort,name,note,visible FROM categories ORDER BY sort,id').all<any>();
-  const subs = await env.DB.prepare('SELECT id,cat,sort,name FROM subcategories ORDER BY cat,sort,id').all<any>();
-  const rows = await env.DB.prepare(
-    'SELECT id,cat,subcat,sort,visible,price,old_price,status,status_note,doc FROM dishes_published ORDER BY cat,sort,id'
-  ).all<any>();
-  const categories = (cats.results ?? []).map((c) => ({
+function buildMenu(categoriesIn: any[], subsIn: any[], dishesIn: any[]): string {
+  const categories = categoriesIn.map((c) => ({
     id: c.id, sort: c.sort, name: JSON.parse(c.name),
     ...(c.note ? { note: safeJson(c.note) } : {}), visible: !!c.visible,
-    subs: (subs.results ?? []).filter((x) => x.cat === c.id)
+    subs: subsIn.filter((x) => x.cat === c.id)
       .map((x) => ({ id: x.id, sort: x.sort, name: JSON.parse(x.name) })),
   }));
-  const items = (rows.results ?? []).map((r) => {
+  const items = dishesIn.map((r) => {
     const d = JSON.parse(r.doc);
     return normalizeDishItem({
       id: r.id, cat: r.cat, subcat: r.subcat || undefined, sort: r.sort,
       visible: !!r.visible, price: r.price, oldPrice: r.old_price ?? undefined,
       status: r.status, statusNote: r.status_note ?? undefined,
       name: d.name ?? {}, desc: d.desc ?? {}, ingredients: d.ingredients ?? {},
-      allergens: d.allergens ?? [], images: d.images ?? [], tags: d.tags ?? [],
+      allergens: d.allergens ?? [], images: d.images ?? [], tags: d.tags ?? [], filterTagIds: d.filterTagIds ?? undefined,
       count: d.count ?? undefined, availability: d.availability ?? undefined,
       updatedAt: new Date().toISOString().slice(0, 10),
     });
@@ -207,8 +211,6 @@ const fail = (status: number, code: string, message: string, hint?: string) =>
           .filter(Boolean);
       const admins = list(env.ADMIN_PASSPHRASE);
       const staffs = list(env.STAFF_PASSPHRASE);
-      if (admins.length === 0) admins.push('LIN');
-      if (staffs.length === 0) staffs.push('MYK', 'MYK2026');
       if (admins.includes(value)) return 'manager';
       if (staffs.includes(value)) return 'staff';
       return null;
@@ -293,19 +295,21 @@ async function listDishes(env: Env, url: URL): Promise<Response> {
   const cat = url.searchParams.get('cat');
   const q = (url.searchParams.get('q') ?? '').trim();
   const sql = `
-    SELECT p.id, p.cat, p.subcat, p.sort, p.visible,
+    SELECT p.id, COALESCE(d.cat,p.cat) AS cat,
+           CASE WHEN d.id IS NULL THEN p.subcat ELSE d.subcat END AS subcat,
+           COALESCE(d.sort,p.sort) AS sort, COALESCE(d.visible,p.visible) AS visible,
            COALESCE(d.price, p.price) AS price,
-           COALESCE(d.old_price, p.old_price) AS old_price,
+           CASE WHEN d.id IS NULL THEN p.old_price ELSE d.old_price END AS old_price,
            COALESCE(d.status, p.status) AS status,
            COALESCE(d.status_note, p.status_note) AS status_note,
            COALESCE(d.doc, p.doc) AS doc,
-           CASE WHEN d.updated_at IS NOT NULL AND d.deleted = 0 AND d.updated_at > p.updated_at THEN 1 ELSE 0 END AS pending
+           CASE WHEN d.updated_at IS NOT NULL AND d.deleted = 0 THEN 1 ELSE 0 END AS pending
     FROM dishes_published p
     LEFT JOIN dishes_draft d ON d.id = p.id
-    LEFT JOIN categories c ON c.id = p.cat
-    WHERE (?1 IS NULL OR p.cat = ?1)
+    LEFT JOIN categories c ON c.id = COALESCE(d.cat,p.cat)
+    WHERE (?1 IS NULL OR COALESCE(d.cat,p.cat) = ?1)
       AND (d.id IS NULL OR d.deleted = 0)
-      AND (?2 = '' OR p.id LIKE '%' || ?2 || '%' OR p.doc LIKE '%' || ?2 || '%')
+      AND (?2 = '' OR p.id LIKE '%' || ?2 || '%' OR COALESCE(d.doc,p.doc) LIKE '%' || ?2 || '%')
     ORDER BY COALESCE(c.sort, 999), p.sort, p.id`;
   const { results } = await env.DB.prepare(sql).bind(cat, q).all<DishRow>();
   // 新增但还没发布的菜，也要出现在列表里（带 pending 标记）
@@ -329,7 +333,7 @@ async function listDishes(env: Env, url: URL): Promise<Response> {
   const out = merged.map((r: any) => {
     const doc = JSON.parse(r.doc ?? '{}');
     /* 顺序很重要：先 doc 后 row，保证 id/cat/price 等列不被脏 doc 覆盖 */
-    return { ...doc, ...r, doc, visible: !!r.visible, pending: !!r.pending, tagIds: tagMap.get(r.id) ?? [] };
+    return { ...doc, ...r, doc, visible: !!r.visible, pending: !!r.pending, tagIds: doc.filterTagIds ?? tagMap.get(r.id) ?? [] };
   });
   return json({ ok: true, items: out, dishes: out });
 }
@@ -342,7 +346,11 @@ async function deleteDish(env: Env, id: string, role: Role): Promise<Response> {
   if (!published && !draft) return fail(404, 'DISH_NOT_FOUND', `菜品 ${id} 不存在`);
 
   if (!published) {
-    await env.DB.prepare('DELETE FROM dishes_draft WHERE id = ?').bind(id).run();
+    const removed = await env.DB.prepare(`DELETE FROM dishes_draft WHERE id=?
+      AND NOT EXISTS (SELECT 1 FROM dishes_published WHERE id=?)
+      AND NOT EXISTS (SELECT 1 FROM settings s, json_each(s.value,'$.drafts') j
+        WHERE s.key='release.pending' AND json_extract(j.value,'$.id')=?)`).bind(id,id,id).run();
+    if (!removed.meta.changes) return fail(409,'PUBLISH_BUSY','新增菜品正在发布，请确认上线后再删除');
     return json({ ok: true, id, hard: true });
   }
   const now = new Date().toISOString();
@@ -355,11 +363,8 @@ async function deleteDish(env: Env, id: string, role: Role): Promise<Response> {
 }
 
 async function patchDish(req: Request, env: Env, id: string, role: Role): Promise<Response> {
-  let existing = await env.DB.prepare('SELECT * FROM dishes_published WHERE id = ?').bind(id).first<any>();
-  if (!existing) {
-    const draftRow = await env.DB.prepare('SELECT * FROM dishes_draft WHERE id = ?').bind(id).first<any>();
-    if (draftRow) existing = { ...draftRow, doc: draftRow.doc };
-  }
+  const existing = await env.DB.prepare('SELECT * FROM dishes_draft WHERE id = ?').bind(id).first<any>()
+    ?? await env.DB.prepare('SELECT * FROM dishes_published WHERE id = ?').bind(id).first<any>();
   if (!existing) return fail(404, 'DISH_NOT_FOUND', `菜品 ${id} 不存在`);
   let body: any;
   try {
@@ -369,19 +374,20 @@ async function patchDish(req: Request, env: Env, id: string, role: Role): Promis
   }
   const merged = {
     cat: body.cat ?? existing.cat,
-    subcat: body.subcat ?? existing.subcat,
+    subcat: body.subcat === undefined ? existing.subcat : body.subcat,
     sort: body.sort ?? existing.sort,
     visible: body.visible === undefined ? existing.visible : body.visible ? 1 : 0,
     price: body.price ?? existing.price,
-    old_price: body.old_price === undefined ? existing.old_price : body.old_price,
+    old_price: 'oldPrice' in body ? body.oldPrice : ('old_price' in body ? body.old_price : existing.old_price),
     status: body.status ?? existing.status,
     status_note: body.status_note ?? existing.status_note,
     doc: JSON.stringify((() => {
       /* 先拿库里现有的 doc，再叠前端整包 doc（保住图片等），最后用扁平字段覆盖（前端改的就是这些） */
       const base = JSON.parse(existing.doc ?? '{}');
       if (body.doc && typeof body.doc === 'object') Object.assign(base, body.doc);
-      for (const key of ['name', 'desc', 'ingredients', 'allergens', 'images', 'tags', 'count', 'availability', 'priceNote', 'statusNote', 'badges']) {
+      for (const key of ['name', 'desc', 'ingredients', 'allergens', 'images', 'tags', 'filterTagIds', 'count', 'availability', 'priceNote', 'statusNote', 'badges']) {
         if (body[key] !== undefined) base[key] = body[key];
+      }
       // 防止把数组/对象写进文案字段（前端曾因此出现 [object Object]）
       for (const field of ['name', 'desc', 'ingredients']) {
         if (!base[field] || typeof base[field] !== 'object' || Array.isArray(base[field])) continue;
@@ -392,7 +398,6 @@ async function patchDish(req: Request, env: Env, id: string, role: Role): Promis
           else if (value && typeof value === 'object') cleaned[lang] = Object.values(value as any).map((v) => String(v)).join(' / ');
         }
         base[field] = cleaned;
-      }
       }
       return base;
     })()),
@@ -471,74 +476,6 @@ async function loadDoc(env: Env, id: string): Promise<any | null> {
   if (draft?.doc) return JSON.parse(draft.doc);
   const pub = await env.DB.prepare('SELECT doc FROM dishes_published WHERE id = ?').bind(id).first<{ doc: string }>();
   return pub?.doc ? JSON.parse(pub.doc) : null;
-}
-
-async function publish(env: Env, role: Role): Promise<Response> {
-  if (!ROLES[role].canPublish) return fail(403, 'FORBIDDEN_PUBLISH', '只有店长可以发布');
-  const now = new Date().toISOString();
-  // 所有草稿都要处理：已发布行不存在的新菜也要 INSERT
-  const pending = await env.DB.prepare('SELECT * FROM dishes_draft').all<any>();
-  const deleted = await env.DB.prepare('SELECT id FROM dishes_draft WHERE deleted = 1').all<{ id: string }>();
-  let applied = 0;
-  for (const row of pending.results ?? []) {
-    if (row.deleted === 1) {
-      await env.DB.prepare('DELETE FROM dishes_published WHERE id = ?').bind(row.id).run();
-      // 同步标签关系到 dish_tags（前台筛选读这张表）
-      try {
-        const syncDoc = JSON.parse(row.doc ?? '{}');
-        const syncTags = Array.isArray(syncDoc.tags) ? (syncDoc.tags as string[]) : [];
-        await env.DB.prepare('DELETE FROM dish_tags WHERE dish_id = ?').bind(row.id).run();
-        for (const tagId of syncTags) {
-          await env.DB.prepare('INSERT OR REPLACE INTO dish_tags (dish_id, tag_id) VALUES (?,?)').bind(row.id, tagId).run();
-        }
-      } catch {}
-      await env.DB.prepare('DELETE FROM dishes_draft WHERE id = ?').bind(row.id).run();
-    } else {
-      const exist = await env.DB.prepare('SELECT id FROM dishes_published WHERE id = ?').bind(row.id).first<any>();
-      if (exist) {
-        await env.DB.prepare(
-          `UPDATE dishes_published SET cat=?, subcat=?, sort=?, visible=?, price=?, old_price=?, status=?, status_note=?, doc=?, updated_at=? WHERE id=?`
-        ).bind(row.cat, row.subcat, row.sort, row.visible, row.price, row.old_price, row.status, row.status_note, row.doc, now, row.id).run();
-      } else {
-        await env.DB.prepare(
-          `INSERT INTO dishes_published (id,cat,subcat,sort,visible,price,old_price,status,status_note,doc,updated_at)
-           VALUES (?,?,?,?,?,?,?,?,?,?,?)`
-        ).bind(row.id, row.cat, row.subcat, row.sort, row.visible, row.price, row.old_price, row.status, row.status_note, row.doc, now).run();
-      }
-      await env.DB.prepare('DELETE FROM dishes_draft WHERE id = ?').bind(row.id).run();
-    }
-    applied++;
-  }
-  await env.DB.prepare('INSERT INTO revisions (id,at,by_role,action,entity,diff) VALUES (?,?,?,?,?,?)')
-    .bind(randomId(16), now, role, 'publish', 'content', JSON.stringify({ applied, deleted: deleted.results?.length ?? 0 })).run();
-  let github: any = { ok: false, error: 'SKIPPED' };
-  try {
-    const menuJson = await menuJsonFromD1(env);
-    const problems = validatePublishPayload(JSON.parse(menuJson).items ?? []);
-    if (problems.length) {
-      return json({ ok: false, error: 'CONTENT_INVALID', problems, hint: '这些内容不符合格式，已阻止发布' }, 422);
-    }
-    const files: Record<string, string> = { 'src/data/menu.json': menuJson };
-    const i18nRows = await env.DB.prepare("SELECT key,value FROM settings WHERE key LIKE 'i18n:%'").all<{ key: string; value: string }>();
-    for (const r of (i18nRows.results ?? [])) {
-      const parsed = JSON.parse(r.value);
-      const dict: Record<string, string> = {};
-      for (const [k, v] of Object.entries(parsed)) {
-        if (k === 'dict') continue;
-        if (typeof v === 'string' && v.trim()) dict[k] = v;
-      }
-      if (Object.keys(dict).length >= 50) {
-        files['src/i18n/' + r.key.slice(5) + '.json'] = JSON.stringify(dict, null, 2) + '\n';
-      }
-    }
-    github = await ghCommit(env, files, 'content: 管理画面から更新');
-  if (github.ok && github.commit) {
-    await env.DB.prepare('INSERT INTO settings (key, value) VALUES (?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value')
-      .bind('last_published', JSON.stringify({ sha: github.commit, at: new Date().toISOString() }))
-      .run();
-  }
-  } catch (e: any) { github = { ok: false, error: 'GITHUB_THROW', hint: String(e?.message ?? e) }; }
-  return json({ ok: true, applied, deleted: deleted.results?.length ?? 0, publishedAt: now, github });
 }
 
 
@@ -742,6 +679,12 @@ async function handle(req: Request, env: Env): Promise<Response> {
     }
 
     if (path === '/api/public/menu' && method === 'GET') {
+      // 店长关闭页面后，第一次菜单读取也能完成已验证的任务。
+      const waiting = await env.DB.prepare("SELECT 1 FROM settings WHERE key='release.pending'").first();
+      if (waiting) {
+        try { await releaseStatus(env, url.origin); }
+        catch { console.error('Release confirmation failed; serving last published menu'); }
+      }
       const lang = (url.searchParams.get('lang') ?? 'ja').toLowerCase();
       const rows = await env.DB.prepare(
         'SELECT id, price, old_price, status, status_note, doc FROM dishes_published WHERE visible = 1'
@@ -799,7 +742,7 @@ async function handle(req: Request, env: Env): Promise<Response> {
     if (!auth) return fail(401, 'UNAUTHENTICATED', '请先登录');
 
     if (path === '/api/me') {
-      return json({ ok: true, role: auth.role, ...ROLES[auth.role] });
+      return json({ ok: true, role: auth.role, ...ROLES[auth.role], user: { role: auth.role, name: ROLES[auth.role].label, ...ROLES[auth.role] } });
     }
     if (path === '/api/dishes' && method === 'POST') {
       if (!ROLES[auth.role].canPublish) return fail(403, 'FORBIDDEN_EDIT', '只有店长可以新增');
@@ -817,7 +760,7 @@ async function handle(req: Request, env: Env): Promise<Response> {
       if (!Number.isInteger(price) || price <= 0) return fail(422, 'PRICE_INVALID', '价格必须是正整数（日元），先填个价再保存');
       const id = `${prefix}-${String(max + 1).padStart(3, '0')}`;
       const now = new Date().toISOString();
-      const doc: any = { ...(body.doc ?? { name: { ja: body.name ?? '新しい料理' }, desc: {}, ingredients: {}, allergens: [], images: [], tags: [] }) };
+      const doc: any = { ...(body.doc ?? { name: typeof body.name === 'object' ? body.name : { ja: body.name ?? '新しい料理' }, desc: {}, ingredients: {}, allergens: [], images: [], tags: [] }) };
       /* 客户端会把编辑态整包塞进 doc（含 id:'' 与 isNew），必须清掉，
          否则它会盖住数据库里的真实 id，导致列表点不开、删不掉、传不了图 */
       delete doc.id;
@@ -827,8 +770,11 @@ async function handle(req: Request, env: Env): Promise<Response> {
       delete doc.draftDoc;
       await env.DB.prepare(
         `INSERT INTO dishes_draft (id,cat,subcat,sort,visible,price,old_price,status,status_note,doc,deleted,updated_by,updated_at)
-         VALUES (?1,?2,?3,?4,1,?5,NULL,'available',NULL,?6,0,?7,?8)`
-      ).bind(id, body.cat, body.subcat ?? null, body.sort ?? 900, price, JSON.stringify(doc), auth.role, now).run();
+         VALUES (?,?,?,?,?,?,?,?,?,?,0,?,?)`
+      ).bind(id, body.cat, body.subcat ?? null, body.sort ?? doc.sort ?? 900,
+        (body.visible ?? doc.visible ?? true) ? 1 : 0, price, body.oldPrice ?? doc.oldPrice ?? null,
+        body.status ?? doc.status ?? 'available', body.statusNote ?? doc.statusNote ?? null,
+        JSON.stringify(doc), auth.role, now).run();
       return json({ ok: true, id });
     }
     if (path === '/api/dishes' && method === 'GET') return listDishes(env, url);
@@ -1205,34 +1151,13 @@ async function handle(req: Request, env: Env): Promise<Response> {
       return json({ ok: true, id: evtTpl[1], deleted: true });
     }
 
-    // 发布后构建状态：直接读 GitHub Actions 最近一次运行，老板能看到「推成功了但构建失败」
     if (path === '/api/publish/status' && method === 'GET') {
-      let deployed: any = null;
-      try {
-        const asset = await env.ASSETS.fetch(new Request(url.origin + '/build-meta.json'));
-        if (asset.ok) deployed = await asset.json();
-      } catch { /* 忽略 */ }
-      const row = await env.DB.prepare('SELECT value FROM settings WHERE key = ?').bind('last_published').first<any>();
-      let published: any = null;
-      try { published = row?.value ? JSON.parse(row.value) : null; } catch { /* 忽略 */ }
-      // 构建产物是发布之后的提交（或同一提交）就算已上线：用时间戳判断，避免「代码提交在内容提交之后」被误判
-      const deployedAt = deployed?.at ? Date.parse(deployed.at) : NaN;
-      const publishedAt = published?.at ? Date.parse(published.at) : NaN;
-      const upToDate = !deployed?.sha
-        ? false
-        : (!published?.sha || Number.isNaN(deployedAt) || Number.isNaN(publishedAt)
-          ? true
-          : deployedAt >= publishedAt);
-      return json({
-        ok: true,
-        deployed,
-        published,
-        upToDate,
-        hint: !deployed?.sha ? '还没有部署记录' : (published?.sha ? (upToDate ? '网站已更新到最近一次发布' : '内容已提交，等待构建上线（通常 1~3 分钟）') : '网站已上线（尚无发布记录）'),
-      });
+      return json(await releaseStatus(env, url.origin));
     }
-
-    if (path === '/api/publish' && method === 'POST') return publish(env, auth.role);
+    if (path === '/api/publish' && method === 'POST') {
+      if (!ROLES[auth.role].canPublish) return fail(403, 'FORBIDDEN_PUBLISH', '只有店长可以发布');
+      return submit(env, req, ghCommit, buildMenu, validatePublishPayload);
+    }
 
     // ---- 图片上传 / 删除（写进 GitHub 的 public/images/dish）----
     const imgUp = path.match(/^\/api\/dishes\/([\w-]+)\/image$/);
@@ -1285,7 +1210,7 @@ async function handle(req: Request, env: Env): Promise<Response> {
       const id = dishMatch[1];
       if (method === 'GET') {
         const row = await env.DB.prepare(
-      `SELECT p.id, COALESCE(d.cat,p.cat) AS cat, COALESCE(d.subcat,p.subcat) AS subcat, COALESCE(d.sort,p.sort) AS sort, COALESCE(d.visible,p.visible) AS visible, COALESCE(d.price,p.price) AS price, COALESCE(d.old_price,p.old_price) AS old_price, COALESCE(d.status,p.status) AS status, COALESCE(d.status_note,p.status_note) AS status_note, p.doc AS doc, p.updated_at, d.doc AS draft_doc, d.updated_at AS draft_at FROM dishes_published p
+      `SELECT p.id, COALESCE(d.cat,p.cat) AS cat, CASE WHEN d.id IS NULL THEN p.subcat ELSE d.subcat END AS subcat, COALESCE(d.sort,p.sort) AS sort, COALESCE(d.visible,p.visible) AS visible, COALESCE(d.price,p.price) AS price, CASE WHEN d.id IS NULL THEN p.old_price ELSE d.old_price END AS old_price, COALESCE(d.status,p.status) AS status, COALESCE(d.status_note,p.status_note) AS status_note, p.doc AS doc, p.updated_at, d.doc AS draft_doc, d.updated_at AS draft_at FROM dishes_published p
            LEFT JOIN dishes_draft d ON d.id = p.id WHERE p.id = ?`
         ).bind(id).first<any>();
         if (!row) {
@@ -1297,8 +1222,9 @@ async function handle(req: Request, env: Env): Promise<Response> {
             ...draftOnlyDoc,
             ...draftRow,
             doc: draftOnlyDoc,
+            oldPrice: draftRow.old_price,
             pending: true,
-            tagIds: (dt.results ?? []).map((x: any) => x.tag_id),
+            tagIds: draftOnlyDoc.filterTagIds ?? (dt.results ?? []).map((x: any) => x.tag_id),
           };
           return json({ ok: true, ...draftOnly, dish: draftOnly });
         }
@@ -1311,10 +1237,11 @@ async function handle(req: Request, env: Env): Promise<Response> {
           ...doc,
           ...(draftDoc ?? {}),
           ...row,
+          oldPrice: row.old_price,
           doc,
           draftDoc,
-          pending: !!(row.draft_at && row.draft_at > row.updated_at),
-          tagIds: (tagRows.results ?? []).map((x: any) => x.tag_id),
+          pending: !!row.draft_at,
+          tagIds: doc.filterTagIds ?? (tagRows.results ?? []).map((x: any) => x.tag_id),
         };
         delete (dish as any).doc;
         (dish as any).doc = doc;

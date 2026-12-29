@@ -1,0 +1,1370 @@
+{
+  "tag_groups": [
+    {
+      "id": "allergen",
+      "sort": 50,
+      "title": "{\"ja\":\"アレルゲン\",\"en\":\"Allergens\",\"zh-CN\":\"过敏原\",\"zh-TW\":\"過敏原\",\"ko\":\"알레르겐\",\"de\":\"Allergene\",\"fr\":\"Allergènes\",\"es\":\"Alérgenos\",\"ru\":\"Аллергены\"}",
+      "purpose": "warn",
+      "multi": 1,
+      "visible": 1
+    },
+    {
+      "id": "diet",
+      "sort": 30,
+      "title": "{\"ja\":\"食事の条件\",\"en\":\"Dietary needs\",\"zh-CN\":\"饮食需求\",\"zh-TW\":\"飲食需求\",\"ko\":\"식사 조건\",\"de\":\"Ernährungsbedarf\",\"fr\":\"Besoins alimentaires\",\"es\":\"Necesidades dietéticas\",\"ru\":\"Пищевые потребности\"}",
+      "purpose": "filter",
+      "multi": 1,
+      "visible": 1
+    },
+    {
+      "id": "spice",
+      "sort": 25,
+      "title": "{\"ja\": \"辛さ\", \"en\": \"Spiciness\", \"zh-CN\": \"辣度\", \"zh-TW\": \"辣度\", \"ko\": \"매운맛\", \"de\": \"Schärfe\", \"fr\": \"Piquant\", \"es\": \"Picante\", \"ru\": \"Острота\"}",
+      "purpose": "filter",
+      "multi": 1,
+      "visible": 1
+    },
+    {
+      "id": "temp",
+      "sort": 10,
+      "title": "{\"ja\":\"温度\",\"en\":\"Temperature\",\"zh-CN\":\"温度\",\"zh-TW\":\"溫度\",\"ko\":\"온도\",\"de\":\"Temperatur\",\"fr\":\"Température\",\"es\":\"Temperatura\",\"ru\":\"Температура\"}",
+      "purpose": "filter",
+      "multi": 1,
+      "visible": 1
+    },
+    {
+      "id": "time",
+      "sort": 40,
+      "title": "{\"ja\":\"提供まで\",\"en\":\"Time to serve\",\"zh-CN\":\"出品时间\",\"zh-TW\":\"出餐時間\",\"ko\":\"제공 시간\",\"de\":\"Zubereitungszeit\",\"fr\":\"Délai de service\",\"es\":\"Tiempo de servicio\",\"ru\":\"Время подачи\"}",
+      "purpose": "filter",
+      "multi": 1,
+      "visible": 1
+    },
+    {
+      "id": "type",
+      "sort": 20,
+      "title": "{\"ja\":\"料理の型\",\"en\":\"Dish type\",\"zh-CN\":\"菜型\",\"zh-TW\":\"菜型\",\"ko\":\"요리 유형\",\"de\":\"Gerichtart\",\"fr\":\"Type de plat\",\"es\":\"Tipo de plato\",\"ru\":\"Тип блюда\"}",
+      "purpose": "filter",
+      "multi": 1,
+      "visible": 1
+    }
+  ],
+  "tags": [
+    {
+      "id": "alg-beef",
+      "group_id": "allergen",
+      "sort": 100,
+      "name": "{\"ja\":\"牛肉\",\"en\":\"Beef\",\"zh-CN\":\"牛肉\",\"zh-TW\":\"牛肉\",\"ko\":\"소고기\",\"de\":\"Rind\",\"fr\":\"Bœuf\",\"es\":\"Ternera\",\"ru\":\"Говядина\"}",
+      "color": null,
+      "icon": null,
+      "visible": 1,
+      "kind": "allergen"
+    },
+    {
+      "id": "alg-chicken",
+      "group_id": "allergen",
+      "sort": 110,
+      "name": "{\"ja\":\"鶏肉\",\"en\":\"Chicken\",\"zh-CN\":\"鸡肉\",\"zh-TW\":\"雞肉\",\"ko\":\"닭고기\",\"de\":\"Huhn\",\"fr\":\"Poulet\",\"es\":\"Pollo\",\"ru\":\"Курица\"}",
+      "color": null,
+      "icon": null,
+      "visible": 1,
+      "kind": "allergen"
+    },
+    {
+      "id": "alg-crab",
+      "group_id": "allergen",
+      "sort": 50,
+      "name": "{\"ja\":\"かに\",\"en\":\"Crab\",\"zh-CN\":\"蟹\",\"zh-TW\":\"蟹\",\"ko\":\"게\",\"de\":\"Krabbe\",\"fr\":\"Crabe\",\"es\":\"Cangrejo\",\"ru\":\"Краб\"}",
+      "color": null,
+      "icon": null,
+      "visible": 1,
+      "kind": "allergen"
+    },
+    {
+      "id": "alg-egg",
+      "group_id": "allergen",
+      "sort": 10,
+      "name": "{\"ja\":\"卵\",\"en\":\"Egg\",\"zh-CN\":\"蛋\",\"zh-TW\":\"蛋\",\"ko\":\"달걀\",\"de\":\"Ei\",\"fr\":\"Œuf\",\"es\":\"Huevo\",\"ru\":\"Яйцо\"}",
+      "color": null,
+      "icon": null,
+      "visible": 1,
+      "kind": "allergen"
+    },
+    {
+      "id": "alg-fish",
+      "group_id": "allergen",
+      "sort": 120,
+      "name": "{\"ja\":\"魚\",\"en\":\"Fish\",\"zh-CN\":\"鱼\",\"zh-TW\":\"魚\",\"ko\":\"생선\",\"de\":\"Fisch\",\"fr\":\"Poisson\",\"es\":\"Pescado\",\"ru\":\"Рыба\"}",
+      "color": null,
+      "icon": null,
+      "visible": 1,
+      "kind": "allergen"
+    },
+    {
+      "id": "alg-pork",
+      "group_id": "allergen",
+      "sort": 90,
+      "name": "{\"ja\":\"豚肉\",\"en\":\"Pork\",\"zh-CN\":\"猪肉\",\"zh-TW\":\"豬肉\",\"ko\":\"돼지고기\",\"de\":\"Schwein\",\"fr\":\"Porc\",\"es\":\"Cerdo\",\"ru\":\"Свинина\"}",
+      "color": null,
+      "icon": null,
+      "visible": 1,
+      "kind": "allergen"
+    },
+    {
+      "id": "alg-sesame",
+      "group_id": "allergen",
+      "sort": 80,
+      "name": "{\"ja\":\"ごま\",\"en\":\"Sesame\",\"zh-CN\":\"芝麻\",\"zh-TW\":\"芝麻\",\"ko\":\"참깨\",\"de\":\"Sesam\",\"fr\":\"Sésame\",\"es\":\"Sésamo\",\"ru\":\"Кунжут\"}",
+      "color": null,
+      "icon": null,
+      "visible": 1,
+      "kind": "allergen"
+    },
+    {
+      "id": "alg-shell",
+      "group_id": "allergen",
+      "sort": 130,
+      "name": "{\"ja\":\"貝類\",\"en\":\"Shellfish\",\"zh-CN\":\"贝类\",\"zh-TW\":\"貝類\",\"ko\":\"조개류\",\"de\":\"Muscheln\",\"fr\":\"Coquillages\",\"es\":\"Marisco\",\"ru\":\"Моллюски\"}",
+      "color": null,
+      "icon": null,
+      "visible": 1,
+      "kind": "allergen"
+    },
+    {
+      "id": "alg-shrimp",
+      "group_id": "allergen",
+      "sort": 40,
+      "name": "{\"ja\":\"えび\",\"en\":\"Shrimp\",\"zh-CN\":\"虾\",\"zh-TW\":\"蝦\",\"ko\":\"새우\",\"de\":\"Garnele\",\"fr\":\"Crevette\",\"es\":\"Camarón\",\"ru\":\"Креветки\"}",
+      "color": null,
+      "icon": null,
+      "visible": 1,
+      "kind": "allergen"
+    },
+    {
+      "id": "diet-small",
+      "group_id": "diet",
+      "sort": 20,
+      "name": "{\"ja\":\"小盛り相談可\",\"en\":\"Small portion available\",\"zh-CN\":\"可做小份\",\"zh-TW\":\"可做小份\",\"ko\":\"소량 가능\",\"de\":\"Kleine Portion möglich\",\"fr\":\"Petite portion possible\",\"es\":\"Porción pequeña\",\"ru\":\"Можно меньшую порцию\"}",
+      "color": null,
+      "icon": null,
+      "visible": 1,
+      "kind": "diet"
+    },
+    {
+      "id": "diet-veg",
+      "group_id": "diet",
+      "sort": 10,
+      "name": "{\"ja\":\"ベジタリアン対応可\",\"en\":\"Vegetarian-friendly\",\"zh-CN\":\"可做素食\",\"zh-TW\":\"可做素食\",\"ko\":\"채식 가능\",\"de\":\"Vegetarisch möglich\",\"fr\":\"Végétarien possible\",\"es\":\"Apto vegetariano\",\"ru\":\"Можно вегетарианское\"}",
+      "color": null,
+      "icon": null,
+      "visible": 1,
+      "kind": "diet"
+    },
+    {
+      "id": "spice-1",
+      "group_id": "spice",
+      "sort": 100,
+      "name": "{\"ja\": \"🌶️\", \"en\": \"🌶️\", \"zh-CN\": \"🌶️\", \"zh-TW\": \"🌶️\", \"ko\": \"🌶️\", \"de\": \"🌶️\", \"fr\": \"🌶️\", \"es\": \"🌶️\", \"ru\": \"🌶️\"}",
+      "color": null,
+      "icon": null,
+      "visible": 1,
+      "kind": "level"
+    },
+    {
+      "id": "spice-2",
+      "group_id": "spice",
+      "sort": 100,
+      "name": "{\"ja\": \"🌶️🌶️\", \"en\": \"🌶️🌶️\", \"zh-CN\": \"🌶️🌶️\", \"zh-TW\": \"🌶️🌶️\", \"ko\": \"🌶️🌶️\", \"de\": \"🌶️🌶️\", \"fr\": \"🌶️🌶️\", \"es\": \"🌶️🌶️\", \"ru\": \"🌶️🌶️\"}",
+      "color": null,
+      "icon": null,
+      "visible": 1,
+      "kind": "level"
+    },
+    {
+      "id": "temp-cold",
+      "group_id": "temp",
+      "sort": 20,
+      "name": "{\"ja\":\"冷たい\",\"en\":\"Cold\",\"zh-CN\":\"冷食\",\"zh-TW\":\"冷食\",\"ko\":\"차가움\",\"de\":\"Kalt\",\"fr\":\"Froid\",\"es\":\"Frío\",\"ru\":\"Холодное\"}",
+      "color": null,
+      "icon": null,
+      "visible": 1,
+      "kind": "temp"
+    },
+    {
+      "id": "temp-hot",
+      "group_id": "temp",
+      "sort": 10,
+      "name": "{\"ja\":\"温かい\",\"en\":\"Hot\",\"zh-CN\":\"热食\",\"zh-TW\":\"熱食\",\"ko\":\"뜨거움\",\"de\":\"Heiß\",\"fr\":\"Chaud\",\"es\":\"Caliente\",\"ru\":\"Горячее\"}",
+      "color": null,
+      "icon": null,
+      "visible": 1,
+      "kind": "temp"
+    },
+    {
+      "id": "time-slow",
+      "group_id": "time",
+      "sort": 20,
+      "name": "{\"ja\": \"お時間をいただきます（12分〜）\", \"en\": \"Takes 12+ min\", \"zh-CN\": \"需稍等（≥12分钟）\", \"zh-TW\": \"需稍等（≥12分鐘）\", \"ko\": \"시간이 걸립니다 (12분~)\", \"de\": \"Dauert 12+ Min.\", \"fr\": \"12 min et plus\", \"es\": \"Tarda 12+ min\", \"ru\": \"Нужно 12+ минут\"}",
+      "color": null,
+      "icon": null,
+      "visible": 1,
+      "kind": "time"
+    },
+    {
+      "id": "type-meat",
+      "group_id": "type",
+      "sort": 30,
+      "name": "{\"ja\":\"肉料理\",\"en\":\"Meat\",\"zh-CN\":\"荤菜\",\"zh-TW\":\"葷菜\",\"ko\":\"고기 요리\",\"de\":\"Fleisch\",\"fr\":\"Viande\",\"es\":\"Carne\",\"ru\":\"Мясное\"}",
+      "color": null,
+      "icon": null,
+      "visible": 1,
+      "kind": "type"
+    },
+    {
+      "id": "type-soup",
+      "group_id": "type",
+      "sort": 40,
+      "name": "{\"ja\":\"スープ・汁物\",\"en\":\"Soup\",\"zh-CN\":\"汤品\",\"zh-TW\":\"湯品\",\"ko\":\"수프\",\"de\":\"Suppe\",\"fr\":\"Soupe\",\"es\":\"Sopa\",\"ru\":\"Суп\"}",
+      "color": null,
+      "icon": null,
+      "visible": 1,
+      "kind": "type"
+    },
+    {
+      "id": "type-veg",
+      "group_id": "type",
+      "sort": 20,
+      "name": "{\"ja\":\"野菜料理\",\"en\":\"Vegetable\",\"zh-CN\":\"素菜\",\"zh-TW\":\"素菜\",\"ko\":\"채소 요리\",\"de\":\"Gemüse\",\"fr\":\"Légumes\",\"es\":\"Verdura\",\"ru\":\"Овощное\"}",
+      "color": null,
+      "icon": null,
+      "visible": 1,
+      "kind": "type"
+    }
+  ],
+  "badges": [
+    {
+      "id": "kanban",
+      "sort": 20,
+      "name": "{\"ja\":\"看板商品\",\"en\":\"Best Seller\",\"zh-CN\":\"看板推荐\",\"zh-TW\":\"看板推薦\",\"ko\":\"간판 메뉴\",\"de\":\"Bestes Gericht\",\"fr\":\"Meilleure vente\",\"es\":\"Más pedido\",\"ru\":\"Хит\"}",
+      "style": "leaf"
+    },
+    {
+      "id": "meibutsu",
+      "sort": 10,
+      "name": "{\"ja\":\"名物\",\"en\":\"Signature\",\"zh-CN\":\"招牌\",\"zh-TW\":\"招牌\",\"ko\":\"대표\",\"de\":\"Spezialität\",\"fr\":\"Spécialité\",\"es\":\"Especialidad\",\"ru\":\"Фирменное\"}",
+      "style": "ink"
+    }
+  ],
+  "dish_tags": [
+    {
+      "dish_id": "age-gyoza",
+      "tag_id": "alg-pork"
+    },
+    {
+      "dish_id": "age-gyoza",
+      "tag_id": "alg-shrimp"
+    },
+    {
+      "dish_id": "age-gyoza",
+      "tag_id": "temp-hot"
+    },
+    {
+      "dish_id": "age-wonton",
+      "tag_id": "alg-pork"
+    },
+    {
+      "dish_id": "age-wonton",
+      "tag_id": "alg-shrimp"
+    },
+    {
+      "dish_id": "age-wonton",
+      "tag_id": "temp-hot"
+    },
+    {
+      "dish_id": "all-free",
+      "tag_id": "temp-cold"
+    },
+    {
+      "dish_id": "anjou-brut",
+      "tag_id": "temp-cold"
+    },
+    {
+      "dish_id": "annin-tofu",
+      "tag_id": "alg-beef"
+    },
+    {
+      "dish_id": "annin-tofu",
+      "tag_id": "temp-cold"
+    },
+    {
+      "dish_id": "ao-highball",
+      "tag_id": "temp-cold"
+    },
+    {
+      "dish_id": "awabi",
+      "tag_id": "alg-shell"
+    },
+    {
+      "dish_id": "awabi",
+      "tag_id": "temp-hot"
+    },
+    {
+      "dish_id": "ballantines",
+      "tag_id": "temp-hot"
+    },
+    {
+      "dish_id": "bitong-lu-cha",
+      "tag_id": "temp-hot"
+    },
+    {
+      "dish_id": "bordeaux-blanc",
+      "tag_id": "temp-cold"
+    },
+    {
+      "dish_id": "bordeaux-rouge",
+      "tag_id": "temp-cold"
+    },
+    {
+      "dish_id": "bourgogne-pinot",
+      "tag_id": "temp-cold"
+    },
+    {
+      "dish_id": "buroxtukori",
+      "tag_id": "alg-crab"
+    },
+    {
+      "dish_id": "buroxtukori",
+      "tag_id": "temp-hot"
+    },
+    {
+      "dish_id": "buroxtukori",
+      "tag_id": "type-meat"
+    },
+    {
+      "dish_id": "buroxtukori",
+      "tag_id": "type-veg"
+    },
+    {
+      "dish_id": "buta-ebi-shumai",
+      "tag_id": "alg-pork"
+    },
+    {
+      "dish_id": "buta-ebi-shumai",
+      "tag_id": "alg-shrimp"
+    },
+    {
+      "dish_id": "buta-ebi-shumai",
+      "tag_id": "temp-hot"
+    },
+    {
+      "dish_id": "buta-kakuni",
+      "tag_id": "alg-pork"
+    },
+    {
+      "dish_id": "buta-kakuni",
+      "tag_id": "temp-hot"
+    },
+    {
+      "dish_id": "buta-kakuni",
+      "tag_id": "type-meat"
+    },
+    {
+      "dish_id": "buta-kakuni-men",
+      "tag_id": "alg-pork"
+    },
+    {
+      "dish_id": "buta-kakuni-men",
+      "tag_id": "temp-hot"
+    },
+    {
+      "dish_id": "buta-kakuni-men",
+      "tag_id": "type-soup"
+    },
+    {
+      "dish_id": "buta-okayu",
+      "tag_id": "alg-egg"
+    },
+    {
+      "dish_id": "buta-okayu",
+      "tag_id": "alg-pork"
+    },
+    {
+      "dish_id": "buta-okayu",
+      "tag_id": "temp-hot"
+    },
+    {
+      "dish_id": "buta-okayu",
+      "tag_id": "time-slow"
+    },
+    {
+      "dish_id": "buta-okayu",
+      "tag_id": "type-soup"
+    },
+    {
+      "dish_id": "chablis-premier",
+      "tag_id": "temp-cold"
+    },
+    {
+      "dish_id": "chablis-william",
+      "tag_id": "temp-cold"
+    },
+    {
+      "dish_id": "char-siu-man",
+      "tag_id": "alg-pork"
+    },
+    {
+      "dish_id": "char-siu-man",
+      "tag_id": "temp-hot"
+    },
+    {
+      "dish_id": "chashu",
+      "tag_id": "alg-pork"
+    },
+    {
+      "dish_id": "chashu",
+      "tag_id": "temp-hot"
+    },
+    {
+      "dish_id": "chashu-chahan",
+      "tag_id": "alg-egg"
+    },
+    {
+      "dish_id": "chashu-chahan",
+      "tag_id": "alg-pork"
+    },
+    {
+      "dish_id": "chashu-chahan",
+      "tag_id": "temp-hot"
+    },
+    {
+      "dish_id": "chimaki",
+      "tag_id": "alg-chicken"
+    },
+    {
+      "dish_id": "chimaki",
+      "tag_id": "temp-hot"
+    },
+    {
+      "dish_id": "chita-highball",
+      "tag_id": "temp-cold"
+    },
+    {
+      "dish_id": "chivas-nara",
+      "tag_id": "temp-hot"
+    },
+    {
+      "dish_id": "chrysanthemum",
+      "tag_id": "temp-hot"
+    },
+    {
+      "dish_id": "coconut",
+      "tag_id": "temp-cold"
+    },
+    {
+      "dish_id": "cola",
+      "tag_id": "temp-cold"
+    },
+    {
+      "dish_id": "custard-man",
+      "tag_id": "alg-egg"
+    },
+    {
+      "dish_id": "custard-man",
+      "tag_id": "temp-cold"
+    },
+    {
+      "dish_id": "daikon-mochi",
+      "tag_id": "alg-shrimp"
+    },
+    {
+      "dish_id": "daikon-mochi",
+      "tag_id": "temp-hot"
+    },
+    {
+      "dish_id": "daiso-shochu",
+      "tag_id": "temp-hot"
+    },
+    {
+      "dish_id": "ebi-age-harumaki",
+      "tag_id": "alg-shrimp"
+    },
+    {
+      "dish_id": "ebi-age-harumaki",
+      "tag_id": "temp-hot"
+    },
+    {
+      "dish_id": "ebi-mushi",
+      "tag_id": "alg-pork"
+    },
+    {
+      "dish_id": "ebi-mushi",
+      "tag_id": "alg-shrimp"
+    },
+    {
+      "dish_id": "ebi-mushi",
+      "tag_id": "temp-hot"
+    },
+    {
+      "dish_id": "ebi-puri-harumaki",
+      "tag_id": "alg-pork"
+    },
+    {
+      "dish_id": "ebi-puri-harumaki",
+      "tag_id": "alg-shrimp"
+    },
+    {
+      "dish_id": "ebi-puri-harumaki",
+      "tag_id": "temp-hot"
+    },
+    {
+      "dish_id": "ebi-tamago",
+      "tag_id": "alg-egg"
+    },
+    {
+      "dish_id": "ebi-tamago",
+      "tag_id": "alg-shrimp"
+    },
+    {
+      "dish_id": "ebi-tamago",
+      "tag_id": "temp-hot"
+    },
+    {
+      "dish_id": "ebichiri",
+      "tag_id": "alg-egg"
+    },
+    {
+      "dish_id": "ebichiri",
+      "tag_id": "alg-shrimp"
+    },
+    {
+      "dish_id": "ebichiri",
+      "tag_id": "spice-1"
+    },
+    {
+      "dish_id": "ebichiri",
+      "tag_id": "temp-hot"
+    },
+    {
+      "dish_id": "ensui-gyoza",
+      "tag_id": "temp-hot"
+    },
+    {
+      "dish_id": "fukahire",
+      "tag_id": "alg-egg"
+    },
+    {
+      "dish_id": "fukahire",
+      "tag_id": "alg-fish"
+    },
+    {
+      "dish_id": "fukahire",
+      "tag_id": "alg-shrimp"
+    },
+    {
+      "dish_id": "fukahire",
+      "tag_id": "temp-hot"
+    },
+    {
+      "dish_id": "fukahire-shoronpo",
+      "tag_id": "alg-fish"
+    },
+    {
+      "dish_id": "fukahire-shoronpo",
+      "tag_id": "alg-pork"
+    },
+    {
+      "dish_id": "fukahire-shoronpo",
+      "tag_id": "temp-hot"
+    },
+    {
+      "dish_id": "fukahiresuupu",
+      "tag_id": "alg-fish"
+    },
+    {
+      "dish_id": "fukahiresuupu",
+      "tag_id": "temp-hot"
+    },
+    {
+      "dish_id": "fukahiresuupu",
+      "tag_id": "type-soup"
+    },
+    {
+      "dish_id": "ginger-ale",
+      "tag_id": "temp-cold"
+    },
+    {
+      "dish_id": "goma-dango",
+      "tag_id": "alg-sesame"
+    },
+    {
+      "dish_id": "goma-dango",
+      "tag_id": "temp-cold"
+    },
+    {
+      "dish_id": "green-tea",
+      "tag_id": "temp-cold"
+    },
+    {
+      "dish_id": "green-tea-hi",
+      "tag_id": "temp-cold"
+    },
+    {
+      "dish_id": "gujing-gongjiu",
+      "tag_id": "temp-hot"
+    },
+    {
+      "dish_id": "guyue-10yr",
+      "tag_id": "temp-hot"
+    },
+    {
+      "dish_id": "guyue-5yr",
+      "tag_id": "temp-hot"
+    },
+    {
+      "dish_id": "guyue-8yr",
+      "tag_id": "temp-hot"
+    },
+    {
+      "dish_id": "guyue-chenglong",
+      "tag_id": "temp-hot"
+    },
+    {
+      "dish_id": "gyu-bara",
+      "tag_id": "alg-beef"
+    },
+    {
+      "dish_id": "gyu-bara",
+      "tag_id": "temp-hot"
+    },
+    {
+      "dish_id": "gyu-bara",
+      "tag_id": "type-meat"
+    },
+    {
+      "dish_id": "gyu-bara-gohan",
+      "tag_id": "alg-beef"
+    },
+    {
+      "dish_id": "gyu-bara-gohan",
+      "tag_id": "temp-hot"
+    },
+    {
+      "dish_id": "gyu-bara-men",
+      "tag_id": "alg-beef"
+    },
+    {
+      "dish_id": "gyu-bara-men",
+      "tag_id": "temp-hot"
+    },
+    {
+      "dish_id": "gyu-bara-men",
+      "tag_id": "type-soup"
+    },
+    {
+      "dish_id": "gyu-kosho",
+      "tag_id": "alg-beef"
+    },
+    {
+      "dish_id": "gyu-kosho",
+      "tag_id": "temp-hot"
+    },
+    {
+      "dish_id": "gyu-kosho",
+      "tag_id": "type-meat"
+    },
+    {
+      "dish_id": "hakkaisan",
+      "tag_id": "temp-hot"
+    },
+    {
+      "dish_id": "hakushu-bottle",
+      "tag_id": "temp-hot"
+    },
+    {
+      "dish_id": "hakushu-highball",
+      "tag_id": "temp-cold"
+    },
+    {
+      "dish_id": "hana-course",
+      "tag_id": "alg-beef"
+    },
+    {
+      "dish_id": "hana-course",
+      "tag_id": "alg-fish"
+    },
+    {
+      "dish_id": "hana-course",
+      "tag_id": "alg-pork"
+    },
+    {
+      "dish_id": "hana-course",
+      "tag_id": "alg-shrimp"
+    },
+    {
+      "dish_id": "hana-course",
+      "tag_id": "temp-hot"
+    },
+    {
+      "dish_id": "harumaki",
+      "tag_id": "alg-pork"
+    },
+    {
+      "dish_id": "harumaki",
+      "tag_id": "alg-shrimp"
+    },
+    {
+      "dish_id": "harumaki",
+      "tag_id": "temp-hot"
+    },
+    {
+      "dish_id": "hibiki-bottle",
+      "tag_id": "temp-hot"
+    },
+    {
+      "dish_id": "hibiki-highball",
+      "tag_id": "temp-cold"
+    },
+    {
+      "dish_id": "house-red",
+      "tag_id": "temp-cold"
+    },
+    {
+      "dish_id": "house-white",
+      "tag_id": "temp-cold"
+    },
+    {
+      "dish_id": "ichiryu-no-mugi",
+      "tag_id": "temp-hot"
+    },
+    {
+      "dish_id": "ikaitame",
+      "tag_id": "alg-shell"
+    },
+    {
+      "dish_id": "ikaitame",
+      "tag_id": "temp-hot"
+    },
+    {
+      "dish_id": "ikaitame",
+      "tag_id": "type-veg"
+    },
+    {
+      "dish_id": "iw-barrel",
+      "tag_id": "temp-hot"
+    },
+    {
+      "dish_id": "jasmine-cold",
+      "tag_id": "temp-cold"
+    },
+    {
+      "dish_id": "jasmine-hi",
+      "tag_id": "temp-cold"
+    },
+    {
+      "dish_id": "jasmine-soda",
+      "tag_id": "temp-cold"
+    },
+    {
+      "dish_id": "jim-beam-highball",
+      "tag_id": "temp-cold"
+    },
+    {
+      "dish_id": "kaisen-chahan",
+      "tag_id": "alg-egg"
+    },
+    {
+      "dish_id": "kaisen-chahan",
+      "tag_id": "alg-fish"
+    },
+    {
+      "dish_id": "kaisen-chahan",
+      "tag_id": "alg-shrimp"
+    },
+    {
+      "dish_id": "kaisen-chahan",
+      "tag_id": "temp-hot"
+    },
+    {
+      "dish_id": "kaisen-okayu",
+      "tag_id": "alg-fish"
+    },
+    {
+      "dish_id": "kaisen-okayu",
+      "tag_id": "alg-shrimp"
+    },
+    {
+      "dish_id": "kaisen-okayu",
+      "tag_id": "temp-hot"
+    },
+    {
+      "dish_id": "kaisen-okayu",
+      "tag_id": "time-slow"
+    },
+    {
+      "dish_id": "kaisen-okayu",
+      "tag_id": "type-soup"
+    },
+    {
+      "dish_id": "kaku-highball",
+      "tag_id": "temp-cold"
+    },
+    {
+      "dish_id": "kani-mushi",
+      "tag_id": "alg-crab"
+    },
+    {
+      "dish_id": "kani-mushi",
+      "tag_id": "alg-pork"
+    },
+    {
+      "dish_id": "kani-mushi",
+      "tag_id": "temp-hot"
+    },
+    {
+      "dish_id": "kokuryu",
+      "tag_id": "temp-hot"
+    },
+    {
+      "dish_id": "kurage",
+      "tag_id": "alg-sesame"
+    },
+    {
+      "dish_id": "kurage",
+      "tag_id": "temp-hot"
+    },
+    {
+      "dish_id": "kuro-kirishima",
+      "tag_id": "temp-hot"
+    },
+    {
+      "dish_id": "kyoho-sour",
+      "tag_id": "temp-cold"
+    },
+    {
+      "dish_id": "laurent-perrier",
+      "tag_id": "temp-cold"
+    },
+    {
+      "dish_id": "lemon-sour",
+      "tag_id": "temp-cold"
+    },
+    {
+      "dish_id": "lunch-set-1",
+      "tag_id": "alg-shrimp"
+    },
+    {
+      "dish_id": "lunch-set-1",
+      "tag_id": "temp-hot"
+    },
+    {
+      "dish_id": "lunch-set-2",
+      "tag_id": "alg-shrimp"
+    },
+    {
+      "dish_id": "lunch-set-2",
+      "tag_id": "temp-hot"
+    },
+    {
+      "dish_id": "lunch-set-3",
+      "tag_id": "alg-pork"
+    },
+    {
+      "dish_id": "lunch-set-3",
+      "tag_id": "temp-hot"
+    },
+    {
+      "dish_id": "lunch-set-4",
+      "tag_id": "alg-beef"
+    },
+    {
+      "dish_id": "lunch-set-4",
+      "tag_id": "temp-hot"
+    },
+    {
+      "dish_id": "lunch-set-5",
+      "tag_id": "alg-sesame"
+    },
+    {
+      "dish_id": "lunch-set-5",
+      "tag_id": "temp-hot"
+    },
+    {
+      "dish_id": "lunch-set-gyu-bara-gohan",
+      "tag_id": "alg-beef"
+    },
+    {
+      "dish_id": "lunch-set-gyu-bara-gohan",
+      "tag_id": "temp-hot"
+    },
+    {
+      "dish_id": "lunch-set-kakuni-gohan",
+      "tag_id": "alg-pork"
+    },
+    {
+      "dish_id": "lunch-set-kakuni-gohan",
+      "tag_id": "temp-hot"
+    },
+    {
+      "dish_id": "lunch-set-mushi-tori",
+      "tag_id": "alg-chicken"
+    },
+    {
+      "dish_id": "lunch-set-mushi-tori",
+      "tag_id": "temp-hot"
+    },
+    {
+      "dish_id": "mabo-tofu",
+      "tag_id": "spice-2"
+    },
+    {
+      "dish_id": "mabo-tofu",
+      "tag_id": "temp-hot"
+    },
+    {
+      "dish_id": "macallan-dc",
+      "tag_id": "temp-hot"
+    },
+    {
+      "dish_id": "mango-pudding",
+      "tag_id": "alg-beef"
+    },
+    {
+      "dish_id": "mango-pudding",
+      "tag_id": "alg-egg"
+    },
+    {
+      "dish_id": "mango-pudding",
+      "tag_id": "temp-cold"
+    },
+    {
+      "dish_id": "mayunezu",
+      "tag_id": "alg-egg"
+    },
+    {
+      "dish_id": "mayunezu",
+      "tag_id": "alg-shrimp"
+    },
+    {
+      "dish_id": "mayunezu",
+      "tag_id": "temp-hot"
+    },
+    {
+      "dish_id": "mega-kaku-highball",
+      "tag_id": "temp-cold"
+    },
+    {
+      "dish_id": "mega-lemon-sour",
+      "tag_id": "temp-cold"
+    },
+    {
+      "dish_id": "men-mushi-tori",
+      "tag_id": "alg-chicken"
+    },
+    {
+      "dish_id": "men-mushi-tori",
+      "tag_id": "temp-hot"
+    },
+    {
+      "dish_id": "men-mushi-tori",
+      "tag_id": "type-soup"
+    },
+    {
+      "dish_id": "menma",
+      "tag_id": "alg-sesame"
+    },
+    {
+      "dish_id": "menma",
+      "tag_id": "temp-hot"
+    },
+    {
+      "dish_id": "mingjiang-baijiu",
+      "tag_id": "temp-hot"
+    },
+    {
+      "dish_id": "mushi-tori",
+      "tag_id": "alg-chicken"
+    },
+    {
+      "dish_id": "mushi-tori",
+      "tag_id": "alg-sesame"
+    },
+    {
+      "dish_id": "mushi-tori",
+      "tag_id": "temp-hot"
+    },
+    {
+      "dish_id": "mushi-tori",
+      "tag_id": "type-meat"
+    },
+    {
+      "dish_id": "nanko-umeshu",
+      "tag_id": "temp-cold"
+    },
+    {
+      "dish_id": "nira-ebi-mushi",
+      "tag_id": "alg-shrimp"
+    },
+    {
+      "dish_id": "nira-ebi-mushi",
+      "tag_id": "temp-hot"
+    },
+    {
+      "dish_id": "oolong",
+      "tag_id": "temp-cold"
+    },
+    {
+      "dish_id": "oolong-hi",
+      "tag_id": "temp-cold"
+    },
+    {
+      "dish_id": "orange-juice",
+      "tag_id": "temp-cold"
+    },
+    {
+      "dish_id": "piitan",
+      "tag_id": "alg-egg"
+    },
+    {
+      "dish_id": "piitan",
+      "tag_id": "alg-sesame"
+    },
+    {
+      "dish_id": "piitan",
+      "tag_id": "temp-hot"
+    },
+    {
+      "dish_id": "premium-malts",
+      "tag_id": "temp-cold"
+    },
+    {
+      "dish_id": "red-cabernet-chile",
+      "tag_id": "temp-cold"
+    },
+    {
+      "dish_id": "rose-tea",
+      "tag_id": "temp-hot"
+    },
+    {
+      "dish_id": "shekwasha-sour",
+      "tag_id": "temp-cold"
+    },
+    {
+      "dish_id": "shin-course",
+      "tag_id": "alg-pork"
+    },
+    {
+      "dish_id": "shin-course",
+      "tag_id": "alg-shrimp"
+    },
+    {
+      "dish_id": "shin-course",
+      "tag_id": "temp-hot"
+    },
+    {
+      "dish_id": "shisentori",
+      "tag_id": "alg-chicken"
+    },
+    {
+      "dish_id": "shisentori",
+      "tag_id": "alg-sesame"
+    },
+    {
+      "dish_id": "shisentori",
+      "tag_id": "spice-2"
+    },
+    {
+      "dish_id": "shisentori",
+      "tag_id": "temp-hot"
+    },
+    {
+      "dish_id": "shisentori",
+      "tag_id": "type-meat"
+    },
+    {
+      "dish_id": "shisentori",
+      "tag_id": "type-veg"
+    },
+    {
+      "dish_id": "shoronpo",
+      "tag_id": "alg-pork"
+    },
+    {
+      "dish_id": "shoronpo",
+      "tag_id": "temp-hot"
+    },
+    {
+      "dish_id": "site-baijiu",
+      "tag_id": "temp-hot"
+    },
+    {
+      "dish_id": "spareribs",
+      "tag_id": "alg-pork"
+    },
+    {
+      "dish_id": "spareribs",
+      "tag_id": "temp-hot"
+    },
+    {
+      "dish_id": "sui-gin-soda",
+      "tag_id": "temp-cold"
+    },
+    {
+      "dish_id": "tangsong-shaofeng",
+      "tag_id": "temp-hot"
+    },
+    {
+      "dish_id": "tantan-men",
+      "tag_id": "alg-pork"
+    },
+    {
+      "dish_id": "tantan-men",
+      "tag_id": "alg-sesame"
+    },
+    {
+      "dish_id": "tantan-men",
+      "tag_id": "temp-hot"
+    },
+    {
+      "dish_id": "tantan-men",
+      "tag_id": "type-soup"
+    },
+    {
+      "dish_id": "tea-party-premium",
+      "tag_id": "alg-beef"
+    },
+    {
+      "dish_id": "tea-party-premium",
+      "tag_id": "alg-pork"
+    },
+    {
+      "dish_id": "tea-party-premium",
+      "tag_id": "alg-shrimp"
+    },
+    {
+      "dish_id": "tea-party-premium",
+      "tag_id": "temp-hot"
+    },
+    {
+      "dish_id": "tieguanyin",
+      "tag_id": "temp-hot"
+    },
+    {
+      "dish_id": "tomato-sour",
+      "tag_id": "temp-cold"
+    },
+    {
+      "dish_id": "tominoho-zan",
+      "tag_id": "temp-hot"
+    },
+    {
+      "dish_id": "tsingtao",
+      "tag_id": "temp-cold"
+    },
+    {
+      "dish_id": "umisuupu",
+      "tag_id": "temp-hot"
+    },
+    {
+      "dish_id": "umisuupu",
+      "tag_id": "type-soup"
+    },
+    {
+      "dish_id": "urasaka",
+      "tag_id": "temp-hot"
+    },
+    {
+      "dish_id": "veuve-cliquot",
+      "tag_id": "temp-cold"
+    },
+    {
+      "dish_id": "wa-course",
+      "tag_id": "alg-pork"
+    },
+    {
+      "dish_id": "wa-course",
+      "tag_id": "alg-shrimp"
+    },
+    {
+      "dish_id": "wa-course",
+      "tag_id": "temp-hot"
+    },
+    {
+      "dish_id": "wagyu",
+      "tag_id": "alg-beef"
+    },
+    {
+      "dish_id": "wagyu",
+      "tag_id": "spice-1"
+    },
+    {
+      "dish_id": "wagyu",
+      "tag_id": "temp-hot"
+    },
+    {
+      "dish_id": "wagyu",
+      "tag_id": "type-meat"
+    },
+    {
+      "dish_id": "wagyu",
+      "tag_id": "type-veg"
+    },
+    {
+      "dish_id": "wantan-men-shio",
+      "tag_id": "alg-shrimp"
+    },
+    {
+      "dish_id": "wantan-men-shio",
+      "tag_id": "temp-hot"
+    },
+    {
+      "dish_id": "wantan-men-shio",
+      "tag_id": "type-soup"
+    },
+    {
+      "dish_id": "wantan-men-shoyu",
+      "tag_id": "alg-pork"
+    },
+    {
+      "dish_id": "wantan-men-shoyu",
+      "tag_id": "alg-shrimp"
+    },
+    {
+      "dish_id": "wantan-men-shoyu",
+      "tag_id": "temp-hot"
+    },
+    {
+      "dish_id": "wantan-men-shoyu",
+      "tag_id": "type-soup"
+    },
+    {
+      "dish_id": "wantan-soup",
+      "tag_id": "alg-shrimp"
+    },
+    {
+      "dish_id": "wantan-soup",
+      "tag_id": "temp-hot"
+    },
+    {
+      "dish_id": "wantan-soup",
+      "tag_id": "type-soup"
+    },
+    {
+      "dish_id": "wuyi-rock",
+      "tag_id": "temp-hot"
+    },
+    {
+      "dish_id": "xo-sauce",
+      "tag_id": "alg-shell"
+    },
+    {
+      "dish_id": "xo-sauce",
+      "tag_id": "alg-shrimp"
+    },
+    {
+      "dish_id": "xo-sauce",
+      "tag_id": "temp-hot"
+    },
+    {
+      "dish_id": "yaki-gyoza",
+      "tag_id": "alg-shrimp"
+    },
+    {
+      "dish_id": "yaki-gyoza",
+      "tag_id": "temp-hot"
+    },
+    {
+      "dish_id": "yakusho-mushi",
+      "tag_id": "alg-pork"
+    },
+    {
+      "dish_id": "yakusho-mushi",
+      "tag_id": "alg-shrimp"
+    },
+    {
+      "dish_id": "yakusho-mushi",
+      "tag_id": "temp-hot"
+    },
+    {
+      "dish_id": "yakusho-mushi",
+      "tag_id": "time-slow"
+    },
+    {
+      "dish_id": "yamazaki-bottle",
+      "tag_id": "temp-hot"
+    },
+    {
+      "dish_id": "yamazaki-highball",
+      "tag_id": "temp-cold"
+    },
+    {
+      "dish_id": "yamazaki-umeshu",
+      "tag_id": "temp-cold"
+    },
+    {
+      "dish_id": "yasai",
+      "tag_id": "temp-hot"
+    },
+    {
+      "dish_id": "yasai",
+      "tag_id": "type-veg"
+    },
+    {
+      "dish_id": "yoshinogawa",
+      "tag_id": "temp-hot"
+    },
+    {
+      "dish_id": "zasai",
+      "tag_id": "temp-hot"
+    },
+    {
+      "dish_id": "zensai",
+      "tag_id": "alg-chicken"
+    },
+    {
+      "dish_id": "zensai",
+      "tag_id": "alg-sesame"
+    },
+    {
+      "dish_id": "zensai",
+      "tag_id": "temp-hot"
+    },
+    {
+      "dish_id": "zhengshan-xiaozhong",
+      "tag_id": "temp-hot"
+    },
+    {
+      "dish_id": "zubuta",
+      "tag_id": "alg-pork"
+    },
+    {
+      "dish_id": "zubuta",
+      "tag_id": "temp-hot"
+    },
+    {
+      "dish_id": "zubuta",
+      "tag_id": "type-meat"
+    }
+  ],
+  "dish_badges": [
+    {
+      "dish_id": "age-wonton",
+      "badge_id": "meibutsu"
+    },
+    {
+      "dish_id": "ebi-puri-harumaki",
+      "badge_id": "meibutsu"
+    },
+    {
+      "dish_id": "wantan-men-shio",
+      "badge_id": "kanban"
+    },
+    {
+      "dish_id": "wantan-men-shoyu",
+      "badge_id": "kanban"
+    },
+    {
+      "dish_id": "wantan-soup",
+      "badge_id": "meibutsu"
+    }
+  ]
+}

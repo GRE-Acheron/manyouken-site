@@ -929,6 +929,7 @@ async function fillPublishPending() {
   try {
     const h = await api('/health');
     const n = Number(h.deletedDrafts ?? 0);
+    box.style.display = n ? "" : "none";
     if (n > 0) {
       box.style.display = '';
       box.textContent = `有 ${n} 道菜已标记删除，本次发布会一并从网站移除。`;
@@ -939,10 +940,10 @@ async function fillPublishPending() {
 function renderPublish() {
   return `
     <div class="card">
-      <p>点「发布」会把后台的改动写进 <code>src/data/*.json</code>，提交到 GitHub，然后自动重建网站。</p>
+      <p>发布菜单和多语言文案后会自动重建网站。确认上线前保留草稿，期间的新修改需另行发布。</p>
       <p class="muted">整个链路大约 1～3 分钟。下面会显示提交结果和构建状态，绿灯才算真的上线。</p>
       <p id="pub-pending" class="muted" style="display:none"></p>
-      <button class="btn" id="publish">发布</button>
+      <button class="btn" id="publish" disabled>发布</button>
       <div id="publish-result" class="muted" style="margin-top:12px"></div>
       <div id="build-status" class="build-status" style="margin-top:10px"></div>
     </div>
@@ -1148,8 +1149,8 @@ function bindEditor() {
 
 /* ---- 标签勾选 ---- */
 function renderTagPicks(dish) {
-  /* 以 dish_tags 为准（tagIds）；doc.tags 里还留着旧的中文串，只能当补充 */
-  const picked = new Set([
+  // 保存过明确勾选的草稿优先，空数组也表示用户意图。
+  const picked = new Set(dish.filterTagIds ?? [
     ...(Array.isArray(dish.tagIds) ? dish.tagIds : []),
     ...((dish.tags ?? []).map((t) => (typeof t === 'string' ? t : t.id))),
   ]);
@@ -1208,7 +1209,14 @@ function collectDish() {
   d.ingredients[lang] = val('f-ing').split(/[、,]/).map((x) => x.trim()).filter(Boolean).join('、');
 
   d.allergens = val('f-allergen').split(/[、,]/).map((s) => s.trim()).filter(Boolean);
-  d.tags = collectTags();
+  if (document.querySelector('#f-tags input[type=checkbox]')) {
+    const selected = collectTags();
+    const initial = [...document.querySelectorAll('#f-tags input')].filter(el => el.defaultChecked).map(el => el.value);
+    if (!d.isNew && JSON.stringify(initial) === JSON.stringify(selected)) return d;
+    const known = new Set(state.tagGroups.flatMap(g => (g.tags ?? []).map(t => t.id)));
+    d.filterTagIds = selected;
+    d.tags = [...new Set([...(d.tags ?? []).filter(t => !known.has(t)), ...d.filterTagIds])];
+  }
   return d;
 }
 
@@ -1458,37 +1466,32 @@ function bindPublish() {
   const statusBox = document.getElementById('build-status');
   let timer = null;
 
-  const paintStatus = (run) => {
-    if (!statusBox) return;
-    if (!run) {
-      statusBox.innerHTML = '<span class="muted">还没有构建记录</span>';
-      return;
-    }
-    const state = run.status === 'completed'
-      ? (run.conclusion === 'success' ? 'success' : 'failure')
-      : 'running';
-    const label = state === 'success' ? '构建成功，网站已更新' : state === 'failure' ? '构建失败，网站没有更新' : '构建中…';
-    const cls = state === 'success' ? 'is-ok' : state === 'failure' ? 'is-bad' : 'is-run';
-    statusBox.innerHTML = `<span class="dot ${cls}"></span><strong>${label}</strong>
-      <span class="muted"> ${String(run.sha ?? '').slice(0, 7)} · ${esc(run.createdAt ?? '')}</span>
-      ${run.url ? ` · <a href="${esc(run.url)}" target="_blank" rel="noopener">查看日志</a>` : ''}`;
-  };
-
+  let pending = null;
+  let submitting = false;
   const poll = async (tries = 0) => {
+    if (!btn.isConnected) return;
     try {
       const res = await api('/publish/status').catch(() => null);
       if (!res || !res.ok) {
+        if (tries < 20) timer = setTimeout(() => poll(tries + 1), 15000);
         if (statusBox) statusBox.innerHTML = `<span class="muted">无法读取构建状态：${esc(res?.error ?? '未知')}</span>`;
         return;
       }
+      pending = res.pending;
+      btn.textContent = pending?.retry ? '核对后重新提交' : pending ? '等待上线确认' : '发布';
+      btn.disabled = submitting || !!(pending && !pending.retry) || !state.user?.canPublish;
+      if (res.upToDate && out && !submitting && !out.dataset.failed) {
+        out.textContent = '';
+        fillPublishPending();
+      }
       if (statusBox) {
         const ok = !!res.upToDate;
-        statusBox.innerHTML = `<span class="dot ${ok ? 'is-ok' : 'is-run'}"></span><strong>${ok ? '已上线' : '等待构建'}</strong>
+        statusBox.innerHTML = `<span class="dot ${ok ? 'is-ok' : 'is-run'}"></span><strong>${ok ? '已上线' : pending ? '等待确认' : '版本未确认'}</strong>
           <span class="muted"> ${esc(res.hint ?? '')}</span>
           ${res.deployed?.sha ? `<span class="muted"> · 线上版本 ${esc(String(res.deployed.sha).slice(0, 7))}</span>` : ''}
           ${res.published?.sha ? `<span class="muted"> · 最近发布 ${esc(String(res.published.sha).slice(0, 7))}</span>` : ''}`;
       }
-      if (!res.upToDate && tries < 20) timer = setTimeout(() => poll(tries + 1), 15000);
+      if (pending && !pending.retry && tries < 23) timer = setTimeout(() => poll(tries + 1), 15000);
     } catch { /* 忽略 */ }
   };
 
@@ -1515,27 +1518,20 @@ function bindPublish() {
 
   btn.addEventListener('click', async () => {
     if (timer) { clearTimeout(timer); timer = null; }
+    if (pending && !confirm('请先确认此前构建已失败或停止。继续将用当前草稿替代上次任务。')) { poll(); return; }
+    submitting = true;
     btn.disabled = true;
-    if (out) out.textContent = '发布中…（写入数据库 → 提交 GitHub）';
+    if (out) { delete out.dataset.failed; out.textContent = '正在校验并提交快照…'; }
     try {
-      const r = await api('/publish', { method: 'POST', body: JSON.stringify({}) });
-      if (r.ok === false && r.error === 'CONTENT_INVALID') {
-        const list = (r.problems ?? []).map((x) => `<li>${esc(x)}</li>`).join('');
-        if (out) out.innerHTML = `<strong>已阻止发布：内容格式不对</strong><ul class="muted">${list}</ul>`;
-        toast('内容格式有问题，已阻止发布');
-        return;
-      }
-      const gh = r.github?.ok
-        ? `GitHub 已提交 ${String(r.github.commit ?? '').slice(0, 7)}（${r.github.files ?? 0} 个文件）`
-        : `GitHub 未提交：${esc(r.github?.error ?? r.github?.skipped ?? '未知')}`;
-      if (out) out.textContent = `已发布 ${r.applied ?? 0} 项；${gh}。正在等待网站重建…`;
-      toast('已发布，等待构建');
-      poll(0);
+      const r = await api('/publish', { method:'POST', body:JSON.stringify({ replace:pending?.id }) });
+      if (out) out.textContent = r.message;
+      toast(r.message);
     } catch (error) {
-      if (out) out.textContent = `失败：${error.message}`;
+      if (out) { out.dataset.failed = '1'; out.textContent = '提交失败：' + error.message; }
       toast(error.message);
     } finally {
-      btn.disabled = false;
+      submitting = false;
+      poll(0);
     }
   });
 }
