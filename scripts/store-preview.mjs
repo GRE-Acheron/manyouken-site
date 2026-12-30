@@ -10,6 +10,7 @@ if(ticket)fetch('/preview',{method:'POST',body:ticket}).then(r=>{
 });</script>`;
 async function route(req,env){
   const url=new URL(req.url);
+  if(url.pathname==='/favicon.ico')return new Response(null,{status:204});
   if(url.pathname==='/preview'){
     if(req.method==='GET')return new Response(start,{headers:{'content-type':'text/html;charset=utf-8'}});
     if(req.method!=='POST'||req.headers.get('origin')!==url.origin||Number(req.headers.get('content-length')||999)>150)return new Response(null,{status:403});

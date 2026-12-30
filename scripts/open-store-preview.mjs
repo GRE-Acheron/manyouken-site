@@ -11,7 +11,7 @@ export async function launchUrl(){
  const stamp=String(Date.parse(response.headers.get('date')));
  return origin+'/preview#'+stamp+'.'+createHmac('sha256',key).update(stamp).digest('hex');
 }
-if(import.meta.url===pathToFileURL(process.argv[1]).href){
+if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
  const chrome='C:/Program Files/Google/Chrome/Application/chrome.exe';
  const url=await launchUrl();
  spawn(existsSync(chrome)?chrome:'explorer.exe',existsSync(chrome)?['--new-window',url]:[url],{detached:true,stdio:'ignore'}).unref();
