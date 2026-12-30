@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 330" fill="#946d40">
+  <defs>
+    <pattern id="ridges" width="480" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(9)">
+      <path d="M0 -23 Q120 -69 240 -23T480 -23 M0 -18.5 Q120 -64.5 240 -18.5T480 -18.5 M0 -14 Q120 -60 240 -14T480 -14 M0 -9.5 Q120 -55.5 240 -9.5T480 -9.5 M0 -5 Q120 -51 240 -5T480 -5 M0 -0.5 Q120 -46.5 240 -0.5T480 -0.5 M0 4 Q120 -42 240 4T480 4 M0 8.5 Q120 -37.5 240 8.5T480 8.5 M0 13 Q120 -33 240 13T480 13 M0 17.5 Q120 -28.5 240 17.5T480 17.5 M0 22 Q120 -24 240 22T480 22 M0 26.5 Q120 -19.5 240 26.5T480 26.5 M0 31 Q120 -15 240 31T480 31" fill="none" stroke="#956e46" stroke-width=".85"/>
+    </pattern>
+    <pattern id="folds" href="#ridges" patternTransform="rotate(-19)"/>
+    <pattern id="water" href="#ridges" patternTransform="rotate(22)"/>
+  </defs>
+  <path fill="#f6eddb" opacity=".84" d="M0 193C122 193 175 52 315 84S482 209 647 136S800 193 960 193V330H0Z"/>
+  <path fill="url(#folds)" opacity=".28" d="M0 193C122 193 175 52 315 84S482 209 647 136S800 193 960 193V330H0Z"/>
+  <path fill="#f6eddb" opacity=".84" d="M0 106C138 106 211 221 365 172S510 18 644 48S767 106 960 106V330H0Z"/>
+  <path fill="url(#ridges)" opacity=".45" d="M0 106C138 106 211 221 365 172S510 18 644 48S767 106 960 106V330H0Z"/>
+  <path fill="#f6eddb" opacity=".84" d="M0 232C111 232 208 132 335 164S513 304 702 196S863 232 960 232V330H0Z"/>
+  <path fill="url(#water)" opacity=".56" d="M0 232C111 232 208 132 335 164S513 304 702 196S863 232 960 232V330H0Z"/>
+  <path fill="#f6eddb" opacity=".84" d="M0 281C133 281 223 167 411 246S697 303 783 274S884 281 960 281V330H0Z"/>
+  <path fill="url(#folds)" opacity=".39" d="M0 281C133 281 223 167 411 246S697 303 783 274S884 281 960 281V330H0Z"/>
+</svg>

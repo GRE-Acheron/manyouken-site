@@ -178,17 +178,17 @@
     "ru": "Заказы по телефону. Получение в ресторане."
   },
   "links": {
-    "reservation": null,
-    "tabelog": null,
-    "googleMaps": null,
+    "reservation": "https://tabelog.com/tokyo/A1302/A130204/13260876/",
+    "tabelog": "https://tabelog.com/tokyo/A1302/A130204/13260876/",
+    "googleMaps": "https://maps.app.goo.gl/FTudLnSuVzczuSVN7",
     "googleBusinessProfile": null,
-    "instagram": null
+    "instagram": "https://www.instagram.com/manyouken_/"
   },
-  "linksNote": "外部链接待店方提供；为空时页面不渲染对应 CTA，只保留电话与地址。",
+  "linksNote": "电话及食べログ预约。未设置地图链接时按日文地址导航。",
   "reviewNotes": [
-    "火曜定休 与 営業時間 为店方口头口径 + 菜单实物交叉确认结果，上线前请店长最后核对一次",
+    "店方确认每周二固定休息，节假日不例外。其他节假日按周末时间营业。",
     "郵便番号 / 緯度経度 未提供，JSON-LD 的 geo 与 postalCode 暂缺",
     "席数为保守口径（约34席），未写拼桌极限40席",
-    "外部预约/点评/SNS 链接待填，见 links 字段"
+    "平日午餐不在周末及日本法定假日供应。"
   ]
 }

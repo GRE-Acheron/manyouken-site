@@ -1,6 +1,7 @@
 import site from '../data/site.json';
 import { tx, type I18nText, type Lang, metaOf, t, href } from './i18n';
 import { STORE } from './menu';
+import guest from '../data/guest-info.json';
 
 export const SITE_URL: string | null = (site.siteUrl as string | null) ?? null;
 
@@ -30,7 +31,7 @@ export function pageMeta(opts: {
   const meta = metaOf(lang);
   return {
     title: title ?? t(lang, 'seo.home_title'),
-    description: description ?? t(lang, 'seo.home_desc'),
+    description: description ?? guest[lang].description,
     canonical: absUrl(href(lang, route)),
     ogImage: absUrl('/og/og-default.png') ?? '/brand/icon-512.png',
     ogLocale: meta.ogLocale ?? 'ja_JP',
@@ -91,7 +92,7 @@ export function restaurantJsonLd(lang: Lang) {
     telephone: STORE.tel,
     priceRange: site.jsonLd?.priceRange ?? '¥1,000 - ¥8,800',
     servesCuisine: site.jsonLd?.servesCuisine ?? ['Hong Kong cuisine', 'Dim sum'],
-    acceptsReservations: 'False',
+    acceptsReservations: STORE.links.reservation || true,
     address: {
       '@type': 'PostalAddress',
       streetAddress: tx(STORE.address as I18nText, lang),
@@ -103,7 +104,7 @@ export function restaurantJsonLd(lang: Lang) {
     hasMenu: absUrl(href(lang, '/menu/')) ?? undefined,
     image: absUrl('/brand/icon-512.png') ?? undefined,
   };
-  if (sameAs.length) ld.sameAs = sameAs;
+  if (sameAs.length) ld.sameAs = [...new Set(sameAs)];
   return ld;
 }
 

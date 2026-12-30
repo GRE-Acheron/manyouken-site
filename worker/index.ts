@@ -1,3 +1,4 @@
+import { inventory } from './inventory.ts';
 ﻿import { submit, status as releaseStatus } from './release.ts';
 import QRCode from 'qrcode';
 // 万葉軒 v3 · Worker（API + 静态资源）
@@ -11,7 +12,7 @@ export interface Env {
   BUCKET: R2Bucket;
   ASSETS: Fetcher;
   ADMIN_PASSPHRASE: string;
-  STAFF_PASSPHRASE: string;
+  STAFF_PASSPHRASE?: string;
 }
 
 const PREFIX: Record<string, string> = { set: 'lunch-set', 'tea-party': 'tea-party', staple: 'staple', dimsum: 'dimsum', dish: 'dish', dessert: 'dessert', beverage: 'drink', course: 'course' };
@@ -165,7 +166,7 @@ function buildMenu(categoriesIn: any[], subsIn: any[], dishesIn: any[]): string 
     return normalizeDishItem({
       id: r.id, cat: r.cat, subcat: r.subcat || undefined, sort: r.sort,
       visible: !!r.visible, price: r.price, oldPrice: r.old_price ?? undefined,
-      status: r.status, statusNote: r.status_note ?? undefined,
+      status: r.status, statusNote: r.status_note ?? undefined, priceNote: d.priceNote ?? undefined,
       name: d.name ?? {}, desc: d.desc ?? {}, ingredients: d.ingredients ?? {},
       allergens: d.allergens ?? [], images: d.images ?? [], tags: d.tags ?? [], filterTagIds: d.filterTagIds ?? undefined,
       count: d.count ?? undefined, availability: d.availability ?? undefined,
@@ -184,12 +185,7 @@ const LANGS = ['ja', 'en', 'zh-CN', 'zh-TW', 'ko', 'de', 'fr', 'es', 'ru'] as co
 const SESSION_COOKIE = 'mnk_sess';
 const SESSION_DAYS = 365;
 
-type Role = 'manager' | 'staff';
-
-const ROLES: Record<Role, { label: string; canPublish: boolean; canWage: boolean }> = {
-  manager: { label: '店長', canPublish: true, canWage: true },
-  staff: { label: '店員', canPublish: false, canWage: false },
-};
+import { ROLES, roleForPhrase, userInfo, validRole, type Role } from './roles.ts';
 
 /* ---------- 小工具 ---------- */
 
@@ -202,25 +198,13 @@ const json = (data: unknown, status = 200, headers: HeadersInit = {}) =>
 const fail = (status: number, code: string, message: string, hint?: string) =>
   json({ ok: false, code, message, ...(hint ? { hint } : {}) }, status);
 
-    const roleForPhrase = (input: string, env: Env): Role | null => {
-      const value = String(input ?? '').trim().toUpperCase();
-      const list = (secret?: string) =>
-        String(secret ?? '')
-          .split(',')
-          .map((s) => s.trim().toUpperCase())
-          .filter(Boolean);
-      const admins = list(env.ADMIN_PASSPHRASE);
-      const staffs = list(env.STAFF_PASSPHRASE);
-      if (admins.includes(value)) return 'manager';
-      if (staffs.includes(value)) return 'staff';
-      return null;
-    };
-
 const readCookie = (req: Request, name: string): string | null => {
   const raw = req.headers.get('cookie') ?? '';
   for (const part of raw.split(';')) {
     const [k, ...rest] = part.trim().split('=');
-    if (k === name) return decodeURIComponent(rest.join('='));
+    if (k === name) {
+      try { return decodeURIComponent(rest.join('=')); } catch { return null; }
+    }
   }
   return null;
 };
@@ -230,16 +214,17 @@ const randomId = (n = 32) => {
   return [...bytes].map((b) => b.toString(16).padStart(2, '0')).join('');
 };
 
-async function currentRole(req: Request, env: Env): Promise<{ role: Role; sid: string } | null> {
+export async function currentRole(req: Request, env: Env): Promise<{ role: Role; sid: string } | null> {
   const sid = readCookie(req, SESSION_COOKIE);
   if (!sid) return null;
   const row = await env.DB.prepare('SELECT role, expires_at FROM sessions WHERE id = ?').bind(sid).first<{ role: string; expires_at: string }>();
   if (!row) return null;
-  if (Date.parse(row.expires_at) < Date.now()) {
+  if (!validRole(row.role)) return null;
+  if (!(Date.parse(row.expires_at) > Date.now())) {
     await env.DB.prepare('DELETE FROM sessions WHERE id = ?').bind(sid).run();
     return null;
   }
-  return { role: row.role as Role, sid };
+  return { role: row.role, sid };
 }
 
 /* ---------- 会话 ---------- */
@@ -251,7 +236,7 @@ async function handleLogin(req: Request, env: Env): Promise<Response> {
   } catch {
     return fail(400, 'BAD_JSON', '请求体不是合法 JSON');
   }
-  const role = roleForPhrase(body.passphrase ?? '', env);
+  const role = roleForPhrase(typeof body?.passphrase==='string'?body.passphrase:'', env);
   if (!role) return fail(401, 'BAD_PASSPHRASE', '合言葉が違います', '大小文字と前後の空白は無視されます');
   await env.DB.prepare('DELETE FROM sessions WHERE expires_at < ?').bind(new Date().toISOString()).run();
   const sid = randomId();
@@ -270,7 +255,7 @@ async function handleLogin(req: Request, env: Env): Promise<Response> {
       canPublish: r0.canPublish,
       canWage: r0.canWage,
       // 兼容旧后台的 user 结构
-      user: { role, name: r0.label, canPublish: r0.canPublish, canWage: r0.canWage },
+      user: userInfo(role),
     },
     200,
     { 'set-cookie': cookie }
@@ -303,6 +288,7 @@ async function listDishes(env: Env, url: URL): Promise<Response> {
            COALESCE(d.status, p.status) AS status,
            COALESCE(d.status_note, p.status_note) AS status_note,
            COALESCE(d.doc, p.doc) AS doc,
+           CASE WHEN d.id IS NULL THEN 'p:' || p.updated_at ELSE 'd:' || d.updated_at END AS editVersion,
            CASE WHEN d.updated_at IS NOT NULL AND d.deleted = 0 THEN 1 ELSE 0 END AS pending
     FROM dishes_published p
     LEFT JOIN dishes_draft d ON d.id = p.id
@@ -314,7 +300,7 @@ async function listDishes(env: Env, url: URL): Promise<Response> {
   const { results } = await env.DB.prepare(sql).bind(cat, q).all<DishRow>();
   // 新增但还没发布的菜，也要出现在列表里（带 pending 标记）
   const extraSql = `
-    SELECT d.id, d.cat, d.subcat, d.sort, d.visible, d.price, d.old_price, d.status, d.status_note, d.doc, 1 AS pending
+    SELECT d.id, d.cat, d.subcat, d.sort, d.visible, d.price, d.old_price, d.status, d.status_note, d.doc, 'd:' || d.updated_at AS editVersion, 1 AS pending
     FROM dishes_draft d
     WHERE d.deleted = 0
       AND NOT EXISTS (SELECT 1 FROM dishes_published p WHERE p.id = d.id)
@@ -335,36 +321,59 @@ async function listDishes(env: Env, url: URL): Promise<Response> {
     /* 顺序很重要：先 doc 后 row，保证 id/cat/price 等列不被脏 doc 覆盖 */
     return { ...doc, ...r, doc, visible: !!r.visible, pending: !!r.pending, tagIds: doc.filterTagIds ?? tagMap.get(r.id) ?? [] };
   });
-  return json({ ok: true, items: out, dishes: out });
+  const trash = await env.DB.prepare(`SELECT id, updated_at,doc FROM dishes_draft
+    WHERE deleted=1 ORDER BY updated_at DESC`).all<any>();
+  const removed = (trash.results ?? []).map(r=>{
+    const name = JSON.parse(r.doc).name;
+    return {id:r.id,name:name?.['zh-CN'] || name?.ja || r.id,editVersion:'d:'+r.updated_at};
+  });
+  return json({ ok: true, items: out, dishes: out, deletedDrafts: removed.length, removed });
 }
 
+// Keep the complete draft until publication, including items that have never been live.
+async function changeRemoval(req:Request, env: Env, id:string, role:Role, remove:boolean) {
+  const snapshot = await readDishVersion(env,id);
+  const row = snapshot.row;
+  if (!row || req.headers.get('x-dish-version') !== snapshot.version ||
+      Boolean(row.deleted) === remove) return draftConflict();
+  const saved = await writeDraft(env,id,snapshot,row,role,remove ? 1 : 0);
+  if (!saved) return fail(409,'REMOVE_CONFLICT','菜品已变化或正在发布，请刷新后重新核对');
+  return json({ok:true,id,pending:true,needsPublish:true,editVersion:'d:'+saved});
+}
 
-/* 逻辑删除：只存在草稿里的新菜直接真删；已发布的打 deleted=1，发布时清除 */
-async function deleteDish(env: Env, id: string, role: Role): Promise<Response> {
-  const published = await env.DB.prepare('SELECT id FROM dishes_published WHERE id = ?').bind(id).first<{ id: string }>();
-  const draft = await env.DB.prepare('SELECT id FROM dishes_draft WHERE id = ? AND deleted = 0').bind(id).first<{ id: string }>();
-  if (!published && !draft) return fail(404, 'DISH_NOT_FOUND', `菜品 ${id} 不存在`);
+const draftConflict = () => fail(409, 'DRAFT_CHANGED', '菜品已被更新。本次未保存，请先复制修改内容，再重新打开菜品。');
 
-  if (!published) {
-    const removed = await env.DB.prepare(`DELETE FROM dishes_draft WHERE id=?
-      AND NOT EXISTS (SELECT 1 FROM dishes_published WHERE id=?)
-      AND NOT EXISTS (SELECT 1 FROM settings s, json_each(s.value,'$.drafts') j
-        WHERE s.key='release.pending' AND json_extract(j.value,'$.id')=?)`).bind(id,id,id).run();
-    if (!removed.meta.changes) return fail(409,'PUBLISH_BUSY','新增菜品正在发布，请确认上线后再删除');
-    return json({ ok: true, id, hard: true });
-  }
-  const now = new Date().toISOString();
-  await env.DB.prepare(
+async function readDishVersion(env: Env, id: string) {
+  const draft = await env.DB.prepare('SELECT * FROM dishes_draft WHERE id = ?').bind(id).first<any>();
+  const row = draft ?? await env.DB.prepare('SELECT * FROM dishes_published WHERE id = ?').bind(id).first<any>();
+  return { row, draft: !!draft, version: (draft ? 'd:' : 'p:') + row?.updated_at };
+}
+
+// Check the observed version inside the write, including first edit and publish races.
+async function writeDraft(env: Env, id: string, snapshot: Awaited<ReturnType<typeof readDishVersion>>, next: any, role: Role, removal?: 0 | 1) {
+  const previous = snapshot.row.updated_at;
+  const now = new Date(Math.max(Date.now(), (Date.parse(previous) || 0) + 1)).toISOString();
+  const unlocked = removal === undefined ? '' : "AND NOT EXISTS (SELECT 1 FROM settings WHERE key='release.pending')";
+  const source = snapshot.draft
+    ? 'EXISTS (SELECT 1 FROM dishes_draft WHERE id=? AND updated_at=? AND deleted=?)'
+    : 'EXISTS (SELECT 1 FROM dishes_published WHERE id=? AND updated_at=?) AND NOT EXISTS (SELECT 1 FROM dishes_draft WHERE id=?)';
+  const result = await env.DB.prepare(
     `INSERT INTO dishes_draft (id,cat,subcat,sort,visible,price,old_price,status,status_note,doc,deleted,updated_by,updated_at)
-     SELECT id,cat,subcat,sort,visible,price,old_price,status,status_note,doc,1,?,? FROM dishes_published WHERE id = ?
-     ON CONFLICT(id) DO UPDATE SET deleted = 1, updated_by = excluded.updated_by, updated_at = excluded.updated_at`
-  ).bind(String(role), now, id).run();
-  return json({ ok: true, id, pending: true, needsPublish: true });
+     SELECT ?,?,?,?,?,?,?,?,?,?,?,?,? WHERE ${source} ${unlocked}
+     ON CONFLICT(id) DO UPDATE SET cat=excluded.cat, subcat=excluded.subcat, sort=excluded.sort, visible=excluded.visible,
+       price=excluded.price, old_price=excluded.old_price, status=excluded.status, status_note=excluded.status_note,
+       doc=excluded.doc, deleted=excluded.deleted, updated_by=excluded.updated_by, updated_at=excluded.updated_at`
+  ).bind(id, next.cat, next.subcat, next.sort, next.visible, next.price, next.old_price, next.status, next.status_note,
+    next.doc, removal ?? 0, role, now, id, previous, snapshot.draft ? (removal === 0 ? 1 : 0) : id).run();
+  return result.meta.changes === 1 ? now : null;
 }
 
 async function patchDish(req: Request, env: Env, id: string, role: Role): Promise<Response> {
-  const existing = await env.DB.prepare('SELECT * FROM dishes_draft WHERE id = ?').bind(id).first<any>()
-    ?? await env.DB.prepare('SELECT * FROM dishes_published WHERE id = ?').bind(id).first<any>();
+  const snapshot = await readDishVersion(env, id);
+  const existing = snapshot.row;
+  const expected = req.headers.get('x-dish-version');
+  if (expected && expected !== snapshot.version) return draftConflict();
+  if (existing?.deleted) return fail(409, 'DISH_REMOVED', '菜品已待删除，请刷新列表');
   if (!existing) return fail(404, 'DISH_NOT_FOUND', `菜品 ${id} 不存在`);
   let body: any;
   try {
@@ -372,6 +381,10 @@ async function patchDish(req: Request, env: Env, id: string, role: Role): Promis
   } catch {
     return fail(400, 'BAD_JSON', '请求体不是合法 JSON');
   }
+  if (!body || typeof body !== 'object' || Array.isArray(body)) return fail(400, 'BAD_JSON', '请提交菜品资料');
+  // Photos are saved separately. A stale form must not undo a replacement.
+  delete body.images;
+  if (body.doc && typeof body.doc === 'object') delete body.doc.images;
   const merged = {
     cat: body.cat ?? existing.cat,
     subcat: body.subcat === undefined ? existing.subcat : body.subcat,
@@ -385,7 +398,7 @@ async function patchDish(req: Request, env: Env, id: string, role: Role): Promis
       /* 先拿库里现有的 doc，再叠前端整包 doc（保住图片等），最后用扁平字段覆盖（前端改的就是这些） */
       const base = JSON.parse(existing.doc ?? '{}');
       if (body.doc && typeof body.doc === 'object') Object.assign(base, body.doc);
-      for (const key of ['name', 'desc', 'ingredients', 'allergens', 'images', 'tags', 'filterTagIds', 'count', 'availability', 'priceNote', 'statusNote', 'badges']) {
+      for (const key of ['name', 'desc', 'ingredients', 'allergens', 'tags', 'filterTagIds', 'count', 'availability', 'priceNote', 'statusNote', 'badges']) {
         if (body[key] !== undefined) base[key] = body[key];
       }
       // 防止把数组/对象写进文案字段（前端曾因此出现 [object Object]）
@@ -403,14 +416,8 @@ async function patchDish(req: Request, env: Env, id: string, role: Role): Promis
     })()),
   };
   if (!Number.isInteger(merged.price) || merged.price <= 0) return fail(422, 'PRICE_INVALID', '价格必须是正整数（日元）');
-  const now = new Date().toISOString();
-  await env.DB.prepare(
-    `INSERT INTO dishes_draft (id,cat,subcat,sort,visible,price,old_price,status,status_note,doc,deleted,updated_by,updated_at)
-     VALUES (?,?,?,?,?,?,?,?,?,?,0,?,?)
-     ON CONFLICT(id) DO UPDATE SET cat=excluded.cat, subcat=excluded.subcat, sort=excluded.sort, visible=excluded.visible,
-       price=excluded.price, old_price=excluded.old_price, status=excluded.status, status_note=excluded.status_note,
-       doc=excluded.doc, deleted=0, updated_by=excluded.updated_by, updated_at=excluded.updated_at`
-  ).bind(id, merged.cat, merged.subcat, merged.sort, merged.visible, merged.price, merged.old_price, merged.status, merged.status_note, merged.doc, role, now).run();
+  const now = await writeDraft(env, id, snapshot, merged, role);
+  if (!now) return draftConflict();
   await env.DB.prepare('INSERT INTO revisions (id,at,by_role,action,entity,entity_id,diff) VALUES (?,?,?,?,?,?,?)')
     .bind(randomId(16), now, role, 'draft.save', 'dish', id, JSON.stringify(body)).run();
   return json({ ok: true, id, pending: true, savedAt: now });
@@ -457,26 +464,7 @@ async function ghPutFile(env: Env, filePath: string, bytes: Uint8Array, message:
 }
 
 /** 把 doc 写进草稿表（不动价格等列，只合并 doc） */
-async function saveDraftDoc(env: Env, id: string, doc: any, role: Role) {
-  const pub = await env.DB.prepare('SELECT cat, subcat, sort, visible, price, old_price, status, status_note FROM dishes_published WHERE id = ?').bind(id).first<any>();
-  const draft = await env.DB.prepare('SELECT cat, subcat, sort, visible, price, old_price, status, status_note FROM dishes_draft WHERE id = ?').bind(id).first<any>();
-  const base = draft ?? pub;
-  if (!base) return false;
-  const now = new Date().toISOString();
-  await env.DB.prepare(
-    `INSERT INTO dishes_draft (id,cat,subcat,sort,visible,price,old_price,status,status_note,doc,deleted,updated_by,updated_at)
-     VALUES (?,?,?,?,?,?,?,?,?,?,0,?,?)
-     ON CONFLICT(id) DO UPDATE SET doc=excluded.doc, deleted=0, updated_by=excluded.updated_by, updated_at=excluded.updated_at`
-  ).bind(id, base.cat, base.subcat, base.sort, base.visible, base.price, base.old_price, base.status, base.status_note, JSON.stringify(doc), role, now).run();
-  return true;
-}
 
-async function loadDoc(env: Env, id: string): Promise<any | null> {
-  const draft = await env.DB.prepare('SELECT doc FROM dishes_draft WHERE id = ? AND deleted = 0').bind(id).first<{ doc: string }>();
-  if (draft?.doc) return JSON.parse(draft.doc);
-  const pub = await env.DB.prepare('SELECT doc FROM dishes_published WHERE id = ?').bind(id).first<{ doc: string }>();
-  return pub?.doc ? JSON.parse(pub.doc) : null;
-}
 
 
 /* ---------- 二维码（PNG，300dpi，按厘米出图） ---------- */
@@ -574,6 +562,26 @@ async function handleQr(url: URL): Promise<Response> {
 
 /* ---------- 入口 ---------- */
 
+async function saveSetting(env:Env,key:string,previous:string|undefined,value:unknown,
+  role:Role,action:string,entity:string,diff:unknown) {
+  const revision=randomId(16);
+  const encoded=JSON.stringify(value);
+  const [saved]=await env.DB.batch([
+    env.DB.prepare(`INSERT INTO revisions (id,at,by_role,action,entity,diff)
+      SELECT ?,?,?,?,?,? WHERE (SELECT value FROM settings WHERE key=?) IS ? RETURNING id`)
+      .bind(revision,new Date().toISOString(),role,action,entity,JSON.stringify(diff),key,previous??null),
+    env.DB.prepare(`INSERT INTO settings(key,value) SELECT ?,? WHERE EXISTS(SELECT 1 FROM revisions WHERE id=?)
+      ON CONFLICT(key) DO UPDATE SET value=excluded.value`).bind(key,encoded,revision)
+  ]);
+  return !!saved.results.length;
+}
+
+function validAuditDate(date: unknown): date is string {
+  if (typeof date !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(date)) return false;
+  const stamp = Date.parse(date + 'T00:00:00Z');
+  return Number.isFinite(stamp) && new Date(stamp).toISOString().slice(0, 10) === date;
+}
+
 export default {
   async fetch(req: Request, env: Env): Promise<Response> {
     try {
@@ -595,14 +603,15 @@ async function handle(req: Request, env: Env): Promise<Response> {
     const method = req.method;
 
     if (!path.startsWith('/api/')) {
-      // 店长指南只给店里看：未登录一律拉去后台登录，登录后自动回到指南
-      if (path === '/guide' || path.startsWith('/guide/')) {
+      const internal = ['/guide','/assets'].find(root=>path===root || path.startsWith(root+'/'));
+      if (internal) {
         const who = await currentRole(req, env);
         if (!who) {
-          return Response.redirect(`${url.origin}/admin/?next=/guide/`, 302);
+          return Response.redirect(`${url.origin}/admin/?next=${internal}/`, 302);
         }
       }
       // 目录路径自己补 index.html（assets.html_handling 设为 none，避免 301 循环）
+      if (internal && path===internal) return Response.redirect(url.origin+internal+'/',302);
       if (path === '/admin') return Response.redirect(`${url.origin}/admin/`, 301);
       // 页面 HTML 一律绕过边缘缓存：后台随时改内容，缓存会把旧页面钉住
       if (path.endsWith('/') || path.endsWith('.html')) {
@@ -620,7 +629,7 @@ async function handle(req: Request, env: Env): Promise<Response> {
       const asset = await env.ASSETS.fetch(req);
       // 后台前端不进边缘缓存：否则新部署的 app.js 会被旧缓存顶住，
       // 页面报 bindPublish is not defined 之类「代码明明在却找不到」的怪错
-      if (path.startsWith('/admin/')) {
+      if (internal || path.startsWith('/admin/')) {
         const fresh = new Response(asset.body, asset);
         fresh.headers.set('cache-control', 'no-store, must-revalidate');
         fresh.headers.delete('etag');
@@ -680,23 +689,28 @@ async function handle(req: Request, env: Env): Promise<Response> {
 
     if (path === '/api/public/menu' && method === 'GET') {
       // 店长关闭页面后，第一次菜单读取也能完成已验证的任务。
-      const waiting = await env.DB.prepare("SELECT 1 FROM settings WHERE key='release.pending'").first();
-      if (waiting) {
-        // 若静态页面已经更新但 D1 确认失败，不允许实时补丁把页面重新刷成旧价。
-        const fallback = () => json({ ok: false, code: 'MENU_SYNC_PENDING' }, 503, { 'retry-after': '15' });
-        try {
-          const state = await releaseStatus(env, url.origin);
-          if (!state.deployed?.sha) return fallback();
-        } catch {
-          console.error('Menu sync failed; keeping static page');
-          return fallback();
-        }
+      // A Worker rollback does not restore D1. Never overlay a different release on static prices.
+      const fallback = () => json({ ok: false, code: 'MENU_SYNC_PENDING' }, 503, { 'retry-after': '15' });
+      let releaseId:string|null=null;
+      try {
+        const state = await releaseStatus(env, url.origin);
+        releaseId=state.published?.id??null;
+        if (state.pending && !state.deployed?.sha) return fallback();
+        if (state.published?.id && state.deployed?.releaseId !== state.published.id) return fallback();
+        if (state.deployed?.releaseId && !state.published?.id) return fallback();
+        if (state.published?.id && !state.deployed?.sha) return fallback();
+      } catch {
+        console.error('Menu sync failed; keeping static page');
+        return fallback();
       }
       const lang = (url.searchParams.get('lang') ?? 'ja').toLowerCase();
-      const rows = await env.DB.prepare(
-        'SELECT id, price, old_price, status, status_note, doc FROM dishes_published WHERE visible = 1'
-      ).all<any>();
-      const links = await env.DB.prepare(`SELECT dish_id, tag_id FROM dish_tags`).all<any>();
+      // Keep the price list, tags and publication identity on the same D1 snapshot.
+      const [rows,links,version]=await env.DB.batch<any>([
+        env.DB.prepare('SELECT id, price, old_price, status, status_note, doc FROM dishes_published WHERE visible = 1'),
+        env.DB.prepare('SELECT dish_id, tag_id FROM dish_tags'),
+        env.DB.prepare("SELECT json_extract(value,'$.id') AS id FROM settings WHERE key='last_published'")
+      ]);
+      if ((version.results[0]?.id??null)!==releaseId) return fallback();
       const tagMap = new Map<string, string[]>();
       for (const row of links.results ?? []) {
         const key = (row as any).dish_id;
@@ -739,7 +753,7 @@ async function handle(req: Request, env: Env): Promise<Response> {
           tagIds: tagMap.get(r.id) ?? [],
         };
       });
-      return json({ ok: true, lang, items });
+      return json({ ok: true, lang, items, releaseId });
     }
 
     if (path === '/api/login' && method === 'POST') return handleLogin(req, env);
@@ -749,7 +763,7 @@ async function handle(req: Request, env: Env): Promise<Response> {
     if (!auth) return fail(401, 'UNAUTHENTICATED', '请先登录');
 
     if (path === '/api/me') {
-      return json({ ok: true, role: auth.role, ...ROLES[auth.role], user: { role: auth.role, name: ROLES[auth.role].label, ...ROLES[auth.role] } });
+      return json({ ok: true, role: auth.role, ...ROLES[auth.role], user: userInfo(auth.role) });
     }
     if (path === '/api/dishes' && method === 'POST') {
       if (!ROLES[auth.role].canPublish) return fail(403, 'FORBIDDEN_EDIT', '只有店长可以新增');
@@ -775,13 +789,42 @@ async function handle(req: Request, env: Env): Promise<Response> {
       delete doc.pending;
       delete doc.doc;
       delete doc.draftDoc;
-      await env.DB.prepare(
+      const insert = env.DB.prepare(
         `INSERT INTO dishes_draft (id,cat,subcat,sort,visible,price,old_price,status,status_note,doc,deleted,updated_by,updated_at)
          VALUES (?,?,?,?,?,?,?,?,?,?,0,?,?)`
       ).bind(id, body.cat, body.subcat ?? null, body.sort ?? doc.sort ?? 900,
         (body.visible ?? doc.visible ?? true) ? 1 : 0, price, body.oldPrice ?? doc.oldPrice ?? null,
         body.status ?? doc.status ?? 'available', body.statusNote ?? doc.statusNote ?? null,
-        JSON.stringify(doc), auth.role, now).run();
+        JSON.stringify(doc), auth.role, now);
+      const key = req.headers.get('x-create-id');
+      if (!key) await insert.run();
+      else {
+        if (!/^[a-zA-Z0-9-]{16,64}$/.test(key)) return fail(400,'BAD_KEY','新增标识无效');
+        // Keep the receipt and the draft atomic even when the response never reaches the phone.
+        const receipt = 'dish-create:' + key;
+        const signature = JSON.stringify(body);
+        const prior = async () => {
+          const hit = await env.DB.prepare("SELECT entity_id,diff FROM revisions WHERE id=? AND action='dish.create'")
+            .bind(receipt).first<any>();
+          if (!hit) return null;
+          if (hit.diff !== signature) return fail(409,'CREATE_CHANGED','上次新增已保存，当前改动未提交。请从菜品列表打开原草稿继续编辑。');
+          return json({ok:true,id:hit.entity_id,replayed:true});
+        };
+        const existing = await prior();
+        if (existing) return existing;
+        try {
+          await env.DB.batch([
+            env.DB.prepare("INSERT INTO revisions(id,at,by_role,action,entity,entity_id,diff) VALUES(?,?,?,'dish.create','dish',?,?)")
+              .bind(receipt,now,auth.role,id,signature),
+            insert
+          ]);
+        } catch (error) {
+          const replay = await prior();
+          if (replay) return replay;
+          if (String(error).includes('UNIQUE constraint failed')) return fail(409,'CREATE_BUSY','另一台设备刚新增了菜品，请重新保存');
+          throw error;
+        }
+      }
       return json({ ok: true, id });
     }
     if (path === '/api/dishes' && method === 'GET') return listDishes(env, url);
@@ -973,55 +1016,49 @@ async function handle(req: Request, env: Env): Promise<Response> {
 
     /* ---------------- 日程本 ---------------- */
     // ---- 日历事件（一次性 / 每天 / 每周 / 每月）----
-    if (path === '/api/events' && method === 'GET') {
-      const from = url.searchParams.get('from') ?? '0000-01-01';
-      const to = url.searchParams.get('to') ?? '9999-12-31';
-      const rows = await env.DB.prepare(
-        `SELECT * FROM schedule_events
-          WHERE status = 'active'
-            AND (recurrence <> 'once' OR (start_date <= ? AND (end_date = '' OR end_date >= ?)))
-          ORDER BY start_date, id`
-      ).bind(to, from).all();
-      return json({ ok: true, items: rows.results ?? [] });
+    if (path==='/api/events' && method==='GET') {
+      const from=url.searchParams.get('from')??'0001-01-01';
+      const to=url.searchParams.get('to')??'9999-12-31';
+      if (!validAuditDate(from)||!validAuditDate(to)||to<from)
+        return fail(422,'EVENT_RANGE','请检查日历日期范围');
+      const rows=await env.DB.prepare(`SELECT * FROM schedule_events WHERE status='active'
+        AND start_date<=? AND (CASE WHEN recurrence='once' THEN start_date>=?
+          ELSE COALESCE(end_date,'')='' OR end_date>=? END) ORDER BY start_date,id`)
+        .bind(to,from,from).all();
+      return json({ok:true,items:rows.results??[]});
     }
 
-    if (path === '/api/events' && method === 'POST') {
-      const body = (await req.json().catch(() => ({}))) as any;
-      if (!body.title || !body.start_date) return fail(422, 'EVENT_INVALID', '标题和开始日期必填');
-      const id = 'evt-' + Date.now().toString(36);
-      await env.DB.prepare(
-        `INSERT INTO schedule_events (id, title, note, start_date, end_date, recurrence, weekday, monthday, status, created_at)
-         VALUES (?, ?, ?, ?, ?, ?, ?, ?, 'active', ?)`
-      ).bind(
-        id,
-        String(body.title),
-        String(body.note ?? ''),
-        String(body.start_date),
-        String(body.end_date ?? ''),
-        String(body.recurrence ?? 'once'),
-        Number(body.weekday ?? -1),
-        Number(body.monthday ?? 0),
-        new Date().toISOString()
-      ).run();
-      return json({ ok: true, id });
-    }
-
-    if (path.startsWith('/api/events/') && (method === 'PATCH' || method === 'DELETE')) {
-      const id = path.slice('/api/events/'.length);
-      if (method === 'DELETE') {
-        await env.DB.prepare(`DELETE FROM schedule_events WHERE id = ?`).bind(id).run();
-        return json({ ok: true });
+    const eventRoute=path.match(/^\/api\/events\/([\w-]+)$/);
+    if ((path==='/api/events' && method==='POST') || (eventRoute && ['PATCH','DELETE'].includes(method))) {
+      const b=await req.json().catch(()=>null) as any;
+      const stale=()=>fail(409,'EVENT_CHANGED','日程已变更或删除，请重新打开日历核对');
+      const columns=['title','note','start_date','end_date','recurrence','weekday','monthday'];
+      const where="id=? AND status='active' AND "+columns.map(k=>k+' IS ?').join(' AND ');
+      if (eventRoute && (!b?.base || b.base.id!==eventRoute[1])) return stale();
+      const match=eventRoute?[eventRoute[1],...columns.map(k=>b.base[k]??null)]:[];
+      if (method==='DELETE') {
+        const deleted=await env.DB.prepare(`UPDATE schedule_events SET status='deleted' WHERE ${where} RETURNING id`)
+          .bind(...match).first();
+        return deleted?json({ok:true}):stale();
       }
-      const body = (await req.json().catch(() => ({}))) as any;
-      const fields: string[] = [];
-      const values: any[] = [];
-      for (const key of ['title', 'note', 'start_date', 'end_date', 'recurrence', 'weekday', 'monthday', 'status']) {
-        if (body[key] !== undefined) { fields.push(`${key} = ?`); values.push(body[key]); }
+      const title=typeof b?.title==='string'?b.title.trim():'';
+      const start=b?.start_date, end=b?.end_date??'', recurrence=b?.recurrence??'once';
+      if (!title||!validAuditDate(start)||typeof end!=='string'||(end&&(!validAuditDate(end)||end<start))||
+          !['once','daily','weekly','monthly'].includes(recurrence))
+        return fail(422,'EVENT_INVALID','请检查标题、起止日期和重复方式');
+      const values=[title,String(b.note??''),start,end,recurrence,
+        recurrence==='weekly'?new Date(start).getUTCDay():-1,recurrence==='monthly'?Number(start.slice(8)):0];
+      if (eventRoute) {
+        const updated=await env.DB.prepare(`UPDATE schedule_events SET ${columns.map(k=>k+'=?').join(',')}
+          WHERE ${where} RETURNING id`).bind(...values,...match).first();
+        return updated?json({ok:true}):stale();
       }
-      if (!fields.length) return fail(422, 'NOTHING_TO_UPDATE', '没有可更新的字段');
-      values.push(id);
-      await env.DB.prepare(`UPDATE schedule_events SET ${fields.join(', ')} WHERE id = ?`).bind(...values).run();
-      return json({ ok: true });
+      const id='evt-'+(typeof b.key==='string' && /^[a-f0-9-]{36}$/.test(b.key)?b.key:randomId(12));
+      const inserted=await env.DB.prepare(`INSERT INTO schedule_events(id,${columns.join(',')},status,created_at)
+        VALUES (?,?,?,?,?,?,?,?,'active',?) ON CONFLICT(id) DO NOTHING RETURNING id`)
+        .bind(id,...values,new Date().toISOString()).first();
+      if (!inserted && !await env.DB.prepare('SELECT id FROM schedule_events WHERE '+where).bind(id,...values).first()) return stale();
+      return json({ok:true,id});
     }
 
     if (path === '/api/schedule' && method === 'GET') {
@@ -1033,7 +1070,7 @@ async function handle(req: Request, env: Env): Promise<Response> {
         'SELECT id, date, template_id, title, note, done, done_by, done_at FROM schedules WHERE date >= ? ORDER BY date, title'
       ).bind(from).all<any>();
       const existing = new Set((rows.results ?? []).map((r: any) => r.date + '|' + r.template_id));
-      // 店长默认看未来 14 天，缺的按模板补齐；店员只看已有
+      // 店长默认看未来 14 天，缺的按模板补齐
       if (auth.role === 'manager') {
         const days: string[] = [];
         const base = new Date(from + 'T00:00:00Z');
@@ -1070,12 +1107,145 @@ async function handle(req: Request, env: Env): Promise<Response> {
       return json({ ok: true, id: sc[1], done });
     }
 
+    if (path === '/api/inventory') {
+      if (auth.role !== 'manager') return fail(403,'FORBIDDEN_MANAGER','仅店长可以管理物资');
+      return inventory(req,env.DB,json,fail,randomId);
+    }
+
+    const deadlineRoute = path.match(/^\/api\/deadlines(?:\/([\w-]+))?$/);
+    if (deadlineRoute) {
+      if (auth.role !== 'manager') return fail(403,'FORBIDDEN_MANAGER','仅店长可以管理长期事务');
+      const id = deadlineRoute[1];
+      if (!id && method === 'GET') {
+        const rows = await env.DB.prepare('SELECT * FROM store_deadlines ORDER BY closed,due,title').all<any>();
+        return json({ok:true,items:(rows.results ?? []).map(r=>({...r,history:JSON.parse(r.history)}))});
+      }
+      const b = await req.json().catch(()=>null) as any;
+      const conflict = () => fail(409,'STALE','记录已变动，请刷新后核对');
+      if (id && method === 'POST' && b?.action === 'cancel' && Number.isInteger(b.version)) {
+        const updated = await env.DB.prepare(
+          'UPDATE store_deadlines SET closed=2,version=version+1 WHERE id=? AND version=? AND closed=0 RETURNING id'
+        ).bind(id,b.version).first();
+        return updated ? json({ok:true,id}) : conflict();
+      }
+      if (id && method === 'POST' && b?.action === 'finish') {
+        const today = new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Tokyo'}).format(new Date());
+        if (!Number.isInteger(b.version) || !validAuditDate(b.finished) || b.finished > today ||
+            typeof b.proof !== 'string' || b.proof.length > 500 ||
+            (b.close !== true && (!validAuditDate(b.next) || b.next <= b.finished))) {
+          return fail(400,'BAD_INPUT','请检查完成日期、下次日期和记录内容');
+        }
+        // Append the snapshot and advance the same row in one conditional write.
+        const updated = await env.DB.prepare(`
+          UPDATE store_deadlines SET history=json_insert(history,'$[#]',
+            json_object('title',title,'due',due,'note',note,'finished',?,'proof',?,'next',?)),
+            due=COALESCE(?,due),closed=?,version=version+1
+          WHERE id=? AND version=? AND closed=0 RETURNING id
+        `).bind(b.finished,b.proof.trim(),b.close===true?null:b.next,b.close===true?null:b.next,
+          Number(b.close===true),id,b.version).first();
+        return updated ? json({ok:true,id}) : conflict();
+      }
+      if ((!id && method==='POST') || (id && method==='PATCH')) {
+        const title = typeof b?.title==='string' ? b.title.trim() : '';
+        if (!title || title.length>100 || !validAuditDate(b.due) || typeof b.note!=='string' ||
+            b.note.length>500 || !Number.isInteger(b.lead) || b.lead<0 || b.lead>365 ||
+            !Number.isInteger(b.months) || b.months<0 || b.months>120)
+          return fail(400,'BAD_INPUT','请检查名称、日期和提醒设置');
+        const fields = [title,b.due,b.lead,b.months,b.note.trim()];
+        if (id) {
+          if (!Number.isInteger(b.version)) return conflict();
+          const updated = await env.DB.prepare(
+            'UPDATE store_deadlines SET title=?,due=?,lead=?,months=?,note=?,version=version+1 WHERE id=? AND version=? AND closed=0 RETURNING id'
+          ).bind(...fields,id,b.version).first();
+          return updated ? json({ok:true,id}) : conflict();
+        }
+        const key = randomId(16);
+        await env.DB.prepare('INSERT INTO store_deadlines(title,due,lead,months,note,id) VALUES (?,?,?,?,?,?)')
+          .bind(...fields,key).run();
+        return json({ok:true,id:key});
+      }
+      return fail(400,'BAD_INPUT','请核对操作');
+    }
+
+    const todoRoute = path.match(/^\/api\/todos(?:\/([\w-]+))?$/);
+    if (todoRoute) {
+      if (auth.role !== 'manager') return fail(403, 'FORBIDDEN_MANAGER', '仅店长可管理待办');
+      const id = todoRoute[1];
+      if (!id && method === 'GET') {
+        const rows = await env.DB.prepare(
+          `SELECT t.id,t.title,t.done,json_extract(c.details,'$.priority') AS priority,
+            json_extract(c.details,'$.category') AS category,
+            json_extract(c.details,'$.action') AS action
+           FROM manager_todos t LEFT JOIN stock_cards c ON json_extract(c.details,'$.todo')=t.id
+           WHERE t.archived=0 ORDER BY t.done,COALESCE(priority,1),t.rowid DESC`
+        ).all<any>();
+        return json({ok:true,items:(rows.results??[]).map((r:any)=>r.id.startsWith('stock-')?r:{id:r.id,title:r.title,done:r.done})});
+      }
+      const body = await req.json().catch(() => null) as any;
+      const title = typeof body?.title === 'string' ? body.title.trim() : '';
+      if (title.length > 200) return fail(400,'BAD_INPUT','待办请控制在 200 字以内');
+      if (!id && method === 'POST' && title) {
+        const supplied=body.requestId;
+        if (supplied !== undefined && !/^[a-zA-Z0-9-]{16,64}$/.test(String(supplied))) return fail(400,'BAD_INPUT','待办标识无效');
+        const key = 'todo-' + (supplied || randomId(12));
+        const added=await env.DB.prepare('INSERT INTO manager_todos(id,title) VALUES (?,?) ON CONFLICT(id) DO NOTHING RETURNING id')
+          .bind(key,title).first();
+        if (!added) {
+          const current=await env.DB.prepare('SELECT title,archived FROM manager_todos WHERE id=?').bind(key).first<any>();
+          if (current?.archived || current?.title!==title) return fail(409,'STALE','该待办已保存并有变动，请刷新列表');
+        }
+        return json({ok:true,id:key});
+      }
+      if (id && (method === 'PATCH' || method === 'DELETE')) {
+        const base = body?.base;
+        if (base !== undefined && (typeof base?.title!=='string'||![0,1].includes(base?.done)))
+          return fail(400,'BAD_INPUT','待办内容不完整');
+        const guard = base ? ' AND title=? AND done=?' : '';
+        const params = base ? [base.title,base.done] : [];
+        const stale=()=>fail(409,'STALE','待办已变动，本次未修改，请核对最新内容');
+        if (method==='PATCH' && body?.restore===true && id.startsWith('todo-') && base) {
+          const ref=await env.DB.prepare('UPDATE manager_todos SET archived=0 WHERE id=? AND archived=1'+guard+' RETURNING id')
+            .bind(id,...params).first();
+          return ref ? json({ok:true,id}) : stale();
+        }
+        const change = method === 'DELETE' ? ['archived',1] :
+          typeof body?.done === 'boolean' ? ['done',Number(body.done)] : title ? ['title',title] : null;
+        if (!change) return fail(400,'BAD_INPUT','请核对待办内容');
+        if (id.startsWith('stock-') && change[0]!=='title') {
+          const removing=method==='DELETE';
+          const stamp=randomId(12);
+          const next=removing?'watch':body.done?'ok':'low';
+          // Both writes use the same pre-edit snapshot. A stale request must not touch stock.
+          const [,result]=await env.DB.batch([
+            env.DB.prepare(`UPDATE stock_cards SET mark=?,rev=rev+1,stamp=?,
+              details=CASE WHEN ?=1 THEN json_remove(details,'$.todo') ELSE details END
+              WHERE json_extract(details,'$.todo')=? AND COALESCE(json_extract(details,'$.hidden'),0)=0
+              AND (?=0 OR mark='low') AND EXISTS(SELECT 1 FROM manager_todos WHERE id=? AND archived=0 ${guard})`)
+              .bind(next,stamp,Number(removing),id,Number(removing),id,...params),
+            env.DB.prepare(`UPDATE manager_todos SET ${change[0]}=? WHERE id=? AND archived=0 ${guard}
+              AND ((?=1 AND done=1) OR EXISTS(SELECT 1 FROM stock_cards WHERE stamp=?)) RETURNING id`)
+              .bind(change[1],id,...params,Number(removing),stamp)
+          ]);
+          if (!result.results.length) return stale();
+          return json({ok:true,id});
+        }
+        const row = await env.DB.prepare(
+          'UPDATE manager_todos SET ' + change[0] + '=? WHERE id=? AND archived=0'+guard+' RETURNING id'
+        ).bind(change[1],id,...params).first();
+        if (!row && base) return stale();
+        if (!row) return fail(404,'NOT_FOUND','待办已移除，请刷新');
+        return json({ok:true,id});
+      }
+      return fail(400,'BAD_INPUT','请填写待办');
+    }
+
     // ---- 日程审计：开店前 / 营业中 / 闭店前（每天零点自然归零，因为按日期存勾选）----
     if (path === '/api/audit' && method === 'GET') {
-      const date = url.searchParams.get('date') ?? new Date().toISOString().slice(0, 10);
+      const date = url.searchParams.get('date') ?? new Intl.DateTimeFormat('sv-SE', {timeZone:'Asia/Tokyo'}).format(new Date());
+      if (!validAuditDate(date)) return fail(400, 'BAD_INPUT', '清单日期无效');
       const tpl = await env.DB.prepare(
-        "SELECT id, phase, sort, title FROM schedule_templates WHERE active = 1 ORDER BY CASE phase WHEN 'open' THEN 0 WHEN 'busy' THEN 1 ELSE 2 END, sort, id"
-      ).all<any>();
+        "SELECT id, phase, sort, title, weekday FROM schedule_templates LEFT JOIN work_weekdays ON item_id=id WHERE active = 1 AND (weekday IS NULL OR weekday=?) ORDER BY CASE phase WHEN 'open' THEN 0 WHEN 'busy' THEN 1 ELSE 2 END, sort, id"
+      ).bind(new Date(date).getUTCDay()).all<any>();
       const doneRows = await env.DB.prepare(
         'SELECT template_id FROM schedules WHERE date = ? AND done = 1'
       ).bind(date).all<any>();
@@ -1085,7 +1255,7 @@ async function handle(req: Request, env: Env): Promise<Response> {
         date,
         items: (tpl.results ?? []).map((t: any) => ({
           id: t.id,
-          phase: t.phase ?? 'open',
+          phase: t.phase ?? 'open', weekday: t.weekday,
           title: t.title,
           done: done.has(t.id),
         })),
@@ -1094,17 +1264,20 @@ async function handle(req: Request, env: Env): Promise<Response> {
 
     if (path === '/api/audit' && method === 'PATCH') {
       const body = (await req.json().catch(() => ({}))) as any;
-      const date = String(body.date ?? '').slice(0, 10);
-      const itemId = String(body.itemId ?? '');
-      if (!date || !itemId) return fail(400, 'BAD_INPUT', '需要 date 与 itemId');
+      const date = body?.date;
+      const itemId = body?.itemId;
+      if (!validAuditDate(date) || typeof itemId !== 'string' || !itemId || typeof body.done !== 'boolean')
+        return fail(400, 'BAD_INPUT', '请核对清单日期、事项和勾选状态');
       const done = body.done ? 1 : 0;
-      const row = await env.DB.prepare(
-        'SELECT id, title FROM schedule_templates WHERE id = ?'
-      ).bind(itemId).first<any>();
-      if (!row) return fail(404, 'ITEM_NOT_FOUND', '事项不存在');
-      await env.DB.prepare(
-        "INSERT INTO schedules (id, date, template_id, title, note, done, done_by, done_at, created_at) VALUES (?,?,?,?,NULL,?,?,CASE WHEN ? = 1 THEN datetime('now') ELSE NULL END, datetime('now')) ON CONFLICT(id) DO UPDATE SET done = excluded.done, done_by = excluded.done_by, done_at = excluded.done_at"
-      ).bind(`${date}-${itemId}`, date, itemId, row.title, done, auth.role, done).run();
+      // Validate the template and weekday inside the write, including a simultaneous removal.
+      const saved = await env.DB.prepare(
+        `INSERT INTO schedules (id,date,template_id,title,note,done,done_by,done_at,created_at)
+         SELECT ?,?,id,title,NULL,?,?,CASE WHEN ?=1 THEN datetime('now') ELSE NULL END,datetime('now')
+         FROM schedule_templates LEFT JOIN work_weekdays ON item_id=id
+         WHERE id=? AND active=1 AND (weekday IS NULL OR weekday=?)
+         ON CONFLICT(id) DO UPDATE SET done=excluded.done,done_by=excluded.done_by,done_at=excluded.done_at`
+      ).bind(`${date}-${itemId}`,date,done,auth.role,done,itemId,new Date(date).getUTCDay()).run();
+      if (!saved.meta.changes) return fail(404, 'ITEM_NOT_FOUND', '事项已移除或不适用于这一天');
       return json({ ok: true, date, itemId, done: !!done });
     }
 
@@ -1117,18 +1290,51 @@ async function handle(req: Request, env: Env): Promise<Response> {
       const maxRow = await env.DB.prepare(
         'SELECT COALESCE(MAX(sort), 0) AS m FROM schedule_templates WHERE phase = ?'
       ).bind(phase).first<{ m: number }>();
-      const id = 'aud-' + randomId(8);
-      await env.DB.prepare(
+      if (body.requestId !== undefined && !/^[a-zA-Z0-9-]{16,64}$/.test(String(body.requestId)))
+        return fail(400,'BAD_INPUT','事项标识无效');
+      const id = 'aud-' + (body.requestId || randomId(8));
+      const weekday = body.weekday ?? null;
+      if (weekday !== null && (!Number.isInteger(weekday) || weekday < 0 || weekday > 6))
+        return fail(400,'BAD_INPUT','请选择星期');
+      const writes = [env.DB.prepare(
         'INSERT INTO schedule_templates (id, sort, title, icon, default_time, active, phase) VALUES (?,?,?,NULL,NULL,1,?)'
-      ).bind(id, (maxRow?.m ?? 0) + 10, title, phase).run();
-      return json({ ok: true, id, phase, title });
+      ).bind(id, (maxRow?.m ?? 0) + 10, title, phase)];
+      if (weekday !== null) writes.push(env.DB.prepare(
+        'INSERT INTO work_weekdays(item_id,weekday) VALUES (?,?)'
+      ).bind(id,weekday));
+      try {await env.DB.batch(writes);}
+      catch (error) {
+        if (!body.requestId) throw error;
+        const previous=await env.DB.prepare('SELECT phase,title,active,weekday FROM schedule_templates LEFT JOIN work_weekdays ON item_id=id WHERE id=?')
+          .bind(id).first<any>();
+        if (!previous) throw error;
+        if (!previous.active || previous.phase!==phase || previous.title!==title || previous.weekday!==weekday)
+          return fail(409,'STALE','这条事项已改变，请刷新工作清单');
+      }
+      return json({ ok: true, id, phase, title, weekday });
     }
 
     const auditItem = path.match(/^\/api\/audit\/items\/([\w-]+)$/);
     if (auditItem && method === 'DELETE') {
       if (!ROLES[auth.role].canPublish) return fail(403, 'FORBIDDEN_EDIT', '只有店长可以维护事项');
-      await env.DB.prepare('UPDATE schedule_templates SET active = 0 WHERE id = ?').bind(auditItem[1]).run();
-      return json({ ok: true, id: auditItem[1], deleted: true });
+      const id=auditItem[1], token='audit-remove:'+randomId(16);
+      const [,removed]=await env.DB.batch([
+        env.DB.prepare(`INSERT INTO revisions(id,at,by_role,action,entity,entity_id)
+          SELECT ?,?,?,'audit.remove','schedule',id FROM schedule_templates WHERE id=? AND active=1`)
+          .bind(token,new Date().toISOString(),auth.role,id),
+        env.DB.prepare('UPDATE schedule_templates SET active=0 WHERE id=? AND active=1 RETURNING id').bind(id)
+      ]);
+      if (!removed.results.length) return fail(409,'STALE','事项已移除，请刷新清单');
+      return json({ok:true,id,deleted:true,token});
+    }
+    if (auditItem && method==='PATCH' && ROLES[auth.role].canPublish) {
+      const body=await req.json().catch(()=>null) as any;
+      if (typeof body?.restore!=='string') return fail(400,'BAD_INPUT','缺少撤销记录');
+      const restored=await env.DB.prepare(`UPDATE schedule_templates SET active=1 WHERE id=? AND active=0
+        AND ?=(SELECT id FROM revisions WHERE action='audit.remove' AND entity_id=? ORDER BY rowid DESC LIMIT 1)`)
+        .bind(auditItem[1],body.restore,auditItem[1]).run();
+      if (!restored.meta.changes) return fail(409,'STALE','事项已发生变化，请刷新清单');
+      return json({ok:true,id:auditItem[1]});
     }
 
     // ---- 日程模板（快捷添加常用事项）----
@@ -1164,9 +1370,9 @@ async function handle(req: Request, env: Env): Promise<Response> {
         return fail(503,'CONFIRM_RETRY','构建状态暂时无法确认，已保留草稿，稍后自动重试');
       }
     }
-    if (path === '/api/publish' && method === 'POST') {
+    if ((path === '/api/publish' || path === '/api/publish/preview') && method === 'POST') {
       if (!ROLES[auth.role].canPublish) return fail(403, 'FORBIDDEN_PUBLISH', '只有店长可以发布');
-      return submit(env, req, ghCommit, buildMenu, validatePublishPayload);
+      return submit(env, req, ghCommit, buildMenu, validatePublishPayload, path.endsWith('/preview'));
     }
 
     // ---- 图片上传 / 删除（写进 GitHub 的 public/images/dish）----
@@ -1174,6 +1380,10 @@ async function handle(req: Request, env: Env): Promise<Response> {
     if (imgUp && method === 'POST') {
       if (!ROLES[auth.role].canPublish) return fail(403, 'FORBIDDEN_EDIT', '只有店长可以上传照片');
       const id = imgUp[1];
+      const snapshot = await readDishVersion(env, id);
+      const expected = req.headers.get('x-dish-version');
+      if (!snapshot.row || snapshot.row.deleted || (expected && expected !== snapshot.version)) return draftConflict();
+      const doc = JSON.parse(snapshot.row.doc ?? '{}');
       const form = await req.formData().catch(() => null);
       const file: any = form?.get('file');
       if (!file || typeof file === 'string') return fail(422, 'FILE_EMPTY', '没有收到图片文件');
@@ -1184,7 +1394,6 @@ async function handle(req: Request, env: Env): Promise<Response> {
       const fname = `${id}-${randomId(8)}.${ext}`;
       const up = await ghPutFile(env, `public/images/dish/${fname}`, bytes, `media: ${id} 写真追加`);
       if (!up.ok) return fail(502, up.error!, `照片没能提交到仓库：${up.error}`, up.hint);
-      const doc = (await loadDoc(env, id)) ?? { name: {}, desc: {}, ingredients: {}, allergens: [], images: [] };
       const previous = Array.isArray(doc.images) ? doc.images : [];
       const src = `/images/dish/${fname}`;
       // 每道菜只留一张：上传即替换
@@ -1194,35 +1403,71 @@ async function handle(req: Request, env: Env): Promise<Response> {
         altMap[l] = typeof nm === 'string' && nm.trim() ? nm : id;
       }
       doc.images = [{ src, alt: altMap }];
-      await saveDraftDoc(env, id, doc, auth.role);
+      const saved = await writeDraft(env, id, snapshot, { ...snapshot.row, doc: JSON.stringify(doc) }, auth.role);
+      if (!saved) return draftConflict();
       await env.DB.prepare('INSERT INTO revisions (id,at,by_role,action,entity,entity_id,diff) VALUES (?,?,?,?,?,?,?)')
         .bind(randomId(16), new Date().toISOString(), auth.role, 'dish.image.replace', 'dish', id, JSON.stringify({ src, replaced: previous.map((x: any) => x?.src).filter(Boolean) })).run();
-      return json({ ok: true, src, images: doc.images, replaced: previous.length, commit: up.commit, dish: { ...doc, id, images: doc.images } });
+      return json({ ok: true, editVersion: "d:" + saved, src, images: doc.images, replaced: previous.length, commit: up.commit, dish: { ...doc, id, images: doc.images } });
     }
     const imgDel = path.match(/^\/api\/dishes\/([\w-]+)\/image\/(\d+)$/);
     if (imgDel && method === 'DELETE') {
       if (!ROLES[auth.role].canPublish) return fail(403, 'FORBIDDEN_EDIT', '只有店长可以删除照片');
       const id = imgDel[1];
+      const snapshot = await readDishVersion(env, id);
+      const expected = req.headers.get('x-dish-version');
+      if (!snapshot.row || snapshot.row.deleted || (expected && expected !== snapshot.version)) return draftConflict();
+      const doc = JSON.parse(snapshot.row.doc ?? '{}');
       const index = parseInt(imgDel[2], 10);
-      const doc = await loadDoc(env, id);
       if (!doc || !Array.isArray(doc.images)) return fail(404, 'IMAGE_NOT_FOUND', '这张照片不存在');
       if (!doc.images[index]) return fail(404, 'IMAGE_NOT_FOUND', '这张照片不存在');
       const removed = doc.images.splice(index, 1)[0];
       doc.images = doc.images.filter(Boolean);
-      await saveDraftDoc(env, id, doc, auth.role);
+      const saved = await writeDraft(env, id, snapshot, { ...snapshot.row, doc: JSON.stringify(doc) }, auth.role);
+      if (!saved) return draftConflict();
       await env.DB.prepare('INSERT INTO revisions (id,at,by_role,action,entity,entity_id,diff) VALUES (?,?,?,?,?,?,?)')
         .bind(randomId(16), new Date().toISOString(), auth.role, 'dish.image.delete', 'dish', id, JSON.stringify({ src: removed?.src ?? null })).run();
-      return json({ ok: true, removed: removed?.src ?? null, images: doc.images, dish: { ...doc, id, images: doc.images } });
+      return json({ ok: true, editVersion: "d:" + saved, removed: removed?.src ?? null, images: doc.images, dish: { ...doc, id, images: doc.images } });
     }
 
+    // Restore only against the exact draft and published baseline shown on the phone.
+    const revert=path.match(/^\/api\/dishes\/([\w-]+)\/revert$/);
+    if (revert && method==='POST') {
+      if (!ROLES[auth.role].canPublish) return fail(403,'FORBIDDEN_EDIT','没有撤回权限');
+      const body=await req.json().catch(()=>null) as any;
+      const version=req.headers.get('x-dish-version');
+      if (!version?.startsWith('d:') || typeof body?.publishedAt!=='string' ||
+          !['photo','draft'].includes(body.scope)) return draftConflict();
+      const id=revert[1];
+      const guard=`WHERE id=? AND updated_at=? AND deleted=0
+        AND EXISTS(SELECT 1 FROM dishes_published WHERE id=? AND updated_at=?)
+        AND NOT EXISTS(SELECT 1 FROM settings WHERE key='release.pending')`;
+      const args=[id,version.slice(2),id,body.publishedAt];
+      if (body.scope==='draft') {
+        const dropped=await env.DB.prepare('DELETE FROM dishes_draft '+guard).bind(...args).run();
+        return dropped.meta.changes ? json({ok:true,id}) : draftConflict();
+      }
+      const stamp=new Date(Math.max(Date.now(),(Date.parse(version.slice(2))||0)+1)).toISOString();
+      const row=await env.DB.prepare(`UPDATE dishes_draft SET updated_at=?,updated_by=?,
+        doc=json_set(doc,'$.images',json(COALESCE((SELECT json_extract(doc,'$.images')
+        FROM dishes_published WHERE id=?),'[]'))) ${guard} RETURNING doc`)
+        .bind(stamp,auth.role,id,...args).first<any>();
+      if (!row) return draftConflict();
+      return json({ok:true,id,editVersion:'d:'+stamp,images:JSON.parse(row.doc).images});
+    }
+    const restore = path.match(/^\/api\/dishes\/([\w-]+)\/restore$/);
+    if (restore && method === 'POST') {
+      if (!ROLES[auth.role].canDeleteDish) return fail(403,'FORBIDDEN_EDIT','没有恢复权限');
+      return changeRemoval(req,env,restore[1],auth.role,false);
+    }
     const dishMatch = path.match(/^\/api\/dishes\/([\w-]+)$/);
     if (dishMatch) {
       const id = dishMatch[1];
       if (method === 'GET') {
         const row = await env.DB.prepare(
-      `SELECT p.id, COALESCE(d.cat,p.cat) AS cat, CASE WHEN d.id IS NULL THEN p.subcat ELSE d.subcat END AS subcat, COALESCE(d.sort,p.sort) AS sort, COALESCE(d.visible,p.visible) AS visible, COALESCE(d.price,p.price) AS price, CASE WHEN d.id IS NULL THEN p.old_price ELSE d.old_price END AS old_price, COALESCE(d.status,p.status) AS status, COALESCE(d.status_note,p.status_note) AS status_note, p.doc AS doc, p.updated_at, d.doc AS draft_doc, d.updated_at AS draft_at FROM dishes_published p
+      `SELECT p.id, COALESCE(d.cat,p.cat) AS cat, CASE WHEN d.id IS NULL THEN p.subcat ELSE d.subcat END AS subcat, COALESCE(d.sort,p.sort) AS sort, COALESCE(d.visible,p.visible) AS visible, COALESCE(d.price,p.price) AS price, CASE WHEN d.id IS NULL THEN p.old_price ELSE d.old_price END AS old_price, COALESCE(d.status,p.status) AS status, COALESCE(d.status_note,p.status_note) AS status_note, p.doc AS doc, p.updated_at, d.doc AS draft_doc, d.updated_at AS draft_at, d.deleted AS removed FROM dishes_published p
            LEFT JOIN dishes_draft d ON d.id = p.id WHERE p.id = ?`
         ).bind(id).first<any>();
+        if (row?.removed) return fail(409,'DISH_REMOVED','菜品已待删除，请先恢复');
         if (!row) {
           const draftRow = await env.DB.prepare('SELECT * FROM dishes_draft WHERE id = ? AND deleted = 0').bind(id).first<any>();
           if (!draftRow) return fail(404, 'DISH_NOT_FOUND', `菜品 ${id} 不存在`);
@@ -1231,6 +1476,7 @@ async function handle(req: Request, env: Env): Promise<Response> {
           const draftOnly = {
             ...draftOnlyDoc,
             ...draftRow,
+            editVersion: "d:" + draftRow.updated_at,
             doc: draftOnlyDoc,
             oldPrice: draftRow.old_price,
             pending: true,
@@ -1247,9 +1493,12 @@ async function handle(req: Request, env: Env): Promise<Response> {
           ...doc,
           ...(draftDoc ?? {}),
           ...row,
+          publishedAt: row.updated_at,
+          publishedImages: publishedDoc.images ?? [],
           oldPrice: row.old_price,
           doc,
           draftDoc,
+          editVersion: row.draft_at ? "d:" + row.draft_at : "p:" + row.updated_at,
           pending: !!row.draft_at,
           tagIds: doc.filterTagIds ?? (tagRows.results ?? []).map((x: any) => x.tag_id),
         };
@@ -1258,41 +1507,44 @@ async function handle(req: Request, env: Env): Promise<Response> {
         return json({ ok: true, ...dish, dish });
       }
       if (method === 'PATCH') return patchDish(req, env, id, auth.role);
-      if (method === 'DELETE') return deleteDish(env, id, auth.role);
+      if (method === 'DELETE') {
+        if (!ROLES[auth.role].canDeleteDish) return fail(403, 'FORBIDDEN_EDIT', '只有店长可以删除菜品');
+        return changeRemoval(req, env, id, auth.role,true);
+      }
     }
 
     // ---- 文案（i18n）：存 settings key = i18n:<lang> ----
     const i18nMatch = path.match(/^\/api\/i18n\/([A-Za-z-]+)$/);
     if (i18nMatch) {
-      const lang = i18nMatch[1];
-      const key = `i18n:${lang}`;
-      if (method === 'GET') {
-        const row = await env.DB.prepare('SELECT value FROM settings WHERE key = ?').bind(key).first<{ value: string }>();
-        let value: Record<string, unknown> = row ? JSON.parse(row.value) : {};
-        /* 字典不完整（首次或历史残留）时，从静态资源里的 src/i18n 副本播种 */
-        if (Object.keys(value).length < 50) {
-          try {
-            const asset = await env.ASSETS.fetch(new URL('/i18n/' + lang + '.json', req.url));
-            if (asset.ok) {
-              value = await asset.json() as Record<string, unknown>;
-              await env.DB.prepare('INSERT INTO settings (key,value) VALUES (?,?) ON CONFLICT(key) DO UPDATE SET value=excluded.value')
-                .bind(key, JSON.stringify(value)).run();
-            }
-          } catch { /* 播种失败就用现有内容 */ }
-        }
-        return json({ ok: true, lang, data: value, value });
+      const lang=i18nMatch[1];
+      if (!(LANGS as readonly string[]).includes(lang)) return fail(404,'LANGUAGE','不支持此语言');
+      const key='i18n:'+lang;
+      const row=await env.DB.prepare('SELECT value FROM settings WHERE key=?').bind(key).first<{value:string}>();
+      const flat=(v:any)=>Object.fromEntries(Object.entries(v||{}).filter(([k,x])=>k!=='dict' && typeof x==='string'));
+      let data=flat(row?JSON.parse(row.value):{});
+      // Filling gaps on a read must never overwrite the store's edits.
+      if (Object.keys(data).length<50) {
+        try {
+          const asset=await env.ASSETS.fetch(new URL('/i18n/'+lang+'.json',req.url));
+          if (asset.ok) data={...flat(await asset.json()),...data};
+        } catch { /* An incomplete translation set is read-only until the source returns. */ }
       }
-      if (method === 'PATCH' || method === 'PUT') {
-        if (!ROLES[auth.role].canPublish) return fail(403, 'FORBIDDEN_EDIT', '只有店长可以改这里');
-        const body = await req.json() as Record<string, unknown>;
-        const patch = (body && typeof body === 'object' && 'doc' in body) ? (body as any).doc : body;
-        const row = await env.DB.prepare('SELECT value FROM settings WHERE key = ?').bind(key).first<{ value: string }>();
-        const merged = { ...(row ? JSON.parse(row.value) : {}), ...patch };
-        await env.DB.prepare('INSERT INTO settings (key,value) VALUES (?,?) ON CONFLICT(key) DO UPDATE SET value=excluded.value')
-          .bind(key, JSON.stringify(merged)).run();
-        await env.DB.prepare('INSERT INTO revisions (id,at,by_role,action,entity,diff) VALUES (?,?,?,?,?,?)')
-          .bind(randomId(16), new Date().toISOString(), auth.role, 'i18n.save', lang, JSON.stringify(patch)).run();
-        return json({ ok: true, lang, pending: true, count: Object.keys(merged).length });
+      if (Object.keys(data).length<50) return fail(503,'I18N_INCOMPLETE','文案未能完整读取，请重试');
+      if (method==='GET') return json({ok:true,lang,data,value:data});
+      if (method==='PATCH'||method==='PUT') {
+        if (!ROLES[auth.role].canPublish) return fail(403,'FORBIDDEN_EDIT','没有编辑权限');
+        const b=await req.json().catch(()=>null) as any;
+        const changes=b?.changes;
+        if (!changes || typeof changes!=='object' || Array.isArray(changes) ||
+            !Object.keys(changes).length || b.lang!==lang) return fail(422,'I18N_INPUT','请刷新文案页再保存');
+        const conflict=()=>fail(409,'I18N_CHANGED','文案已在其他设备修改，请重新打开核对');
+        for (const [k,v] of Object.entries(changes)) {
+          if (!Object.hasOwn(data,k)||typeof v!=='string'||!v.trim()) return fail(422,'I18N_VALUE','请保留有效的文案内容');
+          if (b.base?.[k]!==data[k]) return conflict();
+        }
+        const value={...data,...changes};
+        if (!await saveSetting(env,key,row?.value,value,auth.role,'i18n.save',lang,changes)) return conflict();
+        return json({ok:true,lang,data:value,pending:true,count:Object.keys(changes).length});
       }
     }
 
@@ -1308,11 +1560,18 @@ async function handle(req: Request, env: Env): Promise<Response> {
       }
       if (method === 'PATCH' || method === 'PUT') {
         if (!ROLES[auth.role].canPublish) return fail(403, 'FORBIDDEN_EDIT', '只有店长可以改这里');
-        const body = await req.json();
-        await env.DB.prepare('INSERT INTO settings (key,value) VALUES (?,?) ON CONFLICT(key) DO UPDATE SET value=excluded.value')
-          .bind(key, JSON.stringify(body)).run();
-        await env.DB.prepare('INSERT INTO revisions (id,at,by_role,action,entity,diff) VALUES (?,?,?,?,?,?)')
-          .bind(randomId(16), new Date().toISOString(), auth.role, 'settings.save', key, JSON.stringify(body)).run();
+        const body = await req.json().catch(()=>null) as any;
+        const conflict=()=>fail(409,'SETTINGS_CHANGED','其他设备已修改资料，请重新打开本页核对后再保存');
+        const guarded=key==='store'||key==='services';
+        const value=guarded?body?.value:body;
+        if (guarded && !body?.base) return conflict();
+        if (!value || typeof value!=='object' || Array.isArray(value) ||
+            (key==='store' && (!value.brand || !value.hours)) ||
+            (key==='services' && !Array.isArray(value.items)))
+          return fail(422,'INVALID_SETTINGS','设置不完整，请重新读取');
+        const row=await env.DB.prepare('SELECT value FROM settings WHERE key=?').bind(key).first<{value:string}>();
+        if (guarded && JSON.stringify(row?JSON.parse(row.value):{})!==JSON.stringify(body.base)) return conflict();
+        if (!await saveSetting(env,key,row?.value,value,auth.role,'settings.save',key,value)) return conflict();
         return json({ ok: true, key, pending: true });
       }
     }

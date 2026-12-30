@@ -6,6 +6,7 @@
  *
  * 退出码：0 通过；1 有 ERROR（或 --strict 下的 WARNING 级语言缺失）
  */
+import { imageIssue } from './image-check.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -19,6 +20,8 @@ const errors = [];
 const warnings = [];
 const err = (m) => errors.push(m);
 const warn = (m) => warnings.push(m);
+const logo = '/brand/wordmark-vertical.png';
+if (imageIssue(path.join(ROOT, 'public'), logo)) err('菜单默认 Logo 不可用 ' + logo);
 const read = (p) => JSON.parse(fs.readFileSync(path.join(ROOT, p), 'utf8'));
 
 /* ---------------- menu.json ---------------- */
@@ -68,8 +71,12 @@ for (const it of menu.items) {
   else {
     if (!it.images.length) noImg++;
     for (const [i, img] of it.images.entries()) {
-      if (!img.src || typeof img.src !== 'string') err(`${tag} images[${i}].src 缺失`);
-      if (!img.alt || !img.alt.ja) err(`${tag} images[${i}].alt.ja 缺失`);
+      if (!img?.src || typeof img.src !== 'string') err(`${tag} images[${i}].src 缺失`);
+      else {
+        const issue = imageIssue(path.join(ROOT, "public"), img.src);
+        if (issue) err(tag + " " + img.src + " " + issue);
+      }
+      if (!img?.alt || !img.alt.ja) err(`${tag} images[${i}].alt.ja 缺失`);
     }
   }
   if (!Array.isArray(it.allergens)) err(`${tag} allergens 必须是数组`);
@@ -142,7 +149,7 @@ const byCat = {};
 for (const it of menu.items) byCat[it.cat] = (byCat[it.cat] ?? 0) + 1;
 console.log('=== 菜单 ===');
 console.log('items=' + menu.items.length, JSON.stringify(byCat));
-console.log(`无图 ${noImg} 项 / 无过敏原 ${noAllergen} 项 / 缺 ko-de-fr-es 菜名 ${newLangMissing} 项`);
+console.log(`未配照片 ${noImg} 项（允许，图位显示 Logo） / 无过敏原 ${noAllergen} 项 / 缺 ko-de-fr-es 菜名 ${newLangMissing} 项`);
 console.log(`有变更价 ${menu.items.filter((i) => i.oldPrice !== null && i.oldPrice !== i.price).length} 项`);
 console.log('=== 校验 ===');
 console.log(`ERROR ${errors.length} / WARNING ${warnings.length}`);

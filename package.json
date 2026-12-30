@@ -14,7 +14,9 @@
     "data:validate:strict": "node scripts/validate-data.mjs --strict",
     "seed:build": "node scripts/seed.mjs",
     "test:publish": "node --experimental-strip-types --test scripts/release.test.mjs",
-    "verify": "npm run data:validate && npm run build",
+    "test:delivery": "node --experimental-strip-types --test scripts/delivery.test.mjs scripts/roles.test.mjs scripts/joint.test.mjs",
+    "test:guest": "node --test scripts/guest.test.mjs",
+    "verify": "npm run test:delivery && npm run test:publish && npm run data:validate && npm run build && npm run test:guest",
     "deploy": "npx wrangler deploy",
     "deploy:dev": "npx wrangler dev"
   },

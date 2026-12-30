@@ -1,4 +1,5 @@
 ---
+import guest from '../data/guest-info.json';
 import Logo from './Logo.astro';
 import LangSwitcher from './LangSwitcher.astro';
 import { href, t, tx, type Lang } from '../lib/i18n';
@@ -61,7 +62,7 @@ const telHref = `tel:${STORE.tel}`;
         </div>
         <div>
           <dt>{t(lang, 'store.closed')}</dt>
-          <dd>{t(lang, 'store.closed_tuesday')}</dd>
+          <dd>{guest[lang].closed}</dd>
         </div>
         <div>
           <dt>{t(lang, 'store.tel')}</dt>
@@ -71,6 +72,13 @@ const telHref = `tel:${STORE.tel}`;
     </div>
 
     <div class="footer__aside">
+      <div class="footer__links">
+        {route.startsWith('/menu') && STORE.links.reservation && (
+          <a href={STORE.links.reservation} target="_blank" rel="noopener noreferrer">{guest[lang].book} ↗</a>
+        )}
+        {STORE.links.googleMaps && <a href={STORE.links.googleMaps} target="_blank" rel="noopener noreferrer">Google Maps ↗</a>}
+        {STORE.links.instagram && <a href={STORE.links.instagram} target="_blank" rel="noopener noreferrer">Instagram ↗</a>}
+      </div>
       <p class="footer__note">{t(lang, 'brand.subtitle')}</p>
     </div>
   </div>
@@ -96,13 +104,8 @@ const telHref = `tel:${STORE.tel}`;
     position: absolute;
     inset: auto 0 0 0;
     height: 200px;
-    background-image: repeating-linear-gradient(
-      100deg,
-      transparent 0 18px,
-      var(--contour-1) 18px 19px,
-      transparent 19px 38px
-    );
-    opacity: 0.12;
+    background: var(--hills) center bottom / auto 100% repeat-x;
+    opacity: 0.42;
     mask-image: linear-gradient(to top, #000 0%, transparent 85%);
     pointer-events: none;
   }
@@ -187,6 +190,19 @@ const telHref = `tel:${STORE.tel}`;
     justify-items: start;
   }
 
+  .footer__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1.2rem;
+  }
+  .footer__links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--ink-900);
+    font-size: var(--fs-small);
+    text-underline-offset: 4px;
+  }
   .footer__note {
     font-size: var(--fs-micro);
     color: var(--ink-500);

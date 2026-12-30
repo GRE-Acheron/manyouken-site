@@ -50,7 +50,7 @@
 | 🇫🇷 Français | [`/fr/`](https://manyouken-site.zmy2118673613.workers.dev/fr/) | |
 | 🇪🇸 Español | [`/es/`](https://manyouken-site.zmy2118673613.workers.dev/es/) | |
 | 🇷🇺 Русский | [`/ru/`](https://manyouken-site.zmy2118673613.workers.dev/ru/) | |
-| 🔐 管理后台 | [`/admin/`](https://manyouken-site.zmy2118673613.workers.dev/admin/) | 口令登录，分店长 / 店员两种角色 |
+| 🔐 管理后台 | [`/admin/`](https://manyouken-site.zmy2118673613.workers.dev/admin/) | 持门店口令登录，统一管理权限 |
 
 > 当前为 Cloudflare 临时域名；正式域名到位后替换，旧地址做 301。`legacyDomains` 已预留。
 
@@ -102,12 +102,12 @@
 | 🎁 **服务** | 纸围裙、儿童餐具、吧台一人、无现金支付、禁烟+吸烟区、行李篮、白胡椒/生姜丝等逐项开关 |
 | ✍️ **文案** | 九语言 key-value 逐条编辑，改变全站标题、按钮、说明 |
 | 🗓️ **日历** | 月视图事件：一次性 / 每天 / 每周 / 每月重复；常用模板（备料、进货、大扫除） |
-| ✅ **日程审计** | 开店前 10 项、营业中、闭店前 7 项清单；每天自动归零重新开始，店员只可勾选、店长可增删 |
+| ✅ **日程审计** | 开店前 10 项、营业中、闭店前 7 项清单；每天自动归零重新开始，店长可勾选与增删 |
 | 📱 **二维码** | 输入网址即生成 **5 / 10 / 15 / 20 cm · 300 dpi** 的 PNG（已留 4 模块静区），直接送印，不用二次排版 |
 | 🚀 **发布** | 一键把后台草稿写回 `src/data/*.json` + `src/i18n/*.json` → GitHub commit → Actions 重建 → `wrangler deploy`；显示线上版本 / 最近发布 SHA，绿灯亮起才算上线 |
 | 🧾 **资产台账 / 店长指南** | `/assets/` 仓库图片清单；`/guide/` 店长使用指南（登录后可见） |
 
-- 角色：**店长**（全部权限）/ **店员**（可编辑菜品，不能发布、改设置或看工资）
+- 管理后台仅允许店长登录，原店员口令和登录状态均不能使用。
 - 所有改动写入 `revisions` 表可追溯；已发布菜品删除为「待发布删除」，发布后才从前台消失
 - 原生 `window.confirm` 被 WebView 屏蔽 → 删除改为页面内二次确认；不使用任何前端框架、无构建步骤，后台资源直接随 Worker 发布
 
@@ -152,7 +152,7 @@ flowchart LR
     end
 
     subgraph 店主端
-      A[店长 / 店员<br/>手机浏览器 / 添加到主屏幕] --> AD[Admin SPA<br/>/admin/]
+      A[店长<br/>手机浏览器 / 添加到主屏幕] --> AD[Admin SPA<br/>/admin/]
     end
 
     subgraph Cloudflare Workers
@@ -175,7 +175,7 @@ flowchart LR
 
 ### 数据流：一次「改价」发生了什么
 
-1. 店员在后台改价 → `PATCH /api/dishes/:id` 写入 **D1 `dishes_draft`**（草稿，前台无变化）。
+1. 店长在后台改价 → `PATCH /api/dishes/:id` 写入 **D1 `dishes_draft`**（草稿，前台无变化）。
 2. 店长点「发布」→ `POST /api/publish`：把 D1 中的菜品、分类、标签、店铺、服务、文案归一化后写回受版本管理的 `src/data/*.json` 与 `src/i18n/*.json` → 通过 GitHub Git Data API 生成一次 commit 推到 `main`。
 3. GitHub Actions 触发：`validate-data` → `astro build`（+ 拷贝后台 + 写 build-meta）→ `wrangler deploy`。
 4. 新版本上线（约 1–3 分钟）。**无需重新构建就能生效的**：价格、名称、状态、图片、标签——`MenuLive` 直接从 `/api/public/menu` 取运行数据覆盖页面。
@@ -264,7 +264,7 @@ pnpm run deploy:dev
 本地开发提示：
 
 - `pnpm run dev` 启动 Astro 开发服务器（前台热更新）。
-- 后台登录口令通过 Worker Secret 注入（`ADMIN_PASSPHRASE` 店长 / `STAFF_PASSPHRASE` 店员，可多个以逗号分隔）；**仓库中不含任何真实口令、Token 或账号**。
+- 后台登录口令通过 Worker Secret 注入（`ADMIN_PASSPHRASE` 店长，可多个以逗号分隔）；**仓库中不含任何真实口令、Token 或账号**。
 - 线上 `wrangler deploy` 与 GitHub Actions 二选一，不要两边同时开自动部署。
 
 ---
@@ -272,7 +272,7 @@ pnpm run deploy:dev
 ## 部署到 Cloudflare（概要）
 
 1. **D1**：`wrangler d1 create manyouken` → 将输出的 `database_id` 填入 `wrangler.jsonc`；导入 `schema.sql` 与 `seed.sql`。
-2. **Secrets**：`ADMIN_PASSPHRASE`、`STAFF_PASSPHRASE`（后台登录）；`GITHUB_TOKEN`（细粒度 PAT，仅本仓库 Contents 读写）、`GITHUB_REPO=GRE-Acheron/manyouken-site`（后台发布提交用）。
+2. **Secrets**：`ADMIN_PASSPHRASE`（后台登录）；`GITHUB_TOKEN`（细粒度 PAT，仅本仓库 Contents 读写）、`GITHUB_REPO=GRE-Acheron/manyouken-site`（后台发布提交用）。
 3. **首次部署**：`pnpm run build && pnpm run deploy`。
 4. **自动部署**：GitHub 仓库 Actions Secrets 配 `CLOUDFLARE_API_TOKEN`（Workers Scripts 编辑权限）与 `CLOUDFLARE_ACCOUNT_ID`；push `main` 即自动构建部署。
 5. **域名**：在 Worker 绑定自定义域 → 将域名写入 `src/data/site.json` 的 `siteUrl` → 重新构建（canonical / sitemap / JSON-LD 随之启用）→ 旧预览地址做 301。

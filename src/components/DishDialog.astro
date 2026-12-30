@@ -7,6 +7,7 @@
  *   カード側の本文（品名・価格・説明・材料）がそのまま読めるので情報は失われない。
  */
 import { t, formatNumber, formatPrice, type Lang } from '../lib/i18n';
+import guest from '../data/guest-info.json';
 import {
   visibleDishes,
   primaryImage,
@@ -23,6 +24,7 @@ interface Props {
 }
 
 const { lang, dishes } = Astro.props as Props;
+const allergenTerms: Record<string, string> = guest[lang].allergenTerms;
 const list = (dishes ?? visibleDishes()).filter((d) => d.visible !== false);
 
 const payload = list.map((d) => {
@@ -33,7 +35,8 @@ const payload = list.map((d) => {
     name: dishLabel(d, lang),
     desc: d.desc?.[lang] ?? '',
     ing: d.ingredients?.[lang] ?? '',
-    allergens: (d.allergens ?? []).join('・'),
+    allergens: (d.allergens ?? []).map(a => Object.hasOwn(allergenTerms, a) ? allergenTerms[a] : a)
+      .join(lang === 'ja' || lang.startsWith('zh') ? '、' : ', '),
     price: formatPrice(d.price, lang),
     priceNote: d.priceNote ?? '',
     count: dishCount(d, lang),
@@ -82,6 +85,7 @@ const ui = {
 
       <p class="dd__price" data-dd="price"></p>
       <p class="dd__note" data-dd="priceNote" hidden></p>
+      <p class="dd__allergy">{guest[lang].allergy}</p>
     </div>
   </div>
 </dialog>
@@ -102,27 +106,8 @@ const ui = {
       return dlg.querySelector('[data-dd="' + key + '"]');
     };
 
-    function open(id, trigger) {
-      var d = byId[id];
-      if (!d) return;
-
-      var media = q('media');
-      var img = media ? media.querySelector('img') : null;
-      if (d.img && media && img) {
-        img.src = d.img;
-        img.alt = d.imgAlt || d.name;
-        media.hidden = false;
-      } else if (media) {
-        media.hidden = true;
-      }
-
-      q('title').textContent = d.name;
-      if (d.count) q('title').insertAdjacentHTML('beforeend', ' <span class="dd__count">' + d.count + '</span>');
-
-      var desc = q('desc');
-      desc.textContent = d.desc || '';
-      desc.hidden = !d.desc;
-
+    function paintAvailability(d) {
+      q('price').textContent = d.price;
       var status = q('status');
       if (d.status) {
         status.textContent = d.status.note ? d.status.label + '（' + d.status.note + '）' : d.status.label;
@@ -130,6 +115,51 @@ const ui = {
       } else if (status) {
         status.hidden = true;
       }
+
+    }
+
+    document.addEventListener('menu:card-updated', function (event) {
+      var update = event.detail;
+      var d = byId[update.id];
+      if (!d) return;
+      if (update.price) d.price = update.price;
+      if (typeof update.name === 'string' && update.name.trim()) d.name = update.name;
+      if (typeof update.desc === 'string') d.desc = update.desc;
+      if (typeof update.count === 'string') d.count = update.count;
+      if (typeof update.src === 'string' || update.src === null) {
+        d.img = update.src?.trim() && !/placeholder/i.test(update.src) ? update.src : null;
+        d.imgAlt = d.name;
+      }
+      if (typeof update.status === 'string' && update.status !== d.status?.label) {
+        d.status = update.status ? { label: update.status } : null;
+      }
+      if (dlg.open && dlg.dataset.dish === update.id) paintDish(d);
+    });
+
+    function paintDish(d) {
+      var media = q('media');
+      var img = media ? media.querySelector('img') : null;
+      if (d.img && media && img) {
+        if (img.getAttribute('src') !== d.img) img.src = d.img;
+        img.alt = d.imgAlt || d.name;
+        media.hidden = false;
+      } else if (media) {
+        media.hidden = true;
+      }
+
+      q('title').textContent = d.name;
+      if (d.count) {
+        var count = document.createElement('span');
+        count.className = 'dd__count';
+        count.textContent = d.count;
+        q('title').append(' ', count);
+      }
+
+      var desc = q('desc');
+      desc.textContent = d.desc || '';
+      desc.hidden = !d.desc;
+
+      paintAvailability(d);
 
       var rowIng = q('row-ing');
       if (d.ing) {
@@ -147,7 +177,6 @@ const ui = {
         rowAl.hidden = true;
       }
 
-      q('price').textContent = d.price;
       var note = q('priceNote');
       if (d.priceNote) {
         note.textContent = d.priceNote;
@@ -156,6 +185,14 @@ const ui = {
         note.hidden = true;
       }
 
+    }
+
+    function open(id, trigger) {
+      dlg.dataset.dish = id;
+      var d = byId[id];
+      if (!d) return;
+
+      paintDish(d);
       dlg.dataset.trigger = '';
       if (trigger && trigger.id) dlg.dataset.trigger = trigger.id;
       dlg.showModal();
@@ -256,7 +293,7 @@ const ui = {
     margin: 0;
   }
 
-  .dd__count {
+  .dd__title :global(.dd__count) {
     font-family: var(--font-sans);
     font-size: 0.82rem;
     font-weight: 400;
@@ -287,6 +324,7 @@ const ui = {
   }
 
   .dd__facts dd {
+    white-space: pre-line;
     margin: 0;
     font-size: 0.88rem;
     line-height: 1.8;
@@ -300,6 +338,14 @@ const ui = {
     letter-spacing: 0.04em;
   }
 
+  .dd__allergy {
+    margin: 0.85rem 0 0;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--line);
+    color: var(--ink-700);
+    font-size: 0.9rem;
+    line-height: 1.65;
+  }
   .dd__note {
     margin: 0;
     font-size: 0.76rem;

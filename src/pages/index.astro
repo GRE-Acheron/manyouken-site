@@ -84,7 +84,8 @@ const storageKey = site.storageKey;
         try {
           var langs = JSON.parse(langsJson);
           var pick = null;
-          var stored = localStorage.getItem(storageKey);
+          var stored = null;
+          try { stored = localStorage.getItem(storageKey); } catch (_) { /* Privacy mode */ }
           if (stored && langs.some((l) => l.code === stored)) pick = stored;
           if (!pick) {
             var nav = (navigator.languages || [navigator.language || '']).map(function (x) {
@@ -100,6 +101,12 @@ const storageKey = site.storageKey;
                 break;
               }
               var base = tag.split('-')[0];
+              if (base === 'zh') {
+                var traditional = tag.includes('-hant') ||
+                  (!tag.includes('-hans') && /-(hk|mo|tw)(-|$)/.test(tag));
+                pick = traditional ? 'zh-TW' : 'zh-CN';
+                break;
+              }
               var loose = langs.find(function (l) {
                 return l.code.toLowerCase().split('-')[0] === base;
               });

@@ -3,7 +3,7 @@
  * 标签筛选入口（只出现在菜单页）
  * 两个入口：① 菜单分类条末尾的「筛选」按钮 ② 右下角吉祥物按钮
  * 数据来自运行时接口：/api/public/tags（标签组）+ /api/public/menu（tagIds）
- * 温度/菜型/出品时间 = 包含筛选；过敏原 = 排除筛选。
+ * 只提供已开放的喜好筛选。未核实的过敏原标签不能用于排除。
  */
 import { t, type Lang } from '../lib/i18n';
 import LeafMark from './LeafMark.astro';
@@ -16,7 +16,7 @@ const { lang } = Astro.props;
 ---
 
 <div class="diet" data-diet data-lang={lang}>
-  <button class="diet__fab" type="button" data-diet-open aria-expanded="false" aria-controls="diet-panel">
+  <button class="diet__fab" type="button" data-diet-open hidden aria-label={t(lang, 'filter.open')} aria-expanded="false" aria-controls="diet-panel">
     <span class="diet__mark"><LeafMark size={24} /></span>
     <span class="diet__fab-text">{t(lang, 'filter.open')}</span>
   </button>
@@ -50,6 +50,7 @@ const { lang } = Astro.props;
 </div>
 
 <style is:global>
+  .diet__fab[hidden] { display: none; }
   .diet__fab {
     position: fixed;
     right: clamp(0.9rem, 2vw, 1.6rem);
@@ -105,7 +106,7 @@ const { lang } = Astro.props;
     background: var(--tea-tint);
   }
 
-  :global(html[data-diet-open]) :global(.rail__toggle) {
+  html[data-diet-open] .rail__toggle {
     visibility: hidden;
   }
 
@@ -251,10 +252,6 @@ const { lang } = Astro.props;
     color: var(--paper-50);
   }
 
-  .diet__chip--avoid[aria-pressed='true'] {
-    background: var(--vermilion);
-    border-color: var(--vermilion);
-  }
 
   .diet__foot {
     display: flex;
@@ -282,6 +279,10 @@ const { lang } = Astro.props;
   }
 
   @media (max-width: 720px) {
+    .diet__fab {
+      padding: 6px;
+      bottom: calc(0.9rem + env(safe-area-inset-bottom));
+    }
     .diet__fab-text {
       display: none;
     }
@@ -312,6 +313,7 @@ const { lang } = Astro.props;
 </style>
 
 <script>
+  import { readMenu } from '../lib/menu-snapshot.js';
   (() => {
     const root = document.querySelector('[data-diet]');
     if (!root) return;
@@ -324,7 +326,7 @@ const { lang } = Astro.props;
     const hintEl = root.querySelector('[data-diet-hint]');
     const clearBtn = root.querySelector('[data-diet-clear]');
 
-    const AVOID = 'allergen';
+    const preferenceGroups = new Set(['temp', 'type', 'time', 'spice']);
     const pick = (map) => (map && (map[lang] || map.ja || map.en)) || '';
     const tagMap = {};
     const selected = new Map();
@@ -334,8 +336,6 @@ const { lang } = Astro.props;
       scrim.hidden = !state;
       root.classList.toggle('is-open', !!state);
       document.documentElement.toggleAttribute('data-diet-open', !!state);
-      const railToggle = document.querySelector('.rail__toggle');
-      if (railToggle) railToggle.style.visibility = state ? 'hidden' : '';
       fab.setAttribute('aria-expanded', state ? 'true' : 'false');
       document.documentElement.style.overflow = state ? 'hidden' : '';
       if (state) dialog.querySelector('.diet__chip')?.focus();
@@ -343,25 +343,18 @@ const { lang } = Astro.props;
 
     const applyFilter = () => {
       const cards = Array.from(document.querySelectorAll('.dish-card'));
-      const include = [];
-      const avoid = new Set();
-      for (const [group, set] of selected) {
-        if (!set.size) continue;
-        if (group === AVOID) set.forEach((t) => avoid.add(t));
-        else include.push(set);
-      }
+      const include = Array.from(selected.values()).filter(set => set.size > 0);
       let shown = 0;
       for (const card of cards) {
         const hit = card.querySelector('[data-dish-id]');
         const id = (hit && hit.dataset.dishId) || '';
         const mine = tagMap[id] || [];
         const okInclude = include.every((set) => Array.from(set).some((t) => mine.indexOf(t) !== -1));
-        const okAvoid = !Array.from(avoid).some((t) => mine.indexOf(t) !== -1);
-        const ok = okInclude && okAvoid;
+        const ok = okInclude;
         card.hidden = !ok;
         if (ok) shown += 1;
       }
-      const active = include.length > 0 || avoid.size > 0;
+      const active = include.length > 0;
       const tpl = active ? hintEl.dataset.filtered : hintEl.dataset.all;
       hintEl.textContent = (tpl || '{n}').replace('{n}', String(active ? shown : cards.length));
     };
@@ -369,39 +362,22 @@ const { lang } = Astro.props;
     const renderGroups = (groups) => {
       groupsEl.textContent = '';
       for (const g of groups) {
-        if (g.id === 'diet' || g.purpose === 'diet') continue; // 饮食需求不展示
-        const isAvoid = g.id === AVOID || g.purpose === AVOID;
+        if (!preferenceGroups.has(g.id) || (g.purpose && g.purpose !== 'filter')) continue;
         const wrap = document.createElement('section');
         wrap.className = 'diet__group';
         const title = document.createElement('p');
         title.className = 'diet__group-title';
         title.textContent = pick(g.title);
-        if (isAvoid) {
-          const hint = document.createElement('span');
-          const avoidLabel: Record<string, string> = {
-            ja: '（除外）',
-            en: '(exclude)',
-            'zh-CN': '（排除）',
-            'zh-TW': '（排除）',
-            ko: '(제외)',
-            de: '(ausschließen)',
-            fr: '(exclure)',
-            es: '(excluir)',
-            ru: '(исключить)',
-          };
-          hint.textContent = avoidLabel[lang] ?? '(exclude)';
-          title.appendChild(hint);
-        }
         const chips = document.createElement('div');
         chips.className = 'diet__chips';
         for (const tag of g.tags || []) {
           const btn = document.createElement('button');
           btn.type = 'button';
-          btn.className = isAvoid ? 'diet__chip diet__chip--avoid' : 'diet__chip';
+          btn.className = 'diet__chip';
           btn.textContent = pick(tag.name);
           btn.setAttribute('aria-pressed', 'false');
           btn.addEventListener('click', () => {
-            const groupKey = isAvoid ? AVOID : g.id;
+            const groupKey = g.id;
             const set = selected.get(groupKey) || new Set();
             if (set.has(tag.id)) set.delete(tag.id);
             else set.add(tag.id);
@@ -439,24 +415,26 @@ const { lang } = Astro.props;
     const boot = async () => {
       try {
         const q = '?lang=' + encodeURIComponent(lang);
-        const [tagsRes, menuRes] = await Promise.all([
+        const [tagsRes, menu] = await Promise.all([
           fetch('/api/public/tags' + q, { headers: { accept: 'application/json' } }),
-          fetch('/api/public/menu' + q, { headers: { accept: 'application/json' } }),
+          readMenu(lang),
         ]);
-        if (!tagsRes.ok || !menuRes.ok) return;
+        if (!tagsRes.ok || !menu.size) return;
         const tagsJson = await tagsRes.json();
-        const menuJson = await menuRes.json();
         const groups = Array.isArray(tagsJson.groups) ? tagsJson.groups : [];
         if (!groups.length) return;
 
-        for (const item of menuJson.items || []) {
+        for (const item of menu.values()) {
+          if (!item) continue;
           tagMap[item.id] = Array.isArray(item.tagIds) ? item.tagIds : [];
         }
         if (!Object.keys(tagMap).some((k) => tagMap[k].length > 0)) return;
 
         renderGroups(groups);
+        if (!groupsEl.querySelector('.diet__chip') || !document.querySelector('.dish-card')) return;
         mountNavButton();
         applyFilter();
+        fab.hidden = false;
       } catch (err) {
         /* 接口不可用时安静隐藏入口 */
       }

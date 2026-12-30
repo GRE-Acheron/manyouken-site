@@ -59,6 +59,7 @@ const hoursWeekend = STORE.hours.weekend;
       <div class="rail__hours">
         <div>{t(lang, 'store.day_weekday')} {hoursWeekday.open}–{hoursWeekday.close}</div>
         <div>{t(lang, 'store.day_weekend')} {hoursWeekend.open}–{hoursWeekend.close}</div>
+        <div>{t(lang, 'store.closed')} · {t(lang, 'store.closed_tuesday')}</div>
       </div>
       <a class="rail__tel" href={`tel:${STORE.tel}`}>{STORE.telDisplay}</a>
     </div>
@@ -85,8 +86,10 @@ const hoursWeekend = STORE.hours.weekend;
     var KEY = 'manyoken_rail';
     var html = document.documentElement;
     var btn = document.getElementById('rail-toggle');
+    var rail = document.getElementById('rail');
     var scrim = document.getElementById('rail-scrim');
-    if (!btn) return;
+    if (!btn || !rail) return;
+    var inner = rail.querySelector('.rail__inner');
 
     var mq = window.matchMedia('(max-width: 900px)');
 
@@ -100,20 +103,22 @@ const hoursWeekend = STORE.hours.weekend;
 
     function apply(state, persist) {
       html.setAttribute('data-rail', state);
+      if (inner) inner.inert = state !== 'open';
       btn.setAttribute('aria-expanded', state === 'open' ? 'true' : 'false');
       btn.setAttribute('aria-label', state === 'open' ? btn.dataset.labelOpen : btn.dataset.labelClosed);
       if (scrim) scrim.hidden = state !== 'open' || !mq.matches;
       html.style.overflow = mq.matches && state === 'open' ? 'hidden' : '';
-      if (persist) {
+      if (persist && !mq.matches) {
         try {
           localStorage.setItem(KEY, state);
         } catch (e) {}
       }
     }
 
-    var saved = stored();
-    var initial = saved ? saved : mq.matches ? 'closed' : 'open';
-    apply(initial, false);
+    function initialState() {
+      return mq.matches ? 'closed' : stored() || 'open';
+    }
+    apply(initialState(), false);
 
     btn.addEventListener('click', function () {
       apply(html.getAttribute('data-rail') === 'open' ? 'closed' : 'open', true);
@@ -146,9 +151,7 @@ const hoursWeekend = STORE.hours.weekend;
     });
 
     mq.addEventListener('change', function () {
-      var s = stored();
-      if (s) apply(s, false);
-      else apply(mq.matches ? 'closed' : 'open', false);
+      apply(initialState(), false);
     });
   })();
 </script>

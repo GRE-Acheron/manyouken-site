@@ -290,10 +290,6 @@
     },
     {
       "dish_id": "annin-tofu",
-      "tag_id": "alg-beef"
-    },
-    {
-      "dish_id": "annin-tofu",
       "tag_id": "temp-cold"
     },
     {
@@ -710,10 +706,6 @@
     },
     {
       "dish_id": "harumaki",
-      "tag_id": "alg-shrimp"
-    },
-    {
-      "dish_id": "harumaki",
       "tag_id": "temp-hot"
     },
     {
@@ -807,6 +799,10 @@
     {
       "dish_id": "kaku-highball",
       "tag_id": "temp-cold"
+    },
+    {
+      "dish_id": "kani-mushi",
+      "tag_id": "alg-shrimp"
     },
     {
       "dish_id": "kani-mushi",
@@ -1318,15 +1314,19 @@
     },
     {
       "dish_id": "zensai",
+      "tag_id": "temp-cold"
+    },
+    {
+      "dish_id": "zensai",
+      "tag_id": "alg-pork"
+    },
+    {
+      "dish_id": "zensai",
       "tag_id": "alg-chicken"
     },
     {
       "dish_id": "zensai",
       "tag_id": "alg-sesame"
-    },
-    {
-      "dish_id": "zensai",
-      "tag_id": "temp-hot"
     },
     {
       "dish_id": "zhengshan-xiaozhong",

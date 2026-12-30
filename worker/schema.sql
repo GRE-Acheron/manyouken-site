@@ -125,6 +125,18 @@ CREATE TABLE IF NOT EXISTS schedule_templates (
   active       INTEGER NOT NULL DEFAULT 1
 );
 
+CREATE TABLE IF NOT EXISTS work_weekdays (
+  item_id TEXT PRIMARY KEY REFERENCES schedule_templates(id),
+  weekday INTEGER NOT NULL CHECK(weekday BETWEEN 0 AND 6)
+);
+
+CREATE TABLE IF NOT EXISTS manager_todos (
+  id TEXT PRIMARY KEY,
+  title TEXT NOT NULL,
+  done INTEGER NOT NULL DEFAULT 0 CHECK(done IN (0,1)),
+  archived INTEGER NOT NULL DEFAULT 0 CHECK(archived IN (0,1))
+);
+
 CREATE TABLE IF NOT EXISTS schedules (
   id          TEXT PRIMARY KEY,
   date        TEXT NOT NULL,
@@ -353,3 +365,38 @@ CREATE TABLE IF NOT EXISTS schedule_events (
   created_at TEXT DEFAULT ''
 );
 CREATE INDEX IF NOT EXISTS idx_events_start ON schedule_events (start_date);
+
+CREATE TABLE IF NOT EXISTS store_deadlines (
+  id TEXT PRIMARY KEY,
+  title TEXT NOT NULL,
+  due TEXT NOT NULL,
+  lead INTEGER NOT NULL,
+  months INTEGER NOT NULL DEFAULT 0,
+  note TEXT NOT NULL DEFAULT '',
+  history TEXT NOT NULL DEFAULT '[]',
+  version INTEGER NOT NULL DEFAULT 1,
+  closed INTEGER NOT NULL DEFAULT 0
+);
+
+CREATE TABLE IF NOT EXISTS stock_locations (
+  id TEXT PRIMARY KEY,
+  name TEXT NOT NULL UNIQUE COLLATE NOCASE
+);
+CREATE TABLE IF NOT EXISTS stock_operations (
+  log_id TEXT PRIMARY KEY REFERENCES inventory_log(id),
+  operation TEXT NOT NULL,
+  location TEXT NOT NULL,
+  destination TEXT NOT NULL DEFAULT '',
+  amount_milli INTEGER NOT NULL,
+  change_milli INTEGER NOT NULL,
+  request TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS stock_log_item ON inventory_log(item_id);
+
+CREATE TABLE IF NOT EXISTS stock_cards (
+  item_id TEXT PRIMARY KEY REFERENCES inventory_items(id),
+  details TEXT NOT NULL,
+  mark TEXT NOT NULL,
+  rev INTEGER NOT NULL,
+  stamp TEXT NOT NULL
+);

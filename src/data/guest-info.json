@@ -1,0 +1,164 @@
+{
+  "ja": {
+    "closed": "毎週火曜日（祝日でも休業）。火曜以外の祝日は営業します。",
+    "lunch": "月・水・木・金の11:00〜14:00限定。土日祝は提供しておりません。麺またはご飯ものに、点心2品と本日のデザートが付きます。",
+    "book": "食べログで予約",
+    "reserve": "お電話または食べログでご予約ください。",
+    "description": "東京・日本橋人形町の香港飲茶「万葉軒」。毎日仕込む雲吞麺と手作り点心。人形町駅A5出口徒歩1分。",
+    "allergy": "原材料の記載は一部です。食物アレルギーのある方は、ご注文前にスタッフにお申し出ください。",
+    "allergenTerms": {
+      "小麦": "小麦",
+      "猪肉": "豚肉",
+      "虾": "えび"
+    },
+    "categoryNotes": {
+      "tea-party": "月・水・木・金の11:00〜14:00限定。土日祝は提供しておりません。",
+      "beverage": "開封後のボトルは、最終ご来店日から半年間無料でお預かりします。",
+      "course": "コースはお電話または店頭でご予約ください。"
+    }
+  },
+  "zh-CN": {
+    "closed": "每周二固定休息，逢法定假日也休息。其他法定假日正常营业。",
+    "lunch": "仅周一、周三至周五 11:00–14:00 供应，日本法定假日除外。主食可选面或盖饭，配两件点心和一份本日甜品。",
+    "book": "在食べログ预约",
+    "reserve": "可致电门店或通过食べログ预约。",
+    "description": "东京日本桥人形町的香港饮茶「万叶轩」，每日现做云吞面与手工点心。从人形町站 A5 出口步行约 1 分钟。",
+    "allergy": "配料仅列出部分食材。如有食物过敏，请在点餐前告知店员。",
+    "allergenTerms": {
+      "小麦": "小麦",
+      "猪肉": "猪肉",
+      "虾": "虾"
+    },
+    "categoryNotes": {
+      "tea-party": "仅周一、周三至周五 11:00–14:00 供应，日本法定假日除外。",
+      "beverage": "开瓶后可免费寄存，自上次到店起保留六个月。",
+      "course": "宴席套餐请致电或到店预约。"
+    }
+  },
+  "zh-TW": {
+    "closed": "每週二固定公休，逢國定假日亦休。其他國定假日正常營業。",
+    "lunch": "僅週一、週三至週五 11:00–14:00 供應，日本國定假日除外。主食可選麵或蓋飯，附兩件點心和一份本日甜品。",
+    "book": "透過食べログ訂位",
+    "reserve": "可來電或透過食べログ訂位。",
+    "description": "東京日本橋人形町的香港飲茶「萬葉軒」，每日現做雲吞麵與手工點心。從人形町站 A5 出口步行約 1 分鐘。",
+    "allergy": "配料僅列出部分食材。如有食物過敏，請在點餐前告知店員。",
+    "allergenTerms": {
+      "小麦": "小麥",
+      "猪肉": "豬肉",
+      "虾": "蝦"
+    },
+    "categoryNotes": {
+      "tea-party": "僅週一、週三至週五 11:00–14:00 供應，日本國定假日除外。",
+      "beverage": "開瓶後可免費寄存，自上次到店起保留六個月。",
+      "course": "宴席套餐請來電或到店預約。"
+    }
+  },
+  "en": {
+    "closed": "Closed every Tuesday, even on public holidays. Open on all other public holidays.",
+    "lunch": "Lunch only · Mon, Wed, Thu & Fri, 11:00–14:00, excluding Japanese public holidays. Choose noodles or a rice bowl, served with two pieces of dim sum and the dessert of the day.",
+    "book": "Book on Tabelog",
+    "reserve": "Reserve by phone or on Tabelog.",
+    "description": "Hong Kong dim sum and freshly made wonton noodles at MANYOKEN in Ningyocho, Tokyo. One minute on foot from Ningyocho Station, Exit A5.",
+    "allergy": "Only some ingredients are listed. Please tell us about any food allergies before ordering.",
+    "allergenTerms": {
+      "小麦": "Wheat",
+      "猪肉": "Pork",
+      "虾": "Shrimp"
+    },
+    "categoryNotes": {
+      "tea-party": "Lunch only · Mon, Wed, Thu & Fri, 11:00–14:00, excluding Japanese public holidays.",
+      "beverage": "We can keep opened bottles for six months from your last visit at no charge.",
+      "course": "Please book set menus by phone or in person."
+    }
+  },
+  "ko": {
+    "closed": "매주 화요일은 공휴일에도 쉽니다. 그 외 공휴일은 정상 영업합니다.",
+    "lunch": "월·수·목·금 11:00–14:00 한정. 일본 공휴일에는 제공하지 않습니다. 면 또는 덮밥에 딤섬 2개와 오늘의 디저트가 함께 나옵니다.",
+    "book": "타베로그에서 예약",
+    "reserve": "전화 또는 타베로그에서 예약하실 수 있습니다.",
+    "description": "도쿄 니혼바시 닌교초의 만요켄에서 매일 만드는 완탕면과 수제 딤섬을 즐겨 보세요. 닌교초역 A5 출구에서 도보 1분.",
+    "allergy": "일부 재료만 표시되어 있습니다. 식품 알레르기가 있으시면 주문 전에 직원에게 알려 주세요.",
+    "allergenTerms": {
+      "小麦": "밀",
+      "猪肉": "돼지고기",
+      "虾": "새우"
+    },
+    "categoryNotes": {
+      "tea-party": "월·수·목·금 11:00–14:00 한정. 일본 공휴일에는 제공하지 않습니다.",
+      "beverage": "개봉한 병은 마지막 방문일로부터 6개월간 무료로 보관해 드립니다.",
+      "course": "코스 요리는 전화 또는 매장에서 예약해 주세요."
+    }
+  },
+  "de": {
+    "closed": "Dienstags geschlossen, auch an Feiertagen. An allen anderen Feiertagen geöffnet.",
+    "lunch": "Mittags Mo, Mi, Do und Fr von 11:00 bis 14:00 Uhr, außer an japanischen Feiertagen. Nudeln oder eine Reisschale nach Wahl, dazu zwei Dim Sum und das Dessert des Tages.",
+    "book": "Auf Tabelog reservieren",
+    "reserve": "Reservierungen telefonisch oder über Tabelog.",
+    "description": "Hongkonger Dim Sum und täglich frisch zubereitete Wan-Tan-Nudeln im MANYOKEN in Tokio, eine Gehminute vom Bahnhof Ningyocho, Ausgang A5.",
+    "allergy": "Die Zutatenliste ist unvollständig. Bitte informieren Sie uns vor der Bestellung über Lebensmittelallergien.",
+    "allergenTerms": {
+      "小麦": "Weizen",
+      "猪肉": "Schweinefleisch",
+      "虾": "Garnelen"
+    },
+    "categoryNotes": {
+      "tea-party": "Mittags Mo, Mi, Do und Fr von 11:00 bis 14:00 Uhr, außer an japanischen Feiertagen.",
+      "beverage": "Geöffnete Flaschen bewahren wir ab Ihrem letzten Besuch sechs Monate kostenlos auf.",
+      "course": "Bitte reservieren Sie Menüs telefonisch oder vor Ort."
+    }
+  },
+  "fr": {
+    "closed": "Fermé tous les mardis, même fériés. Ouvert les autres jours fériés.",
+    "lunch": "Le lundi et du mercredi au vendredi de 11 h à 14 h, hors jours fériés japonais. Au choix, un plat de nouilles ou un bol de riz garni, avec deux dim sum et le dessert du jour.",
+    "book": "Réserver sur Tabelog",
+    "reserve": "Réservez par téléphone ou sur Tabelog.",
+    "description": "Dim sum de Hong Kong et nouilles wonton préparées chaque jour chez MANYOKEN à Tokyo, à une minute à pied de la sortie A5 de la station Ningyocho.",
+    "allergy": "La liste des ingrédients est partielle. En cas d’allergie alimentaire, prévenez-nous avant de commander.",
+    "allergenTerms": {
+      "小麦": "Blé",
+      "猪肉": "Porc",
+      "虾": "Crevettes"
+    },
+    "categoryNotes": {
+      "tea-party": "Le lundi et du mercredi au vendredi de 11 h à 14 h, hors jours fériés japonais.",
+      "beverage": "Nous gardons gratuitement vos bouteilles ouvertes pendant six mois après votre dernière visite.",
+      "course": "Pour les menus, réservez par téléphone ou sur place."
+    }
+  },
+  "es": {
+    "closed": "Cerramos todos los martes, incluso si son festivos. Abrimos los demás festivos.",
+    "lunch": "Lunes, miércoles, jueves y viernes de 11:00 a 14:00, excepto festivos en Japón. Elija fideos o un cuenco de arroz con guarnición, acompañado de dos piezas de dim sum y el postre del día.",
+    "book": "Reservar en Tabelog",
+    "reserve": "Reserve por teléfono o en Tabelog.",
+    "description": "Dim sum de Hong Kong y fideos wonton recién hechos en MANYOKEN, Tokio. A un minuto a pie de la salida A5 de la estación de Ningyocho.",
+    "allergy": "Solo se indican algunos ingredientes. Si tiene alguna alergia alimentaria, avísenos antes de pedir.",
+    "allergenTerms": {
+      "小麦": "Trigo",
+      "猪肉": "Cerdo",
+      "虾": "Gambas"
+    },
+    "categoryNotes": {
+      "tea-party": "Lunes, miércoles, jueves y viernes de 11:00 a 14:00, excepto festivos en Japón.",
+      "beverage": "Guardamos las botellas abiertas sin coste durante seis meses desde su última visita.",
+      "course": "Reserve los menús por teléfono o en el restaurante."
+    }
+  },
+  "ru": {
+    "closed": "По вторникам закрыто, даже в праздники. В остальные праздничные дни ресторан открыт.",
+    "lunch": "По понедельникам, средам, четвергам и пятницам с 11:00 до 14:00, кроме государственных праздников Японии. На выбор лапша или рис с начинкой. В комплекте два димсама и десерт дня.",
+    "book": "Забронировать на Tabelog",
+    "reserve": "Забронируйте столик по телефону или на Tabelog.",
+    "description": "Гонконгские димсамы и свежая лапша с вонтонами в MANYOKEN в Токио. Минута пешком от выхода A5 станции Нингётё.",
+    "allergy": "Указаны не все ингредиенты. Если у вас есть пищевая аллергия, сообщите об этом сотруднику до заказа.",
+    "allergenTerms": {
+      "小麦": "Пшеница",
+      "猪肉": "Свинина",
+      "虾": "Креветки"
+    },
+    "categoryNotes": {
+      "tea-party": "По понедельникам, средам, четвергам и пятницам с 11:00 до 14:00, кроме государственных праздников Японии.",
+      "beverage": "Храним открытые бутылки бесплатно в течение шести месяцев с последнего визита.",
+      "course": "Закажите банкетное меню по телефону или в ресторане."
+    }
+  }
+}

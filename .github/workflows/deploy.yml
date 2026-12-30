@@ -1,4 +1,4 @@
-﻿name: Deploy site to Cloudflare Workers
+name: Deploy site to Cloudflare Workers
 
 # 后台「发布」会把内容 commit 到 main，这里负责「构建 → 部署」，
 # 让线上 1~2 分钟内跟着变，不依赖任何人的电脑。
@@ -16,6 +16,13 @@ on:
     paths:
       - 'src/**'
       - 'scripts/write-build-meta.mjs'
+      - 'scripts/image-check.mjs'
+      - 'scripts/delivery.test.mjs'
+      - 'scripts/joint.test.mjs'
+      - 'scripts/roles.test.mjs'
+      - 'scripts/guest.test.mjs'
+      - 'deliverables/qr/**'
+      - 'scripts/validate-data.mjs'
       - 'scripts/release.test.mjs'
       - 'scripts/seed.mjs'
       - 'public/**'
@@ -72,6 +79,10 @@ jobs:
         if: steps.check.outputs.skip == '0'
         run: pnpm run test:publish
 
+      - name: Check login roles and menu images
+        if: steps.check.outputs.skip == '0'
+        run: pnpm run test:delivery
+
       - name: Validate content
         if: steps.check.outputs.skip == '0'
         run: node scripts/validate-data.mjs
@@ -82,10 +93,16 @@ jobs:
         env:
           ASTRO_TELEMETRY_DISABLED: '1'
 
+      - name: Verify guest pages and QR files
+        if: steps.check.outputs.skip == '0'
+        run: pnpm run test:guest
+
       - name: Deploy worker + assets
         if: steps.check.outputs.skip == '0'
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           WRANGLER_SEND_METRICS: 'false'
-        run: pnpm exec wrangler deploy
+        run: |
+          pnpm exec wrangler d1 execute manyouken --remote --command "$(cat worker/readiness.sql)"
+          pnpm exec wrangler deploy

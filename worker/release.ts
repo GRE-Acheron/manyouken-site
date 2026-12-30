@@ -82,7 +82,7 @@ export async function status(env: Env, origin: string) {
 
 export async function submit(env: Env, req: Request, commit: Commit,
   build: (categories: Row[], subs: Row[], dishes: Row[]) => string,
-  validate: (items: Row[]) => string[]) {
+  validate: (items: Row[]) => string[], preview = false) {
   const db = env.DB;
   const before = await readState(db);
   const { pending: active } = await status(env, new URL(req.url).origin);
@@ -148,11 +148,30 @@ export async function submit(env: Env, req: Request, commit: Commit,
   const digest = async (s: string) => Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',
     new TextEncoder().encode(s.replace(/\r\n/g,'\n')))), n => n.toString(16).padStart(2,'0')).join('');
   const hashes = Object.fromEntries(await Promise.all(Object.entries(files).map(async ([k,v]) => [k,await digest(v)])));
+  if (preview || options?.review !== undefined) {
+    const review = await digest(JSON.stringify([hashes, drafts.map(d => [d.id, d.updated_at, d.deleted]).sort()]));
+    if (preview) {
+      const old = new Map(live.map(d => [d.id, d]));
+      const changes = drafts.map(d => {
+        const was = old.get(d.id);
+        const name = JSON.parse(d.doc || '{}').name;
+        return { id:d.id, name:name?.['zh-CN'] || name?.ja || d.id, deleted:!!d.deleted,
+          before:was && [was.price,was.status,!!was.visible], after:[d.price,d.status,!!d.visible] };
+      });
+      return reply(200, '请核对本次发布', {review, changes});
+    }
+    if (options.review !== review) return reply(409, '核对后内容又有变化，请重新核对再发布', {code:'REVIEW_CHANGED'});
+  }
   files['src/data/release.json'] = JSON.stringify({ id: task.id, hashes },null,2)+'\n';
 
   // 读取后若其他任务已确认，旧候选不能再次覆盖新版本。
   const claimed = await db.prepare(`INSERT INTO settings(key,value)
     SELECT 'release.pending',? WHERE (SELECT value FROM settings WHERE key='last_published') IS ?
+      AND (SELECT count(*) FROM dishes_draft)=json_array_length(?1,'$.drafts')
+      AND NOT EXISTS (SELECT 1 FROM json_each(?1,'$.drafts') j
+        LEFT JOIN dishes_draft d ON d.id=json_extract(j.value,'$.id')
+        WHERE d.updated_at IS NOT json_extract(j.value,'$.updated_at')
+           OR d.deleted IS NOT json_extract(j.value,'$.deleted'))
     ON CONFLICT(key) DO UPDATE SET value=excluded.value WHERE json_extract(settings.value,'$.id')=?`)
     .bind(payload, previous[0]?.value ?? null, active?.id ?? '').run();
   if (!claimed.meta.changes) return busy();

@@ -97,7 +97,7 @@ const NEW_PRICES = {
   'goma-dango': 850,
   'custard-man': 850,
   // 茶宴 / コース / 飲品：按店方确认"无变化"，保持原价
-  'tea-party-premium': 1950,
+  'tea-party-premium': 2200,
   'wa-course': 4200,
   'shin-course': 5200,
   'hana-course': 6200

@@ -4,22 +4,23 @@
 :root {
   --topbar-h: 64px;
   /* ---- 纸 ---- */
-  --paper-50: #FBFAF7;
-  --paper-100: #F7F5F0;
-  --paper-200: #F3EFEA;
-  --paper-300: #EDE8E1;
-  --paper-400: #E4DED4;
+  --paper-50: #fffaf0;
+  --paper-100: #f6eddb;
+  --paper-200: #f0e5cf;
+  --paper-300: #e9dac1;
+  --paper-400: #dfceb1;
+  --hills: url('/brand/tea-hills.svg');
 
   /* ---- 墨 ---- */
   --ink-900: #1C1C1B;
   --ink-800: #2A2A28;
   --ink-700: #575550;
-  --ink-500: #8C8881;
+  --ink-500: #706455;
   --ink-300: #B6B2A9;
 
   /* ---- 线 ---- */
-  --line: #E5E1D8;
-  --line-strong: #D8D3C8;
+  --line: #e0d2bc;
+  --line-strong: #cbb898;
 
   /* ---- 水墨等高线 ---- */
   --contour-1: #C7C2B4;

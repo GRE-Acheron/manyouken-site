@@ -42,6 +42,8 @@ const {
 
 const name = dishLabel(dish, lang);
 const desc = dish.desc?.[lang] ?? '';
+const yumCha = dish.id === 'tea-party-premium';
+const details = yumCha ? dish.ingredients?.[lang] : '';
 const count = dishCount(dish, lang);
 const st = statusKey(dish);
 const note = availabilityNote(dish, lang);
@@ -53,8 +55,10 @@ const currency = lang === 'ja' ? '円' : '¥';
 ---
 
 <li
+  data-show-desc={showDesc ? 'yes' : 'no'}
   class:list={[
     'dish-card',
+    yumCha && 'dish-card--yumcha',
     interactive && 'dish-card--interactive',
     withImg && 'dish-card--media',
     dense && 'dish-card--dense',
@@ -97,6 +101,7 @@ const currency = lang === 'ja' ? '円' : '¥';
     {st && <p class="badge badge--status">{t(lang, st)}{note ? `（${note}）` : ''}</p>}
 
     {showDesc && desc && <p class="dish-card__desc">{desc}</p>}
+    {showDesc && details && <p class="yumcha-details">{details}</p>}
 
     
   </div>
@@ -130,6 +135,26 @@ const currency = lang === 'ja' ? '円' : '¥';
 
   .dish-card--media {
     padding-top: 0;
+  }
+
+  .dish-card--yumcha {
+    grid-column: 1 / -1;
+  }
+  .dish-card--yumcha .dish-card__media--empty {
+    aspect-ratio: auto;
+    height: 5rem;
+  }
+  .dish-card--yumcha :global(.dish-card__desc) {
+    display: block;
+    overflow: visible;
+  }
+  .yumcha-details {
+    white-space: pre-line;
+    line-height: 1.85;
+    font-size: 0.95rem;
+    border-top: 1px solid var(--line);
+    margin: 0.4rem 0 0;
+    padding-top: 0.8rem;
   }
 
   .dish-card__media {
@@ -200,7 +225,7 @@ const currency = lang === 'ja' ? '円' : '¥';
     color: var(--ink-900);
   }
 
-  .dish-card__count {
+  .dish-card__name :global(.dish-card__count) {
     display: inline-block;
     margin-left: 0.3em;
     font-family: var(--font-sans);
@@ -228,7 +253,7 @@ const currency = lang === 'ja' ? '円' : '¥';
     color: var(--ink-700);
   }
 
-  .dish-card__desc {
+  .dish-card__body :global(.dish-card__desc) {
     margin: 0;
     font-size: 0.86rem;
     line-height: 1.85;
@@ -246,7 +271,7 @@ const currency = lang === 'ja' ? '円' : '¥';
     color: var(--ink-500);
   }
 
-  .dish-card .badge--status {
+  .dish-card :global(.badge--status) {
     align-self: flex-start;
     margin: 0;
   }
@@ -284,6 +309,16 @@ const currency = lang === 'ja' ? '円' : '¥';
 
   /* スマホ縦：1 枚だけ・文字を大きく */
   @media (max-width: 719px) {
+    .dish-card__media {
+      aspect-ratio: 4 / 3;
+      max-height: 20rem;
+    }
+
+    .dish-card__media--empty {
+      aspect-ratio: auto;
+      height: 6rem;
+    }
+
     .dish-card__body {
       padding: 1.15rem 1.1rem 1.3rem;
       gap: 0.55rem;
@@ -298,7 +333,7 @@ const currency = lang === 'ja' ? '円' : '¥';
       font-size: 1.18rem;
     }
 
-    .dish-card__desc {
+    .dish-card__body :global(.dish-card__desc) {
       font-size: 0.94rem;
       -webkit-line-clamp: 4;
     }

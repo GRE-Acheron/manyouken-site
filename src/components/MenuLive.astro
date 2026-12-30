@@ -10,84 +10,15 @@ interface Props {
   lang: string;
 }
 
+import { existsSync, readFileSync } from 'node:fs';
 const { lang } = Astro.props;
+const manifest = 'src/data/release.json';
+const releaseId = existsSync(manifest) ? JSON.parse(readFileSync(manifest,'utf8')).id : '';
 ---
 
-<script is:inline define:vars={{ lang }}>
-  (async () => {
-    try {
-      const res = await fetch(`/api/public/menu?lang=${encodeURIComponent(lang)}`, {
-        headers: { accept: 'application/json' },
-      });
-      if (!res.ok) return;
-      const data = await res.json();
-      const byId = new Map((data.items ?? []).map((it) => [it.id, it]));
-      if (!byId.size) return;
-
-      const yen = (n) => Number(n).toLocaleString('ja-JP');
-
-      const paint = (card, it) => {
-        // 菜名与数量：只在接口给到「非空字符串」时覆盖，绝不写入对象
-        const nameEl = card.querySelector('.dish-card__name span, .dish-card__name');
-        if (nameEl && typeof it.name === 'string' && it.name.trim()) {
-          const textNode = Array.from(nameEl.childNodes).find((n) => n.nodeType === 3 && n.textContent.trim());
-          if (textNode) textNode.textContent = it.name;
-          else nameEl.textContent = it.name;
-        }
-        const countEl = card.querySelector('.dish-card__count');
-        if (countEl && typeof it.countText === 'string') {
-          if (it.countText) countEl.textContent = it.countText;
-          else countEl.remove();
-        }
-        // 价格
-        const priceEl = card.querySelector('.dish-card__price');
-        if (priceEl && Number.isFinite(it.price)) {
-          if (lang === 'ja') {
-            priceEl.innerHTML = `${yen(it.price)}<span class="dish-card__unit">円</span>`;
-          } else {
-            priceEl.innerHTML = `<span class="dish-card__unit">¥</span>${yen(it.price)}`;
-          }
-        }
-
-        // 售罄 / 时段外
-        let badge = card.querySelector('.badge--status');
-        const label = it.statusLabel;
-        if (label) {
-          if (!badge) {
-            badge = document.createElement('p');
-            badge.className = 'badge badge--status';
-            const anchor = card.querySelector('.dish-card__desc');
-            const body = card.querySelector('.dish-card__body');
-            if (body) body.insertBefore(badge, anchor ?? null);
-          }
-          badge.textContent = label;
-        } else if (badge) {
-          badge.remove();
-        }
-
-        // 说明
-        const descEl = card.querySelector('.dish-card__desc');
-        if (descEl && typeof it.desc === 'string') {
-          if (it.desc) descEl.textContent = it.desc;
-          else descEl.remove();
-        }
-
-        // 照片（只在两边都有 src 时替换，避免布局跳动）
-        const img = card.querySelector('.dish-card__media img');
-        if (img && it.src && img.getAttribute('src') !== it.src) {
-          img.setAttribute('src', it.src);
-        }
-      };
-
-      document.querySelectorAll('.dish-card').forEach((card) => {
-        const hit = card.querySelector('[data-dish-id]');
-        const id = hit?.getAttribute('data-dish-id');
-        if (!id) return;
-        const it = byId.get(id);
-        if (it) paint(card, it);
-      });
-    } catch {
-      /* 网络抖动、接口未就绪 —— 保持构建时的内容 */
-    }
-  })();
+<span hidden data-menu-live={lang} data-menu-release={releaseId}></span>
+<script>
+  import { refreshMenu } from '../lib/menu-live.js';
+  const lang = document.querySelector('[data-menu-live]')?.getAttribute('data-menu-live');
+  if (lang) void refreshMenu(lang);
 </script>

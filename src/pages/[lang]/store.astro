@@ -1,4 +1,5 @@
 ---
+import guest from '../../data/guest-info.json';
 import Base from '../../layouts/Base.astro';
 import ContourField from '../../components/ContourField.astro';
 import { LANGUAGES, t, metaOf, href, type Lang } from '../../lib/i18n';
@@ -37,17 +38,11 @@ const enabledServices = SERVICES.items.filter((s) => s.enabled);
   <div class="container store-body">
     {/* 地図：そのまま拡大縮小できる埋め込み＋外部マップへの導線 */}
     <section class="map" aria-label={t(lang, 'store.map_label')}>
-      <div class="map__frame">
-        <iframe
-          src={mapEmbed}
-          title={`${t(lang, 'brand.name')} — ${t(lang, 'store.map_label')}`}
-          loading="lazy"
-          referrerpolicy="no-referrer-when-downgrade"
-          allowfullscreen
-        ></iframe>
-      </div>
+      <a class="map__door" href={mapUrl} target="_blank" rel="noopener noreferrer" aria-label={t(lang, 'store.map_open')}>
+        <img src="/images/place/facade.jpg" width="1280" height="1280" alt="" fetchpriority="high" />
+      </a>
       <div class="map__bar">
-        <p class="map__cap">{address}</p>
+        <a class="panel__phone" href={`tel:${STORE.tel}`}>{STORE.telDisplay}</a>
         <a class="btn btn--leaf btn--sm" href={mapUrl} target="_blank" rel="noopener noreferrer">
           {t(lang, 'store.map_open')}
           <span aria-hidden="true">↗</span>
@@ -59,6 +54,13 @@ const enabledServices = SERVICES.items.filter((s) => s.enabled);
       <section class="panel">
         <h2 class="panel__title">{t(lang, 'store.access')}</h2>
         <p class="panel__body" set:html={access} />
+        <details class="map__details">
+          <summary>{t(lang, 'store.map_label')}</summary>
+          <div class="map__frame">
+            <iframe src={mapEmbed} title={t(lang, 'store.map_label')} loading="lazy"
+              referrerpolicy="no-referrer" allowfullscreen></iframe>
+          </div>
+        </details>
       </section>
 
       <section class="panel">
@@ -74,7 +76,7 @@ const enabledServices = SERVICES.items.filter((s) => s.enabled);
           </div>
           <div>
             <dt>{t(lang, 'store.closed')}</dt>
-            <dd>{t(lang, 'store.closed_tuesday')}</dd>
+            <dd>{guest[lang].closed}</dd>
           </div>
         </dl>
         <p class="panel__note">{t(lang, 'store.last_order')}</p>
@@ -100,7 +102,8 @@ const enabledServices = SERVICES.items.filter((s) => s.enabled);
           <a href={`tel:${STORE.tel}`}>{STORE.telDisplay}</a>
         </p>
         <p class="panel__note">{t(lang, 'store.takeout')}</p>
-        <p class="panel__note">{t(lang, 'store.reservation_note')}</p>
+        <p class="panel__note">{guest[lang].reserve}</p>
+        <a class="btn btn--leaf btn--sm" href={STORE.links.reservation} target="_blank" rel="noopener noreferrer">{guest[lang].book} ↗</a>
       </section>
 
       <figure class="panel panel--photo">
@@ -132,12 +135,13 @@ const enabledServices = SERVICES.items.filter((s) => s.enabled);
 <style>
   .store-head {
     position: relative;
-    padding: clamp(3.2rem, 9vh, 6rem) 0 clamp(1.6rem, 3vh, 2.4rem);
+    padding: clamp(1.6rem, 5vh, 4rem) 0 1.35rem;
     overflow: hidden;
   }
 
-  .store-head__contour {
+  .store-head :global(.store-head__contour) {
     position: absolute;
+    pointer-events: none;
     inset: auto 0 -10% 0;
     opacity: 0.45;
   }
@@ -169,6 +173,24 @@ const enabledServices = SERVICES.items.filter((s) => s.enabled);
     margin-bottom: clamp(2rem, 4vh, 3rem);
   }
 
+  .map__door {
+    display: block;
+    overflow: hidden;
+    border-radius: 3px;
+  }
+  .map__door img {
+    display: block;
+    width: 100%;
+    height: clamp(13rem, 55vw, 27rem);
+    object-fit: cover;
+    object-position: 50% 31%;
+  }
+  .map__details summary, .panel__phone {
+    cursor: pointer;
+    padding-block: 0.7rem;
+    color: var(--tea-700);
+  }
+  .panel__phone { display: inline-block; }
   .map__frame {
     position: relative;
     border: 1px solid var(--line);
@@ -191,18 +213,9 @@ const enabledServices = SERVICES.items.filter((s) => s.enabled);
     flex-wrap: wrap;
     align-items: center;
     gap: 0.8rem 1.4rem;
-    padding-top: 0.9rem;
-    border-top: 1px solid var(--line);
     margin-top: 0.9rem;
   }
 
-  .map__cap {
-    margin: 0;
-    font-size: 0.88rem;
-    color: var(--ink-700);
-  }
-
-  .map__cap + .btn,
   .map__bar .btn {
     margin-left: auto;
   }

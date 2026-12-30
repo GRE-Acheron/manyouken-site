@@ -1,4 +1,5 @@
 ---
+import guest from '../../../../data/guest-info.json';
 /**
  * お品書き（分類ごとの内嵌ページ）
  * 上の分類タブで切り替え、節の中の子分類は貼りついたまま。
@@ -25,6 +26,10 @@ export function getStaticPaths() {
 const { lang, catId } = Astro.props as { lang: Lang; catId: string };
 const cat = MENU_CATEGORIES.find((c) => c.id === catId)!;
 const cats = MENU_CATEGORIES.filter((c) => c.visible !== false);
+const notes: Record<string, string> = guest[lang].categoryNotes;
+const yumCha = catId === 'set' && cats.some(c => c.id === 'tea-party')
+  ? dishesByCat('tea-party').find(d => d.id === 'tea-party-premium') : undefined;
+const categoryNote = catId === 'set' ? guest[lang].lunch : notes[catId] ?? tx(cat.note, lang);
 const subs = cat.subs ?? [];
 const items = dishesByCat(catId);
 const route = `/menu/${catId}`;
@@ -48,7 +53,12 @@ const seo = pageMeta({
         <span aria-current="page">{tx(cat.name, lang)}</span>
       </nav>
       <h1 class="cat-head__title">{tx(cat.name, lang)}</h1>
-      {cat.note && <p class="cat-head__note">{tx(cat.note, lang)}</p>}
+      {categoryNote && <p class="cat-head__note">{categoryNote}</p>}
+      {yumCha && (
+        <a class="lunch-link" href={href(lang, '/menu/tea-party')}>
+          {tx(yumCha.name, lang)} <span aria-hidden="true">→</span>
+        </a>
+      )}
       <p class="cat-head__meta micro">
         <span>{t(lang, 'common.menu_count', { n: countOfCat(catId) })}</span>
       </p>
@@ -164,6 +174,15 @@ const seo = pageMeta({
     margin: 0 0 0.8rem;
     font-size: var(--fs-small);
     color: var(--ink-500);
+  }
+
+  .lunch-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    gap: 0.6rem;
+    color: var(--tea-700);
+    text-underline-offset: 0.3em;
   }
 
   .cat-head__meta {

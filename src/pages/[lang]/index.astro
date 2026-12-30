@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import guest from '../../data/guest-info.json';
 import Logo from '../../components/Logo.astro';
 import ContourField from '../../components/ContourField.astro';
 import LeafMark from '../../components/LeafMark.astro';
@@ -10,7 +11,6 @@ import {
   STORE,
   SERVICES,
   visibleDishes,
-  dishesByCat,
   dishesBySub,
   signatureDishes,
 } from '../../lib/menu';
@@ -23,7 +23,7 @@ const { lang } = Astro.props as { lang: Lang };
 const m = metaOf(lang);
 const home = `/${m.path}/`;
 
-const teaParty = dishesByCat('tea-party');
+
 const picks = signatureDishes(3);
 const enabledServices = SERVICES.items.filter((s) => s.enabled);
 const address = STORE.address[lang] ?? STORE.address.ja;
@@ -37,12 +37,10 @@ const scenes = [
 ];
 ---
 
-<Base lang={lang} route="/" title={t(lang, 'seo.home_title')} description={t(lang, 'seo.home_desc')}>
+<Base lang={lang} route="/" title={t(lang, 'seo.home_title')}>
   {/* ============ HERO ============ */}
   <section class="hero" id="top">
-    <div class="hero__art" aria-hidden="true">
-      <ContourField variant="hero" />
-    </div>
+    <div class="hero__art" aria-hidden="true"></div>
     <h1 class="visually-hidden">{t(lang, 'seo.home_title')}</h1>
 
     <div class="container hero__inner">
@@ -52,7 +50,9 @@ const scenes = [
         <Logo lang={lang} href={home} variant="hero" />
       </div>
 
-      <p class="hero__slogan">{t(lang, 'brand.slogan')}</p>
+      <p class="hero__slogan">{lang === 'ja'
+        ? t(lang, 'brand.slogan').split(/(?<=、)/).map(part => <span>{part}</span>)
+        : t(lang, 'brand.slogan')}</p>
       <p class="hero__sub">{t(lang, 'hero.subtitle')}</p>
 
       <div class="hero__cta">
@@ -60,12 +60,12 @@ const scenes = [
           {t(lang, 'hero.cta_menu')}
           <span aria-hidden="true">→</span>
         </a>
+        <a class="hero__book" href={STORE.links.reservation} target="_blank" rel="noopener noreferrer">
+          {guest[lang].book} <span aria-hidden="true">↗</span>
+        </a>
       </div>
 
-      <p class="hero__badge">
-        <span class="hero__badge-dot" aria-hidden="true" />
-        {t(lang, 'hero.lunch_badge')}
-      </p>
+
     </div>
 
     <a class="hero__scroll" href="#philosophy" aria-label={t(lang, 'hero.scroll')}>
@@ -171,7 +171,8 @@ const scenes = [
             <dd>
               {t(lang, 'store.day_weekday')} {STORE.hours.weekday.open}–{STORE.hours.weekday.close}<br />
               {t(lang, 'store.day_weekend')} {STORE.hours.weekend.open}–{STORE.hours.weekend.close}<br />
-              <span class="store__muted">{t(lang, 'store.last_order')}</span>
+              <span class="store__muted">{t(lang, 'store.last_order')}</span><br />
+              {guest[lang].closed}
             </dd>
           </div>
           <div>
@@ -181,6 +182,7 @@ const scenes = [
         </dl>
         <div class="store__cta">
           <a class="btn btn--ink" href={href(lang, '/store')}>{t(lang, 'common.learn_more')}</a>
+          <a class="btn btn--leaf" href={STORE.links.reservation} target="_blank" rel="noopener noreferrer">{guest[lang].book} ↗</a>
           <a class="btn btn--ghost" href={`tel:${STORE.tel}`}>{STORE.telDisplay}</a>
         </div>
       </div>
@@ -201,29 +203,38 @@ const scenes = [
   /* ================= HERO ================= */
   .hero {
     position: relative;
-    min-height: 100dvh;
+    min-height: calc(100svh - var(--topbar-h));
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     align-items: center;
     padding: clamp(3.5rem, 10vh, 6rem) 0 clamp(6rem, 14vh, 9rem);
     overflow: hidden;
-    background:
-      radial-gradient(118% 74% at 50% 42%, rgba(247, 245, 240, 0.92), rgba(247, 245, 240, 0.64) 40%, rgba(247, 245, 240, 0.3) 62%, rgba(247, 245, 240, 0) 82%),
-      var(--paper-100);
+    background: radial-gradient(ellipse at 50% 46%, rgba(255,251,242,.72), transparent 72%);
   }
 
   .hero__art {
     position: absolute;
     inset: 0;
-    opacity: 1;
     pointer-events: none;
+    --band: clamp(220px, 32svh, 390px);
+    mask-image: radial-gradient(ellipse 56% 50% at 50% 49%, transparent 16%, #000 100%);
   }
 
-  .hero__art :global(svg) {
-    width: 100%;
-    height: 100%;
-    min-height: 60vh;
+  .hero__art::before, .hero__art::after {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    height: var(--band);
+    background: var(--hills) center bottom / auto 100% repeat-x;
   }
+
+  .hero__art::before {
+    top: 0;
+    transform: rotate(180deg);
+    opacity: 0.72;
+  }
+
+  .hero__art::after { bottom: 0; opacity: 0.91; }
 
   .hero__inner {
     position: relative;
@@ -244,6 +255,7 @@ const scenes = [
   }
 
   .hero__slogan {
+    text-wrap: balance;
     margin: 0 0 0.5rem;
     max-width: min(100%, 40rem);
     font-family: var(--font-serif);
@@ -261,8 +273,11 @@ const scenes = [
     color: var(--ink-700);
   }
 
+  .hero__slogan span { display: inline-block; }
+
   .hero__cta {
     display: flex;
+    flex-direction: column;
     flex-wrap: wrap;
     justify-content: center;
     max-width: 100%;
@@ -276,24 +291,23 @@ const scenes = [
     letter-spacing: 0.12em;
   }
 
-  .hero__badge {
+  .hero__book {
     display: inline-flex;
     align-items: center;
-    gap: 0.5rem;
-    margin: 1.6rem 0 0;
-    padding: 0.45rem 0.85rem;
-    border: 1px solid var(--line-strong);
-    background: var(--paper-50);
-    font-size: 0.78rem;
-    letter-spacing: 0.08em;
-    color: var(--ink-700);
+    gap: 0.45em;
+    min-height: 44px;
+    font-size: 0.91rem;
+    color: var(--tea-700);
+    text-underline-offset: 0.35em;
   }
 
-  .hero__badge-dot {
-    width: 5px;
-    height: 5px;
-    border-radius: 50%;
-    background: var(--leaf-500);
+  @media (max-width: 719px) {
+    .hero { padding: 2rem 0 5.5rem; }
+    .hero__eyebrow { margin-bottom: 0.6rem; }
+    .hero__lockup { margin-bottom: 0.8rem; }
+    .hero__sub { margin-bottom: 1rem; }
+    .hero__cta { gap: 0.25rem; }
+    .hero__cta-main { padding: 0.85rem 1.7rem; }
   }
 
   .hero__scroll {
@@ -741,7 +755,7 @@ const scenes = [
     background: var(--paper-100);
     text-decoration: none;
     overflow: hidden;
-    min-height: 16rem;
+    width: 100%;
     aspect-ratio: 4 / 3;
   }
 
@@ -771,7 +785,7 @@ const scenes = [
 
   @media (max-width: 900px) {
     .store {
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
     }
   }
 </style>

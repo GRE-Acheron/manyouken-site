@@ -1,0 +1,4 @@
+static/
+wrangler.jsonc
+.wrangler/
+bundle.mjs
