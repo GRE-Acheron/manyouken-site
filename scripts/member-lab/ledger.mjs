@@ -1,5 +1,6 @@
-import {randomBytes} from 'node:crypto';
+import {randomBytes,createHash} from 'node:crypto';
 
+const digest=s=>createHash('sha256').update(s).digest('hex');
 const token = () => randomBytes(24).toString('hex');
 const valid = (yes,message) => { if (!yes) throw new Error(message); };
 const text = (value,max=64) => {
@@ -46,13 +47,13 @@ export function createBook(db){
   function summary(id){
     const a=one(`SELECT a.id,a.name,a.kana,a.contact,a.note,a.rev,a.created,
       coalesce(t.balance,0) balance,coalesce(t.spent,0) spent,coalesce(t.visits,0) visits,
-      p.kind,p.serial,p.uid FROM accounts a LEFT JOIN totals t ON t.member=a.id
-      LEFT JOIN plastic p ON p.member=a.id AND p.active=1 WHERE a.id=?`,id);
+      p.kind,p.serial,p.uid FROM accounts a LEFT JOIN totals t ON t.member=a.id AND t.member=?
+      LEFT JOIN plastic p ON p.member=a.id AND p.active=1 WHERE a.id=?`,id,id);
     valid(a,'会员不存在');
     return a;
   }
   const reversible=id=>one(`SELECT * FROM ledger WHERE member=? AND reversal IS NULL
-    AND id NOT IN (SELECT reversal FROM ledger WHERE reversal IS NOT NULL) ORDER BY id DESC LIMIT 1`,id);
+    AND NOT EXISTS (SELECT 1 FROM ledger r WHERE r.reversal=ledger.id) ORDER BY id DESC LIMIT 1`,id);
   function detail(id){
     const a=summary(id);
     a.history=all('SELECT * FROM ledger WHERE member=? ORDER BY id DESC LIMIT 30',id);
@@ -69,11 +70,39 @@ export function createBook(db){
       return row?[summary(row.id)]:[];
     }
     const card=one(`SELECT member AS id FROM plastic WHERE active=1 AND uid=?`,q.toUpperCase());
-    if(card)return [summary(card.id)];
+    if(card){
+      const matches=[summary(card.id)];
+      const id=Number(q);
+      if(/^\d+$/.test(q)&&Number.isSafeInteger(id)&&id!==card.id&&one('SELECT id FROM accounts WHERE id=?',id))matches.push(summary(id));
+      return matches;
+    }
     if(/^WYX-/i.test(q)||one('SELECT uid FROM plastic WHERE uid=?',q.toUpperCase()))return [];
-    const id=/^\d+$/.test(q)?Number(q):-1;
-    return all(`SELECT id,name,kana FROM accounts WHERE id=? OR instr(lower(name),lower(?)) OR instr(lower(kana),lower(?))
-      ORDER BY id=? DESC,id DESC LIMIT 25`,id,q,q,id).map(x=>summary(x.id));
+    if(/^\d+$/.test(q)){
+      const number=Number(q);
+      return Number.isSafeInteger(number)&&one('SELECT id FROM accounts WHERE id=?',number)?[summary(number)]:[];
+    }
+    return all(`SELECT a.id,a.name,a.kana,
+      coalesce((SELECT sum(units) FROM ledger WHERE member=a.id),0) AS balance
+      FROM accounts a WHERE instr(lower(a.name),lower(?)) OR instr(lower(a.kana),lower(?))
+      ORDER BY a.id DESC LIMIT 25`,q,q);
+  }
+  function lookup(code){
+    valid(typeof code==='string'&&/^(MYK-[a-f0-9]{24}|WYX-T1-[A-F0-9]{32})$/.test(code),'请扫描会员码');
+    const match=code.startsWith('MYK-')?one('SELECT id FROM accounts WHERE code=?',code):
+      one('SELECT member AS id FROM plastic WHERE active=1 AND uid=?',code);
+    return match?detail(match.id):null;
+  }
+  // Resolve in the same write transaction as saves. A delayed POST must not
+  // commit after the cashier has been told the operation did not go through.
+  function resolve(request){
+    valid(typeof request==='string'&&/^[\w-]{16,64}$/.test(request),'无效的操作编号');
+    return transaction(()=>{
+      const row=one('SELECT body,member FROM requests WHERE id=?',request);
+      if(!row)run('INSERT INTO requests VALUES(?,?,0)',request,'cancelled');
+      if(!row?.member)return {committed:false};
+      const {op,paid,qty,units,gift}=JSON.parse(row.body);
+      return {committed:true,id:row.member,op,paid,qty,units,gift};
+    });
   }
   function apply(data){
     return transaction(()=>{
@@ -82,6 +111,7 @@ export function createBook(db){
       const old=one('SELECT * FROM requests WHERE id=?',request);
       const body=JSON.stringify(data);
       if(old){
+        valid(old.member,'操作已取消，请核对后重新提交');
         valid(old.body===body,'同一笔操作内容有变，请刷新');
         return {...detail(old.member),replayed:true};
       }
@@ -141,21 +171,31 @@ export function createBook(db){
       return detail(id);
     });
   }
-  function claim(key){
+  function claim(key,proof){
+    valid(typeof key==='string'&&/^[a-f0-9]{48}$/.test(key),'invalid');
+    valid(proof===undefined||typeof proof==='string'&&/^[a-f0-9-]{36}$/.test(proof),'invalid');
     return transaction(()=>{
+      const retry=proof&&'claim:'+digest(key+':'+proof);
+      if(retry){
+        const previous=one('SELECT r.body,a.guest,a.expiry FROM requests r JOIN accounts a ON a.id=r.member WHERE r.id=?',retry);
+        if(previous){
+          valid(previous.guest&&previous.expiry>Date.now()&&digest(previous.guest)===previous.body,'invalid');
+          return previous.guest;
+        }
+      }
       const guest=token();
-      const row=one('UPDATE accounts SET claim=NULL,expiry=NULL,guest=?,code=?,rev=rev+1 WHERE claim=? AND expiry>? RETURNING id',
+      const row=one('UPDATE accounts SET claim=NULL,guest=?,code=?,rev=rev+1 WHERE claim=? AND expiry>? RETURNING id',
         guest,'MYK-'+token().slice(0,24),key,Date.now());
       valid(row,'invalid');
+      if(retry)run('INSERT INTO requests VALUES(?,?,?)',retry,digest(guest),row.id);
       return guest;
     });
   }
   function view(key){
-    const a=one(`SELECT a.id,a.name,a.code,coalesce(t.balance,0) balance FROM accounts a
-      LEFT JOIN totals t ON t.member=a.id WHERE guest=?`,key);
+    const a=one(`SELECT a.id,a.name,a.code,coalesce((SELECT sum(units) FROM ledger WHERE member=a.id),0) balance FROM accounts a WHERE guest=?`,key);
     valid(a,'invalid');
     a.history=all('SELECT kind,units,at FROM ledger WHERE member=? ORDER BY id DESC LIMIT 20',a.id);
     return a;
   }
-  return {apply,claim,view,search,detail,close:()=>db.close()};
+  return {apply,claim,view,search,detail,resolve,lookup,close:()=>db.close()};
 }

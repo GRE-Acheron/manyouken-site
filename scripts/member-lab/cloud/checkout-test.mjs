@@ -1,0 +1,94 @@
+import assert from 'node:assert/strict';
+import puppeteer from 'puppeteer-core';
+import {origin,login,post,name} from './client.mjs';
+import {randomUUID} from 'node:crypto';
+assert.equal(name,'manyouken-member-qa-c183a','Run with --smoke for QA only');
+const t=await login('smoke1'),second=await login('smoke1');
+const unique='Test '+randomUUID().slice(0,8);
+const browser=await puppeteer.launch({executablePath:process.env.CHROME_PATH??'C:/Program Files/Google/Chrome/Application/chrome.exe'});
+try{
+ const p=await browser.newPage();
+ p.setDefaultTimeout(9000);
+ const errors=[];
+ p.on('pageerror',e=>errors.push(e.message));
+ await p.setViewport({width:320,height:720});
+ const click=async s=>{await p.waitForSelector(s,{visible:true});await p.click(s)};
+ const wait=text=>p.waitForFunction(text=>document.body.innerText.includes(text),{},text);
+ const input=(sel,value)=>p.$eval(sel,(e,v)=>{e.value=v;e.dispatchEvent(new Event('input',{bubbles:true}))},value);
+ let mode='delivered',lost=0,late;
+ await p.setRequestInterception(true);
+ p.on('request',async r=>{
+   if(mode&&r.url()===origin+'/save'){
+     lost++;
+     const data=JSON.parse(r.postData());
+     if(mode==='delivered')await post('save',data,t);
+     else late=data;
+     return r.abort('failed');
+   }
+   return r.continue();
+ });
+ await p.goto(origin+'/#staff='+t);
+ await click('#create');await input('[name=name]',unique);await input('#paid','7000');
+ await click('[data-op=open] button');await wait('上一笔结果未确认');
+ assert.equal(lost,2);
+ await p.reload();
+ await click('dialog button');await wait('已保存，请勿重复录入');await click('dialog button');
+ await wait(unique);
+ const matches=await post('find',{q:unique},t);
+ assert.equal(matches.length,1);
+ const id=matches[0].id;
+ const read=()=>post('member',{id},t);
+ const a=await read();
+ assert.equal(a.spent,7000);assert.equal(a.visits,1);
+ console.log('Two lost replies and reload: one account and one payment');
+ mode='offline';
+ await input('#amount','2300');await click('[data-op=earn] button');
+ await wait('上一笔结果未确认');
+ await click('dialog button');await wait('未保存');await click('dialog button');
+ await assert.rejects(post('save',late,t),/400/);
+ mode=null;
+ assert.equal(await p.$eval('#amount',e=>e.value),'2300');
+ await click('[data-op=earn] button');await wait('已记录');
+ assert.equal((await read()).spent,9300);
+ let warned=false;
+ p.once('dialog',async d=>{warned=d.message().includes('同样的金额');await d.dismiss()});
+ await input('#amount','2300');await click('[data-op=earn] button');
+ assert(warned);assert.equal((await read()).visits,2);
+ console.log('Offline, late arrival, re-entry and duplicate amount warning OK');
+ const guest=await (await browser.createBrowserContext()).newPage();
+ guest.setDefaultTimeout(9000);
+ await guest.setRequestInterception(true);
+ let dropped=0;
+ guest.on('request',async r=>{
+   if(r.url()===origin+'/claim'&&dropped++===0){
+     await post('claim',JSON.parse(r.postData()));
+     return r.abort('failed');
+   }
+   return r.continue();
+ });
+ await guest.goto(origin+'/#claim='+a.claim);
+ await guest.waitForSelector('#claim');await guest.click('#claim');
+ await guest.waitForSelector('.card');
+ assert.equal(dropped,2);
+ await assert.rejects(post('claim',{key:a.claim,proof:randomUUID()}),/400/);
+ const key=new URL(guest.url()).hash.slice(6);
+ const {code}=await post('card',{key});
+ const before=await read();
+ const spend=token=>post('save',{id,op:'use',qty:1,request:randomUUID(),rev:before.rev},token);
+ const results=await Promise.allSettled([spend(t),spend(second)]);
+ assert.equal(results.filter(x=>x.status==='fulfilled').length,1);
+ const used=await read();
+ assert.equal(used.balance,2300);assert.equal(used.spent,9300);
+ const undo={op:'undo',id,target:used.undo,rev:used.rev,request:randomUUID()};
+ await post('save',undo,t);await post('save',undo,t);
+ const restored=await read();
+ assert.equal(restored.balance,9300);assert.equal(restored.visits,2);
+ const issued=await post('save',{op:'reissue',id,rev:restored.rev,request:randomUUID()},second);
+ await assert.rejects(post('card',{key}),/400/);
+ assert.equal(await post('lookup',{code},t),null);
+ const replacement=await post('claim',{key:issued.claim,proof:randomUUID()});
+ assert.equal((await post('card',replacement)).balance,9300);
+ await assert.rejects(post('resolve',{request:undo.request}),/403/);
+ assert.deepEqual(errors,[]);
+ console.log('Claim lost reply, competing redemptions, undo, device replacement and stale QR OK');
+}finally{await browser.close()}

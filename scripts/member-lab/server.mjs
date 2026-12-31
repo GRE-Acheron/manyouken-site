@@ -38,16 +38,17 @@ export async function serve(file,port=0){
       for await(const part of req){size+=part.length;if(size>8192)return send(413,{});parts.push(part);}
       const data=JSON.parse(Buffer.concat(parts).toString());
       const qr=value=>QRCode.toDataURL(value,{margin:2,width:240,errorCorrectionLevel:'M'});
-      if(path==='/claim')return send(200,{key:book.claim(data.key)});
+      if(path==='/claim')return send(200,{key:book.claim(data.key,data.proof)});
       if(path==='/card'){
         const a=book.view(data.key);
         return send(200,{...a,qr:await qr(a.code)});
       }
       if(req.headers.authorization!=='Bearer '+staff)return send(403,{error:'请从启动窗口重新进入收银台'});
+      if(path==='/resolve')return send(200,book.resolve(data.request));
       if(path==='/find')return send(200,book.search(data.q));
-      if(path!=='/save'&&path!=='/member')return send(404,{});
-      const a=path==='/member'?book.detail(data.id):book.apply(data);
-      if(a.claim)a.qr=await qr(origin+'/#claim='+a.claim);
+      if(path!=='/lookup'&&path!=='/save'&&path!=='/member')return send(404,{});
+      const a=path==='/lookup'?book.lookup(data.code):path==='/member'?book.detail(data.id):book.apply(data);
+      if(a?.claim)a.qr=await qr(origin+'/#claim='+a.claim);
       return send(200,a);
     }catch(e){
       const msg=e.message==='invalid'||/[\u4e00-\u9fff]/.test(e.message)?e.message:'请重试或重新打开本机试用版';

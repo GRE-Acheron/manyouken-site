@@ -123,3 +123,40 @@ test('retired cards never fall back to matching a name and other card environmen
   assert.equal(b.search(uid).length,0);
   assert.throws(()=>act(lost,'bind',{kind:'standard',uid}));
 });
+
+test('uncertain save can be resolved after reload and a late write cannot slip through',t=>{
+  const {b}=setup(t);
+  const req={request:randomUUID(),op:'open',paid:8100,name:'QA',contact:'hidden'};
+  const a=b.apply(req);
+  const receipt=b.resolve(req.request);
+  assert.equal(receipt.committed,true);
+  assert.equal(receipt.id,a.id);
+  assert.equal(receipt.paid,8100);
+  assert.ok(!('contact' in receipt));
+  const late={request:randomUUID(),op:'earn',id:a.id,rev:a.rev,paid:500};
+  assert.deepEqual(b.resolve(late.request),{committed:false});
+  assert.throws(()=>b.apply(late),/取消/);
+  assert.equal(b.detail(a.id).spent,8100);
+  assert.equal(b.detail(a.id).visits,1);
+});
+test('only the claiming tab can recover a lost reply until reissue',t=>{
+  const {b,start,act}=setup(t);
+  const a=start(1650),proof=randomUUID();
+  const key=b.claim(a.claim,proof),code=b.view(key).code;
+  assert.equal(b.claim(a.claim,proof),key);
+  assert.throws(()=>b.claim(a.claim,randomUUID()));
+  assert.throws(()=>b.claim(a.claim));
+  assert.equal(b.lookup(code).id,a.id);
+  const next=act(b.detail(a.id),'reissue');
+  b.claim(next.claim,randomUUID());
+  assert.throws(()=>b.claim(a.claim,proof));
+  assert.equal(b.lookup(code),null);
+});
+test('number search cannot silently select a name or a colliding physical card',t=>{
+  const {b,start,act}=setup(t);
+  const first=start(),other=act(null,'open',{name:'QA987654',paid:0});
+  assert.deepEqual(b.search('987654'),[]);
+  const code=String(first.id).padStart(6,'0');
+  act(other,'bind',{kind:'standard',uid:code});
+  assert.equal(b.search(code).length,2);
+});

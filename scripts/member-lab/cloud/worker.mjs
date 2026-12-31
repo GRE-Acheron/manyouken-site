@@ -76,7 +76,7 @@ export class MemberBook extends DurableObject{
     try{
       if(p==='/claim'||p==='/card'){
         if(!/^[a-f0-9]{48}$/.test(data?.key)||typeof data.key!=='string')return fail(400);
-        if(p==='/claim')return Response.json({key:b.claim(data.key)});
+        if(p==='/claim')return Response.json({key:b.claim(data.key,data.proof)});
         const a=b.view(data.key);
         return Response.json({...a,qr:qr(a.code)});
       }
@@ -103,9 +103,10 @@ export class MemberBook extends DurableObject{
         this.sql.exec('DELETE FROM sessions WHERE digest=?',digest);
         return Response.json({ok:true});
       }
+      if(p==='/resolve')return Response.json(b.resolve(data.request));
       if(p==='/find')return Response.json(b.search(data.q));
-      const a=p==='/member'?b.detail(data.id):b.apply(data);
-      if(a.claim)a.qr=qr(origin+'/#claim='+a.claim);
+      const a=p==='/lookup'?b.lookup(data.code):p==='/member'?b.detail(data.id):b.apply(data);
+      if(a?.claim)a.qr=qr(origin+'/#claim='+a.claim);
       return Response.json(a);
     }catch(e){return fail(400,/^[一-龥]/.test(e.message)?e.message:'invalid')}
   }
@@ -113,7 +114,7 @@ export class MemberBook extends DurableObject{
 async function route(req,env){
   const {pathname:p,origin}=new URL(req.url);
   if(req.method==='GET')return env.ASSETS.fetch(req);
-  if(req.method!=='POST'||!['/claim','/card','/save','/find','/member','/session','/ticket','/backup','/end'].includes(p))return fail(404);
+  if(req.method!=='POST'||!['/claim','/card','/lookup','/resolve','/save','/find','/member','/session','/ticket','/backup','/end'].includes(p))return fail(404);
   if(req.headers.has('Origin')&&req.headers.get('Origin')!==origin)return fail(403);
   if(req.headers.get('Content-Type')!=='application/json'||!req.headers.has('Content-Length')||Number(req.headers.get('Content-Length'))>8192)return fail(413);
   if(!['/claim','/card','/ticket'].includes(p)&&!/^Bearer [a-f0-9]{64}$/.test(req.headers.get('Authorization')))return fail(403,'请重新打开云端会员试用');

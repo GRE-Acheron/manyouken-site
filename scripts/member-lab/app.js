@@ -60,13 +60,18 @@ async function post(url,data){
       if(resp.status>=500||resp.status===404)throw Error();
       result=await resp.json();
     }catch{
-      if(!attempt&&url!=='claim'&&(url!=='save'||data.request)){
+      if(!attempt&&(url!=='claim'||data.proof)&&(url!=='save'||data.request)){
         await new Promise(resolve=>setTimeout(resolve,500));
         continue;
       }
       throw Error(url==='save'?'保存结果未确认，请保持原内容重试，勿重新开单':'连接中断，请刷新重试');
     }
-    if(!resp.ok)throw Error(result.error||'请重试');
+    if(!resp.ok){
+      const error=new Error(result.error||'请重试');
+      error.status=resp.status;
+      error.uncertain=Boolean(attempt);
+      throw error;
+    }
     return result;
   }
 }
@@ -109,7 +114,16 @@ async function home(){
 }
 async function find(q){
   const n=++seq;
+  $('#heading').textContent='查找中…';
+  $('#results').replaceChildren();
   try{
+    if(/^(MYK-[a-f0-9]{24}|WYX-T1-[A-F0-9]{32})$/.test(q)){
+      const member=await post('lookup',{code:q});
+      if(n!==seq)return;
+      if(member)return show(member);
+      $('#heading').textContent='未找到匹配的会员，请核对卡片是否已补发或挂失';
+      return;
+    }
     const list=await post('find',{q});
     if(n!==seq)return;
     if(q && list.length===1 && (/^\d+$/.test(q)||q.startsWith('MYK-')||list[0].uid===q.toUpperCase()))return load(list[0].id);
@@ -117,11 +131,11 @@ async function find(q){
     $('#results').innerHTML=list.map(a=>`<button class="list" data-id="${a.id}"><span>${esc(a.name)} <small>${esc(a.kana)}</small><br><small>No. ${num(a.id)}</small></span><b>${points(a.balance)} pt</b></button>`).join('')||
       '<p class="sub">'+(q?'未找到匹配的会员':'暂无试用会员')+'</p>';
     document.querySelectorAll('[data-id]').forEach(el=>el.onclick=()=>load(+el.dataset.id));
-  }catch(e){msg(e.message)}
+  }catch(e){if(n===seq){$('#heading').textContent='查询未完成';msg(e.message)}}
 }
-async function load(id){
+async function load(id,notice=''){
   const n=++seq;
-  try{const a=await post('member',{id});if(seq===n)show(a);}catch(e){msg(e.message)}
+  try{const a=await post('member',{id});if(seq===n)show(a,notice);}catch(e){if(seq===n){if($('#heading'))$('#heading').textContent='读取未完成，请重试';msg(e.message)}}
 }
 function openForm(){
   draw(`<section class="guest"><h1>新建会员</h1><form class="box" data-op="open">${profile()}${money('初次消费（日元，可为 0）','paid',0)}
@@ -189,7 +203,46 @@ function show(a,receipt=''){
   };
   $('#amount').oninput=$('#qty').oninput=preview;
   preview();
-  if(!a.claim&&!receipt)$('#amount').focus({preventScroll:true});
+  if(!a.claim&&!receipt&&matchMedia('(pointer:fine)').matches)$('#amount').focus({preventScroll:true});
+}
+const receiptPrefix='manyoken.pending.';
+function reconcile(request,form){
+  const dialog=document.createElement('dialog');
+  dialog.className='scanner';
+  dialog.innerHTML='<h2>上一笔结果未确认</h2><p role="status">请联网核对，勿重复开卡或记账。核对不会补记金额。</p><button class="primary wide">核对结果</button>';
+  dialog.oncancel=e=>e.preventDefault();
+  document.body.append(dialog);
+  const status=dialog.querySelector('p'),btn=dialog.querySelector('button');
+  btn.onclick=async()=>{
+    btn.disabled=true;
+    try{
+      const result=await post('resolve',{request});
+      const label={open:'开卡',earn:'消费',use:'兑换',undo:'撤回',loss:'挂失',bind:'绑卡',reissue:'补卡',adjust:'调点',profile:'修改资料'};
+      const amount=result.paid?' '+yen(result.paid):result.qty?' '+result.qty+' 份':result.units?' '+delta(result.units)+' pt':'';
+      dialog.querySelector('h2').textContent=result.committed?'已保存，请勿重复录入':'未保存';
+      status.textContent=result.committed?'会员 '+num(result.id)+' · '+label[result.op]+amount+(result.gift?'，赠 '+points(result.gift)+' pt':''):'这笔操作未入账，迟到的请求也不会生效。请核对后重新提交。';
+      btn.textContent=result.committed?'查看会员记录':'返回收银台';
+      btn.onclick=async()=>{
+        btn.disabled=true;
+        let saved;
+        try{if(result.committed)saved=await post("member",{id:result.id})}
+        catch(error){btn.disabled=false;status.textContent="已保存，请勿重复录入。"+error.message;return}
+        localStorage.removeItem(receiptPrefix+request);
+        dialog.close();dialog.remove();
+        if(form){delete form.request;delete form.lastBody}
+        const next=Object.keys(localStorage).find(k=>k.startsWith(receiptPrefix));
+        if(next)return reconcile(next.slice(receiptPrefix.length));
+        if(result.committed)show(saved,'已核对先前操作，请勿重复录入');
+      };
+    }catch(error){
+      if(error.status===403){
+        status.textContent='登录已过期，请重新进入会员收银后核对。';
+        btn.textContent='退出并重新登录';
+        btn.onclick=()=>{sessionStorage.removeItem('counter');if(sessionStorage.fromAdmin)history.back();else location.replace('/')};
+      }else status.textContent='未收到回复。请检查网络，恢复后再点核对。';
+    }finally{btn.disabled=false}
+  };
+  dialog.showModal();
 }
 const confirmText={undo:'撤回上一笔并保留更正记录？',adjust:'确认手动调点？',loss:'挂失后，旧实体卡不能再使用。继续？',reissue:'原电子卡和旧领卡码将失效。继续？'};
 root.addEventListener('submit',async e=>{
@@ -211,16 +264,29 @@ root.addEventListener('submit',async e=>{
     '，卡号末尾 '+data.uid.slice(-6)+(data.gift?'，赠 '+points(data.gift)+' pt':'')+'？'+(current.uid?'原实体卡将停用。':''):
     op==='use'?'兑换 '+data.qty+' 份，扣除 '+data.qty*7+' pt？':confirmText[op];
   if(prompt&&!confirm(prompt))return;
+  if(op==='earn'){
+    const last=current.history[0];
+    if(last?.kind==='earn'&&last.paid===data.paid&&Date.now()-last.at<120000&&
+       !confirm('这位会员刚记过同样的金额 '+yen(data.paid)+'。确认是另一笔消费？'))return;
+  }
   const body=JSON.stringify(data);
   if(f.lastBody!==body){f.lastBody=body;f.request=crypto.randomUUID();}
   data.request=f.request;
+  try{localStorage.setItem(receiptPrefix+data.request,'1')}
+  catch{return msg('无法保存核对编号，请启用浏览器存储后再操作')}
   pending=true;
   const controls=[...root.querySelectorAll('button:enabled,input:enabled,select:enabled')];
   controls.forEach(el=>el.disabled=true);
   try{
     const a=await post('save',data);
+    localStorage.removeItem(receiptPrefix+data.request);
     show(a,a.replayed?'这笔操作已经保存，未重复入账':op==='bind'?'实体卡已绑定':op==='loss'?'实体卡已挂失，积分保留':op==='earn'?'已记录 '+yen(data.paid)+'　+'+delta(data.paid)+' pt':op==='use'?'已兑换 '+data.qty+' 份':'已保存');
-  }catch(e){msg(e.message==='Failed to fetch'?'未收到确认，请原样重试':e.message);}
+  }catch(e){
+    if(!e.uncertain&&[400,403,413].includes(e.status)){
+      localStorage.removeItem(receiptPrefix+data.request);
+      msg(e.message);
+    }else reconcile(data.request,f);
+  }
   finally{pending=false;controls.forEach(el=>el.disabled=false);}
 });
 async function guest(){
@@ -237,9 +303,11 @@ async function guest(){
     $('#claim').onclick=async e=>{
       e.target.disabled=true;$('#lang').disabled=true;
       try{
-        const {key}=await post('claim',{key:params.get('claim')});
+        const proof=sessionStorage.claimProof||(sessionStorage.claimProof=crypto.randomUUID());
+        const {key}=await post('claim',{key:params.get('claim'),proof});
+        sessionStorage.removeItem('claimProof');
         location.replace('/#card='+key);
-      }catch{bad();$('#lang').disabled=false;}
+      }catch(error){if(error.status===400)bad();else{e.target.disabled=false;msg(L[13])}$('#lang').disabled=false;}
     };
     return;
   }
@@ -270,4 +338,8 @@ root.addEventListener('click',async e=>{
 window.addEventListener('pageshow',e=>{
   if(e.persisted&&staff&&sessionStorage.counter!==staff)location.reload();
 });
-if(staff)home();else guest();
+if(staff){
+  home();
+  const previous=Object.keys(localStorage).find(k=>k.startsWith(receiptPrefix));
+  if(previous)reconcile(previous.slice(receiptPrefix.length));
+}else guest();
