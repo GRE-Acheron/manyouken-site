@@ -1,4 +1,4 @@
-import {DurableObject} from 'cloudflare:workers';
+import {DurableObject,WorkerEntrypoint} from 'cloudflare:workers';
 import {randomBytes,createHash,timingSafeEqual} from 'node:crypto';
 import QR from 'qrcode/lib/core/qrcode.js';
 import {createBook} from '../ledger.mjs';
@@ -13,6 +13,13 @@ function qr(value){
 }
 const fail=(status,error='请求无效')=>Response.json({error},{status});
 const hash=s=>createHash('sha256').update(s).digest('hex');
+// Only available over a Cloudflare service binding, never via public HTTP.
+export class CounterTrial extends WorkerEntrypoint {
+  async ticket(){
+    if(this.env.STORE!=='trial1')throw Error('Trial unavailable');
+    return this.env.BOOK.getByName('trial1').issueTicket();
+  }
+}
 export class MemberBook extends DurableObject{
   constructor(ctx,env){
     super(ctx,env);
@@ -20,6 +27,19 @@ export class MemberBook extends DurableObject{
     this.book=createBook({exec:q=>sql.exec(q),transaction:fn=>ctx.storage.transactionSync(fn),
       prepare:q=>({get:(...a)=>sql.exec(q,...a).toArray()[0],all:(...a)=>sql.exec(q,...a).toArray(),run:(...a)=>sql.exec(q,...a)})});
     sql.exec('CREATE TABLE IF NOT EXISTS sessions(digest TEXT PRIMARY KEY, expires INTEGER)');
+    sql.exec('CREATE TABLE IF NOT EXISTS tickets(digest TEXT PRIMARY KEY, expires INTEGER)');
+  }
+  issueTicket(){
+    const key=randomBytes(32).toString('hex');
+    this.sql.exec('DELETE FROM tickets WHERE expires<=?',Date.now());
+    this.sql.exec('INSERT INTO tickets VALUES(?,?)',hash(key),Date.now()+60000);
+    return key;
+  }
+  session(){
+    const token=randomBytes(32).toString('hex');
+    this.sql.exec('DELETE FROM sessions WHERE expires<=?',Date.now());
+    this.sql.exec('INSERT INTO sessions VALUES(?,?)',hash(token),Date.now()+14400000);
+    return Response.json({token,store:this.env.STORE});
   }
   async fetch(req){
     const {origin,pathname:p}=new URL(req.url);
@@ -32,16 +52,29 @@ export class MemberBook extends DurableObject{
         const a=b.view(data.key);
         return Response.json({...a,qr:qr(a.code)});
       }
+      if(p==='/ticket'){
+        if(typeof data.key!=='string'||!/^[a-f0-9]{64}$/.test(data.key))return fail(403);
+        const ok=this.sql.exec('DELETE FROM tickets WHERE digest=? AND expires>? RETURNING digest',hash(data.key),Date.now()).toArray();
+        return ok.length?this.session():fail(403);
+      }
       const digest=hash(req.headers.get('Authorization').slice(7));
-      if(p==='/session'){
+      if(p==='/session'||p==='/backup'){
         if(!timingSafeEqual(Buffer.from(digest),Buffer.from(this.env.DIGEST)))return fail(403);
-        const token=randomBytes(32).toString('hex');
-        this.sql.exec('DELETE FROM sessions WHERE expires<=?',Date.now());
-        this.sql.exec('INSERT INTO sessions VALUES(?,?)',hash(token),Date.now()+14400000);
-        return Response.json({token,store:this.env.STORE});
+        if(p==='/backup'){
+          const tables={};
+          for(const table of ['accounts','plastic','ledger','requests']){
+            tables[table]=this.sql.exec('SELECT * FROM '+table+' ORDER BY rowid').toArray();
+          }
+          return Response.json({version:1,store:data.sample===true?'smoke1':this.env.STORE,tables});
+        }
+        return this.session();
       }
       if(!this.sql.exec('SELECT 1 FROM sessions WHERE digest=? AND expires>?',digest,Date.now()).toArray().length)
         return fail(403,'请重新打开云端会员试用');
+      if(p==='/end'){
+        this.sql.exec('DELETE FROM sessions WHERE digest=?',digest);
+        return Response.json({ok:true});
+      }
       if(p==='/find')return Response.json(b.search(data.q));
       const a=p==='/member'?b.detail(data.id):b.apply(data);
       if(a.claim)a.qr=qr(origin+'/#claim='+a.claim);
@@ -52,11 +85,12 @@ export class MemberBook extends DurableObject{
 async function route(req,env){
   const {pathname:p,origin}=new URL(req.url);
   if(req.method==='GET')return env.ASSETS.fetch(req);
-  if(req.method!=='POST'||!['/claim','/card','/save','/find','/member','/session'].includes(p))return fail(404);
+  if(req.method!=='POST'||!['/claim','/card','/save','/find','/member','/session','/ticket','/backup','/end'].includes(p))return fail(404);
   if(req.headers.has('Origin')&&req.headers.get('Origin')!==origin)return fail(403);
   if(req.headers.get('Content-Type')!=='application/json'||!req.headers.has('Content-Length')||Number(req.headers.get('Content-Length'))>8192)return fail(413);
-  if(!['/claim','/card'].includes(p)&&!/^Bearer [a-f0-9]{64}$/.test(req.headers.get('Authorization')))return fail(403,'请重新打开云端会员试用');
-  return env.BOOK.getByName(env.STORE).fetch(req);
+  if(!['/claim','/card','/ticket'].includes(p)&&!/^Bearer [a-f0-9]{64}$/.test(req.headers.get('Authorization')))return fail(403,'请重新打开云端会员试用');
+  const sample=p==='/backup' && (await req.clone().json()).sample===true;
+  return env.BOOK.getByName(sample?'smoke1':env.STORE).fetch(req);
 }
 export default {async fetch(req,env){
   let response;

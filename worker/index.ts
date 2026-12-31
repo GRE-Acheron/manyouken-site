@@ -6,6 +6,7 @@ import QRCode from 'qrcode';
 
 export interface Env {
   DB: D1Database;
+  MEMBER_TRIAL?: { ticket(): Promise<string> };
   GITHUB_BRANCH?: string;
   GITHUB_TOKEN?: string;
   GITHUB_REPO?: string;
@@ -762,6 +763,17 @@ async function handle(req: Request, env: Env): Promise<Response> {
     const auth = await currentRole(req, env);
     if (!auth) return fail(401, 'UNAUTHENTICATED', '请先登录');
 
+    if (path === '/api/member-trial' && method === 'POST') {
+      if (auth.role !== 'manager' || req.headers.get('origin') !== url.origin)
+        return fail(403, 'FORBIDDEN', '请从后台进入会员收银');
+      try {
+        const ticket = await env.MEMBER_TRIAL?.ticket();
+        if (!ticket || !/^[a-f0-9]{64}$/.test(ticket)) throw Error();
+        return json({ok:true,ticket});
+      } catch {
+        return new Response('会员试用暂时无法连接，请返回后台重试。',{status:503,headers:{'Content-Type':'text/plain;charset=utf-8'}});
+      }
+    }
     if (path === '/api/me') {
       return json({ ok: true, role: auth.role, ...ROLES[auth.role], user: userInfo(auth.role) });
     }

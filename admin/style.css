@@ -98,7 +98,7 @@ a { color: var(--tea); }
 :root { --nav-height:calc(64px + env(safe-area-inset-bottom,0px)); }
 .tabs {
   display:grid;
-  grid-template-columns:repeat(5,minmax(0,1fr));
+  grid-template-columns:repeat(6,minmax(0,1fr));
   position:fixed;
   inset:auto 0 0;
   height:var(--nav-height);
@@ -112,6 +112,7 @@ a { color: var(--tea); }
   display:flex; flex-direction:column; gap:3px; align-items:center; justify-content:center;
   color:var(--ink-2); cursor:pointer; font:inherit; font-size:12px; border:0; border-radius:10px; background:none;
 }
+.tab { min-width:0; padding-inline:0; white-space:nowrap; font-size:clamp(11px,3.55vw,12px); }
 .tab svg { width:22px; height:22px; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linejoin:round; stroke-linecap:round; }
 .tab[aria-current=page] { color:var(--tea-dark); background:var(--paper-2); font-weight:600; }
 .tabs + .main { padding-bottom:calc(var(--nav-height) + 16px); margin-bottom:0; }

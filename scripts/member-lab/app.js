@@ -3,8 +3,25 @@ import {langs} from './lang.js';
 const root=document.querySelector('#app');
 const $=s=>document.querySelector(s);
 const params=new URLSearchParams(location.hash.slice(1));
+if(params.has('ticket')){
+  const key=params.get('ticket');
+  history.replaceState(null,'','/');
+  sessionStorage.removeItem('counter');
+  try{
+    const r=await fetch('/ticket',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({key})});
+    if(!r.ok)throw Error();
+    const result=await r.json();
+    if(!/^[a-f0-9]{64}$/.test(result.token))throw Error();
+    sessionStorage.counter=result.token;
+    sessionStorage.fromAdmin='yes';
+  }catch{
+    root.textContent='入口已过期或连接中断，请回到后台「更多」重新打开会员收银。';
+    throw Error('Trial unavailable');
+  }
+}
 let role=params.has('staff');
 if(role){
+  sessionStorage.removeItem('fromAdmin');
   sessionStorage.setItem('counter',params.get('staff'));
   history.replaceState(null,'','/');
 }
@@ -67,7 +84,7 @@ function draw(html){
 }
 async function home(){
   current=null;
-  draw(`<p class="sub">仅限本机演练 · 使用虚构资料</p><h1>会员收银</h1>
+  draw(`<p class="sub">仅限本机演练 · 使用虚构资料</p><h1>会员收银</h1><button id="endTrial">${sessionStorage.fromAdmin?'退出试用并返回后台':'退出试用'}</button>
     <form class="box" id="search"><label for="scan">会员码、卡号、会员编号或称呼</label>
       <div class="row"><input id="scan" autocomplete="off" maxlength="120" placeholder="扫码或输入"><button class="primary">查找</button></div></form>
     <div class="grid"><section class="box"><h2 id="heading">最近开卡</h2><div id="results"></div></section>
@@ -191,4 +208,20 @@ async function guest(){
   }catch{bad();}
 }
 window.addEventListener('hashchange',()=>location.reload());
+root.addEventListener('click',async e=>{
+  if(e.target.id==='endTrial'){
+    if(location.protocol==='https:'){
+      try{await post('end',{});}catch{ /* Local access still ends if offline. */ }
+    }
+    sessionStorage.removeItem('counter');
+    root.replaceChildren();
+    if(sessionStorage.fromAdmin&&history.length>1){
+      sessionStorage.removeItem('fromAdmin');
+      history.back();
+    }else location.replace('/');
+  }
+});
+window.addEventListener('pageshow',e=>{
+  if(e.persisted&&staff&&sessionStorage.counter!==staff)location.reload();
+});
 if(staff)home();else guest();

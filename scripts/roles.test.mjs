@@ -104,3 +104,21 @@ test('successive edits preserve the draft, dedicated photo changes and pending d
   assert.equal(draft().deleted,1);
   assert.equal(sql.prepare('SELECT price FROM dishes_published').get().price,500);
 });
+test('only same-origin manager request can open an isolated trial session', async () => {
+  let issued=0;
+  const env={
+    DB:{prepare:()=>({bind:()=>({first:async()=>({role:'manager',expires_at:'2099-01-01'})})})},
+    MEMBER_TRIAL:{ticket:async()=>{issued++;return 'a'.repeat(64)}}
+  };
+  const open=(origin,cookie)=>worker.fetch(new Request('https://example.test/api/member-trial',{
+    method:'POST',headers:{origin,cookie}
+  }),env);
+  assert.equal((await open('https://example.test','')).status,401);
+  assert.equal((await open('https://other.test','mnk_sess=test')).status,403);
+  assert.equal(issued,0);
+  const res=await open('https://example.test','mnk_sess=test');
+  assert.equal(issued,1);
+  assert.equal(res.status,200);
+  assert.equal(res.headers.get('cache-control'),'no-store');
+  assert.equal((await res.json()).ticket,'a'.repeat(64));
+});

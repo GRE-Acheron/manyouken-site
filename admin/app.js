@@ -123,18 +123,20 @@ function renderLogin() {
 const TABS = [
   ['home','首页','M3 10 12 3l9 7v11h-6v-7H9v7H3Z'],
   ['dishes','菜品','M3 17h18M5 17a7 7 0 0 1 14 0M12 10V7M10 7h4M4 20h16'],
+  ['schedule','工作清单','M9 6h12M9 12h12M9 18h12M2 5l2 2 3-4M2 11l2 2 3-4M2 17l2 2 3-4'],
   ['todos','待办','M9 4H5v17h14V4h-4M9 3h6v4H9zM8 14l3 3 5-6'],
   ['inventory','物资','M3 7l9-4 9 4v10l-9 4-9-4ZM3 7l9 4 9-4M12 11v10M8 5l9 4'],
   ['more','更多','M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z']
 ];
 
 const MORE = [
-  ['schedule','工作清单'],['calendar','日历与长期事务'],['publish','核对发布'],
+  ['calendar','日历与长期事务'],['publish','核对发布'],
   ['store','店铺资料'],['services','服务设置'],['i18n','多语言文案'],['qr','二维码']
 ];
 
 function renderMore() {
   return `<section class="card more-menu"><h2 class="h2">更多</h2>
+    <button id="member-trial" type="button">会员收银（试用）</button>
     ${MORE.map(([id,label])=>`<button data-tab="${id}">${label}</button>`).join('')}
     <a href="/assets/" target="_blank" rel="noopener">资产台账</a>
     <a href="/guide/" target="_blank" rel="noopener">更新说明</a>
@@ -198,6 +200,15 @@ function renderShell() {
       render();
     }));
 
+  app.querySelector('#member-trial')?.addEventListener('click',async e=>{
+    const btn=e.currentTarget;
+    btn.disabled=true;
+    try{
+      const result=await api('/member-trial',{method:'POST',body:'{}'});
+      if(btn.isConnected) location.assign('https://manyouken-member-preview-b73d6.zmy2118673613.workers.dev/#ticket='+result.ticket);
+    }catch{toast('会员试用暂时无法连接，请稍后重试');}
+    finally{btn.disabled=false;}
+  });
   if (state.tab === 'shifts') bindShifts();
   if (state.tab === 'members') bindMembers();
   if (state.tab === 'handbook') bindHandbook();
