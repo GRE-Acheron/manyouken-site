@@ -1,6 +1,5 @@
 {
   "ja": {
-    "drinkIllustration": "AIイメージ",
     "closed": "毎週火曜日（祝日でも休業）。火曜以外の祝日は営業します。",
     "lunch": "月・水・木・金の11:00〜14:00限定。土日祝は提供しておりません。麺またはご飯ものに、点心2品と本日のデザートが付きます。",
     "book": "食べログで予約",
@@ -19,7 +18,6 @@
     }
   },
   "zh-CN": {
-    "drinkIllustration": "AI 示意图",
     "closed": "每周二固定休息，逢法定假日也休息。其他法定假日正常营业。",
     "lunch": "仅周一、周三至周五 11:00–14:00 供应，日本法定假日除外。主食可选面或盖饭，配两件点心和一份本日甜品。",
     "book": "在食べログ预约",
@@ -38,7 +36,6 @@
     }
   },
   "zh-TW": {
-    "drinkIllustration": "AI 示意圖",
     "closed": "每週二固定公休，逢國定假日亦休。其他國定假日正常營業。",
     "lunch": "僅週一、週三至週五 11:00–14:00 供應，日本國定假日除外。主食可選麵或蓋飯，附兩件點心和一份本日甜品。",
     "book": "透過食べログ訂位",
@@ -57,7 +54,6 @@
     }
   },
   "en": {
-    "drinkIllustration": "AI illustration",
     "closed": "Closed every Tuesday, even on public holidays. Open on all other public holidays.",
     "lunch": "Lunch only · Mon, Wed, Thu & Fri, 11:00–14:00, excluding Japanese public holidays. Choose noodles or a rice bowl, served with two pieces of dim sum and the dessert of the day.",
     "book": "Book on Tabelog",
@@ -76,7 +72,6 @@
     }
   },
   "ko": {
-    "drinkIllustration": "AI 예시 이미지",
     "closed": "매주 화요일은 공휴일에도 쉽니다. 그 외 공휴일은 정상 영업합니다.",
     "lunch": "월·수·목·금 11:00–14:00 한정. 일본 공휴일에는 제공하지 않습니다. 면 또는 덮밥에 딤섬 2개와 오늘의 디저트가 함께 나옵니다.",
     "book": "타베로그에서 예약",
@@ -95,7 +90,6 @@
     }
   },
   "de": {
-    "drinkIllustration": "KI-Bild",
     "closed": "Dienstags geschlossen, auch an Feiertagen. An allen anderen Feiertagen geöffnet.",
     "lunch": "Mittags Mo, Mi, Do und Fr von 11:00 bis 14:00 Uhr, außer an japanischen Feiertagen. Nudeln oder eine Reisschale nach Wahl, dazu zwei Dim Sum und das Dessert des Tages.",
     "book": "Auf Tabelog reservieren",
@@ -114,7 +108,6 @@
     }
   },
   "fr": {
-    "drinkIllustration": "Illustration IA",
     "closed": "Fermé tous les mardis, même fériés. Ouvert les autres jours fériés.",
     "lunch": "Le lundi et du mercredi au vendredi de 11 h à 14 h, hors jours fériés japonais. Au choix, un plat de nouilles ou un bol de riz garni, avec deux dim sum et le dessert du jour.",
     "book": "Réserver sur Tabelog",
@@ -133,7 +126,6 @@
     }
   },
   "es": {
-    "drinkIllustration": "Ilustración IA",
     "closed": "Cerramos todos los martes, incluso si son festivos. Abrimos los demás festivos.",
     "lunch": "Lunes, miércoles, jueves y viernes de 11:00 a 14:00, excepto festivos en Japón. Elija fideos o un cuenco de arroz con guarnición, acompañado de dos piezas de dim sum y el postre del día.",
     "book": "Reservar en Tabelog",
@@ -152,7 +144,6 @@
     }
   },
   "ru": {
-    "drinkIllustration": "ИИ-иллюстрация",
     "closed": "По вторникам закрыто, даже в праздники. В остальные праздничные дни ресторан открыт.",
     "lunch": "По понедельникам, средам, четвергам и пятницам с 11:00 до 14:00, кроме государственных праздников Японии. На выбор лапша или рис с начинкой. В комплекте два димсама и десерт дня.",
     "book": "Забронировать на Tabelog",
