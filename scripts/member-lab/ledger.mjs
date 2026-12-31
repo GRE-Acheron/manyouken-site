@@ -13,9 +13,7 @@ function integer(n,min=0,max=9999999){
 export const COST=7000;
 
 
-export function createBook(db){
-
-  db.exec(`
+export const ledgerSchema=`
     CREATE TABLE IF NOT EXISTS accounts(
       id INTEGER PRIMARY KEY, name TEXT NOT NULL, kana TEXT, contact TEXT, note TEXT,
       rev INTEGER NOT NULL DEFAULT 0, claim TEXT UNIQUE, expiry INTEGER,
@@ -32,7 +30,10 @@ export function createBook(db){
     CREATE TABLE IF NOT EXISTS requests(id TEXT PRIMARY KEY, body TEXT NOT NULL, member INTEGER NOT NULL);
     CREATE VIEW IF NOT EXISTS totals AS
       SELECT member,sum(units) balance,sum(paid) spent,sum(visits) visits FROM ledger GROUP BY member;
-  `);
+  `;
+
+export function createBook(db){
+  db.exec(ledgerSchema);
   const one=(q,...args)=>db.prepare(q).get(...args);
   const run=(q,...args)=>db.prepare(q).run(...args);
   const all=(q,...args)=>db.prepare(q).all(...args);

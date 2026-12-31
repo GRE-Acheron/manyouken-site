@@ -58,4 +58,13 @@ for(const card of tables.plastic){
   else assert.equal(result.length,0);
 }
 db.close();
+if(process.argv.includes('--rehearse')){
+  assert.equal(name,'manyouken-member-qa-c183a');
+  assert.equal(store,'smoke1');
+  assert(tables.accounts.length>0);
+  const report=await post('rehearse',{version,store,tables},readFileSync(join(dir,'staff.key'),'utf8'));
+  for(const key of Object.keys(tables))assert.equal(report[key],tables[key].length);
+  assert(report.writeAndReplay&&report.cleared);
+  console.log('Cloud recovery rehearsal verified',report);
+}
 console.log('Restored and verified',store,tables.accounts.length,'members',tables.ledger.length,'entries',tables.plastic.length,'physical cards',file);

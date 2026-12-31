@@ -1,0 +1,28 @@
+.card {
+  position:relative;isolation:isolate;overflow:hidden;container-type:inline-size;
+  aspect-ratio:856/540;margin:0 0 18px;border-radius:4.1% / 6.5%;
+  background:linear-gradient(116deg,#fffdf5ef,#f7eeddd9),url('/paper.jpg') center/cover;
+  box-shadow:inset 0 0 0 1px #ac875844,0 12px 22px -9px #38271138;
+  color:#263e34;
+}
+.card::before,.card::after {content:"";position:absolute;z-index:-1}
+.card::before {
+  inset:0;background:#a57939;opacity:.68;
+  mask:url('/waves.svg') center/100% 100% no-repeat;
+}
+.card::after {
+  width:13%;aspect-ratio:1;border-radius:50%;right:27%;top:32%;
+  background:linear-gradient(150deg,#c9784d,#a83820);
+}
+.card img {position:absolute;width:14.5%;height:auto;right:9%;top:17%}
+.card>small {
+  position:absolute;top:12%;left:7%;max-width:58%;
+  font:500 3.2cqw/1.45 Georgia,serif;letter-spacing:.13em;
+}
+.card>small span{
+  display:block;font:400 2.85cqw/1.35 system-ui,sans-serif;
+  letter-spacing:.025em;color:#856338;margin-top:1.2cqw;
+}
+.card>div {position:absolute;left:7%;bottom:27%;width:49%}
+.card strong{display:block;font:500 5.2cqw/1.5 Georgia,serif;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.card>div small{font:400 3.1cqw/1.5 Georgia,serif;letter-spacing:.12em}

@@ -71,7 +71,7 @@ async function post(url,data){
   }
 }
 function card(a,L){
-  return `<article class="card"><img src="/mark.png" alt=""><small>MANYOKEN　 /　${esc(L[1])}</small><div><strong>${esc(a.name)}</strong><small>No. ${num(a.id)}</small></div></article>`;
+  return `<article class="card"><img src="/mark.png" alt=""><small>MANYOKEN<span>${esc(L[1])}</span></small><div><strong>${esc(a.name)}</strong><small>No. ${num(a.id)}</small></div></article>`;
 }
 function historyList(rows,L){
   return rows.map(x=>`<div class="line"><span>${event(x.kind,L)}<br><small>${stamp(x.at)}${staff?' · #'+x.id+' '+esc(x.memo):''}</small></span><b>${x.units>0?'+':''}${delta(x.units)} pt</b></div>`).join('')||`<p>${L[14]}</p>`;

@@ -16,7 +16,7 @@ const files={'paper.jpg':'../../public/brand/paper-mountains.jpg','mark.png':'..
 const qrPath=createRequire(import.meta.url).resolve('jsqr');
 files['jsQR.js']=relative('..',qrPath);
 files['jsQR-LICENSE.txt']=relative('..',join(dirname(qrPath),'../LICENSE'));
-for(const f of ['nfc.js','scanner.js','wallet.js','index.html','app.js','lang.js','points.js','style.css'])files[f]=f;
+for(const f of ['card.css','waves.svg','nfc.js','scanner.js','wallet.js','index.html','app.js','lang.js','points.js','style.css'])files[f]=f;
 for(const [dest,src] of Object.entries(files))copyFileSync('../'+src,'static/'+dest);
 if(readdirSync('static').some(f=>!Object.hasOwn(files,f)))throw Error('Unexpected asset');
 const js=readFileSync('../app.js','utf8').replace('仅限本机演练','独立云端试用').replace('本机试用方法','手机领卡方法').replace('点击「模拟顾客领取」，在新标签页领取电子卡。','用手机相机扫描领卡码，领取后收藏页面。').replace('试用资料保存在本机，关闭服务后无法查卡。二维码仅供本机测试。','资料保存在独立测试站，请勿填写真实顾客信息。').replace('仅限本机','请用手机扫码');

@@ -14,7 +14,7 @@ import {openBook} from './book.mjs';
 export async function serve(file,port=0){
   const book=openBook(file);
   const staff=randomBytes(32).toString('hex');
-  const files=new Map([['/','index.html'],['/app.js','app.js'],['/points.js','points.js'],['/style.css','style.css'],['/lang.js','lang.js'],['/wallet.js','wallet.js'],['/scanner.js','scanner.js'],['/nfc.js','nfc.js'],
+  const files=new Map([['/','index.html'],['/app.js','app.js'],['/points.js','points.js'],['/style.css','style.css'],['/lang.js','lang.js'],['/wallet.js','wallet.js'],['/scanner.js','scanner.js'],['/nfc.js','nfc.js'],['/card.css','card.css'],['/waves.svg','waves.svg'],
     ['/jsQR.js',pathToFileURL(createRequire(import.meta.url).resolve('jsqr')).href],
     ['/paper.jpg','../../public/brand/paper-mountains.jpg'],['/mark.png','../../public/brand/wordmark-vertical.png'],
     ['/hills.svg','../../public/brand/tea-hills.svg']]);
