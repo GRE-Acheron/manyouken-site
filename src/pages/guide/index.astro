@@ -1,4 +1,11 @@
 ---
+import menu from '../../data/menu.json';
+const frozenGroups = [
+  ['蒸饺、烧卖与小笼包','ebi-mushi buta-ebi-shumai kani-mushi shoronpo fukahire-shoronpo nira-ebi-mushi','区分包好即冻和蒸熟后冷却冻结。写清肉馅、虾蟹及汤冻的处理方式。'],
+  ['煎炸类与腐皮卷','yaki-gyoza age-gyoza ebi-age-harumaki ebi-puri-harumaki ensui-gyoza harumaki age-wonton','逐款注明生坯、预炸或熟制。说明馅料是否已熟、顾客最后一道加热步骤。'],
+  ['肉菜、米食与糕类','spareribs yakusho-mushi chimaki daikon-mochi','注明肉类是否自行分切、米饭和糕体怎么冷却、荷叶包裹与分装顺序。'],
+  ['包子与甜点','char-siu-man goma-dango','叉烧包列明发酵及蒸制阶段。芝麻团子列明馅料来源、成型后直接冻结还是炸熟后冻结。']
+];
 const chapters: [string,string[][]][] = [
   ["官网与午间菜单", [
     ["手机菜单", "顾客扫码切换语言，按分类查看价格、主要食材和供应状态。无照片的菜品显示店标。门店页提供地图、Instagram、电话和食べログ预约入口。", "home:官网首页|menu:午间菜单|shop:门店与路线"],
@@ -43,15 +50,13 @@ const chapters: [string,string[][]][] = [
     ["常规酒水", "附录列出九组候选酒水。品项确定后再试做、核价和上架。试制时固定杯型、每泵出液量和每杯用量。新泵优先考虑便于拆洗的型号。鲜薄荷易损耗，本次不采购。"],
     ["伴手礼", "保留木盒与黑盒两种包装参考。酱料、筷子等组合尚未定案，本次不打样、不订货。", "wood:浅色木盒效果图|black:黑色礼盒效果图"],
     ["宣传与赠品", "宣传单可分别介绍工作日午餐和晚间聚餐。筷子、冰箱贴等留作活动赠品备选。宣传单、赠品和优惠活动本次均不制作。"],
-    ["冷冻点心", "以网上配送为主，兼顾店内零售。先选一款点心，把原料、生制或熟制、冷却与冻结、包装、储存、运输和顾客加热方式列成一页，带现有许可证和场地平面图向中央区保健所咨询。"],
-    ["销售前确认", "按品类和工艺核实是否涉及「冷凍食品製造業」「そうざい製造業」等许可，以及设施、标签、过敏原、期限依据和冷链要求。现有堂食许可不能直接当作全部商品的销售依据。取得明确答复后再估算设备投入。"]
   ]],
   ["预算与上线准备", [
     ["沿用现有收纳", "抽屉、收纳盒和调料容器都沿用原件，调换内容物即可。"],
     ["唯一添置项", "一只布围脖迷你架，暂按 1,000–2,000 日元预留。购买前量布盒宽、深、高，核对架脚内宽和架下净高，留出抽取空间。专业点检按实际报价另计。"],
     ["食品菜单", "新版纸本共核对 69 个标价。单点猪角煮面改为 1,350 日元，补入同价的单点猪角煮饭。单点猪角煮饭、牛腩饭均附云吞汤。午间两款盖饭套餐的纸本未注明附汤。饮茶宴按店内确认价 2,200 日元。"],
     ["上线准备", "保留现有网址和二维码。正式印刷前，在门口与桌边用常用手机试扫。网站不代替厨房对原料和过敏信息的核实。"],
-    ["后续项目", "会员资料与 NFC 一起规划。冷冻点心销售待许可和履约条件明确后再接入电商。以上均未启用。"]
+    ["后续项目", "电子会员卡与实体卡扫码已开放内部试用，仅填虚构资料。正式发卡与 NFC 硬件对接待定。冷冻点心尚未开售。"]
   ]]
 ];
 const wines = [
@@ -111,6 +116,7 @@ const handbook = [
     <meta name="robots" content="noindex, nofollow" />
     <title>万葉軒 · 官网更新与门店改善提案</title>
     <style>
+#frozen h3{margin:2em 0 .6em;color:#763c2b}.product-group{border-left:2px solid #b39b76;padding-left:14px;margin:18px 0;break-inside:avoid}.product-group p{margin:4px 0}.product-group p:last-child{font-size:14px;color:#655746}
       :root {
         --paper: #f7f5f0;
         --paper-2: #fdfcf9;
@@ -220,7 +226,7 @@ section{border-top:1px solid var(--line);padding-top:20px}section:first-of-type{
 <p class="lede">新版官网把九种语言的菜单、路线和预约入口放到一起。店内继续由店员接单、取用餐具和调料，收银和订货方式照旧。</p>
 <p class="alert"><strong>本次调整</strong>　收纳沿用原柜和布盒，只添一只迷你架。<a href="#s4">查看专业检查周期 ↓</a></p>
 <div class="entry"><a href="/admin/">进入后台</a><a href="/">打开官网</a></div></header>
-<nav aria-label="更新目录">{chapters.map(([name],i) => <a href={'#s'+(i+1)}>{name}</a>)}<a href="#a3">备选酒水卡</a><a href="#a4">外语手账</a></nav>
+<nav aria-label="更新目录">{chapters.map(([name],i) => <a href={'#s'+(i+1)}>{name}</a>)}<a href="#frozen">冷冻点心与电商</a><a href="#a3">备选酒水卡</a><a href="#a4">外语手账</a></nav>
 {chapters.map(([name,rows],i) => (
 <section id={'s'+(i+1)}>
 <p class="no">0{i+1}　/　{['新版预览','新版预览','收店清洁','专业点检周期','调整提案','待定','预算与进度'][i]}</p><h2>{name}</h2>
@@ -233,6 +239,38 @@ section{border-top:1px solid var(--line);padding-top:20px}section:first-of-type{
 {i===3 && <p class="refs">依据　<a href="https://www.tfd.metro.tokyo.lg.jp/content/000030575.pdf#page=11">东京消防厅 · 点检与报告周期</a> · <a href="https://www.meti.go.jp/shingikai/sankoshin/hoan_shohi/denryoku_anzen/hoan_seido/pdf/012_02_00.pdf#page=7">经济产业省 · 一般用电气设备调查</a> · <a href="https://www.meti.go.jp/information/license/c_text24.html">电气施工资格</a></p>}
 {i===5 && <p class="refs"><a href="https://www.hokeniryo1.metro.tokyo.lg.jp/shokuhin/kaisei/files/kyoka_todokede_kyoka.pdf">东京都 · 食品营业许可分类</a>　<a href="#a3">查看九组酒水卡 ↓</a></p>}
 <a href="#top">返回目录 ↑</a></section>))}
+<section id="frozen">
+<p class="no">08　/　开售前确认</p>
+<h2>冷冻点心 · 店头零售与网售</h2>
+<p class="alert"><strong>先确认厨房能否兼用。</strong> 带全店平面图和各组工艺到中央区保健所，先确认许可范围、分区和冷冻设备，再决定改造、委托生产或采购包装。19 款是拟售清单，尚未获准开售。</p>
+<h3>同一道点心，三种卖法</h3>
+<p><strong>现做外带</strong>　接单后蒸熟、交给客人尽快吃的鲜虾蒸饺，可先按现有「飲食店営業」范围核对。提前批量生产、留存多日或让客人回家做熟的产品要另行确认。</p>
+<p><strong>店内卖冷冻袋装</strong>　厨房包制、冻结、封袋备货，就要按制造工艺核定许可。即使只在柜台交货，也要核对包装标示、保存条件和期限。同址制造直售与异地销售可适用的标示省略项有差异。</p>
+<p><strong>网上接单</strong>　同一厨房的同一袋产品，制造许可按工艺判断。网上订购另有通信销售要求，店内自提也要看合同在哪里成立。冷冻寄送还须验证途中温度及到货状态。</p>
+<h3>18 款点心与 1 款甜点</h3>
+<p>下列分组用于准备工艺说明。每组写明在哪一步冷冻、是否已熟、顾客需要做熟还是复热。同一款若同时卖生坯和熟品，分两行列出。</p>
+{frozenGroups.map(([name,ids,note])=><div class="product-group"><strong>{name} · {ids.split(' ').length} 款</strong>
+<p>{ids.split(' ').map(id=>menu.items.find(item=>item.id===id)!.name['zh-CN']).join('、')}</p><p>{note}</p></div>)}
+<h3>许可与申请费</h3>
+<p><strong>冷凍食品製造業　25,200 円</strong>　以生产符合国家冷冻食品规格的产品为主时，优先核对本项。若以其他已获许可的食品制造为主，仅一部分制成冷冻品，可能由原制造许可覆盖。不能直接套用到堂食许可。</p>
+<p><strong>そうざい製造業　25,200 円</strong>　熟制菜肴及部分调理半成品的候选。蒸排骨、药膳蒸和糯米鸡尤其要说明成品状态。若主做冷冻商品，先确认上一项的适用范围。</p>
+<p><strong>菓子製造業　16,800 円</strong>　黑芝麻馅芝麻球（芝麻团子）先按甜点咨询。叉烧包带上面皮、发酵和馅料说明，请窗口判定是否按面包类处理。两者均须说明冻结时机。</p>
+<p><strong>複合型冷凍食品製造業　35,200 円</strong>　若还要在同一处进行其他许可范围内的加工，再确认复合型的适用范围及 HACCP 要求。使用肉馅、虾仁或品种多，本身不足以判定要办复合型。</p>
+<p class="alert">以上为中央区各业种新申请手续费，按许可项目计，不按菜品数量计。暂不合计。改造、设备、检测、包装与运费另算。</p>
+<h3>申请顺序</h3>
+<p><strong>1　动工前面谈</strong>　中央区保健所 生活衛生課 食品衛生担当　<a href="tel:0335415939">03-3541-5939</a>。准备现有许可、生产量、工艺表和图纸。补画厨房内部、室外两台冰箱、储物点与搬运路线。说明堂食和生产是否同时进行，确认可否共用厨房、哪些工序必须分区。</p>
+<p><strong>2　确认设施</strong>　标出原料存放、前处理、制作、冷冻、包装和成品保管的位置，注明洗手、清洗及按工艺所需的加热和冷却设备。东京冷冻食品制造设施标准要求冷冻室和保管室能把产品控制在 −15℃ 以下。核对满载时的产品温度，不能只看冰箱设定值。商品标示更严格时依标示执行。</p>
+<p><strong>3　递交申请</strong>　区方要求在设施预计完工约 10 天前到窗口交件。备申请书、手续费、标有设备名称的准确图纸 2 份、食品衛生責任者资格证明。按水源情况补交一年内的水质报告，法人未填法人编号时补交六个月内且符合现状的登记证明。利用现有厨房时先约定交件时间。</p>
+<p><strong>4　现场检查</strong>　经营者到场，不合格处整改后复检。取得相应许可再开展该项生产。将冷却、冻结、分装、温度异常处理和批次追踪纳入 HACCP 卫生计划，留存记录。</p>
+<p><strong>若厨房改造代价高</strong>　可比较由持相应许可的工厂制作并封好零售袋、店里原封销售的报价。核对工厂许可及制造地点、标签责任、发货地点和店内冷冻保管条件。向区里确认「その他の食料・飲料販売業」等营业届出，届出免费。到店重新分装须重新判断。</p>
+<h3>首批出货前</h3>
+<p><strong>包装</strong>　按实际配方和供应商资料逐项核对日文品名、原料与添加物、过敏原、原料原产地、净含量、保存方法、期限、责任方与制造所、营养标示及适用例外。按产品确认冻结前是否加热、食用前是否需要加热等标示。虾、蟹、小麦、芝麻和复合调味料逐一核实，官网的过敏原初稿不能直接印袋。</p>
+<p><strong>试送</strong>　建议先用鲜虾蒸饺、豉汁蒸排骨和芝麻团子比较三类工艺。按实际包装和保存条件，以微生物、品质等试验依据确定期限。试寄后检查温度、破袋、解冻和按说明烹调的结果，留好批号。发生失温或破损时暂停交付并核查同批产品。</p>
+<p><strong>下单页面</strong>　按「特定商取引法に基づく表記」列明经营者及负责人、地址、电话、售价、冷冻运费等额外费用、支付方式和时间、交货期、取消与退货条件。最终确认页明显列出数量、总价、付款、交付、取消退货及适用的申购期限，允许返回更正。下单前展示过敏原、保存和烹调说明。</p>
+<p class="refs">中央区　<a href="https://www.city.chuo.lg.jp/a0030/kenkouiryou/eisei/shokuhineisei/eigyoukyoka/kyokatetuduki.html">申请与材料</a>　<a href="https://www.city.chuo.lg.jp/a0030/kenkouiryou/eisei/shokuhineisei/eigyoukyoka/gyousyutesuuryou.html">新申请费</a>　<a href="https://www.city.chuo.lg.jp/a0030/kenkouiryou/eisei/shokuhineisei/eigyoukyoka/todokede.html">营业届出</a></p>
+<p class="refs"><a href="https://laws.e-gov.go.jp/law/328CO0000000229">食品衛生法施行令第35条</a>　<a href="https://www.mhlw.go.jp/content/11135000/000729948.pdf#page=9">厚生劳动省 · 冷冻制造范围</a>　<a href="https://www.reiki.metro.tokyo.lg.jp/reiki/reiki_honbun/g101RG00000895.html">东京都 · 设施标准</a></p>
+<p class="refs">消费者厅　<a href="https://www.caa.go.jp/policies/policy/food_labeling/information/pamphlets/">食品标示</a>　<a href="https://www.caa.go.jp/policies/policy/food_labeling/food_labeling_act/assets/food_labeling_cms201_250328_1029.pdf">期限设定</a>　<a href="https://www.no-trouble.caa.go.jp/what/mailorder/">通信销售</a></p>
+<a href="#top">返回目录 ↑</a></section>
       <section id="a3">
         <p class="no">附 01</p>
         <h2>备选酒水卡<span class="tag">提案</span></h2>
