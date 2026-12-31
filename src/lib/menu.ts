@@ -26,15 +26,15 @@ export interface Availability {
 export interface CategorySub {
   id: string;
   sort?: number;
-  title: I18nText;
+  name: I18nText;
 }
 
 export interface Category {
   id: string;
   sort: number;
   visible?: boolean;
-  title: I18nText;
-  intro?: I18nText;
+  name: I18nText;
+  note?: I18nText | string;
   subs: CategorySub[];
 }
 
@@ -232,3 +232,9 @@ export function countOfCat(cat: string): number {
 export function totalDishCount(): number {
   return visibleDishes().length;
 }
+
+const seals: Record<string,string> = {
+  set:'昼膳', 'tea-party':'飲茶', course:'宴席', dimsum:'点心',
+  dessert:'甘味', dish:'一品', staple:'主食', beverage:'飲物',
+};
+export const dishSeal = (category:string) => seals[category] ?? '万葉';

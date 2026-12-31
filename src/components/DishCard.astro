@@ -1,4 +1,5 @@
 ---
+import { dishSeal } from '../lib/menu';
 /**
  * DishCard — 独立した「1 品」モジュール
  *
@@ -65,13 +66,13 @@ const currency = lang === 'ja' ? '円' : '¥';
   ]}
 >
   {!withImg && showImage && (
-    <figure class="dish-card__media dish-card__media--empty" aria-hidden="true">
+    <figure data-seal={dishSeal(dish.cat)} class="dish-card__media dish-card__media--empty" aria-hidden="true">
       <img class="dish-card__logo" src="/brand/wordmark-vertical.png" alt="" width="318" height="781" loading="lazy" decoding="async" />
     </figure>
   )}
 
   {withImg && (
-    <figure class="dish-card__media">
+    <figure data-seal={dishSeal(dish.cat)} class="dish-card__media">
       <img
         src={img.src}
         alt={typeof img.alt === "string" ? img.alt : tx(img.alt ?? {}, lang) || name}
@@ -160,10 +161,7 @@ const currency = lang === 'ja' ? '円' : '¥';
   .dish-card--yumcha {
     grid-column: 1 / -1;
   }
-  .dish-card--yumcha .dish-card__media--empty {
-    aspect-ratio: auto;
-    height: 5rem;
-  }
+
   .dish-card--yumcha :global(.dish-card__desc) {
     display: block;
     overflow: visible;

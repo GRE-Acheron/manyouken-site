@@ -9,6 +9,7 @@
 import { t, formatNumber, formatPrice, type Lang } from '../lib/i18n';
 import guest from '../data/guest-info.json';
 import {
+  dishSeal,
   visibleDishes,
   primaryImage,
   statusKey,
@@ -32,6 +33,7 @@ const payload = list.map((d) => {
   const img = primaryImage(d);
   return {
     id: d.id,
+    seal: dishSeal(d.cat),
     name: dishLabel(d, lang),
     desc: d.desc?.[lang] ?? '',
     ing: d.ingredients?.[lang] ?? '',
@@ -62,6 +64,9 @@ const ui = {
       </svg>
     </button>
   <div class="dd__panel">
+    <div class="menu-emblem" data-dd="emblem" aria-hidden="true" hidden>
+      <img src="/brand/wordmark-vertical.png" alt="" width="318" height="781" />
+    </div>
     <figure class="dd__media" data-dd="media" hidden>
       <img alt="" width="960" height="640" />
     </figure>
@@ -136,7 +141,10 @@ const ui = {
     });
 
     q('media').querySelector('img').addEventListener('error', function () {
-      if (this.complete && !this.naturalWidth) q('media').hidden = true;
+      if (this.complete && !this.naturalWidth) {
+        q('media').hidden = true;
+        q('emblem').hidden = false;
+      }
     });
 
     function paintDish(d) {
@@ -150,6 +158,8 @@ const ui = {
         media.hidden = true;
       }
 
+      q('emblem').dataset.seal = d.seal;
+      q('emblem').hidden = !media.hidden;
       q('title').textContent = d.name;
       if (d.count) {
         var count = document.createElement('span');

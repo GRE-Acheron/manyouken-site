@@ -53,7 +53,11 @@ test('yum cha is a weekday lunch with five distinct half-bowl options', () => {
     assert.ok(html.includes('yumcha-details') && html.includes(tea.desc[code]));
     for (const sub of ['','set/']) {
       const lunch = read('dist/'+path+'/menu/'+sub+'index.html');
-      assert.match(lunch,new RegExp('class="lunch-link"[^>]*href="/'+path+'/menu/tea-party/"'));
+      assert.ok(lunch.includes('href="#sub-lunch"') && lunch.includes('href="#sub-tea-party"'));
+      assert.ok(lunch.includes('id="sub-lunch"') && lunch.includes('id="sub-tea-party"'));
+      assert.ok(!lunch.includes('href="/'+path+'/menu/tea-party/"'));
+      assert.equal(lunch.split('data-dish-id="tea-party-premium"').length,2);
+      assert.ok(lunch.includes('data-seal="飲茶"') && lunch.includes(tea.desc[code]));
     }
   }
 });
@@ -105,7 +109,7 @@ for (const {code,path} of site.languages) test(code+' guest routes, dialing, hou
       assert.ok(html.includes(guest[code].description));
       assert.doesNotMatch(html, /1[.,\s]?500(?:円から| 日元起| 日圓起)/);
     }
-    if (route.startsWith('menu/')) assert.ok(html.replaceAll('&amp;', '&').includes(guest[code].lunch));
+    if (route.startsWith('menu/')) assert.ok(html.replaceAll('&amp;', '&').includes(guest[code].lunch.slice(guest[code].categoryNotes['tea-party'].length).trim()));
     assert.ok(html.includes(guest[code].closed));
     const links = Array.from(html.matchAll(/<a\b[^>]*\bhref="([^"]+)"/g),m=>m[1].replaceAll('&amp;','&'));
     assert.ok(links.includes('/'+path+'/menu/'));
