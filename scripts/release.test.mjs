@@ -776,3 +776,16 @@ test('revert photo alone, reject stale reset and isolate whole-dish rollback',as
   await f.post();
   assert.equal((await f.call('dishes/tea-party-premium/revert','POST',{scope:'draft',publishedAt:other.publishedAt},'test',other.editVersion)).status,409);
 });
+
+test('older drafts require an explicit reviewed overwrite even when price is unchanged',async t=>{
+  const f=fixture(t);
+  await f.edit({desc:{ja:'draft'}});
+  f.sql.exec("UPDATE dishes_draft SET updated_at='2024-01-01' WHERE id='one'");
+  const preview=await f.call('publish/preview','POST',{});
+  assert.equal(preview.changes[0].stale,true);
+  assert.ok(preview.changes[0].fields.includes('说明'));
+  assert.equal((await f.post({})).status,409);
+  assert.equal((await f.post({review:preview.review})).status,409);
+  assert.equal(f.mock.count,0);
+  assert.equal((await f.post({review:preview.review,confirmOlder:true})).status,202);
+});

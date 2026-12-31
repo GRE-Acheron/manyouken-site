@@ -807,3 +807,6 @@ table.table input[data-adjust] {
 #todos .todo-editor.editing .todo-templates { display:block; }
 #todos .tpl-chips { margin-top:7px; }
 #todos .tpl-chip { min-height:36px; }
+
+.older-check {display:flex;align-items:center;gap:10px;padding:12px;background:#fff1dc;color:#77370e;margin-bottom:12px}
+.older-check input {width:22px;height:22px;flex:none}

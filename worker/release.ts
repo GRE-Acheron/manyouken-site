@@ -148,18 +148,30 @@ export async function submit(env: Env, req: Request, commit: Commit,
   const digest = async (s: string) => Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',
     new TextEncoder().encode(s.replace(/\r\n/g,'\n')))), n => n.toString(16).padStart(2,'0')).join('');
   const hashes = Object.fromEntries(await Promise.all(Object.entries(files).map(async ([k,v]) => [k,await digest(v)])));
-  if (preview || options?.review !== undefined) {
-    const review = await digest(JSON.stringify([hashes, drafts.map(d => [d.id, d.updated_at, d.deleted]).sort()]));
+  const old = new Map(live.map(d => [d.id, d]));
+  const stale = drafts.filter(d => Date.parse(d.updated_at) < Date.parse(old.get(d.id)?.updated_at));
+  if (preview || options?.review !== undefined || stale.length) {
+    const review = await digest(JSON.stringify([hashes, drafts.map(d => [d.id, d.updated_at, d.deleted, old.get(d.id)?.updated_at]).sort()]));
     if (preview) {
-      const old = new Map(live.map(d => [d.id, d]));
+
       const changes = drafts.map(d => {
         const was = old.get(d.id);
-        const name = JSON.parse(d.doc || '{}').name;
-        return { id:d.id, name:name?.['zh-CN'] || name?.ja || d.id, deleted:!!d.deleted,
+        const doc = JSON.parse(d.doc || '{}');
+        const name = doc.name;
+        const original = JSON.parse(was?.doc || '{}');
+        const labels: Record<string,string> = {name:'菜名', desc:'说明', ingredients:'食材', images:'配图资料',
+          allergens:'过敏原', priceNote:'价格备注', tags:'标签', count:'份量', availability:'供应时间'};
+        const fields = was && !d.deleted ? [...new Set([...Object.keys(doc), ...Object.keys(original)]
+          .filter(k => JSON.stringify(doc[k]) !== JSON.stringify(original[k]))
+          .map(k => Object.hasOwn(labels,k) ? labels[k] : '其他资料'))] : [];
+        if (was && !d.deleted && (was.cat!==d.cat || was.subcat!==d.subcat || was.sort!==d.sort)) fields.push('分类或排序');
+        return { id:d.id, stale:stale.includes(d), fields, name:name?.['zh-CN'] || name?.ja || d.id, deleted:!!d.deleted,
           before:was && [was.price,was.status,!!was.visible], after:[d.price,d.status,!!d.visible] };
       });
       return reply(200, '请核对本次发布', {review, changes});
     }
+    if (stale.length && (!options?.review || options?.confirmOlder !== true))
+      return reply(409, '存在早于已发布版本的草稿，请刷新页面并核对旧稿', {code:'OLDER_DRAFT'});
     if (options.review !== review) return reply(409, '核对后内容又有变化，请重新核对再发布', {code:'REVIEW_CHANGED'});
   }
   files['src/data/release.json'] = JSON.stringify({ id: task.id, hashes },null,2)+'\n';

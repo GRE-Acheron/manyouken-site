@@ -2023,6 +2023,7 @@ function bindCategories() {
 function reviewChanges(changes) {
   const dialog = document.createElement('dialog');
   dialog.className = 'release-review';
+  const older = changes.filter(c=>c.stale);
   const describe = ([price,status,visible]) => [money(price), STATUS[status], visible ? '' : '隐藏'].filter(Boolean).join(' · ');
   dialog.innerHTML = `<h2>确认整份菜单发布</h2>
     <p>包含 ${changes.length} 道菜的草稿，其中删除 ${changes.filter(c=>c.deleted).length} 道。分类和多语言文案也会一并提交。</p>
@@ -2030,9 +2031,11 @@ function reviewChanges(changes) {
       const before = c.before && describe(c.before);
       const after = describe(c.after);
       const summary = c.deleted ? '删除' : !before ? '新增 · '+after : before===after ? '资料变动或重复保存 · '+after : before+' → '+after;
-      return `<p><b>${esc(c.name)}</b> · ${esc(c.id)}<br>${esc(summary)}</p>`;
+      const fields = c.fields?.length ? '<br>改动项：'+esc(c.fields.join('、')) : '';
+      return `<p>${c.stale ? '<strong>旧稿早于线上版本</strong><br>' : ''}<b>${esc(c.name)}</b> · ${esc(c.id)}<br>${esc(summary)}${fields}</p>`;
     }).join('')}</div>
-    <form method="dialog" class="row"><button class="btn btn--ghost" value="cancel" autofocus>返回检查</button>
+    ${older.length ? '<label class="older-check"><input form="release-confirm" type="checkbox" required>已核对 '+older.length+' 份旧稿，确认用旧稿覆盖对应的线上内容</label>' : ''}
+    <form method="dialog" id="release-confirm" class="row"><button class="btn btn--ghost" value="cancel" formnovalidate autofocus>返回检查</button>
     <button class="btn" value="publish">确认提交</button></form>`;
   document.body.appendChild(dialog);
   return new Promise(resolve => {
@@ -2124,7 +2127,7 @@ function bindPublish() {
       const preview = await api('/publish/preview', { method:'POST', body:JSON.stringify({replace}) });
       if (!preview.review || !btn.isConnected) throw new Error('发布状态已更新，请重新核对');
       if (!await reviewChanges(preview.changes)) { if (out) out.textContent='未提交'; return; }
-      const r = await api('/publish', { method:'POST', body:JSON.stringify({replace,review:preview.review}) });
+      const r = await api('/publish', { method:'POST', body:JSON.stringify({replace,review:preview.review,confirmOlder:preview.changes.some(c=>c.stale)}) });
       if (out) out.textContent = r.message;
       toast(r.message);
     } catch (error) {
