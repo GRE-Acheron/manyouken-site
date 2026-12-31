@@ -1,4 +1,6 @@
 import http from 'node:http';
+import {createRequire} from 'node:module';
+import {pathToFileURL} from 'node:url';
 import {randomBytes} from 'node:crypto';
 import {readFileSync,mkdirSync} from 'node:fs';
 import {homedir} from 'node:os';
@@ -12,7 +14,8 @@ import {openBook} from './book.mjs';
 export async function serve(file,port=0){
   const book=openBook(file);
   const staff=randomBytes(32).toString('hex');
-  const files=new Map([['/','index.html'],['/app.js','app.js'],['/points.js','points.js'],['/style.css','style.css'],['/lang.js','lang.js'],
+  const files=new Map([['/','index.html'],['/app.js','app.js'],['/points.js','points.js'],['/style.css','style.css'],['/lang.js','lang.js'],['/wallet.js','wallet.js'],['/scanner.js','scanner.js'],
+    ['/jsQR.js',pathToFileURL(createRequire(import.meta.url).resolve('jsqr')).href],
     ['/paper.jpg','../../public/brand/paper-mountains.jpg'],['/mark.png','../../public/brand/wordmark-vertical.png'],
     ['/hills.svg','../../public/brand/tea-hills.svg']]);
   const mime={js:'text/javascript',css:'text/css',html:'text/html',png:'image/png',jpg:'image/jpeg',svg:'image/svg+xml'};

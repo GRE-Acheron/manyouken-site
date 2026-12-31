@@ -45,10 +45,49 @@ try{
  const scan=jsQR(img.data,img.width,img.height).data;
  assert.ok(scan.startsWith('MYK-'));
  await shot(g,'card');
+ await g.click('#remember');
+ await g.goto(origin);
+ await g.click('#view a');
+ await g.waitForSelector('#download');
+ await g.evaluate(()=>{
+   const click=HTMLAnchorElement.prototype.click;
+   HTMLAnchorElement.prototype.click=function(){
+     if(this.download)window.downloaded=this.href;else click.call(this);
+   };
+ });
+ await g.click('#download');
+ await g.waitForFunction(()=>window.downloaded);
+ const cardUrl=await g.evaluate(()=>window.downloaded);
+ const saved=PNG.sync.read(Buffer.from(cardUrl.split(',')[1],'base64'));
+ assert.equal(jsQR(saved.data,saved.width,saved.height).data,scan);
+ await g.click('#remember');
+ assert.equal(await g.evaluate(()=>localStorage.getItem('manyoken.savedCard')),null);
  await p.bringToFront();
  await click('#home');
- await fill('#scan',scan);
- await p.keyboard.press('Enter');
+ await p.evaluate(url=>{
+   navigator.mediaDevices.getUserMedia=async()=>{
+     const img=new Image();img.src=url;await img.decode();
+     const c=document.createElement('canvas');c.width=800;c.height=1000;
+     c.getContext('2d').drawImage(img,0,0);
+     window.testCamera=c.captureStream(8);
+     return window.testCamera;
+   };
+ },cardUrl);
+ await click('#camera');
+ await p.waitForSelector('#amount');
+ assert.equal(await p.evaluate(()=>window.testCamera.getTracks()[0].readyState),'ended');
+ await click('#home');
+ await p.evaluate(()=>{navigator.mediaDevices.getUserMedia=async()=>{throw Error('denied')}});
+ await click('#camera');
+ await p.waitForFunction(()=>document.querySelector('.scanner video')?.hidden);
+ await p.evaluate(async url=>{
+   const blob=new Blob([Uint8Array.from(atob(url.split(',')[1]),x=>x.charCodeAt(0))],{type:'image/png'});
+   const dt=new DataTransfer();
+   dt.items.add(new File([blob],'card.png',{type:'image/png'}));
+   const file=document.querySelector('.scanner input');
+   file.files=dt.files;
+   await file.onchange();
+ },cardUrl);
  await p.waitForSelector('#amount');
  await fill('#amount','1650');
  await layout(p);
@@ -68,5 +107,5 @@ try{
  await p.waitForSelector('[data-id]');
  await layout(p);
  assert.deepEqual(errors,[]);
- console.log('OK: counter, claim, nine locales, QR lookup, payment, redemption, guest refresh');
+ console.log('OK: counter, claim, nine locales, saved PNG, remember/forget, camera + file QR lookup, payment, redemption, guest refresh');
 }finally{await browser.close();server.close()}

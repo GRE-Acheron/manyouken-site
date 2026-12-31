@@ -58,6 +58,29 @@ try{
  await g.goto(link);await g.waitForSelector('#claim');await g.click('#claim');
  const code=await scan(g);
  assert(code?.startsWith('MYK-'));
+ await g.evaluate(()=>{
+   HTMLAnchorElement.prototype.click=function(){if(this.download)window.savedCard=this.href};
+ });
+ await g.click('#download');
+ await g.waitForFunction(()=>window.savedCard,{timeout:6000});
+ const src=await g.evaluate(()=>window.savedCard);
+ const img=PNG.sync.read(Buffer.from(src.split(',')[1],'base64'));
+ assert.equal(jsQR(img.data,img.width,img.height).data,code);
+ await g.click('#remember');
+ await g.goto(origin);await g.waitForSelector('#view a');await g.click('#view a');
+ assert.equal(await scan(g),code);
+ await p.bringToFront();await p.click('#home');
+ await p.evaluate(url=>{
+   navigator.mediaDevices.getUserMedia=async()=>{
+     const image=new Image();image.src=url;await image.decode();
+     const canvas=document.createElement('canvas');canvas.width=800;canvas.height=1000;
+     canvas.getContext('2d').drawImage(image,0,0);
+     return canvas.captureStream(8);
+   };
+ },src);
+ await p.click('#camera');await p.waitForSelector('#amount',{timeout:8000});
+ assert((await p.evaluate(()=>document.body.innerText)).includes(unique));
+ console.log('cloud: PNG, saved card and camera stream OK');
  assert((await post('find',{q:code},t))[0].name===unique);
  assert(dropped);assert.equal((await post('find',{q:unique},t)).length,1);console.log('browser QR roundtrip and lost response retry OK');
 }finally{await browser.close()}

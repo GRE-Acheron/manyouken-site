@@ -1,4 +1,5 @@
 import {points,delta} from './points.js';
+import {enableWallet,savedLink} from './wallet.js';
 import {langs} from './lang.js';
 const root=document.querySelector('#app');
 const $=s=>document.querySelector(s);
@@ -85,14 +86,23 @@ function draw(html){
 async function home(){
   current=null;
   draw(`<p class="sub">仅限本机演练 · 使用虚构资料</p><h1>会员收银</h1><button id="endTrial">${sessionStorage.fromAdmin?'退出试用并返回后台':'退出试用'}</button>
-    <form class="box" id="search"><label for="scan">会员码、卡号、会员编号或称呼</label>
+    <form class="box" id="search"><button id="camera" class="wide primary" type="button">扫描会员码</button><label for="scan">会员码、卡号、会员编号或称呼</label>
       <div class="row"><input id="scan" autocomplete="off" maxlength="120" placeholder="扫码或输入"><button class="primary">查找</button></div></form>
     <div class="grid"><section class="box"><h2 id="heading">最近开卡</h2><div id="results"></div></section>
     <section><div class="box"><div class="cap">WELCOME</div><h2>初次来店</h2><p class="sub">只需称呼和初次消费金额。电子卡免费。</p><button id="create" class="primary wide">新建会员</button></div>
     <details><summary>本机试用方法</summary><p>先新建一位虚构会员。点击「模拟顾客领取」，在新标签页领取电子卡。回到收银台，可按编号或称呼找到会员。</p><p>实体卡用模拟卡号（如 TEST-001）代替读卡器。卡费由现有收银系统处理。</p><p>试用资料保存在本机，关闭服务后无法查卡。二维码仅供本机测试。</p></details></section></div>`);
   $('#create').onclick=openForm;
   $('#search').onsubmit=e=>{e.preventDefault();find($('#scan').value.trim())};
-  $('#scan').focus();
+  $('#camera').onclick=async e=>{
+    const button=e.currentTarget;
+    button.disabled=true;
+    try{
+      const {scanCard}=await import('./scanner.js');
+      if(button.isConnected)scanCard(code=>{ $('#scan').value=code;find(code) });
+    }catch{msg('未能打开扫码，请按编号查找')}
+    finally{button.disabled=false}
+  };
+  if(matchMedia('(pointer:fine)').matches)$('#scan').focus();
   await find('');
 }
 async function find(q){
@@ -198,12 +208,13 @@ async function guest(){
     };
     return;
   }
-  if(!params.has('card'))return bad();
+  if(!params.has('card'))return savedLink(view,language)||bad();
   try{
     const a=await post('card',{key:params.get('card')});
     if(n!==seq)return;
     view.innerHTML=card(a,L)+`<section class="box center"><small>${L[2]}</small><div class="number">${points(a.balance)} pt</div><img class="qr" src="${a.qr}" alt="QR"><p>${L[3]}</p><small>${L[11]}</small></section>
       <section class="box"><h2>${L[4]}</h2>${historyList(a.history,L)}</section><button class="wide" id="refresh">${L[13]}</button>`;
+    enableWallet(view.querySelector('section.center'),language,params.get('card'),num(a.id),L[15]);
     $('#refresh').onclick=guest;
   }catch{bad();}
 }

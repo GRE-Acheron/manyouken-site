@@ -29,6 +29,10 @@ try {
    return r.status;
  });
  assert.equal(response,403);
+ await counter.evaluate(()=>{navigator.mediaDevices.getUserMedia=async()=>{throw Error('Permission denied')}});
+ await counter.click('#camera');
+ await counter.waitForFunction(()=>document.querySelector('.scanner video')?.hidden&&typeof window.jsQR==='function',{timeout:8000});
+ await counter.click('.scanner button:last-child');
  await counter.click('#endTrial');
  await t.waitForFunction(()=>location.pathname==='/admin/',{timeout:10000});
  await t.waitForSelector('.tabs [data-tab=schedule]',{timeout:8000});

@@ -63,7 +63,11 @@ export function createBook(db){
   }
   function search(q=''){
     q=text(q,120);
-    const card=one(`SELECT id FROM accounts WHERE code=? UNION SELECT member FROM plastic WHERE active=1 AND uid=?`,q,q.toUpperCase());
+    if(/^MYK-/i.test(q)){
+      const row=one('SELECT id FROM accounts WHERE code=?',q);
+      return row?[summary(row.id)]:[];
+    }
+    const card=one(`SELECT member AS id FROM plastic WHERE active=1 AND uid=?`,q.toUpperCase());
     if(card)return [summary(card.id)];
     const id=/^\d+$/.test(q)?Number(q):-1;
     return all(`SELECT id,name,kana FROM accounts WHERE id=? OR instr(lower(name),lower(?)) OR instr(lower(kana),lower(?))

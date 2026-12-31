@@ -97,3 +97,15 @@ test('cashier and ledger use 1000 yen per point without rounding up',()=>{
   assert.equal(points(3300),'3.3');
   assert.equal(delta(7000),'7.0');
 });
+
+test('a revoked QR code cannot resolve through the name of another account',t=>{
+  const {b,start,act}=setup(t);
+  const first=start(1000);
+  const key=b.claim(first.claim);
+  const {code}=b.view(key);
+  act(null,'open',{name:code,paid:0});
+  assert.equal(b.search(code)[0].id,first.id);
+  act(b.detail(first.id),'reissue');
+  assert.deepEqual(b.search(code),[]);
+  assert.throws(()=>b.view(key));
+});

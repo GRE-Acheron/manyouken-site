@@ -9,7 +9,7 @@ function qr(value){
   let d='';
   for(let y=0;y<m.size;y++)for(let x=0;x<m.size;x++)
     if(m.get(y,x))d+='M'+(x+4)+' '+(y+4)+'h1v1h-1z';
-  return 'data:image/svg+xml;base64,'+btoa('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+size+' '+size+'" shape-rendering="crispEdges"><rect width="100%" height="100%" fill="white"/><path d="'+d+'"/></svg>');
+  return 'data:image/svg+xml;base64,'+btoa('<svg xmlns="http://www.w3.org/2000/svg" width="608" height="608" viewBox="0 0 '+size+' '+size+'" shape-rendering="crispEdges"><rect width="100%" height="100%" fill="white"/><path d="'+d+'"/></svg>');
 }
 const fail=(status,error='请求无效')=>Response.json({error},{status});
 const hash=s=>createHash('sha256').update(s).digest('hex');
