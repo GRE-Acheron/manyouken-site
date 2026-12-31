@@ -119,6 +119,26 @@ const currency = lang === 'ja' ? '円' : '¥';
   )}
 </li>
 
+<script>
+  import { updateMedia } from '../lib/menu-live.js';
+
+  function checkPhoto(target: EventTarget | null) {
+    if (!(target instanceof HTMLImageElement) || !target.complete) return;
+    if (!target.matches('.dish-card__media > img:not(.dish-card__logo)')) return;
+    const card = target.closest('.dish-card');
+    if (!card) return;
+    if (!target.naturalWidth) {
+      updateMedia(card, { src: null });
+      return;
+    }
+    target.classList.toggle('portrait', target.naturalHeight > target.naturalWidth);
+  }
+
+  document.addEventListener('load', event => checkPhoto(event.target), true);
+  document.addEventListener('error', event => checkPhoto(event.target), true);
+  document.querySelectorAll('.dish-card__media img').forEach(checkPhoto);
+</script>
+
 <style>
   .dish-card {
     position: relative;
@@ -159,7 +179,27 @@ const currency = lang === 'ja' ? '円' : '¥';
 
   .dish-card__media {
     margin: 0;
-    aspect-ratio: 3 / 4;
+    aspect-ratio: 4 / 3;
+    position: relative;
+  }
+
+  .dish-card__media:not(.dish-card__media--empty) > img {
+    position: absolute;
+    inset: 0;
+  }
+
+  .dish-card__media img.portrait {
+    object-fit: contain;
+  }
+
+  @media (min-width: 720px) {
+    .dish-card__media:has(> img[src^="/images/dish/drinks/"]) {
+      aspect-ratio: 1;
+    }
+    .dish-card__media--empty {
+      aspect-ratio: auto;
+      height: 7rem;
+    }
     overflow: hidden;
     background: var(--paper-200);
   }
@@ -216,6 +256,9 @@ const currency = lang === 'ja' ? '円' : '¥';
   }
 
   .dish-card__name {
+    min-width: 0;
+    hyphens: auto;
+    overflow-wrap: anywhere;
     margin: 0;
     font-family: var(--font-serif);
     font-size: clamp(1.02rem, 0.94rem + 0.35vw, 1.18rem);

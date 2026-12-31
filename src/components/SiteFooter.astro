@@ -178,7 +178,17 @@ const telHref = `tel:${STORE.tel}`;
     padding-top: 0.28em;
   }
 
+  /* Long translated labels sit above the value instead of touching it. */
+  .footer__dl:lang(de) > div,
+  .footer__dl:lang(ru) > div,
+  .footer__dl:lang(fr) > div,
+  .footer__dl:lang(es) > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: .18rem;
+  }
+
   .footer__dl dd {
+    overflow-wrap: anywhere;
     margin: 0;
     line-height: 1.8;
   }

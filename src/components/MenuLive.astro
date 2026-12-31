@@ -21,4 +21,33 @@ const releaseId = existsSync(manifest) ? JSON.parse(readFileSync(manifest,'utf8'
   import { refreshMenu } from '../lib/menu-live.js';
   const lang = document.querySelector('[data-menu-live]')?.getAttribute('data-menu-live');
   if (lang) void refreshMenu(lang);
+
+  // Move only the horizontal strip. Preserve deep links and vertical scroll.
+  const strip = document.querySelector<HTMLElement>('.tabs__list');
+  const active = strip?.querySelector<HTMLElement>('[aria-current="page"]');
+  if (strip && active) {
+    const edges = () => {
+      const left = strip.scrollLeft > 1 ? 16 : 0;
+      const right = strip.scrollWidth - strip.clientWidth - strip.scrollLeft > 1 ? 16 : 0;
+      strip.style.maskImage = left || right
+        ? 'linear-gradient(to right, transparent, black ' + left + 'px, black calc(100% - ' + right + 'px), transparent)'
+        : '';
+    };
+    strip.addEventListener('scroll', edges, { passive: true });
+    const reveal = () => {
+      const box = strip.getBoundingClientRect();
+      const tab = active.getBoundingClientRect();
+      if (tab.left < box.left + 16 || tab.right > box.right - 16) {
+        strip.scrollLeft += (tab.left + tab.right - box.left - box.right) / 2;
+      }
+      edges();
+    };
+    reveal();
+    if ('ResizeObserver' in window) {
+      const observer = new ResizeObserver(reveal);
+      observer.observe(strip);
+      observer.observe(active);
+    }
+    document.fonts.ready.then(reveal);
+  }
 </script>

@@ -56,13 +56,12 @@ const ui = {
 ---
 
 <dialog class="dish-dialog" id="dish-dialog" aria-labelledby="dd-title">
-  <div class="dd__panel">
     <button class="dd__close" type="button" data-dd-close aria-label={ui.close}>
       <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4">
         <path d="M3 3l10 10M13 3L3 13" />
       </svg>
     </button>
-
+  <div class="dd__panel">
     <figure class="dd__media" data-dd="media" hidden>
       <img alt="" width="960" height="640" />
     </figure>
@@ -136,11 +135,15 @@ const ui = {
       if (dlg.open && dlg.dataset.dish === update.id) paintDish(d);
     });
 
+    q('media').querySelector('img').addEventListener('error', function () {
+      if (this.complete && !this.naturalWidth) q('media').hidden = true;
+    });
+
     function paintDish(d) {
       var media = q('media');
       var img = media ? media.querySelector('img') : null;
       if (d.img && media && img) {
-        if (img.getAttribute('src') !== d.img) img.src = d.img;
+        if (img.getAttribute('src') !== d.img || (img.complete && !img.naturalWidth)) img.src = d.img;
         img.alt = d.imgAlt || d.name;
         media.hidden = false;
       } else if (media) {
@@ -196,6 +199,7 @@ const ui = {
       dlg.dataset.trigger = '';
       if (trigger && trigger.id) dlg.dataset.trigger = trigger.id;
       dlg.showModal();
+      dlg.querySelector('.dd__panel').scrollTop = 0;
       document.documentElement.style.overflow = 'hidden';
     }
 
@@ -215,7 +219,7 @@ const ui = {
 
     dlg.addEventListener('click', function (e) {
       // パネル外（バックドロップ）クリックで閉じる
-      if (!e.target.closest('.dd__panel')) dlg.close();
+      if (e.target === dlg) dlg.close();
     });
 
     dlg.addEventListener('close', function () {
@@ -246,7 +250,8 @@ const ui = {
   .dd__panel {
     position: relative;
     display: grid;
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+    overscroll-behavior: contain;
     gap: clamp(1.1rem, 2.4vw, 1.6rem);
     max-height: calc(100dvh - 2rem);
     overflow-y: auto;
@@ -274,10 +279,18 @@ const ui = {
     display: block;
     width: 100%;
     height: 100%;
-    object-fit: cover;
+    object-fit: contain;
   }
 
+  .dd__media[hidden] + .dd__body .dd__title {
+    padding-inline-end: 2.75rem;
+  }
+  @media (min-width: 720px) {
+    .dd__title { padding-inline-end: 2.75rem; }
+  }
   .dd__body {
+    overflow-wrap: anywhere;
+    hyphens: auto;
     padding: 0.2rem clamp(0.2rem, 1vw, 0.6rem) 0.4rem;
     display: flex;
     flex-direction: column;
@@ -357,8 +370,8 @@ const ui = {
     top: 0.7rem;
     right: 0.7rem;
     z-index: 2;
-    width: 2.2rem;
-    height: 2.2rem;
+    width: 44px;
+    height: 44px;
     display: grid;
     place-items: center;
     border: 1px solid var(--line);
