@@ -18,8 +18,8 @@ test('internal guide keeps unique section links and navigation to the admin', ()
   assert.match(page,/noindex, nofollow/);
   assert.ok(page.includes('href="/admin/"'));
   assert.ok(page.includes('官网已上线') && !page.includes('店内资料 · 尚未上线'));
-  for (const key of ['核对发布清单','快完了/已用完','工作清单','外语手账','三得利原液泵','专业点检周期','2,200','中前 · 临时置物','原布盒','材料费／杯']) assert.ok(page.includes(key),key);
-  assert.doesNotMatch(page,/物业联络用语|当班负责人|物业联络日文稿/);
+  for (const key of ['核对发布清单','快完了/已用完','工作清单','外语手账','三得利原液泵','专业点检周期','菜单首页扫码','エプロン','线上电商','19,800','水槽龙头分流过滤器','中前 · 临时置物','原布盒','材料费／杯']) assert.ok(page.includes(key),key);
+  assert.doesNotMatch(page,/桌边扫码|布围脖|过滤饮水机|接水盘|物业联络用语|当班负责人|物业联络日文稿/);
   assert.doesNotMatch(page,/吸烟区指示牌|隐藏酒单|门店使用指南/);
   const photos = [...page.matchAll(/src="(\/guide\/update\/[^"]+)"/g)];
   assert.ok(photos.length >= 13);
