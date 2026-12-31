@@ -69,6 +69,7 @@ export function createBook(db){
     }
     const card=one(`SELECT member AS id FROM plastic WHERE active=1 AND uid=?`,q.toUpperCase());
     if(card)return [summary(card.id)];
+    if(/^WYX-/i.test(q)||one('SELECT uid FROM plastic WHERE uid=?',q.toUpperCase()))return [];
     const id=/^\d+$/.test(q)?Number(q):-1;
     return all(`SELECT id,name,kana FROM accounts WHERE id=? OR instr(lower(name),lower(?)) OR instr(lower(kana),lower(?))
       ORDER BY id=? DESC,id DESC LIMIT 25`,id,q,q,id).map(x=>summary(x.id));
@@ -126,6 +127,7 @@ export function createBook(db){
         if(op==='bind'){
           const uid=text(data.uid).toUpperCase(),kind=data.kind;
           valid(/^[A-Z0-9-]{4,48}$/.test(uid)&&!uid.startsWith('MYK-')&&['standard','edition'].includes(kind),'请核对卡号及卡面');
+          valid(!uid.startsWith('WYX-')||/^WYX-T1-[A-F0-9]{32}$/.test(uid),'请使用本次试用的实体卡');
           const serial=kind==='edition'?text(data.serial,24).toUpperCase():null;
           valid(kind!=='edition'||serial,'请填典藏编号');
           valid(!one('SELECT uid FROM plastic WHERE uid=? OR serial=?',uid,serial),'卡号或典藏编号已用过');

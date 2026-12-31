@@ -109,3 +109,17 @@ test('a revoked QR code cannot resolve through the name of another account',t=>{
   assert.deepEqual(b.search(code),[]);
   assert.throws(()=>b.view(key));
 });
+
+test('retired cards never fall back to matching a name and other card environments are rejected',t=>{
+  const {b,act,start}=setup(t);
+  const a=start(5000);
+  const uid='WYX-T1-'+'1'.repeat(32);
+  const bound=act(a,'bind',{uid,kind:'standard'});
+  act(null,'open',{name:uid,paid:0});
+  assert.throws(()=>act(bound,'bind',{kind:'standard',uid:'WYX-P1-'+'2'.repeat(32)}));
+  assert.equal(b.search(uid)[0].id,a.id);
+  const lost=act(bound,'loss');
+  assert.equal(lost.spent,5000);
+  assert.equal(b.search(uid).length,0);
+  assert.throws(()=>act(lost,'bind',{kind:'standard',uid}));
+});

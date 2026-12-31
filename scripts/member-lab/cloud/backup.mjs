@@ -4,10 +4,10 @@ import {join} from 'node:path';
 import {randomBytes,createCipheriv,createDecipheriv} from 'node:crypto';
 import {DatabaseSync} from 'node:sqlite';
 import {createBook} from '../ledger.mjs';
-import {post} from './client.mjs';
+import {post,name} from './client.mjs';
 import assert from 'node:assert/strict';
 
-const dir=join(homedir(),'ManyoukenDev','manyouken-member-preview-b73d6');
+const dir=join(homedir(),'ManyoukenDev',name);
 const folder=join(dir,'backups');
 const keyFile=join(dir,'backup.key');
 const sample=process.argv.includes('--sample');
@@ -16,7 +16,7 @@ if(process.argv[2]==='--verify'&&!existing)throw Error('Provide an encrypted bac
 let file=existing;
 if(!file){
   const source=await post('backup',{sample},readFileSync(join(dir,'staff.key'),'utf8'));
-  assert.equal(source.store,sample?'smoke1':'trial1');
+  assert.equal(source.store,(sample||process.argv.includes('--smoke'))?'smoke1':'trial1');
   mkdirSync(folder,{recursive:true});
   if(!existsSync(keyFile))writeFileSync(keyFile,randomBytes(32),{flag:'wx',mode:0o600});
   const iv=randomBytes(12);
@@ -51,6 +51,11 @@ for(const a of tables.accounts){
   }
   if(a.guest)assert.equal(book.view(a.guest).id,a.id);
   if(detail.uid)assert.equal(book.search(detail.uid)[0].id,a.id);
+}
+for(const card of tables.plastic){
+  const result=book.search(card.uid);
+  if(card.active)assert.equal(result[0]?.id,card.member);
+  else assert.equal(result.length,0);
 }
 db.close();
 console.log('Restored and verified',store,tables.accounts.length,'members',tables.ledger.length,'entries',tables.plastic.length,'physical cards',file);

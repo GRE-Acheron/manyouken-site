@@ -4,3 +4,6 @@
 .scanner video{width:100%;max-height:48vh;border-radius:10px;background:#203c33}
 #camera{margin:0 0 16px}
 #download,#remember{white-space:normal;overflow-wrap:anywhere}
+.tap-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#tapCard{margin:0 0 16px}
+[hidden]{display:none!important}
