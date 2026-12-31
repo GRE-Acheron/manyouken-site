@@ -8,6 +8,7 @@
  * ・レイアウトは親側のグリッド次第：
  *     PC 横 → 1 行 2〜3 枚 / スマホ縦 → 1 枚（大きい文字）
  */
+import guest from '../data/guest-info.json';
 import { t, tx, formatNumber, type Lang } from '../lib/i18n';
 import {
   primaryImage,
@@ -71,7 +72,7 @@ const currency = lang === 'ja' ? '円' : '¥';
   )}
 
   {withImg && (
-    <figure class="dish-card__media">
+    <figure class="dish-card__media" data-illustration={guest[lang].drinkIllustration}>
       <img
         src={img.src}
         alt={typeof img.alt === "string" ? img.alt : tx(img.alt ?? {}, lang) || name}

@@ -503,7 +503,24 @@
         "ru": ""
       },
       "allergens": [],
-      "images": [],
+      "images": [
+        {
+          "src": "/images/dish/drinks/oolong.webp",
+          "width": 864,
+          "height": 1152,
+          "alt": {
+            "ja": "烏龍茶",
+            "en": "Oolong Tea",
+            "zh-CN": "乌龙茶",
+            "zh-TW": "烏龍茶",
+            "ko": "우롱차",
+            "de": "Oolong-Tee",
+            "fr": "Thé oolong",
+            "es": "Té oolong",
+            "ru": "Улун"
+          }
+        }
+      ],
       "tags": [],
       "count": {
         "ja": null
@@ -553,7 +570,24 @@
         "ru": ""
       },
       "allergens": [],
-      "images": [],
+      "images": [
+        {
+          "src": "/images/dish/drinks/green-tea.webp",
+          "width": 864,
+          "height": 1152,
+          "alt": {
+            "ja": "緑茶",
+            "en": "Green Tea",
+            "zh-CN": "绿茶",
+            "zh-TW": "綠茶",
+            "ko": "녹차",
+            "de": "Grüner Tee",
+            "fr": "Thé vert",
+            "es": "Té verde",
+            "ru": "Зелёный чай"
+          }
+        }
+      ],
       "tags": [
         "ドリンク",
         "日本茶"
@@ -604,7 +638,24 @@
         "ru": ""
       },
       "allergens": [],
-      "images": [],
+      "images": [
+        {
+          "src": "/images/dish/drinks/jasmine-cold.webp",
+          "width": 864,
+          "height": 1152,
+          "alt": {
+            "ja": "自家製冷製ジャスミン茶",
+            "en": "House Cold Brew Jasmine Tea",
+            "zh-CN": "自制冷泡茉莉花茶",
+            "zh-TW": "自製冷泡茉莉花茶",
+            "ko": "자가제 냉 자스민차",
+            "de": "Hausgemachter kalter Jasmintee",
+            "fr": "Thé au jasmin glacé maison",
+            "es": "Té de jazmín frío casero",
+            "ru": "Домашний холодный жасминовый чай"
+          }
+        }
+      ],
       "tags": [
         "ドリンク",
         "自家製"
@@ -655,7 +706,24 @@
         "ru": ""
       },
       "allergens": [],
-      "images": [],
+      "images": [
+        {
+          "src": "/images/dish/drinks/ginger-ale.webp",
+          "width": 388,
+          "height": 515,
+          "alt": {
+            "ja": "ジンジャーエール",
+            "en": "Ginger Ale",
+            "zh-CN": "姜汁汽水",
+            "zh-TW": "薑汁汽水",
+            "ko": "진저에일",
+            "de": "Ginger Ale",
+            "fr": "Ginger ale",
+            "es": "Ginger ale",
+            "ru": "Имбирный эль"
+          }
+        }
+      ],
       "tags": [
         "ドリンク"
       ],
@@ -705,7 +773,24 @@
         "ru": ""
       },
       "allergens": [],
-      "images": [],
+      "images": [
+        {
+          "src": "/images/dish/drinks/cola.webp",
+          "width": 325,
+          "height": 425,
+          "alt": {
+            "ja": "コーラ",
+            "en": "Cola",
+            "zh-CN": "可乐",
+            "zh-TW": "可樂",
+            "ko": "콜라",
+            "de": "Cola",
+            "fr": "Cola",
+            "es": "Cola",
+            "ru": "Кола"
+          }
+        }
+      ],
       "tags": [
         "ドリンク"
       ],
@@ -755,7 +840,24 @@
         "ru": ""
       },
       "allergens": [],
-      "images": [],
+      "images": [
+        {
+          "src": "/images/dish/drinks/orange-juice.webp",
+          "width": 447,
+          "height": 447,
+          "alt": {
+            "ja": "オレンジジュース",
+            "en": "Orange Juice",
+            "zh-CN": "橙汁",
+            "zh-TW": "橙汁",
+            "ko": "오렌지 주스",
+            "de": "Orangensaft",
+            "fr": "Jus d’orange",
+            "es": "Zumo de naranja",
+            "ru": "Апельсиновый сок"
+          }
+        }
+      ],
       "tags": [
         "ドリンク"
       ],
@@ -805,7 +907,24 @@
         "ru": ""
       },
       "allergens": [],
-      "images": [],
+      "images": [
+        {
+          "src": "/images/dish/drinks/premium-malts.webp",
+          "width": 400,
+          "height": 400,
+          "alt": {
+            "ja": "ザ・プレミアム・モルツ〈香る〉エール（生・中）",
+            "en": "The Premium Malt’s Kaoru Ale (Draft)",
+            "zh-CN": "Premium Malts 香气生啤",
+            "zh-TW": "Premium Malts 香氣生啤",
+            "ko": "프리미엄 몰츠 향기 에일 생중",
+            "de": "The Premium Malts Aroma Ale, frisch gezapft",
+            "fr": "The Premium Malts Aroma Ale, pression",
+            "es": "The Premium Malts Aroma Ale, de barril",
+            "ru": "Premium Malts разливное"
+          }
+        }
+      ],
       "tags": [
         "お酒",
         "ビール"
@@ -907,7 +1026,24 @@
         "ru": ""
       },
       "allergens": [],
-      "images": [],
+      "images": [
+        {
+          "src": "/images/dish/drinks/all-free.webp",
+          "width": 250,
+          "height": 250,
+          "alt": {
+            "ja": "オールフリー",
+            "en": "All-Free (Non-Alcoholic)",
+            "zh-CN": "All-Free 零酒精",
+            "zh-TW": "All-Free 零酒精",
+            "ko": "올프리 (무알코올)",
+            "de": "All-Free (alkoholfrei)",
+            "fr": "All-Free (sans alcool)",
+            "es": "All-Free (sin alcohol)",
+            "ru": "All-Free (безалкогольное)"
+          }
+        }
+      ],
       "tags": [
         "ドリンク",
         "ノンアルコール"
@@ -958,7 +1094,24 @@
         "ru": ""
       },
       "allergens": [],
-      "images": [],
+      "images": [
+        {
+          "src": "/images/dish/drinks/illustration-lemon-sour.webp",
+          "width": 418,
+          "height": 418,
+          "alt": {
+            "ja": "こだわりレモンサワー",
+            "en": "Premium Lemon Sour",
+            "zh-CN": "特制柠檬气泡酒",
+            "zh-TW": "特製檸檬气泡酒",
+            "ko": "레몬 사워",
+            "de": "Zitronen-Sour",
+            "fr": "Sour au citron",
+            "es": "Sour de limón",
+            "ru": "Лимонный сауэр"
+          }
+        }
+      ],
       "tags": [
         "お酒",
         "サワー"
@@ -1009,7 +1162,24 @@
         "ru": ""
       },
       "allergens": [],
-      "images": [],
+      "images": [
+        {
+          "src": "/images/dish/drinks/illustration-mega-lemon-sour.webp",
+          "width": 418,
+          "height": 418,
+          "alt": {
+            "ja": "メガレモンサワー",
+            "en": "Mega Lemon Sour",
+            "zh-CN": "大杯柠檬气泡酒",
+            "zh-TW": "大杯檸檬气泡酒",
+            "ko": "메가 레몬 사워",
+            "de": "Mega-Zitronen-Sour",
+            "fr": "Mega sour au citron",
+            "es": "Mega sour de limón",
+            "ru": "Мега лимонный сауэр"
+          }
+        }
+      ],
       "tags": [
         "お酒",
         "サワー"
@@ -1060,7 +1230,24 @@
         "ru": ""
       },
       "allergens": [],
-      "images": [],
+      "images": [
+        {
+          "src": "/images/dish/drinks/illustration-tomato-sour.webp",
+          "width": 418,
+          "height": 418,
+          "alt": {
+            "ja": "トマトサワー",
+            "en": "Tomato Sour",
+            "zh-CN": "番茄气泡酒",
+            "zh-TW": "番茄气泡酒",
+            "ko": "토마토 사워",
+            "de": "Tomaten-Sour",
+            "fr": "Sour à la tomate",
+            "es": "Sour de tomate",
+            "ru": "Томатный сауэр"
+          }
+        }
+      ],
       "tags": [
         "お酒",
         "サワー"
@@ -1162,7 +1349,24 @@
         "ru": ""
       },
       "allergens": [],
-      "images": [],
+      "images": [
+        {
+          "src": "/images/dish/drinks/illustration-oolong-hi.webp",
+          "width": 418,
+          "height": 418,
+          "alt": {
+            "ja": "ウーロンハイ",
+            "en": "Oolong Highball",
+            "zh-CN": "乌龙茶烧酒",
+            "zh-TW": "烏龍茶燒酎",
+            "ko": "우롱하이",
+            "de": "Oolong-Highball",
+            "fr": "Highball au oolong",
+            "es": "Highball de oolong",
+            "ru": "Улун хайболл"
+          }
+        }
+      ],
       "tags": [
         "お酒",
         "ハイボール"
@@ -1213,7 +1417,24 @@
         "ru": ""
       },
       "allergens": [],
-      "images": [],
+      "images": [
+        {
+          "src": "/images/dish/drinks/illustration-green-tea-hi.webp",
+          "width": 418,
+          "height": 418,
+          "alt": {
+            "ja": "緑茶ハイ",
+            "en": "Green Tea Highball",
+            "zh-CN": "绿茶烧酒",
+            "zh-TW": "綠茶燒酎",
+            "ko": "녹차하이",
+            "de": "Grüntee-Highball",
+            "fr": "Highball au thé vert",
+            "es": "Highball de té verde",
+            "ru": "Зелёный чай хайболл"
+          }
+        }
+      ],
       "tags": [
         "お酒",
         "ハイボール"
@@ -1264,7 +1485,24 @@
         "ru": ""
       },
       "allergens": [],
-      "images": [],
+      "images": [
+        {
+          "src": "/images/dish/drinks/illustration-shekwasha-sour.webp",
+          "width": 418,
+          "height": 418,
+          "alt": {
+            "ja": "シークワーサーサワー",
+            "en": "Shekwasha Sour",
+            "zh-CN": "冲绳香檬沙瓦",
+            "zh-TW": "沖繩香檬沙瓦",
+            "ko": "시크와사 사워",
+            "de": "Shikwasa-Sour",
+            "fr": "Sour au shikwasa",
+            "es": "Sour de shikwasa",
+            "ru": "Сауэр с шикуаса"
+          }
+        }
+      ],
       "tags": [
         "お酒",
         "サワー"
@@ -1315,7 +1553,24 @@
         "ru": ""
       },
       "allergens": [],
-      "images": [],
+      "images": [
+        {
+          "src": "/images/dish/drinks/illustration-jasmine-soda.webp",
+          "width": 418,
+          "height": 418,
+          "alt": {
+            "ja": "ジャスミンソーダ",
+            "en": "Jasmine Soda",
+            "zh-CN": "茉莉气泡酒",
+            "zh-TW": "茉莉氣泡酒",
+            "ko": "자스민 소다",
+            "de": "Jasmin-Soda",
+            "fr": "Soda au jasmin",
+            "es": "Soda de jazmín",
+            "ru": "Жасминовый совер"
+          }
+        }
+      ],
       "tags": [
         "お酒",
         "サワー"
@@ -1366,7 +1621,24 @@
         "ru": ""
       },
       "allergens": [],
-      "images": [],
+      "images": [
+        {
+          "src": "/images/dish/drinks/jasmine-hi.webp",
+          "width": 1024,
+          "height": 1024,
+          "alt": {
+            "ja": "自家製ジャスミン茶割り",
+            "en": "House Jasmine Tea & Shochu",
+            "zh-CN": "自制茉莉茶调烧酒",
+            "zh-TW": "自製茉莉茶調燒酎",
+            "ko": "자가제 자스민차 하이",
+            "de": "Hausgemachter Jasmintee-Highball",
+            "fr": "Highball au jasmin maison",
+            "es": "Highball de jazmín casero",
+            "ru": "Домашний жасминовый хайболл"
+          }
+        }
+      ],
       "tags": [
         "お酒",
         "サワー",
@@ -1418,7 +1690,24 @@
         "ru": ""
       },
       "allergens": [],
-      "images": [],
+      "images": [
+        {
+          "src": "/images/dish/drinks/sui-gin-soda.webp",
+          "width": 1024,
+          "height": 1024,
+          "alt": {
+            "ja": "翠ジンソーダ",
+            "en": "Sui Gin Soda",
+            "zh-CN": "翠金酒汽水",
+            "zh-TW": "翠金酒汽水",
+            "ko": "스이 진 소다",
+            "de": "Sui Gin Soda",
+            "fr": "Sui Gin Soda",
+            "es": "Sui Gin Soda",
+            "ru": "Джин-совер Суй"
+          }
+        }
+      ],
       "tags": [
         "お酒",
         "サワー"
@@ -1469,7 +1758,24 @@
         "ru": ""
       },
       "allergens": [],
-      "images": [],
+      "images": [
+        {
+          "src": "/images/dish/drinks/illustration-kaku-highball.webp",
+          "width": 418,
+          "height": 418,
+          "alt": {
+            "ja": "角ハイボール",
+            "en": "Kaku Highball",
+            "zh-CN": "角酎嗨棒",
+            "zh-TW": "角酎嗨棒",
+            "ko": "가쿠 하이볼",
+            "de": "Kaku-Highball",
+            "fr": "Highball Kaku",
+            "es": "Highball Kaku",
+            "ru": "Хайболл Каку"
+          }
+        }
+      ],
       "tags": [
         "お酒",
         "ハイボール"
@@ -1520,7 +1826,24 @@
         "ru": ""
       },
       "allergens": [],
-      "images": [],
+      "images": [
+        {
+          "src": "/images/dish/drinks/illustration-mega-kaku-highball.webp",
+          "width": 418,
+          "height": 418,
+          "alt": {
+            "ja": "メガ角ハイボール",
+            "en": "Mega Kaku Highball",
+            "zh-CN": "大杯角酎嗨棒",
+            "zh-TW": "大杯角酎嗨棒",
+            "ko": "메가 가쿠 하이볼",
+            "de": "Mega-Kaku-Highball",
+            "fr": "Mega highball Kaku",
+            "es": "Mega highball Kaku",
+            "ru": "Мега хайболл Каку"
+          }
+        }
+      ],
       "tags": [
         "お酒",
         "ハイボール"
@@ -1571,7 +1894,24 @@
         "ru": ""
       },
       "allergens": [],
-      "images": [],
+      "images": [
+        {
+          "src": "/images/dish/drinks/jim-beam-highball.webp",
+          "width": 316,
+          "height": 632,
+          "alt": {
+            "ja": "ジムビームハイボール",
+            "en": "Jim Beam Highball",
+            "zh-CN": "金宾嗨棒",
+            "zh-TW": "金賓嗨棒",
+            "ko": "짐빔 하이볼",
+            "de": "Jim-Beam-Highball",
+            "fr": "Highball Jim Beam",
+            "es": "Highball Jim Beam",
+            "ru": "Хайболл Джим Бим"
+          }
+        }
+      ],
       "tags": [
         "お酒",
         "ハイボール"
@@ -1622,7 +1962,24 @@
         "ru": ""
       },
       "allergens": [],
-      "images": [],
+      "images": [
+        {
+          "src": "/images/dish/drinks/chita-highball.webp",
+          "width": 447,
+          "height": 447,
+          "alt": {
+            "ja": "知多風香るハイボール",
+            "en": "Chita Highball",
+            "zh-CN": "知多香醇嗨棒",
+            "zh-TW": "知多香醇嗨棒",
+            "ko": "치타 향 하이볼",
+            "de": "Chita-Highball",
+            "fr": "Highball Chita",
+            "es": "Highball Chita",
+            "ru": "Хайболл Чита"
+          }
+        }
+      ],
       "tags": [
         "お酒",
         "ハイボール"
@@ -1673,7 +2030,24 @@
         "ru": ""
       },
       "allergens": [],
-      "images": [],
+      "images": [
+        {
+          "src": "/images/dish/drinks/ao-highball.webp",
+          "width": 447,
+          "height": 447,
+          "alt": {
+            "ja": "碧ハイボール",
+            "en": "Ao Highball",
+            "zh-CN": "碧嗨棒",
+            "zh-TW": "碧嗨棒",
+            "ko": "아오 하이볼",
+            "de": "Ao-Highball",
+            "fr": "Highball Ao",
+            "es": "Highball Ao",
+            "ru": "Хайболл Ао"
+          }
+        }
+      ],
       "tags": [
         "お酒",
         "ハイボール"
@@ -1724,7 +2098,24 @@
         "ru": ""
       },
       "allergens": [],
-      "images": [],
+      "images": [
+        {
+          "src": "/images/dish/drinks/hakushu-highball.webp",
+          "width": 447,
+          "height": 447,
+          "alt": {
+            "ja": "白州ハイボール",
+            "en": "Hakushu Highball",
+            "zh-CN": "白州嗨棒",
+            "zh-TW": "白州嗨棒",
+            "ko": "하쿠슈 하이볼",
+            "de": "Hakushu-Highball",
+            "fr": "Highball Hakushu",
+            "es": "Highball Hakushu",
+            "ru": "Хайболл Хакусю"
+          }
+        }
+      ],
       "tags": [
         "お酒",
         "ハイボール",
@@ -1776,7 +2167,24 @@
         "ru": ""
       },
       "allergens": [],
-      "images": [],
+      "images": [
+        {
+          "src": "/images/dish/drinks/yamazaki-highball.webp",
+          "width": 447,
+          "height": 447,
+          "alt": {
+            "ja": "山崎ハイボール",
+            "en": "Yamazaki Highball",
+            "zh-CN": "山崎嗨棒",
+            "zh-TW": "山崎嗨棒",
+            "ko": "야마자키 하이볼",
+            "de": "Yamazaki-Highball",
+            "fr": "Highball Yamazaki",
+            "es": "Highball Yamazaki",
+            "ru": "Хайболл Ямадзаки"
+          }
+        }
+      ],
       "tags": [
         "お酒",
         "ハイボール",
@@ -1828,7 +2236,24 @@
         "ru": ""
       },
       "allergens": [],
-      "images": [],
+      "images": [
+        {
+          "src": "/images/dish/drinks/hibiki-highball.webp",
+          "width": 199,
+          "height": 254,
+          "alt": {
+            "ja": "響ハイボール",
+            "en": "Hibiki Highball",
+            "zh-CN": "响嗨棒",
+            "zh-TW": "響嗨棒",
+            "ko": "히비키 하이볼",
+            "de": "Hibiki-Highball",
+            "fr": "Highball Hibiki",
+            "es": "Highball Hibiki",
+            "ru": "Хайболл Хибики"
+          }
+        }
+      ],
       "tags": [
         "お酒",
         "ハイボール",
@@ -1880,7 +2305,24 @@
         "ru": ""
       },
       "allergens": [],
-      "images": [],
+      "images": [
+        {
+          "src": "/images/dish/drinks/daiso-shochu.webp",
+          "width": 225,
+          "height": 225,
+          "alt": {
+            "ja": "大隅（麦・芋）",
+            "en": "Osumi Shochu (Barley & Sweet Potato)",
+            "zh-CN": "大隅烧酒（大麦、红薯）",
+            "zh-TW": "大隅燒酎（大麥、甘藷）",
+            "ko": "오스미 (보리·고구마)",
+            "de": "Osumi (Gerste / Süßkartoffel)",
+            "fr": "Osumi (orge / patate douce)",
+            "es": "Osumi (cebada / boniato)",
+            "ru": "Осуми (ячмень и батат)"
+          }
+        }
+      ],
       "tags": [
         "お酒",
         "焼酎"
@@ -1931,7 +2373,24 @@
         "ru": ""
       },
       "allergens": [],
-      "images": [],
+      "images": [
+        {
+          "src": "/images/dish/drinks/ichiryu-no-mugi.webp",
+          "width": 447,
+          "height": 447,
+          "alt": {
+            "ja": "一粒の麦",
+            "en": "Hitotsubu no Mugi (Barley Shochu)",
+            "zh-CN": "一粒之麦（大麦烧酒）",
+            "zh-TW": "一粒之麥（麥燒酎）",
+            "ko": "히토쓰부노무기 보리 소주",
+            "de": "Hitotsubu no Mugi (Gersten-Shōchū)",
+            "fr": "Hitotsubu no Mugi (shōchū d’orge)",
+            "es": "Hitotsubu no Mugi (shochu de cebada)",
+            "ru": "Хитоцубу но муги (ячменный сётю)"
+          }
+        }
+      ],
       "tags": [
         "お酒",
         "焼酎"
@@ -1982,7 +2441,24 @@
         "ru": ""
       },
       "allergens": [],
-      "images": [],
+      "images": [
+        {
+          "src": "/images/dish/drinks/kuro-kirishima.webp",
+          "width": 323,
+          "height": 646,
+          "alt": {
+            "ja": "黒霧島（芋）",
+            "en": "Kuro Kirishima (Sweet Potato)",
+            "zh-CN": "黑雾岛（芋）",
+            "zh-TW": "黑霧島（芋）",
+            "ko": "구로키리시마 (고구마)",
+            "de": "Kuro-Kirishima (Süßkartoffel)",
+            "fr": "Kuro-Kirishima (patate douce)",
+            "es": "Kuro-Kirishima (boniato)",
+            "ru": "Куро Кирисима (батат)"
+          }
+        }
+      ],
       "tags": [
         "お酒",
         "焼酎",
@@ -2086,7 +2562,24 @@
         "ru": ""
       },
       "allergens": [],
-      "images": [],
+      "images": [
+        {
+          "src": "/images/dish/drinks/yoshinogawa.webp",
+          "width": 447,
+          "height": 447,
+          "alt": {
+            "ja": "吉乃川 厳選辛口",
+            "en": "Yoshinogawa Dry Sake",
+            "zh-CN": "严选吉乃川清酒",
+            "zh-TW": "嚴選吉乃川清酒",
+            "ko": "요시노가와 준마이",
+            "de": "Yoshinogawa, trocken",
+            "fr": "Yoshinogawa, sec",
+            "es": "Yoshinogawa, seco",
+            "ru": "Саке Ёсиногава сухое"
+          }
+        }
+      ],
       "tags": [
         "お酒",
         "日本酒"
@@ -2137,7 +2630,24 @@
         "ru": ""
       },
       "allergens": [],
-      "images": [],
+      "images": [
+        {
+          "src": "/images/dish/drinks/urasaka.webp",
+          "width": 447,
+          "height": 447,
+          "alt": {
+            "ja": "浦霞 純米",
+            "en": "Urakasumi Junmai",
+            "zh-CN": "浦霞纯米",
+            "zh-TW": "浦霞純米",
+            "ko": "우라카스미 준마이",
+            "de": "Urakasumi Junmai",
+            "fr": "Urakasumi Junmai",
+            "es": "Urakasumi Junmai",
+            "ru": "Уракасуми Дзюммай"
+          }
+        }
+      ],
       "tags": [
         "お酒",
         "日本酒"
@@ -2239,7 +2749,24 @@
         "ru": ""
       },
       "allergens": [],
-      "images": [],
+      "images": [
+        {
+          "src": "/images/dish/drinks/hakkaisan.webp",
+          "width": 447,
+          "height": 447,
+          "alt": {
+            "ja": "八海山 大吟醸",
+            "en": "Hakkaisan Daiginjo",
+            "zh-CN": "八海山大吟酿",
+            "zh-TW": "八海山大吟釀",
+            "ko": "핫카이산 다이긴조",
+            "de": "Hakkaisan Daiginjo",
+            "fr": "Hakkaisan Daiginjo",
+            "es": "Hakkaisan Daiginjo",
+            "ru": "Хаккайсан Дайгиндзё"
+          }
+        }
+      ],
       "tags": [
         "お酒",
         "日本酒"
@@ -2290,7 +2817,24 @@
         "ru": ""
       },
       "allergens": [],
-      "images": [],
+      "images": [
+        {
+          "src": "/images/dish/drinks/hakushu-highball.webp",
+          "width": 447,
+          "height": 447,
+          "alt": {
+            "ja": "白州",
+            "en": "Hakushu",
+            "zh-CN": "白州",
+            "zh-TW": "白州",
+            "ko": "하쿠슈 (병)",
+            "de": "Hakushu (Flasche)",
+            "fr": "Hakushu (bouteille)",
+            "es": "Hakushu (botella)",
+            "ru": "Хакусю"
+          }
+        }
+      ],
       "tags": [
         "お酒",
         "ウィスキー",
@@ -2342,7 +2886,24 @@
         "ru": ""
       },
       "allergens": [],
-      "images": [],
+      "images": [
+        {
+          "src": "/images/dish/drinks/yamazaki-highball.webp",
+          "width": 447,
+          "height": 447,
+          "alt": {
+            "ja": "山崎",
+            "en": "Yamazaki",
+            "zh-CN": "山崎",
+            "zh-TW": "山崎",
+            "ko": "야마자키 (병)",
+            "de": "Yamazaki (Flasche)",
+            "fr": "Yamazaki (bouteille)",
+            "es": "Yamazaki (botella)",
+            "ru": "Ямадзаки"
+          }
+        }
+      ],
       "tags": [
         "お酒",
         "ウィスキー",
@@ -2394,7 +2955,24 @@
         "ru": ""
       },
       "allergens": [],
-      "images": [],
+      "images": [
+        {
+          "src": "/images/dish/drinks/hibiki-highball.webp",
+          "width": 199,
+          "height": 254,
+          "alt": {
+            "ja": "響",
+            "en": "Hibiki",
+            "zh-CN": "响",
+            "zh-TW": "響",
+            "ko": "히비키 (병)",
+            "de": "Hibiki (Flasche)",
+            "fr": "Hibiki (bouteille)",
+            "es": "Hibiki (botella)",
+            "ru": "Хибики"
+          }
+        }
+      ],
       "tags": [
         "お酒",
         "ウィスキー",
@@ -2446,7 +3024,24 @@
         "ru": ""
       },
       "allergens": [],
-      "images": [],
+      "images": [
+        {
+          "src": "/images/dish/drinks/chivas-nara.webp",
+          "width": 377,
+          "height": 530,
+          "alt": {
+            "ja": "シーバス・ミズナラ12年",
+            "en": "Chivas Mizunara 12yr",
+            "zh-CN": "芝华士水楢12年",
+            "zh-TW": "芝華士水楢12年",
+            "ko": "시바스 미즈나라 12년",
+            "de": "Chivas Mizunara 12 Jahre",
+            "fr": "Chivas Mizunara 12 ans",
+            "es": "Chivas Mizunara 12 años",
+            "ru": "Чивас Мизунара 12 лет"
+          }
+        }
+      ],
       "tags": [
         "お酒",
         "ウィスキー",
@@ -2498,7 +3093,24 @@
         "ru": ""
       },
       "allergens": [],
-      "images": [],
+      "images": [
+        {
+          "src": "/images/dish/drinks/iw-barrel.webp",
+          "width": 447,
+          "height": 447,
+          "alt": {
+            "ja": "IW.ハーパー 12年",
+            "en": "I.W. Harper 12 Year Old",
+            "zh-CN": "I.W. Harper 12年",
+            "zh-TW": "I.W. Harper 12年",
+            "ko": "IW 하퍼 12년",
+            "de": "IW Harper 12 Jahre",
+            "fr": "IW Harper 12 ans",
+            "es": "IW Harper 12 años",
+            "ru": "I.W. Harper, 12 лет"
+          }
+        }
+      ],
       "tags": [
         "お酒",
         "ウィスキー",
@@ -2602,7 +3214,24 @@
         "ru": ""
       },
       "allergens": [],
-      "images": [],
+      "images": [
+        {
+          "src": "/images/dish/drinks/ballantines.webp",
+          "width": 225,
+          "height": 225,
+          "alt": {
+            "ja": "バランタイン",
+            "en": "Ballantine's",
+            "zh-CN": "百龄坛",
+            "zh-TW": "百齡壇",
+            "ko": "발렌타인",
+            "de": "Ballantine’s",
+            "fr": "Ballantine’s",
+            "es": "Ballantine’s",
+            "ru": "Баллантайнс"
+          }
+        }
+      ],
       "tags": [
         "お酒",
         "ウィスキー",
@@ -2654,7 +3283,24 @@
         "ru": ""
       },
       "allergens": [],
-      "images": [],
+      "images": [
+        {
+          "src": "/images/dish/drinks/nanko-umeshu.webp",
+          "width": 1024,
+          "height": 1024,
+          "alt": {
+            "ja": "紀州産 南高梅酒",
+            "en": "Kishu Nanko Plum Wine",
+            "zh-CN": "纪州产南高梅酒",
+            "zh-TW": "紀州產南高梅酒",
+            "ko": "기슈산 난코 우메슈",
+            "de": "Nanko-Umeshu aus Kishu",
+            "fr": "Umeshu Nanko de Kishu",
+            "es": "Umeshu Nanko de Kishu",
+            "ru": "Сливовое вино Нанко"
+          }
+        }
+      ],
       "tags": [
         "お酒",
         "梅酒"
@@ -2756,7 +3402,24 @@
         "ru": ""
       },
       "allergens": [],
-      "images": [],
+      "images": [
+        {
+          "src": "/images/dish/drinks/guyue-5yr.webp",
+          "width": 447,
+          "height": 447,
+          "alt": {
+            "ja": "古越龍山陳年 5年",
+            "en": "Guyue Longshan 5yr",
+            "zh-CN": "古越龙山陈年5年",
+            "zh-TW": "古越龍山陳年5年",
+            "ko": "구웨룽산 5년",
+            "de": "Guyuelongshan, 5 Jahre",
+            "fr": "Guyuelongshan, 5 ans",
+            "es": "Guyuelongshan, 5 años",
+            "ru": "Гуюэ Луншань 5 лет"
+          }
+        }
+      ],
       "tags": [
         "お酒",
         "紹興酒"
@@ -2807,7 +3470,24 @@
         "ru": ""
       },
       "allergens": [],
-      "images": [],
+      "images": [
+        {
+          "src": "/images/dish/drinks/guyue-8yr.webp",
+          "width": 447,
+          "height": 447,
+          "alt": {
+            "ja": "古越龍山陳年 8年",
+            "en": "Guyue Longshan 8yr",
+            "zh-CN": "古越龙山陈年8年",
+            "zh-TW": "古越龍山陳年8年",
+            "ko": "구웨룽산 8년",
+            "de": "Guyuelongshan, 8 Jahre",
+            "fr": "Guyuelongshan, 8 ans",
+            "es": "Guyuelongshan, 8 años",
+            "ru": "Гуюэ Луншань 8 лет"
+          }
+        }
+      ],
       "tags": [
         "お酒",
         "紹興酒"
@@ -2858,7 +3538,24 @@
         "ru": ""
       },
       "allergens": [],
-      "images": [],
+      "images": [
+        {
+          "src": "/images/dish/drinks/guyue-10yr.webp",
+          "width": 360,
+          "height": 555,
+          "alt": {
+            "ja": "古越龍山陳年 10年",
+            "en": "Guyue Longshan 10yr",
+            "zh-CN": "古越龙山陈年10年",
+            "zh-TW": "古越龍山陳年10年",
+            "ko": "구웨룽산 10년",
+            "de": "Guyuelongshan, 10 Jahre",
+            "fr": "Guyuelongshan, 10 ans",
+            "es": "Guyuelongshan, 10 años",
+            "ru": "Гуюэ Луншань 10 лет"
+          }
+        }
+      ],
       "tags": [
         "お酒",
         "紹興酒"
@@ -2909,7 +3606,24 @@
         "ru": ""
       },
       "allergens": [],
-      "images": [],
+      "images": [
+        {
+          "src": "/images/dish/drinks/guyue-chenglong.webp",
+          "width": 322,
+          "height": 540,
+          "alt": {
+            "ja": "古越龍山澄龍",
+            "en": "Guyue Longshan Chenglong",
+            "zh-CN": "古越龙山澄龙",
+            "zh-TW": "古越龍山澄龍",
+            "ko": "구웨룽산 청룡",
+            "de": "Guyuelongshan Chenglong",
+            "fr": "Guyuelongshan Chenglong",
+            "es": "Guyuelongshan Chenglong",
+            "ru": "Гуюэ Луншань Чэнлун"
+          }
+        }
+      ],
       "tags": [
         "お酒",
         "紹興酒"
@@ -3011,7 +3725,24 @@
         "ru": ""
       },
       "allergens": [],
-      "images": [],
+      "images": [
+        {
+          "src": "/images/dish/drinks/mingjiang-baijiu.webp",
+          "width": 322,
+          "height": 540,
+          "alt": {
+            "ja": "明江四川白酒 45°",
+            "en": "Mingjiang Sichuan Baijiu 45°",
+            "zh-CN": "明江四川白酒 45°",
+            "zh-TW": "明江四川白酒 45°",
+            "ko": "명장 사천 백주 45도",
+            "de": "Mingjiang Sichuan-Baijiu, 45 %",
+            "fr": "Baijiu Mingjiang du Sichuan, 45 %",
+            "es": "Baijiu Mingjiang de Sichuan, 45 %",
+            "ru": "Байцзю Миньцзян 45°"
+          }
+        }
+      ],
       "tags": [
         "お酒",
         "白酒"
@@ -3113,7 +3844,24 @@
         "ru": ""
       },
       "allergens": [],
-      "images": [],
+      "images": [
+        {
+          "src": "/images/dish/drinks/site-baijiu.webp",
+          "width": 488,
+          "height": 485,
+          "alt": {
+            "ja": "四特酒 52°",
+            "en": "Site Baijiu 52°",
+            "zh-CN": "四特酒 52°",
+            "zh-TW": "四特酒 52°",
+            "ko": "쓰터주 52도",
+            "de": "Site-Baijiu, 52 %",
+            "fr": "Baijiu Site, 52 %",
+            "es": "Baijiu Site, 52 %",
+            "ru": "Сытэ Байцзю 52°"
+          }
+        }
+      ],
       "tags": [
         "お酒",
         "白酒"
@@ -3216,7 +3964,24 @@
         "ru": ""
       },
       "allergens": [],
-      "images": [],
+      "images": [
+        {
+          "src": "/images/dish/drinks/bordeaux-blanc.webp",
+          "width": 201,
+          "height": 251,
+          "alt": {
+            "ja": "ヴィーニャ・ラ・ロサ・ド・ロートミルト パウィヨン・デュ・ラック ボルドー・ブラン",
+            "en": "Bordeaux Blanc",
+            "zh-CN": "波尔多白葡萄酒",
+            "zh-TW": "波爾多白葡萄酒",
+            "ko": "비냐 라 로사 파비용 뒤 라크 보르도 화이트",
+            "de": "Viña La Rosa, Pavillon du Lac, Bordeaux Blanc",
+            "fr": "Viña La Rosa, Pavillon du Lac, Bordeaux blanc",
+            "es": "Viña La Rosa, Pavillon du Lac, Bordeaux blanco",
+            "ru": "Бордо Блан"
+          }
+        }
+      ],
       "tags": [
         "お酒",
         "ワイン",
@@ -3320,7 +4085,24 @@
         "ru": ""
       },
       "allergens": [],
-      "images": [],
+      "images": [
+        {
+          "src": "/images/dish/drinks/chablis-premier.webp",
+          "width": 447,
+          "height": 447,
+          "alt": {
+            "ja": "シャブリ ラ・ピエレレ / ラ・シャブリ",
+            "en": "Chablis La Pierrelée",
+            "zh-CN": "Chablis La Pierrelée",
+            "zh-TW": "Chablis La Pierrelée",
+            "ko": "샤블리 프르미에 크뤼",
+            "de": "Chablis Premier Cru",
+            "fr": "Chablis Premier Cru",
+            "es": "Chablis Premier Cru",
+            "ru": "Шабли Ла Пьерле"
+          }
+        }
+      ],
       "tags": [
         "お酒",
         "ワイン",
@@ -3372,7 +4154,24 @@
         "ru": ""
       },
       "allergens": [],
-      "images": [],
+      "images": [
+        {
+          "src": "/images/dish/drinks/house-red.webp",
+          "width": 327,
+          "height": 611,
+          "alt": {
+            "ja": "ハウスワイン 赤",
+            "en": "House Red Wine",
+            "zh-CN": "红酒（杯）",
+            "zh-TW": "紅酒（杯）",
+            "ko": "하우스 와인 (레드)",
+            "de": "Hauswein, rot",
+            "fr": "Vin de la maison, rouge",
+            "es": "Vino de la casa, tinto",
+            "ru": "Домашнее красное вино"
+          }
+        }
+      ],
       "tags": [
         "お酒",
         "ワイン",
@@ -3424,7 +4223,24 @@
         "ru": ""
       },
       "allergens": [],
-      "images": [],
+      "images": [
+        {
+          "src": "/images/dish/drinks/house-white.webp",
+          "width": 250,
+          "height": 499,
+          "alt": {
+            "ja": "ハウスワイン 白",
+            "en": "House White Wine",
+            "zh-CN": "白葡萄酒（杯）",
+            "zh-TW": "白葡萄酒（杯）",
+            "ko": "하우스 와인 (화이트)",
+            "de": "Hauswein, weiß",
+            "fr": "Vin de la maison, blanc",
+            "es": "Vino de la casa, blanco",
+            "ru": "Домашнее белое вино"
+          }
+        }
+      ],
       "tags": [
         "お酒",
         "ワイン",
@@ -3527,7 +4343,24 @@
         "ru": ""
       },
       "allergens": [],
-      "images": [],
+      "images": [
+        {
+          "src": "/images/dish/drinks/laurent-perrier.webp",
+          "width": 225,
+          "height": 225,
+          "alt": {
+            "ja": "ローラン・ペリエ ラ・キュベ",
+            "en": "Laurent-Perrier La Cuvée",
+            "zh-CN": "罗兰百悦特酿",
+            "zh-TW": "羅蘭百悅特釀",
+            "ko": "로랑 페리에 라 퀴베",
+            "de": "Laurent-Perrier, La Cuvée",
+            "fr": "Laurent-Perrier, La Cuvée",
+            "es": "Laurent-Perrier, La Cuvée",
+            "ru": "Лоран-Перрье Ла Кюве"
+          }
+        }
+      ],
       "tags": [
         "お酒",
         "シャンパン",
@@ -3579,7 +4412,24 @@
         "ru": ""
       },
       "allergens": [],
-      "images": [],
+      "images": [
+        {
+          "src": "/images/dish/drinks/veuve-cliquot.webp",
+          "width": 225,
+          "height": 225,
+          "alt": {
+            "ja": "ヴーヴ・クリコ イエローラベル",
+            "en": "Veuve Clicquot Yellow Label",
+            "zh-CN": "凯歌黄牌香槟",
+            "zh-TW": "凱歌黃牌香檳",
+            "ko": "뵈브 클리코 옐로 라벨",
+            "de": "Veuve Clicquot, Yellow Label",
+            "fr": "Veuve Clicquot, Yellow Label",
+            "es": "Veuve Clicquot, Yellow Label",
+            "ru": "Вьёв Клико"
+          }
+        }
+      ],
       "tags": [
         "お酒",
         "シャンパン",
@@ -3631,7 +4481,24 @@
         "ru": ""
       },
       "allergens": [],
-      "images": [],
+      "images": [
+        {
+          "src": "/images/dish/drinks/red-cabernet-chile.webp",
+          "width": 200,
+          "height": 200,
+          "alt": {
+            "ja": "ヴィーニャ・ラ・ロサ シエン・イ・セロ カベルネ（チリ）",
+            "en": "Cabernet Sauvignon (Chile)",
+            "zh-CN": "智利赤霞珠红葡萄酒",
+            "zh-TW": "智利赤霞珠紅葡萄酒",
+            "ko": "비냐 라 로사 시엔 이 세로 카베르네 (칠레)",
+            "de": "Viña La Rosa, Cien y Cerro, Cabernet (Chile)",
+            "fr": "Viña La Rosa, Cien y Cerro, Cabernet (Chili)",
+            "es": "Viña La Rosa, Cien y Cerro, Cabernet (Chile)",
+            "ru": "Каберне Чили"
+          }
+        }
+      ],
       "tags": [
         "お酒",
         "ワイン",
@@ -3683,7 +4550,24 @@
         "ru": ""
       },
       "allergens": [],
-      "images": [],
+      "images": [
+        {
+          "src": "/images/dish/drinks/bordeaux-rouge.webp",
+          "width": 447,
+          "height": 447,
+          "alt": {
+            "ja": "ドメーヌ・バロン・ド・ドートシルト パウィヨン",
+            "en": "Bordeaux Rouge",
+            "zh-CN": "波尔多红酒",
+            "zh-TW": "波爾多紅酒",
+            "ko": "도멘 바롱 드 도트시르스트 파비용",
+            "de": "Domaine Barons de Rothschild, Pavillon",
+            "fr": "Domaine Barons de Rothschild, Pavillon",
+            "es": "Domaine Barons de Rothschild, Pavillon",
+            "ru": "Бордо красное"
+          }
+        }
+      ],
       "tags": [
         "お酒",
         "ワイン",
@@ -3735,7 +4619,24 @@
         "ru": ""
       },
       "allergens": [],
-      "images": [],
+      "images": [
+        {
+          "src": "/images/dish/drinks/tieguanyin.webp",
+          "width": 515,
+          "height": 388,
+          "alt": {
+            "ja": "鉄観音",
+            "en": "Tieguanyin",
+            "zh-CN": "铁观音",
+            "zh-TW": "鐵觀音",
+            "ko": "철관음",
+            "de": "Tieguanyin",
+            "fr": "Tieguanyin",
+            "es": "Tieguanyin",
+            "ru": "Тегуаньинь"
+          }
+        }
+      ],
       "tags": [
         "ドリンク",
         "中国茶",
@@ -3787,7 +4688,24 @@
         "ru": ""
       },
       "allergens": [],
-      "images": [],
+      "images": [
+        {
+          "src": "/images/dish/drinks/wuyi-rock.webp",
+          "width": 447,
+          "height": 447,
+          "alt": {
+            "ja": "武夷岩茶",
+            "en": "Wuyi Rock Tea",
+            "zh-CN": "武夷岩茶",
+            "zh-TW": "武夷岩茶",
+            "ko": "우이 암차",
+            "de": "Wuyi-Felsentee",
+            "fr": "Thé des rochers Wuyi",
+            "es": "Té de roca Wuyi",
+            "ru": "Уишань яньча"
+          }
+        }
+      ],
       "tags": [
         "ドリンク",
         "中国茶",
@@ -3839,7 +4757,24 @@
         "ru": ""
       },
       "allergens": [],
-      "images": [],
+      "images": [
+        {
+          "src": "/images/dish/drinks/zhengshan-xiaozhong.webp",
+          "width": 448,
+          "height": 446,
+          "alt": {
+            "ja": "正山小種",
+            "en": "Lapsang Souchong",
+            "zh-CN": "正山小种",
+            "zh-TW": "正山小種",
+            "ko": "정산소종",
+            "de": "Zhengshan Xiaozhong",
+            "fr": "Zhengshan Xiaozhong",
+            "es": "Zhengshan Xiaozhong",
+            "ru": "Лапсанг Сушонг"
+          }
+        }
+      ],
       "tags": [
         "ドリンク",
         "中国茶",
@@ -3891,7 +4826,24 @@
         "ru": ""
       },
       "allergens": [],
-      "images": [],
+      "images": [
+        {
+          "src": "/images/dish/drinks/rose-tea.webp",
+          "width": 447,
+          "height": 447,
+          "alt": {
+            "ja": "薔薇茶",
+            "en": "Rose Tea",
+            "zh-CN": "蔷薇茶",
+            "zh-TW": "薔薇茶",
+            "ko": "장미차",
+            "de": "Rosentee",
+            "fr": "Thé à la rose",
+            "es": "Té de rosa",
+            "ru": "Розовый чай"
+          }
+        }
+      ],
       "tags": [
         "ドリンク",
         "中国茶",
@@ -3995,7 +4947,24 @@
         "ru": ""
       },
       "allergens": [],
-      "images": [],
+      "images": [
+        {
+          "src": "/images/dish/drinks/chrysanthemum.webp",
+          "width": 488,
+          "height": 409,
+          "alt": {
+            "ja": "菊茶",
+            "en": "Chrysanthemum Tea",
+            "zh-CN": "菊花茶",
+            "zh-TW": "菊花茶",
+            "ko": "국화차",
+            "de": "Chrysanthementee",
+            "fr": "Thé au chrysanthème",
+            "es": "Té de crisantemo",
+            "ru": "Хризантемовый чай"
+          }
+        }
+      ],
       "tags": [
         "ドリンク",
         "中国茶",

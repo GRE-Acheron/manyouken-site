@@ -448,3 +448,28 @@ a:hover {
 @media (max-width: 719px) {
   .cat-head .container { padding-inline-start: max(1.6rem, env(safe-area-inset-left)); }
 }
+
+/* Drink packaging and tall glasses need their entire silhouette. */
+figure[data-illustration]:has(> img[src^="/images/dish/drinks/"]) {
+  position: relative;
+  isolation: isolate;
+  background: radial-gradient(ellipse at 50% 42%, #fffefa, #f4eddf);
+}
+figure:is(.dish-card__media, .dd__media)[data-illustration] > img[src^="/images/dish/drinks/"] {
+  box-sizing: border-box;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+  padding: 0.7rem;
+}
+figure:is(.dish-card__media, .dd__media)[data-illustration] > img[src*="/drinks/illustration-"] {
+  padding-bottom: 1.6rem;
+}
+figure[data-illustration]:has(> img[src*="/drinks/illustration-"])::after {
+  content: attr(data-illustration);
+  position: absolute;
+  inset: auto 0 0.28rem;
+  font: 0.68rem/1.35 system-ui, sans-serif;
+  color: #675c49;
+  text-align: center;
+  pointer-events: none;
+}
