@@ -1,4 +1,5 @@
 import {DurableObject,WorkerEntrypoint} from 'cloudflare:workers';
+import {Buffer} from 'node:buffer';
 import {randomBytes,createHash,timingSafeEqual} from 'node:crypto';
 import QR from 'qrcode/lib/core/qrcode.js';
 import {createBook} from '../ledger.mjs';
@@ -20,6 +21,13 @@ export class CounterTrial extends WorkerEntrypoint {
     return this.env.BOOK.getByName('trial1').issueTicket();
   }
 }
+// Named binding only. No public request can select a store or supply a key.
+export class TrialSnapshot extends WorkerEntrypoint {
+  async capture(){
+    if(this.env.STORE!=='trial1'||!this.env.RECOVERY_PUBLIC)throw Error('Backup disabled');
+    return this.env.BOOK.getByName('trial1').encryptedSnapshot();
+  }
+}
 export class MemberBook extends DurableObject{
   constructor(ctx,env){
     super(ctx,env);
@@ -28,6 +36,26 @@ export class MemberBook extends DurableObject{
       prepare:q=>({get:(...a)=>sql.exec(q,...a).toArray()[0],all:(...a)=>sql.exec(q,...a).toArray(),run:(...a)=>sql.exec(q,...a)})});
     sql.exec('CREATE TABLE IF NOT EXISTS sessions(digest TEXT PRIMARY KEY, expires INTEGER)');
     sql.exec('CREATE TABLE IF NOT EXISTS tickets(digest TEXT PRIMARY KEY, expires INTEGER)');
+  }
+  async encryptedSnapshot(){
+    if(this.env.STORE!=='trial1')throw Error('Trial only');
+    const tables={};
+    for(const name of ['accounts','plastic','ledger','requests']){
+      tables[name]=this.sql.exec('SELECT * FROM '+name+' ORDER BY rowid').toArray();
+    }
+    const encoder=new TextEncoder();
+    const captured=Date.now();
+    const bytes=encoder.encode(JSON.stringify({version:1,store:'trial1',captured,tables}));
+    if(bytes.length>8000000)throw Error('Snapshot size limit');
+    const algo={name:'RSA-OAEP',hash:'SHA-256'};
+    const pub=await crypto.subtle.importKey('jwk',JSON.parse(this.env.RECOVERY_PUBLIC),algo,false,['wrapKey']);
+    const key=await crypto.subtle.generateKey({name:'AES-GCM',length:256},true,['encrypt']);
+    const iv=crypto.getRandomValues(new Uint8Array(12));
+    const header={format:1,store:'trial1',captured};
+    const body=await crypto.subtle.encrypt({name:'AES-GCM',iv,additionalData:encoder.encode(JSON.stringify(header))},key,bytes);
+    const wrapped=await crypto.subtle.wrapKey('raw',key,pub,{name:'RSA-OAEP'});
+    const base64=data=>Buffer.from(data).toString('base64');
+    return JSON.stringify({header,iv:base64(iv),wrapped:base64(wrapped),body:base64(body)});
   }
   issueTicket(){
     const key=randomBytes(32).toString('hex');

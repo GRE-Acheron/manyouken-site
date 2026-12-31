@@ -21,4 +21,10 @@ for(const [dest,src] of Object.entries(files))copyFileSync('../'+src,'static/'+d
 if(readdirSync('static').some(f=>!Object.hasOwn(files,f)))throw Error('Unexpected asset');
 const js=readFileSync('../app.js','utf8').replace('仅限本机演练','独立云端试用').replace('本机试用方法','手机领卡方法').replace('点击「模拟顾客领取」，在新标签页领取电子卡。','用手机相机扫描领卡码，领取后收藏页面。').replace('试用资料保存在本机，关闭服务后无法查卡。二维码仅供本机测试。','资料保存在独立测试站，请勿填写真实顾客信息。').replace('仅限本机','请用手机扫码');
 writeFileSync('static/app.js',js);
-writeFileSync('wrangler.jsonc',JSON.stringify({name,main:'worker.mjs',compatibility_date:'2026-06-01',compatibility_flags:['nodejs_compat'],workers_dev:true,preview_urls:false,assets:{directory:'./static',binding:'ASSETS',run_worker_first:true},durable_objects:{bindings:[{name:'BOOK',class_name:'MemberBook'}]},migrations:[{tag:'v1',new_sqlite_classes:['MemberBook']}],vars:{DIGEST:digest,STORE:process.argv.includes('--trial')?'trial1':'smoke1'},observability:{enabled:false}},null,2));
+const recovery={};
+if(process.argv.includes('--trial')){
+  const {kty,n,e}=JSON.parse(readFileSync(join(homedir(),'ManyoukenDev','member-vault','public.json'),'utf8'));
+  if(kty!=='RSA'||!n||!e)throw Error('Missing recovery public key');
+  recovery.RECOVERY_PUBLIC=JSON.stringify({kty,n,e});
+}
+writeFileSync('wrangler.jsonc',JSON.stringify({name,main:'worker.mjs',compatibility_date:'2026-06-01',compatibility_flags:['nodejs_compat'],workers_dev:true,preview_urls:false,assets:{directory:'./static',binding:'ASSETS',run_worker_first:true},durable_objects:{bindings:[{name:'BOOK',class_name:'MemberBook'}]},migrations:[{tag:'v1',new_sqlite_classes:['MemberBook']}],vars:{...recovery,DIGEST:digest,STORE:process.argv.includes('--trial')?'trial1':'smoke1'},observability:{enabled:false}},null,2));
