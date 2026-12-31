@@ -975,7 +975,24 @@
         "ru": ""
       },
       "allergens": [],
-      "images": [],
+      "images": [
+        {
+          "src": "/images/dish/drinks/tsingtao.webp",
+          "width": 554,
+          "height": 554,
+          "alt": {
+            "ja": "青島ビール",
+            "en": "Tsingtao Beer",
+            "zh-CN": "青岛啤酒",
+            "zh-TW": "青島啤酒",
+            "ko": "칭다오 맥주",
+            "de": "Tsingtao-Bier",
+            "fr": "Bière Tsingtao",
+            "es": "Cerveza Tsingtao",
+            "ru": "Пиво Циндао"
+          }
+        }
+      ],
       "tags": [
         "お酒",
         "ビール"
@@ -1298,7 +1315,24 @@
         "ru": ""
       },
       "allergens": [],
-      "images": [],
+      "images": [
+        {
+          "src": "/images/dish/drinks/illustration-kyoho-sour.webp",
+          "width": 887,
+          "height": 887,
+          "alt": {
+            "ja": "巨峰サワー",
+            "en": "Kyoho Grape Sour",
+            "zh-CN": "巨峰葡萄沙瓦",
+            "zh-TW": "巨峰葡萄沙瓦",
+            "ko": "거봉 사워",
+            "de": "Kyoho-Trauben-Sour",
+            "fr": "Sour au raisin Kyoho",
+            "es": "Sour de uva Kyoho",
+            "ru": "Сауэр с виноградом кёхо"
+          }
+        }
+      ],
       "tags": [
         "お酒",
         "サワー"
@@ -2510,7 +2544,24 @@
         "ru": ""
       },
       "allergens": [],
-      "images": [],
+      "images": [
+        {
+          "src": "/images/dish/drinks/tominoho-zan.webp",
+          "width": 353,
+          "height": 566,
+          "alt": {
+            "ja": "富乃宝山（芋）",
+            "en": "Tominohozan (Sweet Potato)",
+            "zh-CN": "富乃宝山（芋）",
+            "zh-TW": "富乃寶山（芋）",
+            "ko": "토미노호잔 (고구마)",
+            "de": "Tominoho-zan (Süßkartoffel)",
+            "fr": "Tominoho-zan (patate douce)",
+            "es": "Tominoho-zan (boniato)",
+            "ru": "Томиноходзан (батат)"
+          }
+        }
+      ],
       "tags": [
         "お酒",
         "焼酎",
@@ -2698,7 +2749,24 @@
         "ru": ""
       },
       "allergens": [],
-      "images": [],
+      "images": [
+        {
+          "src": "/images/dish/drinks/kokuryu.webp",
+          "width": 554,
+          "height": 554,
+          "alt": {
+            "ja": "黒龍 純米吟醸",
+            "en": "Kokuryu Junmai Ginjo",
+            "zh-CN": "黑龙纯米吟酿",
+            "zh-TW": "黑龍純米吟釀",
+            "ko": "고쿠류 준마이긴조",
+            "de": "Kokuryu Junmai Ginjo",
+            "fr": "Kokuryu Junmai Ginjo",
+            "es": "Kokuryu Junmai Ginjo",
+            "ru": "Кокурю Дзюммай Гиндзё"
+          }
+        }
+      ],
       "tags": [
         "お酒",
         "日本酒"
@@ -3162,7 +3230,24 @@
         "ru": ""
       },
       "allergens": [],
-      "images": [],
+      "images": [
+        {
+          "src": "/images/dish/drinks/macallan-dc.webp",
+          "width": 135,
+          "height": 270,
+          "alt": {
+            "ja": "マッカラン ダブルカスク 12年",
+            "en": "Macallan Double Cask 12yr",
+            "zh-CN": "麦卡伦双桶12年",
+            "zh-TW": "麥卡倫雙桶12年",
+            "ko": "맥캘란 더블캐스크 12년",
+            "de": "Macallan Double Cask 12 Jahre",
+            "fr": "Macallan Double Cask 12 ans",
+            "es": "Macallan Double Cask 12 años",
+            "ru": "Макаллан Дабл Каск 12 лет"
+          }
+        }
+      ],
       "tags": [
         "お酒",
         "ウィスキー",
@@ -3351,7 +3436,24 @@
         "ru": ""
       },
       "allergens": [],
-      "images": [],
+      "images": [
+        {
+          "src": "/images/dish/drinks/illustration-yamazaki-umeshu.webp",
+          "width": 887,
+          "height": 887,
+          "alt": {
+            "ja": "山崎蒸溜所貯蔵梅酒 ブレンド",
+            "en": "Yamazaki Distillery Aged Plum Wine",
+            "zh-CN": "山崎蒸馏所贮藏调和梅酒",
+            "zh-TW": "山崎蒸餾所貯藏調和梅酒",
+            "ko": "야마자키 증류소 저장 우메슈",
+            "de": "Umeshu aus dem Yamazaki-Lager",
+            "fr": "Umeshu vieilli à Yamazaki",
+            "es": "Umeshu envejecido en Yamazaki",
+            "ru": "Сливовое вино выдержки Ямадзаки"
+          }
+        }
+      ],
       "tags": [
         "お酒",
         "梅酒"
@@ -3674,7 +3776,24 @@
         "ru": ""
       },
       "allergens": [],
-      "images": [],
+      "images": [
+        {
+          "src": "/images/dish/drinks/tangsong-shaofeng.webp",
+          "width": 447,
+          "height": 447,
+          "alt": {
+            "ja": "唐宋紹峰 青壺花雕10年陳",
+            "en": "Tang Song Shaofeng 10yr",
+            "zh-CN": "唐宋绍峰青壶花雕10年陈",
+            "zh-TW": "唐宋紹峰青壺花雕10年陳",
+            "ko": "당송 소봉 청호화조 10년",
+            "de": "Tangsong Shaofeng, Huadiao 10 Jahre",
+            "fr": "Tangsong Shaofeng, Huadiao 10 ans",
+            "es": "Tangsong Shaofeng, Huadiao 10 años",
+            "ru": "Тан Сун Шаофэн 10 лет"
+          }
+        }
+      ],
       "tags": [
         "お酒",
         "紹興酒"
@@ -3793,7 +3912,24 @@
         "ru": ""
       },
       "allergens": [],
-      "images": [],
+      "images": [
+        {
+          "src": "/images/dish/drinks/gujing-gongjiu.webp",
+          "width": 591,
+          "height": 800,
+          "alt": {
+            "ja": "古井貢酒（龍瓶）38°",
+            "en": "Gujing Gongjiu 38°",
+            "zh-CN": "古井贡酒（龙瓶）38°",
+            "zh-TW": "古井貢酒（龍瓶）38°",
+            "ko": "구정공주 (용병) 38도",
+            "de": "Gujing Gongjiu (Drachenflasche), 38 %",
+            "fr": "Gujing Gongjiu (bouteille dragon), 38 %",
+            "es": "Gujing Gongjiu (botella dragón), 38 %",
+            "ru": "Гуцзин Гунцзю 38°"
+          }
+        }
+      ],
       "tags": [
         "お酒",
         "白酒"
@@ -3912,7 +4048,24 @@
         "ru": ""
       },
       "allergens": [],
-      "images": [],
+      "images": [
+        {
+          "src": "/images/dish/drinks/bourgogne-pinot.webp",
+          "width": 220,
+          "height": 220,
+          "alt": {
+            "ja": "ブシャール・ペール・エ・フィス ブルゴーニュ・ピノ・ノワール \"ラ・ブィニェ\"",
+            "en": "Bouchard Bourgogne Pinot Noir",
+            "zh-CN": "Bouchard Bourgogne Pinot Noir",
+            "zh-TW": "Bouchard Bourgogne Pinot Noir",
+            "ko": "부샤르 페르 에 피스 부르고뉴 피노누아",
+            "de": "Bouchard Père & Fils, Bourgogne Pinot Noir",
+            "fr": "Bouchard Père & Fils, Bourgogne Pinot Noir",
+            "es": "Bouchard Père & Fils, Bourgogne Pinot Noir",
+            "ru": "Бушар Бургундия Пино Нуар"
+          }
+        }
+      ],
       "tags": [
         "お酒",
         "ワイン",
@@ -4033,7 +4186,24 @@
         "ru": ""
       },
       "allergens": [],
-      "images": [],
+      "images": [
+        {
+          "src": "/images/dish/drinks/chablis-william.webp",
+          "width": 447,
+          "height": 447,
+          "alt": {
+            "ja": "ウィリアム・フェーブル シャブリ",
+            "en": "William Fèvre Chablis",
+            "zh-CN": "William Fèvre Chablis",
+            "zh-TW": "William Fèvre Chablis",
+            "ko": "윌리엄 페브르 샤블리",
+            "de": "William Fèvre, Chablis",
+            "fr": "William Fèvre, Chablis",
+            "es": "William Fèvre, Chablis",
+            "ru": "Вильям Февр Шабли"
+          }
+        }
+      ],
       "tags": [
         "お酒",
         "ワイン",
@@ -4292,7 +4462,24 @@
         "ru": ""
       },
       "allergens": [],
-      "images": [],
+      "images": [
+        {
+          "src": "/images/dish/drinks/anjou-brut.webp",
+          "width": 447,
+          "height": 447,
+          "alt": {
+            "ja": "アンジュエール ブリュット",
+            "en": "Angeluer Brut",
+            "zh-CN": "Angeluer Brut 起泡酒",
+            "zh-TW": "Angeluer Brut 起泡酒",
+            "ko": "앙주에르 브뤼트",
+            "de": "Anjouères Brut",
+            "fr": "Anjouères Brut",
+            "es": "Anjouères Brut",
+            "ru": "Анжёле Брют"
+          }
+        }
+      ],
       "tags": [
         "お酒",
         "スパークリング"
@@ -4895,7 +5082,24 @@
         "ru": ""
       },
       "allergens": [],
-      "images": [],
+      "images": [
+        {
+          "src": "/images/dish/drinks/bitong-lu-cha.webp",
+          "width": 515,
+          "height": 388,
+          "alt": {
+            "ja": "碧通天緑茶",
+            "en": "Bitongtian Green Tea",
+            "zh-CN": "碧通天绿茶",
+            "zh-TW": "碧通天綠茶",
+            "ko": "비통 녹차",
+            "de": "Bitong-Grüntee",
+            "fr": "Thé vert Bitong",
+            "es": "Té verde Bitong",
+            "ru": "Битунтянь зелёный чай"
+          }
+        }
+      ],
       "tags": [
         "ドリンク",
         "中国茶",
