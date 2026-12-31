@@ -11,10 +11,11 @@ function read(source,w,h,limit=1000,crop=1){
   const frame=ctx.getImageData(0,0,canvas.width,canvas.height);
   return window.jsQR(frame.data,frame.width,frame.height,{inversionAttempts:'dontInvert'})?.data;
 }
-export function scanCard(found){
+export function scanCard(found,physicalOnly=false){
   const panel=document.createElement('dialog');
   panel.className='scanner';
   panel.innerHTML='<h2>扫描会员码</h2><video muted playsinline autoplay></video><p role="status">请允许使用相机，或选择会员码图片。</p><input type="file" accept="image/*" hidden><button class="wide">选择会员码图片</button><button class="wide">取消</button>';
+  if(physicalOnly)panel.querySelector('h2').textContent='扫描实体卡背面二维码';
   document.body.append(panel);
   const video=panel.querySelector('video'),note=panel.querySelector('p'),file=panel.querySelector('input');
   let stream,timer,closed=false,manual=false;
@@ -27,10 +28,10 @@ export function scanCard(found){
   }
   function detect(code){
     if(closed)return;
-    if(/^MYK-[0-9a-f]{24}$/.test(code)){
+    if(/^WYX-T1-[A-F0-9]{32}$/.test(code)||(!physicalOnly&&/^MYK-[0-9a-f]{24}$/.test(code))){
       close();found(code);return true;
     }
-    if(code||manual)note.textContent='未识别到会员码，请出示领卡后的二维码。';
+    if(code||manual)note.textContent=physicalOnly?'请扫描实体试用卡背面的二维码，不能绑定电子会员码。':'请扫描电子会员码或实体卡背面的二维码。';
   }
   let frame=0;
   const next=()=>{
@@ -46,14 +47,24 @@ export function scanCard(found){
     let bitmap;
     try{
       await decoder;
-      bitmap=await createImageBitmap(file.files[0]);
+      try{bitmap=await createImageBitmap(file.files[0])}
+      catch{
+        bitmap=new Image();
+        bitmap.src=await new Promise((resolve,reject)=>{
+          const reader=new FileReader();
+          reader.onload=()=>resolve(reader.result);
+          reader.onerror=reader.onabort=()=>reject(reader.error);
+          reader.readAsDataURL(file.files[0]);
+        });
+        await bitmap.decode();
+      }
       if(!closed){
         manual=true;
         const decode=(limit,crop)=>read(bitmap,bitmap.width,bitmap.height,limit,crop);
         detect(decode(1280)||decode(800)||decode(600,0.8));
       }
     }catch{note.textContent='图片无法识别，请换一张或手动查找。'}
-    finally{bitmap?.close();file.value='';canvas.width=0}
+    finally{bitmap?.close?.();file.value='';canvas.width=0}
   };
   panel.showModal();
   addEventListener('pagehide',close);

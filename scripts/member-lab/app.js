@@ -96,7 +96,7 @@ async function home(){
       <div class="row"><input id="scan" autocomplete="off" maxlength="120" placeholder="扫码或输入"><button class="primary">查找</button></div></form>
     <div class="grid"><section class="box"><h2 id="heading">最近开卡</h2><div id="results"></div></section>
     <section><div class="box"><div class="cap">WELCOME</div><h2>初次来店</h2><p class="sub">只需称呼和初次消费金额。电子卡免费。</p><button id="create" class="primary wide">新建会员</button></div>
-    <details><summary>本机试用方法</summary><p>先新建一位虚构会员。点击「模拟顾客领取」，在新标签页领取电子卡。回到收银台，可按编号或称呼找到会员。</p><p>实体卡可在支持 NFC 的设备上读写空白试用卡；其他设备可填模拟卡号 TEST-001。卡费由现有收银系统处理。</p><p>试用资料保存在本机，关闭服务后无法查卡。二维码仅供本机测试。</p></details></section></div>`);
+    <details><summary>本机试用方法</summary><p>先新建一位虚构会员。点击「模拟顾客领取」，在新标签页领取电子卡。回到收银台，可按编号或称呼找到会员。</p><p>实体卡绑定和查卡均可扫描卡背二维码。没有样卡时可用模拟卡号 TEST-001。卡费由现有收银系统处理。</p><p>试用资料保存在本机，关闭服务后无法查卡。二维码仅供本机测试。</p></details></section></div>`);
   $('#create').onclick=openForm;
   $('#search').onsubmit=e=>{e.preventDefault();find($('#scan').value.trim())};
   if($('#tapCard'))$('#tapCard').onclick=()=>tap({accept:code=>find(code)});
@@ -157,13 +157,14 @@ function show(a,receipt=''){
     <section>
     ${a.claim?`<div class="box center"><h2>领取电子卡</h2><img class="qr" src="${a.qr}" alt="领卡二维码"><p class="sub">一次有效 · 10 分钟内领取 · 仅限本机</p><a class="btn" target="_blank" rel="noopener" href="/#claim=${a.claim}">模拟顾客领取</a><button id="refresh">刷新</button></div>`:''}
     <div class="box"><h2>店内记录</h2><div class="line"><span>累计消费</span><b>${yen(a.spent)}</b></div><div class="line"><span>消费次数</span><b>${a.visits}</b></div><div class="line"><span>电子卡</span>${a.linked?'已领取':'未领取'}</div>
-    <div class="line"><span>${a.uid?kind:'实体卡'}</span><span>${esc(a.uid?.startsWith('WYX-')?'NFC · '+a.uid.slice(-6):a.uid)||'未绑定'}</span></div>
+    <div class="line"><span>${a.uid?kind:'实体卡'}</span><span>${esc(a.uid?.startsWith('WYX-')?'卡号末尾 · '+a.uid.slice(-6):a.uid)||'未绑定'}</span></div>
     ${a.note?`<p>${esc(a.note)}</p>`:''}</div>
     <details><summary>领卡、补卡与挂失</summary>
     <form data-op="reissue"><button class="wide">重新生成领卡码</button><p class="sub">旧电子卡立即失效，积分保留。</p></form>
     <form data-op="bind"><label>实体卡<select name="kind"><option value="standard">常规卡 · 暂定 300 日元</option><option value="edition">典藏卡 · 赠予</option></select></label>
     ${field('典藏编号','serial','','maxlength="24"')}
-    ${canTap()?'<div class="tap-actions"><button type="button" id="writeTag">写空白试用卡</button><button type="button" id="readTag">读已写入卡</button></div><p id="tagNote" class="sub" role="status">仅使用空白测试卡。写入后请再读一次核对。</p>':'<p class="sub">此浏览器未提供 NFC 读写。可用模拟卡号演练，日常可扫描会员码。</p>'}
+    <button class="wide" id="scanPlastic" type="button">扫描实体卡背面</button><p id="plasticNote" class="sub" role="status"></p>
+    ${canTap()?'<div class="tap-actions"><button type="button" id="writeTag">写空白试用卡</button><button type="button" id="readTag">读已写入卡</button></div><p id="tagNote" class="sub" role="status">仅使用空白测试卡。写入后请再读一次核对。</p>':''}
     ${field('模拟实体卡号','uid','','maxlength="48" placeholder="例：TEST-001"')}
     ${gift}${button('绑定实体卡')}</form>
     ${a.uid?'<form data-op="loss"><button class="warn wide">挂失当前实体卡</button></form>':''}</details>
@@ -177,13 +178,34 @@ function show(a,receipt=''){
     serial.parentElement.hidden=!serial.required;
   };
   choice.onchange=updateKind;updateKind();
+  const resetCard=()=>{
+    delete bind.card;
+    uid.value='';
+    uid.parentElement.hidden=canTap();
+    $('#plasticNote').textContent='';
+    if($('#tagNote'))$('#tagNote').textContent='';
+  };
+  $('#scanPlastic').onclick=async e=>{
+    if(!serial.reportValidity())return;
+    resetCard();
+    const button=e.currentTarget;
+    button.disabled=true;
+    try{
+      const {scanCard}=await import('./scanner.js');
+      if(button.isConnected)scanCard(code=>{
+        bind.card=code;
+        uid.parentElement.hidden=true;
+        $('#plasticNote').textContent='已扫描 · 卡号末尾 '+code.slice(-6)+'，请核对后绑定。';
+      },true);
+    }catch{msg('未能打开扫码，请重试')}
+    finally{button.disabled=false}
+  };
   if(canTap()){
     uid.parentElement.hidden=true;
     const collect=write=>{
       if(!serial.reportValidity())return;
       if(write&&!confirm('只使用空白试用卡。写入的编号仅限试用，不能用于正式卡。继续？'))return;
-      delete bind.card;
-      uid.value='';
+      resetCard();
       $('#tagNote').textContent='尚未读取卡片。可重新读卡。';
       tap({write,accept:code=>{
         bind.card=code;
@@ -253,7 +275,7 @@ root.addEventListener('submit',async e=>{
   if(current)Object.assign(data,{id:current.id,rev:current.rev});
   if(op==='bind'){
     if(f.card)data.uid=f.card;
-    else if(canTap()||!data.uid.trim()||/^WYX-/i.test(data.uid.trim()))return msg(canTap()?'请先读取实体卡':'请填写模拟卡号');
+    else if(canTap()||!data.uid.trim()||/^WYX-/i.test(data.uid.trim()))return msg(canTap()?'请先扫描或读取实体卡':'请先扫描实体卡或填写模拟卡号');
   }
   if(op==='undo')data.target=current.undo;
   if(op==='earn')data.paid=+data.amount;
